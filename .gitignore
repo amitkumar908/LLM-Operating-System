@@ -1,0 +1,43 @@
+# Local configuration, credentials, and runtime data
+.env
+.env.*
+!.env.example
+credentials.json
+client_secret*.json
+token.json
+tokens.json
+*.pem
+*.key
+*.p12
+*.pfx
+.nanobot/
+.workspace-mcp/
+whatsapp-auth/
+
+# Python environments, packages, and test caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Frontend and bridge dependencies, builds, and test output
+node_modules/
+.vite/
+*.tsbuildinfo
+dist/
+build/
+coverage/
+
+# Runtime logs and editor files
+*.log
+/llm-os/boot_log.txt
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
