@@ -15,6 +15,18 @@ def test_api_methods_and_paths(configured):
         "/health": {"get"}, "/execute": {"post"}, "/workspace/files": {"get"},
         "/workspace/files/read": {"get"}, "/session": {"post"}, "/actions": {"post"},
         "/actions/{run}/{choice}": {"post"}, "/audit": {"get"},
+        "/library/conversations": {"get", "post"},
+        "/library/conversations/{cid}": {"get", "patch", "delete"},
+        "/library/conversations/{cid}/messages": {"get"},
+        "/library/conversations/{cid}/export": {"get"},
+        "/library/conversations/{cid}/turns": {"post"},
+        "/library/conversations/{cid}/consolidate": {"post"},
+        "/library/conversations/{cid}/memory": {"get", "post"},
+        "/library/conversations/{cid}/memory/{mid}": {"patch", "delete"},
+        "/library/documents/index": {"post", "delete"},
+        "/library/documents/search": {"post"},
+        "/library/documents/citation": {"get"},
+        "/library/history": {"delete"},
     }
     if configured:
         expected.update({

@@ -9,6 +9,10 @@
 .pypirc
 .npmrc
 credentials.json
+secrets.json
+auth.json
+oauth.json
+/config.json
 client_secret*.json
 token.json
 tokens.json
@@ -65,3 +69,32 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Private workspace history and SQLite companions
+*.sqlite3
+*.sqlite3-*
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite3.lock
+*.sqlite
+*.sqlite-*
+*.db
+*.bak
+*.backup
+*.sqlite3.bak
+*.sqlite3.backup
+*.db.backup
+/llm-os/workspace/
+/p5-review-tmp/
+phase5-synthetic-*/
+p5-ranking-*/
+p5-scale-*/
+p5-independent-*/
+????????????????????????????????????????????????????????????????.lock
+
+# Legacy conversation and memory files in owner-selected workspaces
+**/sessions/*.jsonl
+**/memory/MEMORY.md
+**/memory/HISTORY.md
+!llm-os/nanobot/templates/memory/MEMORY.md

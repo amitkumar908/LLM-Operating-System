@@ -1,0 +1,283 @@
+{
+  "fixture_sha256": "05902cb0ef95fb57cdc554d35959ee5a137fddf3906297f0475f562f432a49c5",
+  "sqlite": "3.54.1",
+  "k": 3,
+  "native": {
+    "documents": 8,
+    "changed": 8,
+    "engine": "fts5-bm25",
+    "chunks": 7,
+    "build_ms": 37.92,
+    "index_and_schema_bytes": 122880,
+    "query_plan": [
+      "SEARCH run USING INDEX ordered_runs (conversation=?)"
+    ],
+    "development": {
+      "queries": 6,
+      "precision_at_3": [
+        5,
+        18
+      ],
+      "recall_at_3": [
+        5,
+        5
+      ],
+      "evidence_coverage": [
+        5,
+        5
+      ],
+      "mrr_answerable": [
+        5.0,
+        5
+      ],
+      "valid_citations": [
+        5,
+        5
+      ],
+      "correct_empty": [
+        1,
+        1
+      ],
+      "median_query_ms": 3.806,
+      "p95_query_ms": 5.105,
+      "returned_paths_in_fixture_order": [
+        [
+          "port/launch.md"
+        ],
+        [
+          "finance.txt"
+        ],
+        [
+          "ridge/launch.md"
+        ],
+        [
+          "store.md"
+        ],
+        [],
+        [
+          "garden.txt"
+        ]
+      ]
+    },
+    "held": {
+      "queries": 10,
+      "precision_at_3": [
+        9,
+        30
+      ],
+      "recall_at_3": [
+        9,
+        10
+      ],
+      "evidence_coverage": [
+        7,
+        8
+      ],
+      "mrr_answerable": [
+        7.0,
+        8
+      ],
+      "valid_citations": [
+        13,
+        13
+      ],
+      "correct_empty": [
+        1,
+        2
+      ],
+      "median_query_ms": 3.6405000000000003,
+      "p95_query_ms": 12.87,
+      "returned_paths_in_fixture_order": [
+        [
+          "ridge/launch.md",
+          "port/launch.md",
+          "finance.txt"
+        ],
+        [
+          "finance.txt"
+        ],
+        [
+          "memo.md",
+          "revision.txt"
+        ],
+        [
+          "garden.txt"
+        ],
+        [],
+        [
+          "port/launch.md",
+          "finance.txt",
+          "ridge/launch.md"
+        ],
+        [],
+        [
+          "port/launch.md"
+        ],
+        [
+          "store.md"
+        ],
+        [
+          "port/launch.md"
+        ]
+      ]
+    },
+    "python_peak_traced_bytes": 586591
+  },
+  "context": {
+    "phase4_fit": {
+      "median_ms": 0.567,
+      "input_estimate": 1695,
+      "window_messages": 18
+    },
+    "phase5_select_and_fit": {
+      "median_ms": 2.0389999999999997,
+      "input_estimate": 1702,
+      "window_messages": 18
+    },
+    "memory_selection": [
+      1,
+      1
+    ]
+  },
+  "fallback": {
+    "documents": 8,
+    "changed": 8,
+    "engine": "bounded-lexical",
+    "chunks": 7,
+    "build_ms": 16.572,
+    "index_and_schema_bytes": 102400,
+    "query_plan": [
+      "SEARCH run USING INDEX ordered_runs (conversation=?)"
+    ],
+    "development": {
+      "queries": 6,
+      "precision_at_3": [
+        5,
+        18
+      ],
+      "recall_at_3": [
+        5,
+        5
+      ],
+      "evidence_coverage": [
+        5,
+        5
+      ],
+      "mrr_answerable": [
+        5.0,
+        5
+      ],
+      "valid_citations": [
+        5,
+        5
+      ],
+      "correct_empty": [
+        1,
+        1
+      ],
+      "median_query_ms": 2.9375,
+      "p95_query_ms": 3.611,
+      "returned_paths_in_fixture_order": [
+        [
+          "port/launch.md"
+        ],
+        [
+          "finance.txt"
+        ],
+        [
+          "ridge/launch.md"
+        ],
+        [
+          "store.md"
+        ],
+        [],
+        [
+          "garden.txt"
+        ]
+      ]
+    },
+    "held": {
+      "queries": 10,
+      "precision_at_3": [
+        9,
+        30
+      ],
+      "recall_at_3": [
+        9,
+        10
+      ],
+      "evidence_coverage": [
+        7,
+        8
+      ],
+      "mrr_answerable": [
+        7.0,
+        8
+      ],
+      "valid_citations": [
+        13,
+        13
+      ],
+      "correct_empty": [
+        1,
+        2
+      ],
+      "median_query_ms": 3.35,
+      "p95_query_ms": 6.876,
+      "returned_paths_in_fixture_order": [
+        [
+          "port/launch.md",
+          "ridge/launch.md",
+          "finance.txt"
+        ],
+        [
+          "finance.txt"
+        ],
+        [
+          "memo.md",
+          "revision.txt"
+        ],
+        [
+          "garden.txt"
+        ],
+        [],
+        [
+          "port/launch.md",
+          "finance.txt",
+          "ridge/launch.md"
+        ],
+        [],
+        [
+          "port/launch.md"
+        ],
+        [
+          "store.md"
+        ],
+        [
+          "port/launch.md"
+        ]
+      ]
+    },
+    "python_peak_traced_bytes": 544195
+  },
+  "journals": {
+    "delete": {
+      "transactions": 32,
+      "elapsed_ms": 105.166,
+      "open_database_and_companions_bytes": 16384
+    },
+    "wal": {
+      "transactions": 32,
+      "elapsed_ms": 20.279,
+      "open_database_and_companions_bytes": 189336
+    }
+  },
+  "process_exit_recovery": {
+    "committed_prompts": 1,
+    "partial_replies": 0,
+    "interrupted_runs": 1,
+    "replayed_runs": 0,
+    "integrity": "ok"
+  },
+  "evaluator_peak_working_set_bytes": 51982336
+}

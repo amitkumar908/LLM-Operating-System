@@ -10,6 +10,7 @@ from pathlib import Path
 
 SUITES = {
     "core": [],
+    "phase5": ["tests/test_phase5_storage.py","tests/test_phase5_application.py","tests/test_phase5_review.py"],
     "permissions": ["tests/test_phase3_review.py", "tests/test_phase3_permissions.py"],
     "browser": ["tests/smoke/phase2.py"],
     "mcp": ["tests/smoke/phase3_mcp.py"],
@@ -58,7 +59,9 @@ def isolate(profile, allow_children):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("suite", choices=SUITES, default="core", nargs="?")
-    suite = parser.parse_args().suite
+    parser.add_argument("--reverse",action="store_true",help="Reverse pytest collection order")
+    args = parser.parse_args()
+    suite = args.suite
     backend = Path(__file__).resolve().parents[2]
     os.chdir(backend)
     sys.path.insert(0, str(backend))
@@ -66,8 +69,12 @@ def main():
         isolate(Path(directory), allow_children=suite in {"browser", "mcp"})
         import pytest
 
+        class ReverseCollection:
+            def pytest_collection_modifyitems(self, items):
+                items.reverse()
+
         return pytest.main(["-p", "pytest_asyncio.plugin", "-p", "no:cacheprovider", "-q", "-rs",
-                            "--tb=short", *SUITES[suite]])
+                            "--tb=short", *SUITES[suite]], plugins=[ReverseCollection()] if args.reverse else [])
 
 
 if __name__ == "__main__":

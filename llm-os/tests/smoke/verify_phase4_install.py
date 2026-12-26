@@ -63,6 +63,12 @@ async def smoke():
         assert (await client.get("/health")).json()["profile"] == "local-read-only"
         read = await client.get("/workspace/files/read", params={"path": "note.txt"})
         assert read.is_success and "wheel fixture" in read.text
+        conversation = await client.post("/library/conversations",json={"title":"Wheel fixture"})
+        conversation.raise_for_status()
+        assert (await client.get("/library/conversations/"+conversation.json()["id"])).json()["title"]=="Wheel fixture"
+        assert (await client.post("/library/documents/index",json={"paths":["note.txt"]})).is_success
+        hits=(await client.post("/library/documents/search",json={"query":"fixture"})).json()
+        assert hits[0]["excerpt"]=="wheel fixture"
 asyncio.run(smoke())
 print("Installed wheel startup, local pairing and synthetic read passed")
 """

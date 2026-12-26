@@ -4,6 +4,10 @@
 
 Phase 3 targets one interactive Windows user, one server process and one explicitly selected local document directory. Start the default server for browsing. Use `--configured` for owner settings or `--rehearsal` for supervised writes in a new temporary directory. The review record includes the permission matrix, test evidence and remaining work. [Phase 3 review record](../PROJECT_MASTER_PLAN.md#phase-3-review-record)
 
+### Saved local data
+
+Saved conversations and selected document indexes are held in an OS-profile SQLite database outside the pinned document workspace. Access uses the same loopback pairing, owner and origin checks. Saved-turn inference uses the local profile. Selecting a document for indexing copies text into the database. Source access and versions are rechecked before returning current evidence. Transcripts are historical. The owner can inspect, export, forget, remove indexed documents or clear workspace history. Protect database backups and exports as local plaintext. [Memory controls](../MEMORY_ARCHITECTURE.md) · [Deletion and recovery](../DATABASE_DESIGN.md)
+
 ### Verify on Windows
 
 From the repository root, start the API in an interactive PowerShell terminal. Pairing codes are printed only to an interactive terminal. The following profile creates its own empty workspace.

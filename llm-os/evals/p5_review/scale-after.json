@@ -1,0 +1,326 @@
+{
+  "sqlite": "3.54.1",
+  "history": {
+    "100": {
+      "initial_messages": 100,
+      "initialization_ms": 7.328599982429296,
+      "first_page_ms": 2.1935999975539744,
+      "two_commit_insert": {
+        "n": 12,
+        "median_ms": 10.292,
+        "p95_ms": 10.853,
+        "max_ms": 10.853
+      },
+      "latest50": {
+        "n": 15,
+        "median_ms": 1.162,
+        "p95_ms": 2.044,
+        "max_ms": 2.044,
+        "selects": 4
+      },
+      "context": {
+        "n": 15,
+        "median_ms": 1.183,
+        "p95_ms": 1.337,
+        "max_ms": 1.337,
+        "selects": 7
+      },
+      "db_bytes": 147456,
+      "query_plans": {
+        "page": [
+          "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+          "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+        ],
+        "recent": [
+          "SEARCH run USING INDEX ordered_runs (conversation=?)"
+        ],
+        "receipt": [
+          "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+        ],
+        "memory": [
+          "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+        ],
+        "listing": [
+          "SCAN conversation",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "source_deletion": [
+          "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+        ]
+      }
+    },
+    "1000": {
+      "initial_messages": 1000,
+      "initialization_ms": 7.328599982429296,
+      "first_page_ms": 1.9952000002376735,
+      "two_commit_insert": {
+        "n": 12,
+        "median_ms": 10.365,
+        "p95_ms": 12.429,
+        "max_ms": 12.429
+      },
+      "latest50": {
+        "n": 15,
+        "median_ms": 1.168,
+        "p95_ms": 2.033,
+        "max_ms": 2.033,
+        "selects": 4
+      },
+      "context": {
+        "n": 15,
+        "median_ms": 1.197,
+        "p95_ms": 1.244,
+        "max_ms": 1.244,
+        "selects": 7
+      },
+      "db_bytes": 442368,
+      "query_plans": {
+        "page": [
+          "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+          "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+        ],
+        "recent": [
+          "SEARCH run USING INDEX ordered_runs (conversation=?)"
+        ],
+        "receipt": [
+          "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+        ],
+        "memory": [
+          "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+        ],
+        "listing": [
+          "SCAN conversation",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "source_deletion": [
+          "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+        ]
+      }
+    },
+    "10000": {
+      "initial_messages": 10000,
+      "initialization_ms": 7.328599982429296,
+      "first_page_ms": 2.077599987387657,
+      "two_commit_insert": {
+        "n": 12,
+        "median_ms": 9.972,
+        "p95_ms": 10.766,
+        "max_ms": 10.766
+      },
+      "latest50": {
+        "n": 15,
+        "median_ms": 1.151,
+        "p95_ms": 2.384,
+        "max_ms": 2.384,
+        "selects": 4
+      },
+      "context": {
+        "n": 15,
+        "median_ms": 1.199,
+        "p95_ms": 1.472,
+        "max_ms": 1.472,
+        "selects": 7
+      },
+      "db_bytes": 3272704,
+      "query_plans": {
+        "page": [
+          "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+          "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+        ],
+        "recent": [
+          "SEARCH run USING INDEX ordered_runs (conversation=?)"
+        ],
+        "receipt": [
+          "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+        ],
+        "memory": [
+          "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+        ],
+        "listing": [
+          "SCAN conversation",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "source_deletion": [
+          "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+        ]
+      }
+    }
+  },
+  "documents": [
+    {
+      "documents": 10,
+      "scopes": 1,
+      "initialize": {
+        "n": 1,
+        "median_ms": 6.584,
+        "p95_ms": 6.584,
+        "max_ms": 6.584
+      },
+      "build_per_scope": {
+        "n": 1,
+        "median_ms": 30.224,
+        "p95_ms": 30.224,
+        "max_ms": 30.224
+      },
+      "total_build_ms": 30.224,
+      "index_batch": {
+        "n": 1,
+        "median_ms": 30.216,
+        "p95_ms": 30.216,
+        "max_ms": 30.216
+      },
+      "index_one_changed": {
+        "n": 5,
+        "median_ms": 11.353,
+        "p95_ms": 12.568,
+        "max_ms": 12.568
+      },
+      "first_lookup_per_scope": {
+        "n": 1,
+        "median_ms": 2.867,
+        "p95_ms": 2.867,
+        "max_ms": 2.867
+      },
+      "warm_scoped_lookup": {
+        "n": 12,
+        "median_ms": 1.793,
+        "p95_ms": 1.986,
+        "max_ms": 1.986
+      },
+      "bytes_all_scopes": 131072
+    },
+    {
+      "documents": 100,
+      "scopes": 1,
+      "initialize": {
+        "n": 1,
+        "median_ms": 6.182,
+        "p95_ms": 6.182,
+        "max_ms": 6.182
+      },
+      "build_per_scope": {
+        "n": 1,
+        "median_ms": 317.211,
+        "p95_ms": 317.211,
+        "max_ms": 317.211
+      },
+      "total_build_ms": 317.211,
+      "index_batch": {
+        "n": 4,
+        "median_ms": 93.315,
+        "p95_ms": 112.238,
+        "max_ms": 112.238
+      },
+      "index_one_changed": {
+        "n": 5,
+        "median_ms": 6.564,
+        "p95_ms": 6.793,
+        "max_ms": 6.793
+      },
+      "first_lookup_per_scope": {
+        "n": 1,
+        "median_ms": 2.954,
+        "p95_ms": 2.954,
+        "max_ms": 2.954
+      },
+      "warm_scoped_lookup": {
+        "n": 12,
+        "median_ms": 1.908,
+        "p95_ms": 2.053,
+        "max_ms": 2.053
+      },
+      "bytes_all_scopes": 196608
+    },
+    {
+      "documents": 500,
+      "scopes": 4,
+      "initialize": {
+        "n": 4,
+        "median_ms": 7.4,
+        "p95_ms": 9.431,
+        "max_ms": 9.431
+      },
+      "build_per_scope": {
+        "n": 4,
+        "median_ms": 534.417,
+        "p95_ms": 577.542,
+        "max_ms": 577.542
+      },
+      "total_build_ms": 1946.135,
+      "index_batch": {
+        "n": 16,
+        "median_ms": 122.102,
+        "p95_ms": 213.669,
+        "max_ms": 213.669
+      },
+      "index_one_changed": {
+        "n": 20,
+        "median_ms": 7.609,
+        "p95_ms": 12.322,
+        "max_ms": 14.975
+      },
+      "first_lookup_per_scope": {
+        "n": 4,
+        "median_ms": 2.955,
+        "p95_ms": 3.229,
+        "max_ms": 3.229
+      },
+      "warm_scoped_lookup": {
+        "n": 48,
+        "median_ms": 1.884,
+        "p95_ms": 2.147,
+        "max_ms": 2.257
+      },
+      "bytes_all_scopes": 851968
+    },
+    {
+      "documents": 1000,
+      "scopes": 8,
+      "initialize": {
+        "n": 8,
+        "median_ms": 7.024,
+        "p95_ms": 37.063,
+        "max_ms": 37.063
+      },
+      "build_per_scope": {
+        "n": 8,
+        "median_ms": 414.514,
+        "p95_ms": 520.479,
+        "max_ms": 520.479
+      },
+      "total_build_ms": 3257.84,
+      "index_batch": {
+        "n": 32,
+        "median_ms": 93.981,
+        "p95_ms": 163.296,
+        "max_ms": 181.135
+      },
+      "index_one_changed": {
+        "n": 40,
+        "median_ms": 7.494,
+        "p95_ms": 12.999,
+        "max_ms": 14.956
+      },
+      "first_lookup_per_scope": {
+        "n": 8,
+        "median_ms": 2.916,
+        "p95_ms": 3.125,
+        "max_ms": 3.125
+      },
+      "warm_scoped_lookup": {
+        "n": 96,
+        "median_ms": 1.835,
+        "p95_ms": 3.376,
+        "max_ms": 4.028
+      },
+      "bytes_all_scopes": 1703936
+    }
+  ],
+  "health_with_5ms_timer_during_index": {
+    "n": 23,
+    "median_ms": 13.614,
+    "p95_ms": 19.678,
+    "max_ms": 22.986
+  },
+  "peak_process_working_set_bytes": 63725568
+}

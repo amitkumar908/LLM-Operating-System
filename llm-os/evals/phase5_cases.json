@@ -1,0 +1,108 @@
+{
+  "documents": {
+    "port/launch.md": "Launch checklist\nThe project submission deadline is August 12.\nDeployment tasks pending: calibrate dock sensor.",
+    "ridge/launch.md": "Ridge balloon\nThe launch window is November 3.\nDeployment tasks pending: inspect canopy.",
+    "finance.txt": "Budget approval is pending with Pilar.\nThe purchase ceiling is 300 credits.",
+    "store.md": "A warehouse stocks spare copper pins.\nReorder at sixteen units.",
+    "garden.txt": "बगीचा में पानी सोमवार को देना है।\nIrrigation schedule: Monday morning.",
+    "memo.md": "Draft forecast calls for rain on Tuesday.",
+    "revision.txt": "A second undated forecast calls for sun on Tuesday.",
+    "empty.md": ""
+  },
+  "development": [
+    [
+      "submission deadline",
+      [
+        "port/launch.md"
+      ]
+    ],
+    [
+      "budget approval",
+      [
+        "finance.txt"
+      ]
+    ],
+    [
+      "canopy",
+      [
+        "ridge/launch.md"
+      ]
+    ],
+    [
+      "warehouse copper",
+      [
+        "store.md"
+      ]
+    ],
+    [
+      "absinthe",
+      []
+    ],
+    [
+      "irrigation",
+      [
+        "garden.txt"
+      ]
+    ]
+  ],
+  "held": [
+    [
+      "pending deployment tasks",
+      [
+        "port/launch.md",
+        "ridge/launch.md"
+      ]
+    ],
+    [
+      "budget approval ka status",
+      [
+        "finance.txt"
+      ]
+    ],
+    [
+      "Tuesday forecast",
+      [
+        "memo.md",
+        "revision.txt"
+      ]
+    ],
+    [
+      "पानी",
+      [
+        "garden.txt"
+      ]
+    ],
+    [
+      "spending authorization",
+      [
+        "finance.txt"
+      ]
+    ],
+    [
+      "when must we hand in the project",
+      [
+        "port/launch.md"
+      ]
+    ],
+    [
+      "helium airship",
+      []
+    ],
+    [
+      "sensor",
+      [
+        "port/launch.md"
+      ]
+    ],
+    [
+      "pins reorder",
+      [
+        "store.md"
+      ]
+    ],
+    [
+      "zebra deadline owner",
+      []
+    ]
+  ]
+}

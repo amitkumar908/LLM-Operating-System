@@ -107,6 +107,117 @@ def test_read_only_desktop(tmp_path):
         assert page.request.get(page.url + "config", headers={"Authorization": "Bearer " + app.state.sessions.token}).status == 404
 
 
+def test_saved_terminal_restores_selected_conversation_after_pairing(tmp_path):
+    from nanobot.providers.base import LLMProvider, LLMResponse
+
+    class Echo(LLMProvider):
+        def get_default_model(self):
+            return "offline"
+        async def chat(self, messages, **kwargs):
+            return LLMResponse("Recorded locally.")
+
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    app = create_app(workspace=docs, history_directory=tmp_path/"app", local_provider=Echo())
+    with desktop(app) as page:
+        def open_terminal():
+            page.get_by_role("button", name="workspace", exact=True).click()
+            page.get_by_text("Terminal", exact=True).last.click()
+        open_terminal()
+        page.once("dialog", lambda dialog: dialog.accept("Notebook"))
+        page.get_by_role("button", name="New saved conversation").click()
+        prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        page.get_by_role("option",name="Notebook").wait_for(state="attached")
+        prompt.fill("Save this synthetic turn")
+        prompt.press("Enter")
+        page.get_by_text("Recorded locally.",exact=True).wait_for()
+        selected = page.get_by_label("Conversation",exact=True).input_value()
+        assert selected
+        page.reload()
+        app.state.sessions.issue_code()
+        page.get_by_label("Pairing code").fill(app.state.sessions.code)
+        page.get_by_role("button", name="Open workspace").click()
+        open_terminal()
+        page.get_by_text("Recorded locally.",exact=True).wait_for()
+        assert page.get_by_label("Conversation",exact=True).input_value()==selected
+        assert len(app.state.history.conversations())==1
+
+
+def test_saved_tabs_and_server_restart_on_same_origin(tmp_path):
+    from playwright.sync_api import sync_playwright
+
+    from nanobot.providers.base import LLMProvider, LLMResponse
+
+    class LocalEcho(LLMProvider):
+        def get_default_model(self):
+            return "offline"
+        async def chat(self,messages,**kwargs):
+            return LLMResponse("Fixture reply for "+messages[-1]["content"])
+
+    def application(root):
+        app=create_app(workspace=root,history_directory=tmp_path/"private",local_provider=LocalEcho())
+        app.mount("/",StaticFiles(directory=Path(__file__).resolve().parents[3]/"os_frontend"/"dist",html=True))
+        return app
+
+    def open_paired(page,url,app):
+        page.goto(url)
+        app.state.sessions.issue_code()
+        page.get_by_label("Pairing code").fill(app.state.sessions.code)
+        page.get_by_role("button",name="Open workspace").click()
+        page.get_by_role("button",name="workspace",exact=True).click()
+        page.get_by_text("Terminal",exact=True).last.click()
+
+    def create(page,title):
+        page.once("dialog",lambda dialog:dialog.accept(title))
+        page.get_by_role("button",name="New saved conversation").click()
+        page.get_by_role("option",name=title).wait_for(state="attached")
+        return page.get_by_label("Conversation",exact=True).input_value()
+
+    def submit(page,prompt):
+        entry=page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        entry.fill(prompt)
+        entry.press("Enter")
+        page.get_by_text("Fixture reply for "+prompt,exact=True).wait_for()
+
+    docs=tmp_path/"first"
+    other=tmp_path/"second"
+    docs.mkdir()
+    other.mkdir()
+    with sync_playwright() as pw, local_browser(pw) as browser, browser.new_context(service_workers="block") as ctx:
+        first,second=ctx.new_page(),ctx.new_page()
+        app=application(docs)
+        with serve(app) as origin:
+            port=urlsplit(origin).port
+            ctx.route("**/*",lambda route:route.continue_() if urlsplit(route.request.url).netloc==urlsplit(origin).netloc else route.abort())
+            open_paired(first,origin,app)
+            one=create(first,"One")
+            submit(first,"first message")
+            submit(first,"second message")
+            open_paired(second,origin,app)
+            assert second.get_by_label("Conversation",exact=True).input_value()==""
+            two=create(second,"Two")
+            submit(second,"other message")
+            selector=second.get_by_label("Conversation",exact=True)
+            selector.select_option(one)
+            second.get_by_text("first message",exact=True).wait_for()
+            selector.select_option(two)
+            second.get_by_text("other message",exact=True).wait_for()
+            assert not second.get_by_text("first message",exact=True).count()
+        restarted=application(docs)
+        with serve(restarted,port) as origin:
+            open_paired(first,origin,restarted)
+            first.get_by_text("second message",exact=True).wait_for()
+            assert first.get_by_label("Conversation",exact=True).input_value()==one
+            submit(first,"continued after restart")
+            assert len(restarted.state.history.export(one)["runs"])==3
+        switched=application(other)
+        with serve(switched,port) as origin:
+            open_paired(first,origin,switched)
+            first.get_by_text("The selected conversation is unavailable in this workspace.").wait_for()
+            assert first.get_by_label("Conversation",exact=True).input_value()==""
+            assert switched.state.history.conversations()==[]
+
+
 def test_terminal_displays_model_failure_as_error(tmp_path):
     with desktop(create_app(workspace=tmp_path)) as page:
         page.get_by_role("button", name="workspace", exact=True).click()

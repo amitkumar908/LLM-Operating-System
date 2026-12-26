@@ -1,6 +1,6 @@
 # LLM Operating System — project master plan
 
-**Current status · 26 December 2026.** Phase 4 engineering and offline verification are complete. The checkpoint passed the live 6/6 pilot and all three 12/12 regressions. The wider comparison scored 8/16 and exposed a wrong assignment of responsibility. P04.03 remains mandatory for Phase 10 release. The owner authorized fixture-based Phase 5 development. Phase 5 is proposed and unimplemented. [Live evidence](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification) · [Phase 5 implementation proposal](PHASE5_IMPLEMENTATION_PROPOSAL.md)
+**Current status · 27 December 2026.** Phase 5 passed independent fixture-based engineering review after corrections to persistence, retention, migration and document follow-ups. Backend verification passed 396 tests with one optional Matrix skip. Browser and protocol checks passed 11/11. At k=3, the new confirmation set yielded 42/43 relevant documents, 42/97 relevant returned passages and 97/97 valid citations. Search returned candidates on all 12 missing-information questions. Phase 6 is technically ready and awaits owner authorization. P04.03 remains mandatory at P10.02 under the original release thresholds. [Independent review](PHASE5_INDEPENDENT_REVIEW.md) · [Phase 4 live evidence](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification)
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
@@ -1287,17 +1287,17 @@ Stable identity fixes a reproduced user-visible defect before any retrieval expe
 
 #### System design
 
-Conversation → messages/runs/events in SQLite. User files stay in the workspace. Markdown exports remain inspectable.
+A workspace-scoped database stores runs, ordered messages, source receipts and approved memory. User files stay in the workspace. A paired owner can export a conversation as JSON.
 
 #### Files affected
 
-server/API schemas, nanobot/session/manager.py, agent/context.py, agent/memory.py, migration and retention tests.
+Saved-conversation API and lifecycle, session storage/import/continuity/retrieval modules, read receipts, Terminal selection, verification fixtures and tests.
 
 #### Implementation tasks
 
-- [ ] **P05.01** Define stable conversation/run keys and add transactional persistence with idempotent legacy import.
-- [ ] **P05.02** Protect consolidation updates, bound context and implement explicit export, retention and deletion.
-- [ ] **P05.03** Implement scoped bounded text retrieval with verifiable references. Establish lexical quality before considering embeddings.
+- [x] **P05.01** Stable conversation/run identity, transactional SQLite storage and repeatable selected-file import. Verified interruption, full-database rollback and restore.
+- [x] **P05.02** Revision-checked summaries, bounded context, user-managed facts, export and logical deletion. Continuity verified through the paired API and browser refresh.
+- [x] **P05.03** Opt-in lexical retrieval and versioned source spans. Evaluated both FTS5/BM25 and the bounded Python fallback on frozen development and held-out questions.
 
 #### Dependencies
 
@@ -1329,7 +1329,7 @@ Transactions, identity, context windows, retention and provenance.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+Independent engineering review complete on synthetic fixtures. The local working tree contains the reviewed implementation. Owner acceptance and Phase 6 authorization remain pending. Semantic relevance, no-result behavior on hard negatives and live model fidelity remain documented limits. [Independent review and reproduction](PHASE5_INDEPENDENT_REVIEW.md) · [Database design](DATABASE_DESIGN.md) · [Memory architecture](MEMORY_ARCHITECTURE.md)
 
 ### P06 · Core product workflows
 
@@ -2012,7 +2012,8 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P04.01 provider contract and limits | [x] Offline verified | Typed results and safe failures, bounded calls, token reservations, deadlines, cancellation and retry handling. |
 | P04.02 prompt, context and routing | [x] Independently verified offline | Original held-out P/R 20/20 each. Independent routing P 33/33, R 33/38 across 54 probes, including exploratory Hindi-English. |
 | P04.03 evaluation and qualification | [ ] Open for release | Engineering and offline verification complete. Checkpoint pilot 6/6 and three 12/12 trials. Wider live quality and the Phase 10 integrated release check remain open. [Evidence](llm-os/evals/reports/checkpoint/assessment.json) |
-| P05–P14 implementation | [ ] Not started | Await individual phase authorization. |
+| P05 memory, storage and retrieval | [x] Independently verified on fixtures | 36/36 Phase 5 tests in both orders, 396 backend passes, 11 browser checks. [Results and limits](PHASE5_INDEPENDENT_REVIEW.md) |
+| P06–P14 implementation | [ ] Not started | Await individual phase authorization. |
 
 Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
 
@@ -2036,7 +2037,7 @@ The new 30-case corpus was frozen before runtime changes. One bounded applicatio
 
 **Next engineering work.** Resolve directory target parsing and indirect source references using a separate development set. Make source attribution and uncertain or conflicting evidence visible in the final answer. Reserve fresh confirmation inputs for the next authorized qualification. Keep the existing thresholds and read-only profile. The laptop can run the installed 3B model for supervised tests. The installed 7B model exceeded available memory at the comparable context. [Release and hardware report](LIVE_MODEL_EVALUATION.md#phase-42-live-qualification)
 
-**Phase 5 sequencing decision.** The owner explicitly authorized P05.01–P05.03 using verified offline fixtures. P04.03 remains a mandatory release qualification at P10.02. Phase 5 implementation is a separate work item. [Implementation proposal and acceptance tests](PHASE5_IMPLEMENTATION_PROPOSAL.md)
+**Phase 5 sequencing decision.** P05.01–P05.03 completed independent engineering verification on authorized offline fixtures. P04.03 remains a mandatory release qualification at P10.02. [Original proposal](PHASE5_IMPLEMENTATION_PROPOSAL.md) · [Independent evidence](PHASE5_INDEPENDENT_REVIEW.md)
 
 ## 37. Research references
 

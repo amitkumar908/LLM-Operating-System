@@ -1,6 +1,7 @@
 """File system tools: read, write, edit."""
 
 import difflib
+import hashlib
 from contextvars import ContextVar
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,6 +20,8 @@ class ObservedReads:
 
 
 observed_reads: ContextVar[ObservedReads | None] = ContextVar("observed_reads", default=None)
+# Optional saved-turn provenance, calculated from bytes already read through the boundary.
+saved_versions: ContextVar[dict | None] = ContextVar("saved_versions", default=None)
 
 
 def _resolve_path(
@@ -65,7 +68,12 @@ class ReadFileTool(Tool):
         if data is None:
             history.reused += 1
             return "Already read and unchanged. Use the earlier observation to answer."
-        return data.decode("utf-8")[:OUTPUT]
+        text = data.decode("utf-8")[:OUTPUT]
+        versions = saved_versions.get()
+        if versions is not None:
+            relative = self.boundary.path(path).relative_to(self.boundary.root).as_posix()
+            versions[relative] = hashlib.sha256(data).hexdigest()
+        return text
 
 
 class WriteFileTool(Tool):

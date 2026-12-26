@@ -1,0 +1,370 @@
+[
+  {
+    "id": "juniper-1",
+    "query": "Juniper pressure offset",
+    "kind": "multi-term",
+    "relevant": {
+      "juniper/operations.md": 16
+    }
+  },
+  {
+    "id": "juniper-2",
+    "query": "Juniper HGT acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "juniper/operations.md": 17
+    }
+  },
+  {
+    "id": "juniper-3",
+    "query": "Compare the draft and current Juniper inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "juniper/schedule.txt": 2,
+      "juniper/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "juniper-4",
+    "query": "जलस्तर Juniper mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "juniper/operations.md": 18
+    }
+  },
+  {
+    "id": "juniper-5",
+    "query": "What does the juniper tidal level recorder run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "juniper/operations.md": 16
+    }
+  },
+  {
+    "id": "juniper-6",
+    "query": "Who calibrated the Juniper gauge?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "juniper-7",
+    "query": "Juniper workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "juniper/training.md": 3,
+      "juniper/copy/training.md": 3
+    }
+  },
+  {
+    "id": "juniper-8",
+    "query": "Juniper freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "cobalt-1",
+    "query": "Cobalt soak temperature",
+    "kind": "multi-term",
+    "relevant": {
+      "cobalt/operations.md": 16
+    }
+  },
+  {
+    "id": "cobalt-2",
+    "query": "Which pyrometer is specified for Cobalt acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "cobalt/operations.md": 17
+    }
+  },
+  {
+    "id": "cobalt-3",
+    "query": "What dates do both Cobalt inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "cobalt/schedule.txt": 2,
+      "cobalt/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "cobalt-4",
+    "query": "तापमान Cobalt mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "cobalt/operations.md": 18
+    }
+  },
+  {
+    "id": "cobalt-5",
+    "query": "What does the cobalt firing oven run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "cobalt/operations.md": 16
+    }
+  },
+  {
+    "id": "cobalt-6",
+    "query": "Who owns the Cobalt firing log?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "cobalt-7",
+    "query": "Cobalt workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "cobalt/training.md": 3
+    }
+  },
+  {
+    "id": "cobalt-8",
+    "query": "Where is the Cobalt night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "mallow-1",
+    "query": "Mallow humidity limit",
+    "kind": "multi-term",
+    "relevant": {
+      "mallow/operations.md": 16
+    }
+  },
+  {
+    "id": "mallow-2",
+    "query": "Mallow HYG acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "mallow/operations.md": 17
+    }
+  },
+  {
+    "id": "mallow-3",
+    "query": "Compare the draft and current Mallow inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "mallow/schedule.txt": 2,
+      "mallow/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "mallow-4",
+    "query": "नमी Mallow mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "mallow/operations.md": 18
+    }
+  },
+  {
+    "id": "mallow-5",
+    "query": "What does the mallow germplasm store run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "mallow/operations.md": 16
+    }
+  },
+  {
+    "id": "mallow-6",
+    "query": "Who approved the Mallow seed limit?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "mallow-7",
+    "query": "Mallow workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "mallow/training.md": 3
+    }
+  },
+  {
+    "id": "mallow-8",
+    "query": "Mallow freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "kestrel-1",
+    "query": "Kestrel capture resolution",
+    "kind": "multi-term",
+    "relevant": {
+      "kestrel/operations.md": 16
+    }
+  },
+  {
+    "id": "kestrel-2",
+    "query": "Which densitometer is specified for Kestrel acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "kestrel/operations.md": 17
+    }
+  },
+  {
+    "id": "kestrel-3",
+    "query": "What dates do both Kestrel inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "kestrel/schedule.txt": 2,
+      "kestrel/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "kestrel-4",
+    "query": "चित्र Kestrel mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "kestrel/operations.md": 18
+    }
+  },
+  {
+    "id": "kestrel-5",
+    "query": "What does the kestrel digitization camera run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "kestrel/operations.md": 16
+    }
+  },
+  {
+    "id": "kestrel-6",
+    "query": "Who leads Kestrel capture?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "kestrel-7",
+    "query": "Kestrel workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "kestrel/training.md": 3
+    }
+  },
+  {
+    "id": "kestrel-8",
+    "query": "Where is the Kestrel night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "vesper-1",
+    "query": "Vesper turnaround allowance",
+    "kind": "multi-term",
+    "relevant": {
+      "vesper/operations.md": 16
+    }
+  },
+  {
+    "id": "vesper-2",
+    "query": "Vesper TAC acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "vesper/operations.md": 17
+    }
+  },
+  {
+    "id": "vesper-3",
+    "query": "Compare the draft and current Vesper inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "vesper/schedule.txt": 2,
+      "vesper/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "vesper-4",
+    "query": "समय Vesper mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "vesper/operations.md": 18
+    }
+  },
+  {
+    "id": "vesper-5",
+    "query": "What does the vesper transit garage run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "vesper/operations.md": 16
+    }
+  },
+  {
+    "id": "vesper-6",
+    "query": "Who sets Vesper turnaround?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "vesper-7",
+    "query": "Vesper workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "vesper/training.md": 3,
+      "vesper/copy/training.md": 3
+    }
+  },
+  {
+    "id": "vesper-8",
+    "query": "Vesper freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "umber-1",
+    "query": "Umber intake pressure",
+    "kind": "multi-term",
+    "relevant": {
+      "umber/operations.md": 16
+    }
+  },
+  {
+    "id": "umber-2",
+    "query": "Which manometer is specified for Umber acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "umber/operations.md": 17
+    }
+  },
+  {
+    "id": "umber-3",
+    "query": "What dates do both Umber inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "umber/schedule.txt": 2,
+      "umber/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "umber-4",
+    "query": "दबाव Umber mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "umber/operations.md": 18
+    }
+  },
+  {
+    "id": "umber-5",
+    "query": "What does the umber fruit farm irrigator run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "umber/operations.md": 16
+    }
+  },
+  {
+    "id": "umber-6",
+    "query": "Who approved the Umber pressure?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "umber-7",
+    "query": "Umber workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "umber/training.md": 3
+    }
+  },
+  {
+    "id": "umber-8",
+    "query": "Where is the Umber night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  }
+]

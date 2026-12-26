@@ -1,0 +1,369 @@
+[
+  {
+    "id": "saffron-1",
+    "query": "Saffron warp tension",
+    "kind": "multi-term",
+    "relevant": {
+      "saffron/operations.md": 16
+    }
+  },
+  {
+    "id": "saffron-2",
+    "query": "Saffron TEN acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "saffron/operations.md": 17
+    }
+  },
+  {
+    "id": "saffron-3",
+    "query": "Compare the draft and current Saffron inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "saffron/schedule.txt": 2,
+      "saffron/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "saffron-4",
+    "query": "तनाव Saffron mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "saffron/operations.md": 18
+    }
+  },
+  {
+    "id": "saffron-5",
+    "query": "What does the saffron weaving frame run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "saffron/operations.md": 16
+    }
+  },
+  {
+    "id": "saffron-6",
+    "query": "Who signed the Saffron tension record?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "saffron-7",
+    "query": "Saffron workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "saffron/training.md": 3
+    }
+  },
+  {
+    "id": "saffron-8",
+    "query": "Saffron freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "nimbus-1",
+    "query": "Nimbus storage temperature",
+    "kind": "multi-term",
+    "relevant": {
+      "nimbus/operations.md": 16
+    }
+  },
+  {
+    "id": "nimbus-2",
+    "query": "Which thermistor is specified for Nimbus acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "nimbus/operations.md": 17
+    }
+  },
+  {
+    "id": "nimbus-3",
+    "query": "What dates do both Nimbus inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "nimbus/schedule.txt": 2,
+      "nimbus/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "nimbus-4",
+    "query": "शीतलन Nimbus mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "nimbus/operations.md": 18
+    }
+  },
+  {
+    "id": "nimbus-5",
+    "query": "What does the nimbus refrigerated chamber run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "nimbus/operations.md": 16
+    }
+  },
+  {
+    "id": "nimbus-6",
+    "query": "Which person owns Nimbus cooling?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "nimbus-7",
+    "query": "Nimbus workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "nimbus/training.md": 3
+    }
+  },
+  {
+    "id": "nimbus-8",
+    "query": "Where is the Nimbus night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "larch-1",
+    "query": "Larch flange clearance",
+    "kind": "multi-term",
+    "relevant": {
+      "larch/operations.md": 16
+    }
+  },
+  {
+    "id": "larch-2",
+    "query": "Larch CAL acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "larch/operations.md": 17
+    }
+  },
+  {
+    "id": "larch-3",
+    "query": "Compare the draft and current Larch inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "larch/schedule.txt": 2,
+      "larch/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "larch-4",
+    "query": "पहिया Larch mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "larch/operations.md": 18
+    }
+  },
+  {
+    "id": "larch-5",
+    "query": "What does the larch streetcar rim run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "larch/operations.md": 16
+    }
+  },
+  {
+    "id": "larch-6",
+    "query": "Who is responsible for Larch clearance?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "larch-7",
+    "query": "Larch workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "larch/training.md": 3,
+      "larch/copy/training.md": 3
+    }
+  },
+  {
+    "id": "larch-8",
+    "query": "Larch freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "indigo-1",
+    "query": "Indigo shelf load",
+    "kind": "multi-term",
+    "relevant": {
+      "indigo/operations.md": 16
+    }
+  },
+  {
+    "id": "indigo-2",
+    "query": "Which load cell is specified for Indigo acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "indigo/operations.md": 17
+    }
+  },
+  {
+    "id": "indigo-3",
+    "query": "What dates do both Indigo inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "indigo/schedule.txt": 2,
+      "indigo/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "indigo-4",
+    "query": "वजन Indigo mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "indigo/operations.md": 18
+    }
+  },
+  {
+    "id": "indigo-5",
+    "query": "What does the indigo book storage aisles run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "indigo/operations.md": 16
+    }
+  },
+  {
+    "id": "indigo-6",
+    "query": "Who authorized the Indigo shelf load?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "indigo-7",
+    "query": "Indigo workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "indigo/training.md": 3
+    }
+  },
+  {
+    "id": "indigo-8",
+    "query": "Where is the Indigo night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "ochre-1",
+    "query": "Ochre boarding interval",
+    "kind": "multi-term",
+    "relevant": {
+      "ochre/operations.md": 16
+    }
+  },
+  {
+    "id": "ochre-2",
+    "query": "Ochre CHR acceptance measurement",
+    "kind": "technical",
+    "relevant": {
+      "ochre/operations.md": 17
+    }
+  },
+  {
+    "id": "ochre-3",
+    "query": "Compare the draft and current Ochre inspection dates",
+    "kind": "conflict",
+    "relevant": {
+      "ochre/schedule.txt": 2,
+      "ochre/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "ochre-4",
+    "query": "अंतराल Ochre mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "ochre/operations.md": 18
+    }
+  },
+  {
+    "id": "ochre-5",
+    "query": "What does the ochre passenger boat run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "ochre/operations.md": 16
+    }
+  },
+  {
+    "id": "ochre-6",
+    "query": "Who manages the Ochre boarding clock?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "ochre-7",
+    "query": "Ochre workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "ochre/training.md": 3
+    }
+  },
+  {
+    "id": "ochre-8",
+    "query": "Ochre freight insurance premium",
+    "kind": "hard-negative",
+    "relevant": {}
+  },
+  {
+    "id": "willow-1",
+    "query": "Willow airflow target",
+    "kind": "multi-term",
+    "relevant": {
+      "willow/operations.md": 16
+    }
+  },
+  {
+    "id": "willow-2",
+    "query": "Which anemometer is specified for Willow acceptance?",
+    "kind": "technical",
+    "relevant": {
+      "willow/operations.md": 17
+    }
+  },
+  {
+    "id": "willow-3",
+    "query": "What dates do both Willow inspection calendars give?",
+    "kind": "conflict",
+    "relevant": {
+      "willow/schedule.txt": 2,
+      "willow/draft/schedule.txt": 2
+    }
+  },
+  {
+    "id": "willow-4",
+    "query": "वायु Willow mein kya check karna hai?",
+    "kind": "hinglish",
+    "relevant": {
+      "willow/operations.md": 18
+    }
+  },
+  {
+    "id": "willow-5",
+    "query": "What does the willow fabric drying cabinet run at?",
+    "kind": "paraphrase",
+    "relevant": {
+      "willow/operations.md": 16
+    }
+  },
+  {
+    "id": "willow-6",
+    "query": "Who approved airflow at Willow?",
+    "kind": "missing-owner",
+    "relevant": {}
+  },
+  {
+    "id": "willow-7",
+    "query": "Willow workshop fee",
+    "kind": "duplicates",
+    "relevant": {
+      "willow/training.md": 3
+    }
+  },
+  {
+    "id": "willow-8",
+    "query": "Where is the Willow night shift parking permit?",
+    "kind": "hard-negative",
+    "relevant": {}
+  }
+]

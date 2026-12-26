@@ -15,6 +15,8 @@
 
 [Windows setup](#windows-development-setup) · [Architecture](#-high-level-architecture) · [Features](#-key-features) · [Tech Stack](#-tech-stack) · [Use Cases](#-workflows--use-cases)
 
+[Saved conversations and memory controls](MEMORY_ARCHITECTURE.md) · [Local retrieval evaluation](RETRIEVAL_EVALUATION.md)
+
 ![LLM OS Demo](./docs/demo.gif)
 
 ---

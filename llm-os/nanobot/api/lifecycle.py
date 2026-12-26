@@ -21,6 +21,7 @@ from nanobot.runtime import (
     ProviderNotConfiguredError,
     open_runtime,
 )
+from nanobot.session.storage import History
 
 
 async def activate(app: FastAPI, profile: Profile, **kwargs) -> None:
@@ -126,6 +127,14 @@ async def lifespan(app: FastAPI):
                 if state.local_provider is not None or model:
                     await activate(app, Profile.LOCAL_HTTP, workspace=scratch / "runtime", documents=state.workspace,
                                    provider=state.local_provider, local_model=model)
+            directory = state.history_directory
+            if directory is None:
+                if state.configured or (not state.rehearsal and (state.selected_workspace or os.getenv("LLM_OS_WORKSPACE"))):
+                    directory = Path(os.getenv("LOCALAPPDATA") or Path.home() / ".local" / "share") / "llm-os" / "memory"
+                else:
+                    directory = scratch / "history"
+            state.history = History(state.boundary, directory)
+            resources.push_async_callback(asyncio.to_thread, state.history.shutdown)
             expiry = asyncio.create_task(expire_authority(state), name="expire-owner-authority")
             resources.push_async_callback(stop_expiration, expiry)
             yield
@@ -175,7 +184,7 @@ async def reload_runtime(app: FastAPI, config: Config) -> dict:
             raise HTTPException(422, "Cannot initialize selected provider") from exc
         state.snapshot = config.model_copy(deep=True)
         return {"status": "reloaded", "changes": ["model initialized"]}
-    if state.pending or runtime.agent.busy:
+    if state.pending or state.inflight or runtime.agent.busy:
         raise HTTPException(409, "Runtime is busy. Retry reload after active work completes.")
     try:
         changes = await runtime.replace_settings(config, state.provider_factory)
