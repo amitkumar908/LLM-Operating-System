@@ -1,3 +1,4 @@
+import { apiFetch, downloadFile } from '../../api';
 import { useEffect, useState, useCallback } from 'react';
 import { useWindowStore } from '../../stores/windowStore';
 
@@ -54,36 +55,15 @@ function entryIcon(entry: WorkspaceEntry) {
 function SyntaxHighlight({ content, path }: { content: string; path: string }) {
   const ext = getExt(path.split('/').pop() ?? '');
 
-  if (ext === '.json') {
-    // Colorize JSON
-    const html = content
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"([^"\\]|\\.)*"(?=\s*:)/g, '<span class="syn-key">$&</span>')
-      .replace(/:\s*"([^"\\]|\\.)*"/g, (m) => `: <span class="syn-str">${m.slice(m.indexOf('"'))}</span>`)
-      .replace(/:\s*(-?\d+(\.\d+)?([eE][+-]?\d+)?)/g, ': <span class="syn-num">$1</span>')
-      .replace(/:\s*(true|false|null)/g, ': <span class="syn-kw">$1</span>');
-    return <pre className="fileviewer-code" dangerouslySetInnerHTML={{ __html: html }} />;
+  if (content.length > 32768 || !['.json', '.py'].includes(ext)) {
+    return <pre className="fileviewer-code">{content}</pre>;
   }
-
-  if (ext === '.py') {
-    const keywords = ['def', 'class', 'import', 'from', 'return', 'if', 'else', 'elif',
-      'for', 'while', 'try', 'except', 'finally', 'with', 'as', 'in', 'not',
-      'and', 'or', 'is', 'True', 'False', 'None', 'async', 'await', 'pass', 'raise'];
-    let html = content
-      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    // Strings
-    html = html.replace(/("""[\s\S]*?"""|'''[\s\S]*?'''|"[^"\n]*"|'[^'\n]*')/g,
-      '<span class="syn-str">$1</span>');
-    // Comments
-    html = html.replace(/(#.*)/g, '<span class="syn-comment">$1</span>');
-    // Keywords
-    const kwRe = new RegExp(`\\b(${keywords.join('|')})\\b`, 'g');
-    html = html.replace(kwRe, '<span class="syn-kw">$1</span>');
-    return <pre className="fileviewer-code" dangerouslySetInnerHTML={{ __html: html }} />;
-  }
-
-  // Plain text / markdown / other
-  return <pre className="fileviewer-code">{content}</pre>;
+  const tokens = /("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|#[^\\n]*|\\b(?:def|class|import|return|if|else|for|while|True|False|None|true|false|null)\\b)/g;
+  return <pre className="fileviewer-code">{content.split(tokens).map((part, i) => {
+    if (i % 2 === 0) return part;
+    const style = part.startsWith('#') ? 'syn-comment' : /^["']/.test(part) ? 'syn-str' : 'syn-kw';
+    return <span key={i} className={style}>{part}</span>;
+  })}</pre>;
 }
 
 export default function FileViewer({ path, isDirectory }: FileViewerProps) {
@@ -104,7 +84,7 @@ export default function FileViewer({ path, isDirectory }: FileViewerProps) {
 
       try {
         // First check if it's a directory via metadata
-        const metaRes = await fetch(`/workspace/files?path=${encodeURIComponent(p)}`);
+        const metaRes = await apiFetch(`/workspace/files?path=${encodeURIComponent(p)}`);
         if (!metaRes.ok) throw new Error(`HTTP ${metaRes.status}`);
         const meta = await metaRes.json() as { type: string; entries?: WorkspaceEntry[] };
 
@@ -112,7 +92,7 @@ export default function FileViewer({ path, isDirectory }: FileViewerProps) {
           setEntries(meta.entries ?? []);
         } else {
           // File — read content
-          const readRes = await fetch(`/workspace/files/read?path=${encodeURIComponent(p)}`);
+          const readRes = await apiFetch(`/workspace/files/read?path=${encodeURIComponent(p)}`);
           if (!readRes.ok) throw new Error(`HTTP ${readRes.status}`);
           const text = await readRes.text();
           setContent(text);
@@ -149,10 +129,7 @@ export default function FileViewer({ path, isDirectory }: FileViewerProps) {
           props: { path: entry.path },
         });
       } else {
-        window.open(
-          `/workspace/files/read?path=${encodeURIComponent(entry.path)}&download=true`,
-          '_blank',
-        );
+        void downloadFile(entry.path).catch(() => window.alert("Download unavailable"));
       }
     },
     [loadPath, open],

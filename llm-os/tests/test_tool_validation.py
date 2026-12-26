@@ -37,7 +37,7 @@ class SampleTool(Tool):
             "required": ["query", "count"],
         }
 
-    async def execute(self, **kwargs: Any) -> str:
+    async def _execute(self, **kwargs: Any) -> str:
         return "ok"
 
 
@@ -83,10 +83,14 @@ def test_validate_params_ignores_unknown_fields() -> None:
 
 
 async def test_registry_returns_validation_error() -> None:
+    from nanobot.agent.tools.base import ToolDenied
+    from nanobot.agent.tools.filesystem import ReadFileTool
+
     reg = ToolRegistry()
+    reg.register(ReadFileTool())
+    assert "Invalid parameters" in await reg.execute("read_file", {})
     reg.register(SampleTool())
-    result = await reg.execute("sample", {"query": "hi"})
-    assert "Invalid parameters" in result
+    assert isinstance(await reg.execute("sample", {"query": "hi"}), ToolDenied)
 
 
 def test_exec_extract_absolute_paths_keeps_full_windows_path() -> None:

@@ -35,7 +35,7 @@ This is not a chatbot wrapped in a desktop skin. It's a **complete operating-sys
 
 ## ✨ Key Features
 
-The default API supports local workspace browsing and a read-only chat profile. The broader tools and integration examples below describe the configured runtime. Each external integration needs its own setup and live verification.
+The Windows application pairs with the local owner and reads one selected workspace. The following feature inventory, workflows and architecture diagrams describe the original project. The Phase 3 permission matrix defines which operations the current application exposes. [Supported security model](llm-os/SECURITY.md)
 
 | Feature | Description |
 |:--------|:------------|
@@ -219,12 +219,7 @@ $env:LLM_OS_WORKSPACE = (Resolve-Path .\nanobot\templates).Path
 .\.venv\Scripts\python.exe server.py
 ```
 
-In another PowerShell window, check the service and read a file:
-
-```powershell
-Invoke-RestMethod http://127.0.0.1:8000/health
-Invoke-RestMethod 'http://127.0.0.1:8000/workspace/files/read?path=TOOLS.md'
-```
+Enter the one-use pairing code from this terminal into the desktop. A separate terminal can pair through PowerShell using the commands in the [Phase 3 operator guide](llm-os/SECURITY.md#verify-on-windows). Pairing a second client replaces the first session.
 
 With no model selected, health returns `status=ok` and `agent_ready=false`. Browsing works and `POST /execute` returns HTTP 503. Agent readiness requires the runtime and both HTTP message-bus consumers to be active. A live inference request is a separate check. The model can see only the `read_file` and `list_dir` tool schemas in this profile. Session state goes into a disposable directory separate from the selected folder.
 
@@ -243,11 +238,11 @@ npm.cmd run dev -- --host 127.0.0.1 --strictPort
 
 Open [the local desktop](http://127.0.0.1:5173). Vite proxies API requests to `127.0.0.1:8000`. Stop each terminal with Ctrl+C. The production bundle is generated under `os_frontend/dist`.
 
-To check the file browser, select a workspace with a nested folder and a text file. Open the file from **workspace**, then select its parent in the breadcrumb. Text previews read up to 1,048,576 characters. Downloads return the full file. The desktop uses locally available fonts.
+To check the file browser, select a workspace with a nested folder and a text file. Open the file from **workspace**, then select its parent in the breadcrumb. Text previews read up to 1,048,576 bytes. Downloads are capped at 512,000 bytes. The desktop uses locally available fonts.
 
-### Repeat the Phase 2 integration smoke tests
+### Repeat the local integration smoke tests
 
-Build the production frontend first. From `llm-os`, run the following with the documented Windows environment and Google Chrome installed. The opt-in tests use disposable settings, workspaces and browser profiles. The model fixture needs the application's fixed loopback port 11434 free.
+Build the production frontend first. From `llm-os`, run the following with the documented Windows environment and Google Chrome installed. The opt-in tests use disposable settings, workspaces and browser profiles. The development proxy and model fixtures use loopback ports 5173, 8000 and 11434. Use the verified Node 24 toolchain.
 
 ```powershell
 uv pip install --python .\.venv\Scripts\python.exe playwright==1.57.0
@@ -256,43 +251,20 @@ uv pip install --python .\.venv\Scripts\python.exe playwright==1.57.0
 
 The browser opens a nested note, navigates back and checks a configured Settings save and reload. A separate fixture serves an OpenAI-compatible response over TCP and checks the agent's file-tool observation.
 
-### Configured mode and optional packages
+### Configured mode and approvals
 
-`python server.py --configured` starts the existing trusted-operator API on loopback using the operator's nanobot configuration. This mode exposes administrative routes and broader tool privileges. Keep it private. The supported Phase 1 test and demonstration profile is the default read-only mode.
+Use `python server.py --configured` for owner settings and write-only provider credentials. Settings applies validated field patches. A selected workspace change takes effect on restart. The ordinary agent uses the fixed local model endpoint. Cloud document processing requires an approved integration and a separate approval for the displayed document.
 
-| Extra | Purpose and qualification |
-|---|---|
-| `api` / `dev` | HTTP server and development checks. Both are included in the verified Windows lock. |
-| `mcp` | Install the client extra and explicitly list each server under `tools.mcpServers` in the private configuration. An empty mapping starts no connector. Configured-mode health reports the startup result by server name. |
-| `channels` / `web` / `cloud` | Optional messaging adapters, web content extraction/proxy support and Supabase uploads for configured operation. Live services require their own acceptance tests. |
-| `matrix` | Native encryption dependencies. Outside the qualified Windows binary-only profile. |
-| Google Workspace | Explicitly install/select a trusted external MCP server and configure its consent and credentials locally. The authorization helper expects a server named `google_workspace_mcp`. |
-| WhatsApp / Docker | The CLI builds the locked bridge on first use and caches each build under `~/.nanobot/bridge-builds` by its inputs. The Dockerfile targets the optional Linux gateway. Real message delivery and container startup remain unverified in this phase. |
+Use `python server.py --rehearsal` to try creating, editing or renaming a file. Open **Actions**, request a preview, inspect the before and after text, then approve or reject. The server allocates and owns this directory. The optional MCP extra supports one approved status-only child. The original project's messaging, shell, public uploads and arbitrary MCP servers are disabled.
 
-The [master plan](PROJECT_MASTER_PLAN.md) records the acceptance results, limitations and phase boundaries.
+The Windows commands, permission matrix, verification evidence and recovery limits are in the [security guide](llm-os/SECURITY.md) and [Phase 3 review record](PROJECT_MASTER_PLAN.md#phase-3-review-record).
 
 ---
 
-## ⚙️ Configuration & Extensibility
+<details>
+<summary>Original project extension, channel and security reference</summary>
 
-### Hot-Reload the LLM Config
-
-In configured mode, Settings saves only the fields you edit. When a patch changes the selected provider, Save constructs a validation instance before replacing the settings file. A rejected selection returns 422 and preserves the previous file. Hot Reload applies eligible changes together. If the provider has become unavailable, a failed reload leaves the running model in service. If the server next starts with a provider it cannot construct, health reports an error and Settings remains available. Correct the selection, save and reload to restore execution.
-
-Reload returns 409 while a live turn is active. Changes to the workspace, tools, channels or gateway return `restart_required`. Restart the configured server to apply those changes. An execution timeout can leave the original turn running, so submitting it again can repeat actions. [Independent Phase 2 verification](PROJECT_MASTER_PLAN.md#independent-phase-2-review)
-
-```bash
-curl -X POST http://localhost:8000/config/reload
-# Example after changing the model: {"status": "reloaded", "changes": ["model", "provider re-instantiated"]}
-```
-
-Or update via the API:
-
-```bash
-curl -X PUT http://localhost:8000/config \
-  -H "Content-Type: application/json" \
-  -d '{"patch": {"agents": {"defaults": {"model": "anthropic/claude-sonnet-4"}}}}'
-```
+These examples document the original implementation. The current application enforces the Phase 3 matrix above.
 
 ### Add a New Native Tool
 
@@ -375,6 +347,9 @@ LLM OS ships with defense-in-depth security controls:
 See [SECURITY.md](SECURITY.md) for the full policy, production deployment checklist, and incident response playbook.
 
 ---
+
+
+</details>
 
 ## 📄 License
 

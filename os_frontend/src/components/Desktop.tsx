@@ -1,3 +1,4 @@
+import { apiFetch, downloadFile } from '../api';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useWindowStore } from '../stores/windowStore';
 
@@ -47,7 +48,7 @@ export default function Desktop() {
   const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    fetch('/workspace/files')
+    apiFetch('/workspace/files')
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then((d: { entries: WorkspaceEntry[] }) => setFiles(d.entries ?? []))
       .catch(() => setLoadErr(true));
@@ -81,7 +82,7 @@ export default function Desktop() {
         props: { path: entry.path }, width: 680, height: 520,
       });
     } else {
-      window.open('/workspace/files/read?path=' + encodeURIComponent(entry.path) + '&download=true', '_blank');
+      void downloadFile(entry.path).catch(() => window.alert("Download unavailable"));
     }
   }, [open]);
 

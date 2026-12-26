@@ -2254,3 +2254,19 @@ pre {
 .os-frame {
   box-shadow: 0 32px 80px rgba(0, 0, 0, 0.22), 0 8px 24px rgba(0, 0, 0, 0.10) !important;
 }
+
+.owner-actions, main:has(input[name="code"]) {
+  margin: auto;
+  padding: 1.5rem;
+  width: min(90vw, 34rem);
+  max-height: 82vh;
+  overflow: auto;
+  color: #20242a;
+  background: #fafaf8;
+  border: 1px solid #89919a;
+  border-radius: .6rem;
+}
+.owner-actions::backdrop { background: rgb(0 0 0 / .45); }
+.owner-actions label, main:has(input[name="code"]) label { display: grid; gap: .3rem; margin: .8rem 0; }
+.owner-actions pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9rem; overflow: auto; }
+.owner-actions button, main:has(input[name="code"]) button { padding: .4rem .8rem; margin-right: .5rem; }

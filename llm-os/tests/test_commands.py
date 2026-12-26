@@ -50,26 +50,21 @@ def test_bridge_login_launches_compiled_entry_with_node(tmp_path, monkeypatch):
 
     monkeypatch.setattr(commands, "_get_bridge_dir", lambda: tmp_path)
     monkeypatch.setattr("nanobot.config.loader.load_config", Config)
-    with patch("subprocess.run") as launch:
+    import typer
+    with patch("subprocess.run") as launch, pytest.raises(typer.Exit):
         commands.channels_login()
-    command = launch.call_args.args[0]
-    assert Path(command[0]).stem == "node"
-    assert Path(command[1]).as_posix().endswith("dist/index.js")
-    assert launch.call_args.kwargs["cwd"] == tmp_path
+    launch.assert_not_called()
 
 
 @pytest.fixture
-def mock_paths():
+def mock_paths(tmp_path):
     """Mock config/workspace paths for test isolation."""
     with patch("nanobot.config.loader.get_config_path") as mock_cp, \
          patch("nanobot.config.loader.save_config") as mock_sc, \
-         patch("nanobot.config.loader.load_config") as mock_lc, \
+         patch("nanobot.config.loader.load_config"), \
          patch("nanobot.utils.helpers.get_workspace_path") as mock_ws:
 
-        base_dir = Path("./test_onboard_data")
-        if base_dir.exists():
-            shutil.rmtree(base_dir)
-        base_dir.mkdir()
+        base_dir = tmp_path
 
         config_file = base_dir / "config.json"
         workspace_dir = base_dir / "workspace"
@@ -80,8 +75,6 @@ def mock_paths():
 
         yield config_file, workspace_dir
 
-        if base_dir.exists():
-            shutil.rmtree(base_dir)
 
 
 def test_onboard_fresh_install(mock_paths):

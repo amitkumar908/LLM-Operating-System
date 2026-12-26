@@ -9,10 +9,11 @@ from pydantic import BaseModel, Field
 
 from nanobot.bus.events import InboundMessage
 from nanobot.bus.queue import MessageBus
+from nanobot.permissions.policy import C, audit_request, decide
 
 router = APIRouter()
 
-async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[str]]) -> None:
+async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[str]], inflight: set[str]) -> None:
     """Continuously consume outbound messages and resolve pending futures.
 
     This mirrors ChannelManager._dispatch_outbound() but instead of routing
@@ -33,26 +34,28 @@ async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[s
         # Skip progress / tool-hint streaming events — we only want the
         # final response that signals the ReAct loop has completed.
         if msg.metadata.get("_progress"):
-            logger.debug("Skipping progress message for {}:{}", msg.channel, msg.chat_id)
             continue
 
         # HTTP uses the same unique key for the reply destination and the pending future.
         session_key = msg.chat_id
         if msg.channel != "api" or msg.request_id != session_key.rpartition(":")[2]:
             continue
+        inflight.discard(session_key)
         future = pending.get(session_key)
         if future and not future.done():
-            future.set_result(msg.content or "")
-            logger.debug("Resolved pending future for {}", session_key)
-        else:
-            logger.debug("No pending future for {} (unsolicited outbound)", session_key)
+            if msg.metadata.get("_failed"):
+                status = msg.metadata.get("_status")
+                detail = {403: "Workspace operation denied", 422: "Workspace operation failed"}.get(status)
+                future.set_exception(HTTPException(status if detail else 503, detail or "Agent service unavailable"))
+            else:
+                future.set_result(msg.content or "")
 
 
 class ExecuteRequest(BaseModel):
     prompt: str = Field(..., min_length=1, description="The user prompt to send to the agent.")
     user_id: str = Field(
         default="default",
-        min_length=1,
+        min_length=1, max_length=64, pattern=r"^[a-zA-Z0-9_-]+$",
         description="Unique identifier for the user / session.",
     )
 
@@ -67,6 +70,7 @@ class ExecuteResponse(BaseModel):
 # POST /execute — Native MessageBus routing
 # ---------------------------------------------------------------------------
 REQUEST_TIMEOUT_SECONDS = 900.0  # 15 minutes max for multi-step pipelines
+MAX_INFLIGHT = 16
 
 
 @router.post("/execute", response_model=ExecuteResponse)
@@ -86,14 +90,20 @@ async def execute(req: ExecuteRequest, request: Request):
     if not request.app.state.runtime.routing_ready:
         raise HTTPException(503, "Runtime is unavailable")
 
+    inflight = request.app.state.inflight
+    if len(inflight) >= MAX_INFLIGHT:
+        raise HTTPException(429, "Local runtime is busy")
+
     # Build a unique session key so concurrent requests don't collide.
-    unique_id = uuid4().hex
+    unique_id = audit_request.get() or uuid4().hex
     session_key = f"api:{req.user_id}:{unique_id}"
 
     # Create a future that the outbound dispatcher will resolve
     loop = asyncio.get_running_loop()
     future: asyncio.Future[str] = loop.create_future()
     pending[session_key] = future
+    inflight.add(session_key)
+    submitted = False
 
     try:
         # Publish the user's prompt to the bus as a native InboundMessage.
@@ -110,11 +120,12 @@ async def execute(req: ExecuteRequest, request: Request):
             )
         )
 
-        # Wait for the ReAct loop to finish and the dispatcher to resolve our future
+        submitted = True
+        # A disconnected waiter leaves its slot with the worker until a terminal reply.
         response_text = await asyncio.wait_for(future, timeout=REQUEST_TIMEOUT_SECONDS)
 
     except asyncio.TimeoutError:
-        logger.warning("Request timed out for session_key={}", session_key)
+        logger.warning("Agent request timed out")
         raise HTTPException(
             status_code=504,
             detail=f"Agent did not respond within {REQUEST_TIMEOUT_SECONDS}s. "
@@ -123,13 +134,15 @@ async def execute(req: ExecuteRequest, request: Request):
     except HTTPException:
         raise
     except Exception as exc:
-        logger.exception("Unexpected error for session_key={}", session_key)
+        logger.warning("Request processing failed")
         raise HTTPException(
             status_code=500,
-            detail=f"Agent processing error: {exc}",
+            detail="Agent processing failed",
         ) from exc
     finally:
         pending.pop(session_key, None)
+        if not submitted:
+            inflight.discard(session_key)
 
     return ExecuteResponse(
         response=response_text,
@@ -145,12 +158,18 @@ async def execute(req: ExecuteRequest, request: Request):
 async def health(request: Request):
     """Basic health check."""
     state = request.app.state
-    ready = state.runtime is not None and state.runtime.routing_ready
-    return {
-        "status": "error" if state.provider_failed or (state.runtime is not None and not ready) else "ok",
-        "profile": "configured" if state.configured else "local-read-only",
-        "agent_ready": ready,
-        "model": state.agent.model if state.agent else None,
-        "bus_routing": ready,
-        "connectors": state.connectors,
-    }
+    with state.audit.operation(C.HEALTH_READ, decide(C.HEALTH_READ, operator=True), "runtime"):
+        ready = state.runtime is not None and state.runtime.routing_ready
+        connectors = {}
+        if "local_status" in state.connectors:
+            connectors["local_status"] = state.connectors["local_status"]
+        if any(name != "local_status" for name in state.connectors):
+            connectors["legacy"] = "disabled"
+        return {
+            "status": "error" if state.provider_failed or (state.runtime is not None and not ready) else "ok",
+            "profile": "configured" if state.configured else "local-read-only",
+            "agent_ready": ready,
+            "model": state.agent.model if state.agent else None,
+            "bus_routing": ready,
+            "connectors": connectors,
+        }

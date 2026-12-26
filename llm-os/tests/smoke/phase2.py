@@ -62,7 +62,7 @@ def desktop(app):
     app.mount("/", StaticFiles(directory=assets, html=True))
     external, errors = [], []
     with serve(app) as origin, sync_playwright() as playwright:
-        with playwright.chromium.launch(channel="chrome") as browser, browser.new_context(service_workers="block") as context:
+        with local_browser(playwright) as browser, browser.new_context(service_workers="block") as context:
             def allow_local(route):
                 if urlsplit(route.request.url).netloc == urlsplit(origin).netloc:
                     route.continue_()
@@ -74,8 +74,18 @@ def desktop(app):
             page = context.new_page()
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(origin)
+            page.get_by_label("Pairing code").fill(app.state.sessions.code)
+            page.get_by_role("button", name="Open workspace").click()
+            page.get_by_role("button", name="workspace", exact=True).wait_for()
             yield page
             assert not external and not errors, (external, errors)
+
+
+def local_browser(playwright):
+    return playwright.chromium.launch(channel="chrome", args=[
+        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
+        "--disable-background-networking",
+    ])
 
 
 def test_read_only_desktop(tmp_path):
@@ -83,7 +93,8 @@ def test_read_only_desktop(tmp_path):
     folder.mkdir()
     note = folder / "note.txt"
     note.write_text("Phase two browser fixture.", encoding="utf-8")
-    with desktop(create_app(workspace=tmp_path)) as page:
+    app = create_app(workspace=tmp_path)
+    with desktop(app) as page:
         page.get_by_role("button", name="workspace", exact=True).click()
         page.get_by_role("button", name="ReviewFolder").click()
         page.locator(".dir-name").filter(has_text="note.txt").click()
@@ -91,8 +102,9 @@ def test_read_only_desktop(tmp_path):
         preview.get_by_text(note.read_text(), exact=True).wait_for()
         preview.get_by_role("button", name="ReviewFolder").click()
         preview.locator(".dir-name").filter(has_text="note.txt").wait_for()
-        assert page.request.post(page.url + "execute", data={"prompt": "fixture"}).status == 503
-        assert page.request.get(page.url + "config").status == 404
+        assert page.request.post(page.url + "execute", headers={"Origin": page.url.rstrip("/"),
+                                 "Authorization": "Bearer " + app.state.sessions.token}, data={"prompt": "fixture"}).status == 503
+        assert page.request.get(page.url + "config", headers={"Authorization": "Bearer " + app.state.sessions.token}).status == 404
 
 
 def test_configured_settings(tmp_path):
@@ -140,8 +152,12 @@ def test_local_model_file_tool_over_tcp(tmp_path, monkeypatch):
                 "choices": [{"index": 0, "finish_reason": reason, "message": message}]}
 
     monkeypatch.setenv("LLM_OS_LOCAL_MODEL", "fixture")
-    with serve(model, port=11434), serve(create_app(workspace=tmp_path)) as origin:
+    app = create_app(workspace=tmp_path)
+    with serve(model, port=11434), serve(app) as origin:
         with httpx.Client(base_url=origin, trust_env=False, timeout=10) as client:
+            client.headers["Origin"] = origin
+            session = client.post("/session", json={"code": app.state.sessions.code})
+            client.headers["Authorization"] = "Bearer " + session.json()["token"]
             response = client.post("/execute", json={"prompt": "Read note.txt"})
             response.raise_for_status()
             assert response.json()["response"] == note.read_text()
@@ -150,3 +166,109 @@ def test_local_model_file_tool_over_tcp(tmp_path, monkeypatch):
                for call in requests)
     assert requests[1]["messages"][-1]["tool_call_id"] == "read1"
     assert list(tmp_path.iterdir()) == [note]
+
+
+def test_approval_dialog_verifies_disk_effect_and_rejection():
+    app = create_app(rehearsal=True)
+    with desktop(app) as page:
+        root = app.state.workspace
+        page.get_by_role("button", name="Actions", exact=True).click()
+        page.get_by_label("Workspace file").fill("browser.txt")
+        page.get_by_label("Proposed text").fill("synthetic browser approval")
+        page.get_by_role("button", name="Preview", exact=True).click()
+        page.get_by_text("synthetic browser approval", exact=True).wait_for()
+        assert not list(root.iterdir())
+        page.get_by_role("button", name="Approve", exact=True).click()
+        page.get_by_role("status").filter(has_text="applied").wait_for()
+        assert (root / "browser.txt").read_text() == "synthetic browser approval"
+        page.get_by_label("Operation").select_option("edit")
+        page.get_by_label("Workspace file").fill("browser.txt")
+        page.get_by_label("Proposed text").fill("rejected revision")
+        page.get_by_role("button", name="Preview", exact=True).click()
+        page.get_by_role("button", name="Reject", exact=True).click()
+        page.get_by_role("status").filter(has_text="reject").wait_for()
+        assert (root / "browser.txt").read_text() == "synthetic browser approval"
+    assert not root.exists()
+
+
+def test_vite_development_proxy(tmp_path):
+    import shutil
+    import subprocess
+
+    from playwright.sync_api import sync_playwright
+
+    frontend = Path(__file__).resolve().parents[3] / "os_frontend"
+    app = create_app(workspace=tmp_path)
+    (tmp_path / "development-note.txt").write_text("offline dev fixture")
+    dev = "http://127.0.0.1:5173"
+    with serve(app, port=8000), sync_playwright() as playwright:
+        with socket.socket() as check:
+            check.bind(("127.0.0.1", 5173))
+        node = subprocess.check_output([shutil.which("node"), "-p", "process.execPath"], text=True).strip()
+        process = subprocess.Popen([node, str(frontend / "node_modules/vite/bin/vite.js")],
+                                   cwd=frontend, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        try:
+            deadline = time.monotonic() + 10
+            with httpx.Client(trust_env=False) as probe:
+                while time.monotonic() < deadline and process.poll() is None:
+                    try:
+                        if probe.get(dev).is_success:
+                            break
+                    except httpx.ConnectError:
+                        time.sleep(.05)
+                else:
+                    pytest.fail("Development frontend did not start")
+            with local_browser(playwright) as browser:
+                page = browser.new_page()
+                page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc ==
+                           "127.0.0.1:5173" else route.abort())
+                page.goto(dev)
+                page.get_by_label("Pairing code").fill(app.state.sessions.code)
+                page.get_by_role("button", name="Open workspace").click()
+                page.get_by_role("button", name="workspace", exact=True).click()
+                page.get_by_role("button", name="development-note.txt").click()
+                page.get_by_text("offline dev fixture", exact=True).wait_for()
+        finally:
+            process.terminate()
+            process.wait(timeout=10)
+
+
+def test_second_tab_replaces_session_and_refresh_requires_pairing():
+    app = create_app(rehearsal=True)
+    with desktop(app) as first:
+        first.get_by_role("button", name="Actions", exact=True).click()
+        first.get_by_label("Workspace file").fill("tab.txt")
+        first.get_by_label("Proposed text").fill("temporary")
+        first.get_by_role("button", name="Preview", exact=True).click()
+        first.get_by_role("button", name="Approve", exact=True).wait_for()
+        second = first.context.new_page()
+        second.goto(first.url)
+        second.get_by_label("Pairing code").fill(app.state.sessions.code)
+        second.get_by_role("button", name="Open workspace").click()
+        second.get_by_role("button", name="Actions", exact=True).wait_for()
+        first.get_by_role("button", name="Approve", exact=True).click()
+        first.get_by_label("Pairing code").wait_for()
+        assert list(app.state.workspace.iterdir()) == [] and not app.state.approvals
+        second.reload()
+        second.get_by_label("Pairing code").wait_for()
+
+
+def test_owner_migrates_legacy_settings_in_browser(tmp_path):
+    config = Config()
+    config.agents.defaults.workspace = str(tmp_path / "documents")
+    config.providers.openai.api_key = "synthetic-migration-key"
+    path = tmp_path / "settings.json"
+    path.write_text(config.model_dump_json(by_alias=True), encoding="utf-8")
+    app = create_app(configured=True, config_reader=lambda: load_config(path, strict=True),
+                     config_writer=lambda value: save_config(value, path))
+    with desktop(app) as page:
+        page.locator(".ww-settings-btn").click()
+        migrate = page.get_by_role("button", name="Protect saved settings")
+        with page.expect_request(lambda req: req.method == "PUT" and urlsplit(req.url).path == "/config") as sent:
+            migrate.click()
+        assert sent.value.post_data_json == {"patch": {}}
+        migrate.wait_for(state="detached")
+        assert config.providers.openai.api_key not in page.content()
+    assert config.providers.openai.api_key.encode() not in path.read_bytes()
+    assert load_config(path, strict=True).providers.openai.api_key == config.providers.openai.api_key

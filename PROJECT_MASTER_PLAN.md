@@ -1,6 +1,6 @@
 # LLM Operating System — project master plan
 
-**Current status · 26 December 2026.** The owner accepted Phase 2 after independent verification against Phase 1 checkpoint `da6b3d5` and requested a private Git checkpoint. The core suite passed 163 tests and skipped one optional Matrix module. Phase 3 awaits separate authorization. [Independent Phase 2 review](#independent-phase-2-review)
+**Current status · 26 December 2026.** The owner accepted Phase 3 and authorized this checkpoint after independent review against `c57b871`. The final backend run passed 217 tests with one optional Matrix skip. [Independent Phase 3 report](#independent-phase-3-report)
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
@@ -357,6 +357,8 @@ Priority sets ordering. Severity describes consequence. P0 gates the affected re
 | I24 · P3 | Optional search · Low | No implemented document index or evidence-ranked answer workflow. | Large-folder discovery may be poor, but the benefit of semantic retrieval is unknown. | Evaluate bounded text search with file/line references first. Only trial embeddings after measured misses. | Medium · P05, I23 | Held-out relevance and answer-evidence comparisons justify the extra disk/RAM and time. |
 
 **Phase 2 disposition.** I11 passed disk, cold-start, live-runtime and browser checks after independent review. I10 remains open. A slow-provider fixture reproduced duplicate completion after a timeout and retry on both revisions. I05 still requires a public settings and secret-handling contract. For I15, the shared factory, scheduled delivery and real local MCP lifecycle passed. Live external account readiness remains unverified. [Independent findings](#independent-phase-2-review)
+
+**Phase 3 disposition.** I05 includes explicit, recoverable DPAPI migration. I13 includes request-correlated outcomes and transient HTTP history. I10 retains durable recovery work for Phase 6. I16 retains full provider error normalization for Phase 4. [Independent findings and issue disposition](#independent-phase-3-report)
 
 ## 19. Recommended features
 
@@ -935,7 +937,7 @@ git diff --check da6b3d5
 
 **Recommended commit after owner acceptance** · `refactor: unify runtime ownership and isolate agent execution`
 
-**Checkpoint verification.** The core suite passed again with 163 passes and one optional Matrix skip. Three opt-in smoke tests passed for read-only browser navigation, configured Settings save/reload and a real loopback file-tool call. Both production builds passed on Node 24.24.0. [Smoke test commands](README.md#repeat-the-phase-2-integration-smoke-tests)
+**Checkpoint verification.** The core suite passed again with 163 passes and one optional Matrix skip. Three opt-in smoke tests passed for read-only browser navigation, configured Settings save/reload and a real loopback file-tool call. Both production builds passed on Node 24.24.0. An offline wheel included the new modules and passed isolated startup, pairing and an authenticated workspace read. The Vite fixture closed its listener after the check. [Smoke test commands](README.md#repeat-the-phase-2-integration-smoke-tests)
 
 ### P03 · Security and permission management
 
@@ -965,9 +967,9 @@ API/auth/settings routes, config/loader.py, agent/tools, subagent factory, provi
 
 #### Implementation tasks
 
-- [ ] **P03.01** Implement local session and origin checks, shared workspace resolution and bounded network/file policies.
-- [ ] **P03.02** Add capability metadata, preview/approval/deny flows and resource limits to direct, delegated and scheduled operations.
-- [ ] **P03.03** Replace secret-bearing settings responses and whole-object saves. Add redacted audit events and fail-closed transport tests.
+- [x] **P03.01** Implement local session and origin checks, shared workspace resolution and bounded network/file policies.
+- [x] **P03.02** Add capability metadata, preview/approval/deny flows and resource limits to direct, delegated and scheduled operations.
+- [x] **P03.03** Replace secret-bearing settings responses and whole-object saves. Add redacted audit events and fail-closed transport tests.
 
 #### Dependencies
 
@@ -999,7 +1001,207 @@ Authentication vs authorization, confinement, time-of-check/time-of-use.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 5–8 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+[x] Independently verified for one Windows user, one loopback server, read-only selected documents and app-owned rehearsal writes.
+
+#### Phase 3 review record
+
+**Developer verification record.** The owner authorized Phase 3 after private checkpoint `c57b871`. The supported system has one Windows user, one process, a selected local workspace and an optional local model. File modifications are qualified only inside a fresh app-owned rehearsal directory. The independent report below updates this original assessment.
+
+**Initial assessment.** Phase 2 provided loopback defaults, read-only tools in one profile, per-run identity, atomic settings writes, provider recovery, separate connector cleanup and TLS verification. Configured HTTP, CLI and gateway still had broader tools. HTTP lacked authenticated ownership, a caller could choose its own conversation label, connector definitions could activate at startup, configuration included masked fragments and diagnostics could include message contents. File resolution and reads occurred at different times. A late or repeated reply had no reliable authority to perform an effect.
+
+| Trust boundary or entry point | Sensitive resource and possible effect | Phase 3 enforcement |
+|---|---|---|
+| Browser or other local process → HTTP | Documents, session, settings, previews | Loopback peer and Host, exact Origin on mutations, one-use terminal code, memory-only bearer, bounded request body. Caller-selected conversation labels grant no permissions. |
+| HTTP file routes → filesystem | Disclosure outside the selected directory, credential files, oversized data | One pinned workspace shared with tools. Validate ancestors and each component, inspect opened handle and identity, bound listings, previews and downloads. Render text as React text nodes. |
+| Prompt or document → agent → registry | A document can request shell, upload, a hidden tool or an unapproved write | Tool names map to fixed capabilities. Raw tool calls and registry calls share the authorized execution method. An unknown capability has no executor authority. |
+| CLI and gateway → runtime | Startup could select a remote provider or start messaging | Both build read-only document tools and a separate temporary runtime. Ordinary inference is pinned to one loopback service. Channel and provider login commands report the effective restriction. |
+| Parent → child or scheduled job | A child could change roots or an old schedule could deliver externally | Child construction keeps the pinned workspace and read-only tools. Agent-initiated spawning and scheduling are disabled. The gateway rejects a delivery job before inference. A local scheduled job can perform bounded reads. |
+| Operator → configuration | Secrets, network destinations, structural changes, partial saves | Public DTO, allowlisted field patches, write-only credential input, Windows user protection, validated save/reload, lock and atomic replacement. Only a local owner can administer settings. |
+| Owner → optional MCP child | Arbitrary command, inherited secrets, unexpected remote tools | Explicit approval, fixed interpreter and bundled script, isolated Python mode, minimal environment, fixed status capability, timeout, separate lifetime and failure state. |
+| Owner → cloud service | Text leaving the machine, a charge or uncertain delivery | Enable separately, preview exact UTF-8 text and destination, recheck file and credential version, consume once, verified TLS, fixed host/model, bounded response, zero automatic retries. |
+| Runtime → logs, progress and diagnostics | Credentials, private prompts and document content | Generic progress and failures, public settings projection, metadata-only audit, bounded retention. Source documents and model replies remain visible to the authorized owner by design. |
+
+```mermaid
+flowchart LR
+    B[Paired desktop or local API client] --> H[Host, origin, session and body checks]
+    H --> W[Pinned workspace]
+    H --> P[Owner action preview]
+    P --> A[Check owner, run, arguments, version and expiry]
+    A --> X[Consume once]
+    X --> F[Rehearsal file operation]
+    X --> E[Approved integration or exact cloud transfer]
+    H --> R[Agent runtime]
+    L[CLI or local scheduled job] --> R
+    R --> T[Tool capability check]
+    T --> W
+    T --> D[Denied operation]
+    R --> M[Loopback model]
+    T --> Q[Bounded audit]
+    A --> Q
+```
+
+**Developer permission matrix.** The independent matrix below distinguishes HTTP parent agents from CLI, gateway, child and scheduled execution. The Windows user who starts the program controls local installation and onboarding. [Verified matrix](#verified-permission-matrix)
+
+| Capability | Unpaired HTTP client | Paired owner interface | Agent or CLI chat | Child or schedule |
+|---|---|---|---|---|
+| Pair | Exchange valid terminal code | New pairing replaces current session | Deny | Deny |
+| File list, metadata, preview, read, download | Deny | Allow within selected root and size limits | Read and list through tools | Read and list through scoped tools |
+| Process local document | Deny | Allow through local execution | Allow with local model | Allow within inherited scope |
+| Create, edit, rename | Deny | Require exact approval in rehearsal | Deny | Deny |
+| Modify real files, delete, outside path, private store | Deny | Deny | Deny | Deny |
+| Read public settings, write credential, patch, reload | Deny | Allow in configured profile | Deny | Deny |
+| Enable integration | Deny | Require approval for bundled status or fixed cloud transfer | Deny | Deny |
+| Bundled MCP readiness | Deny | Can request it through an enabled HTTP agent | HTTP parent only, empty arguments after opt-in | Deny |
+| Send one document to cloud model | Deny | Require enablement and a separate exact-text approval | Deny | Deny |
+| Arbitrary network, public upload, messaging, shell | Deny | Deny | Deny | Deny |
+| Delegate, create schedules, modify policy, unknown tool | Deny | Deny through product API | Deny | Deny |
+| Read redacted audit | Deny | Allow | Deny | Deny |
+
+**Authentication and workspace flow.** The interactive server prints a 10-minute code. The browser exchanges it once and retains the eight-hour bearer in memory. Requests must present it even for reads. The server validates Origin for every mutation, including pairing. The workspace object records the selected directory identity. Each operation rejects disallowed names, relative escapes, drive changes, reparse points and hard-linked files. On Windows each opened read handle must identify the requested path before content is read. The root is rechecked during reads. A changed root requires a restart.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Preview: Authenticated owner proposes exact action
+    Preview --> Discarded: Reject, cancel, expiry, new session or restart
+    Preview --> Consumed: Matching owner, run and receipt
+    Consumed --> Discarded: Changed target, credential, workspace or policy
+    Consumed --> Applied: Validated effect completes
+    Consumed --> Uncertain: Interrupted external delivery
+    Applied --> [*]
+    Uncertain --> [*]
+    Discarded --> [*]
+```
+
+The preview displays the target, full before/after text, sizes, destination, consequence and expiry. It is its own owner request. Agent turns cannot create or consume its authority. The server stores validated arguments, the file identity, modification time and exact bytes. The confirmation body accepts only the receipt. Lookup and removal occur without yielding on the event loop. File revalidation and effect run in the same critical section. Creation refuses an existing destination, editing stages a complete replacement, and Windows rename refuses overwrite. A cancelled or rejected preview can never be consumed later. Cancellation after dispatch cannot undo a completed operation.
+
+**Resource and audit budgets.** A request body is limited to 256 KiB and 15 seconds. At most 16 HTTP requests can await execution. The parent turn deadline is 120 seconds, a local agent model call has 60 seconds, and a tool call has 30 seconds. Listings examine 256 entries and one overflow sentinel. Text previews read 1 MiB plus one truncation byte. Processing and downloads allow 512,000 bytes, tool output allows 128,000 characters, owner actions allow 32,768 bytes of UTF-8 per document and 32 outstanding previews for 120 seconds. Local model responses are bounded to 1 MiB before SDK decoding. An approved cloud response allows 128,000 bytes and 30 seconds. MCP startup has a 10-second outer deadline and the bundled tool a 5-second timeout. Synchronous local filesystem calls still depend on OS completion.
+
+Audit keeps the latest 512 events in process memory. Fields include timestamp, generated request or run ID, capability, decision, a fixed resource category, result, elapsed milliseconds and failure class. Audit is separate from the approval store. A logging failure cannot grant permission. Session history and scratch files have separate lifetimes.
+
+**Issue disposition.** I01–I05 gained executable local boundaries, secret projection and transport checks. I11 recovery still passes. I12/I15 have verified opt-in, failure isolation and a real local MCP process. I13 has bounded audit and sanitized active-path progress. I18 has file, tool and response budgets. I09 and I14 retain their durable identity and storage work. I19's desktop terminal submits once; event resumption remains open.
+
+- **I10 remains open for Phase 6.** A waiter can still time out while read-only inference continues. Sensitive actions have a separate single-use receipt. Replays after success, cancellation and uncertain external outcomes failed in tests. Full run deduplication, durable effects and crash recovery remain open.
+- **I16 remains open for Phase 4.** A known model error now produces an HTTP 503 and a failed audit event. A denied tool call ends the turn with a 403. Ordinary document text beginning with “Error” remains valid tool output. Provider-specific error classes and comprehensive model behavior evaluation remain open.
+
+**Verification and filesystem evidence.** The starting checkout passed 163 backend cases with one optional Matrix skip. The final guarded core run passed 198 with the same skip. It used a temporary Windows user profile, blocked external DNS and socket connections, and blocked subprocess creation. Five separately run smoke checks cover the built desktop, settings recovery, local TCP model/tool exchange, approval dialog and actual Vite development proxy. One additional smoke check started the bundled MCP child with cached optional dependencies, called its status tool and verified deregistration on exit. Both production builds passed on Node 24.24.0. An offline wheel included the new modules and passed isolated startup, pairing and an authenticated workspace read. The Vite fixture closed its listener after the check. Changed Python files and critical Ruff checks passed. Backend-wide Ruff findings fell from 56 to 34.
+
+Tests verified exact bytes after create/edit/rename, a single executor invocation under duplicate confirmation, original bytes after rejection, and stale-file preservation. Windows junctions, hard links, case aliases, private names, workspace replacement and size limits exercised the file boundary. Rehearsal directories disappeared after shutdown. Sentinel tests verified encrypted settings, unrelated key preservation, sanitized errors, progress, audit and diagnostics. Cloud transport tests used a synthetic HTTP transport. A source scan found no matches for the checked token prefixes, private-key headers or the development machine’s home path. This signature check has limited coverage. Real cloud accounts, public uploads and personal documents were outside the test set.
+
+**Trade-offs and rollback.** Use the default profile to recover a local read-only workspace. Stop the server to revoke sessions, connectors and all pending approvals. To inspect the previous release independently, use `git worktree add --detach ../llm-os-phase2 c57b871` and run it with synthetic settings in a separate profile. Phase 2 cannot interpret Phase 3 DPAPI envelopes. Preserve the current settings and any pre-migration backup separately. Real file modification, durable audit, multi-worker service, multi-user isolation and live cloud acceptance remain outside this checkpoint. Full commands are in the [Windows security guide](llm-os/SECURITY.md#verify-on-windows).
+
+**Interview questions and answers**
+
+| Question | Project example |
+|---|---|
+| How do authentication and authorization differ? | Pairing proves control of the local server terminal. A capability decision determines whether that owner may rename a particular file. |
+| Why use capabilities for one user? | A role identifies the operator. Capabilities separate reading, editing, external transfer and settings changes. The child needs only a subset. |
+| Where does least privilege apply? | The model gets read/list tools, the status child receives no document arguments, and the cloud action receives only the approved document. |
+| What provides defense in depth against prompt injection? | File text is treated as data. A model can still ask for an unlisted tool, so authorization runs again at execution and the model lacks the owner bearer. |
+| How does a preview avoid a race? | Recheck the exact file and root when consuming the receipt. A changed snapshot invalidates it. |
+| How do atomicity and idempotency differ? | Replacing a staged file prevents a partial file from being visible. Consuming one receipt prevents replay. Recovering an arbitrary run after a crash requires more state. |
+| What is a trust boundary? | A document, a model reply, a browser origin and an external service each cross into a component with different authority. Each crossing validates the resource or the caller. |
+| How do you rotate a key safely? | A write-only field updates the protected settings file atomically. Public reads disclose presence. Unrelated edits retain the prior key. |
+| Where is human oversight necessary? | A cloud enablement permits proposing a transfer. The second preview shows exactly what leaves the machine. An uncertain outcome requires a fresh human decision. |
+
+**Developer submission inventory.** At handoff the working tree had 53 modified and 14 new files. Paths are relative to the repository root.
+
+| Change | Directory | Files |
+|---|---|---|
+| Created | `llm-os/nanobot/api` | `actions.py`, `security.py` |
+| Created | `llm-os/nanobot/config` | `secrets.py` |
+| Created | `llm-os/nanobot/permissions` | `__init__.py`, `integrations.py`, `network.py`, `policy.py`, `status_connector.py`, `workspace.py` |
+| Created | `llm-os/tests` | `test_phase3_permissions.py` |
+| Created | `llm-os/tests/smoke` | `phase3_mcp.py` |
+| Created | `os_frontend/src` | `api.ts` |
+| Created | `os_frontend/src/components` | `Actions.tsx`, `Pairing.tsx` |
+| Modified | `.` | `.gitignore`, `PROJECT_MASTER_PLAN.md`, `README.md` |
+| Modified | `llm-os` | `SECURITY.md`, `auth.py` |
+| Modified | `llm-os/nanobot` | `runtime.py`, `server.py` |
+| Modified | `llm-os/nanobot/agent` | `context.py`, `loop.py`, `memory.py`, `run.py`, `subagent.py` |
+| Modified | `llm-os/nanobot/agent/tools` | `base.py`, `cloud_sync.py`, `cron.py`, `filesystem.py`, `mcp.py`, `message.py`, `registry.py`, `shell.py`, `spawn.py`, `web.py`, `workspace.py` |
+| Modified | `llm-os/nanobot/api` | `admin.py`, `application.py`, `execution.py`, `lifecycle.py`, `workspace.py` |
+| Modified | `llm-os/nanobot/cli` | `commands.py` |
+| Modified | `llm-os/nanobot/config` | `loader.py`, `schema.py` |
+| Modified | `llm-os/nanobot/cron` | `service.py` |
+| Modified | `llm-os/nanobot/providers` | `custom_provider.py` |
+| Modified | `llm-os/tests` | `phase2_support.py`, `test_commands.py`, `test_local_startup.py`, `test_message_tool.py`, `test_message_tool_suppress.py`, `test_phase2_contracts.py`, `test_phase2_review.py`, `test_phase2_runtime.py`, `test_tool_validation.py` |
+| Modified | `llm-os/tests/smoke` | `phase2.py` |
+| Modified | `os_frontend` | `vite.config.ts` |
+| Modified | `os_frontend/src` | `App.tsx` |
+| Modified | `os_frontend/src/components` | `ChatBar.tsx`, `Desktop.tsx`, `Taskbar.tsx` |
+| Modified | `os_frontend/src/components/apps` | `FileViewer.tsx`, `Settings.tsx`, `Terminal.tsx` |
+| Modified | `os_frontend/src/stores` | `configStore.ts` |
+| Modified | `os_frontend/src/styles` | `index.css` |
+
+**Suggested commit message** · `feat: enforce local workspace permissions and single-use approvals`
+
+#### Independent Phase 3 report
+
+**PHASE 3 VERIFIED — READY FOR PHASE 4**
+
+The review compared the uncommitted implementation and its new files with a disposable archive of `c57b871`. The final working tree contains 54 modified and 16 new files. The review added a test module and an offline verification runner to the developer inventory, and updated the shared session manager. P03.01, P03.02 and P03.03 meet the criteria for the Windows profile described above. Phase 4 requires a separate start decision.
+
+**Architecture assessment.** Local admission verifies a loopback peer, Host, Origin on mutations and possession of the active bearer. The lifespan owns the active workspace, runtime, expiry task, integrations and receipt store. HTTP file routes and parent/child read tools use the same pinned resolver. The model selects tools. The execution wrapper independently checks capabilities. Settings routes belong to the configured owner profile. Only the owner action service can consume a receipt and dispatch an effect. The server stores the action and content snapshot. Confirmation supplies the receipt alone. Providers, connector acquisition, settings I/O and the cloud transport have local test adapters. These guarantees rely on a single process and trusted installed Python code.
+
+| Severity | Finding and cause | Correction and verification |
+|---|---|---|
+| High | Credential sealing compared sections with a new environment-populated settings object. An environment-sourced secret could match that comparison value. The owner also had no indication that legacy settings still needed migration. | Compare against schema defaults. Strict reads flag unprotected non-default sections, reject ambiguous envelopes and suppress raw validation details. The browser can request an empty patch to protect existing settings. Tests cover environment-sourced credentials, rotation, removal, unrelated edits, unavailable protection, failed replacement and fresh-process recovery. [Settings loader](llm-os/nanobot/config/loader.py) · [DPAPI](llm-os/nanobot/config/secrets.py) |
+| High | A connector could become ready after the approving tab lost its session. Queued reloads also relied on the earlier admission decision. | Recheck the owner after lock acquisition and before publishing a ready child. Unwind provisional resources on revocation. Controlled interleavings returned 401. The previous approval caused zero newly enabled integrations. [Owner actions](llm-os/nanobot/api/actions.py) · [Settings operations](llm-os/nanobot/api/admin.py) |
+| Medium | The 16-request cap counted HTTP waiters. A timeout released capacity while inference continued. Per-request, non-resumable HTTP sessions also accumulated full transcripts in memory and scratch files. | Retain the admission slot through the correlated terminal reply or shutdown. Keep HTTP history transient. A blocked adapter returned 504, further admission at capacity returned 429, a late write decision was denied and the next successful turn left zero conversation files. [HTTP execution](llm-os/nanobot/api/execution.py) · [Session manager](llm-os/nanobot/session/manager.py) |
+| Medium | Cloud preview and execution duplicated destination literals. The audit classified an interrupted external delivery as a failure with a known outcome. | One frozen provider/model/endpoint descriptor feeds the displayed preview, receipt comparison and transport. The approved string feeds the request body. Separate tests changed each routing field, changed the credential and interrupted delivery. The captured request matched the preview. An uncertain delivery consumed the receipt once. [Cloud transport](llm-os/nanobot/permissions/integrations.py) |
+| Medium | A failed status call could leave readiness marked connected. Child audit events used a private buffer. Invalid tool arguments could mask a policy denial. | A failed child call triggers teardown and deregistration. A fresh approved activation can start a new child. Child and parent use the runtime audit. Known-tool authorization precedes schema validation. Resource refusals record a denial. A generated HTTP request ID correlates model and tool events with the response. [MCP lifecycle](llm-os/nanobot/agent/tools/mcp.py) · [Tool wrapper](llm-os/nanobot/agent/tools/base.py) · [Audit](llm-os/nanobot/permissions/policy.py) |
+| Medium | Idle expired receipts retained preview content until another proposal or restart. A revoked tab continued presenting controls after its API requests returned 401. | The server sweeps expired authority every 15 seconds and still checks expiry on use. A protected 401 returns the browser to pairing. Three repeated lifetimes and a real two-tab test verified cleanup and zero stale file effects. [HTTP lifecycle](llm-os/nanobot/api/lifecycle.py) · [Browser API](os_frontend/src/api.ts) |
+| Low | An onboarding test reused a fixed relative directory. Some previous assertions counted no matching events as success or checked the cloud adapter separately from the owner route. | Use pytest-owned directories, require four actual denied previews, observe the submitted cloud request end to end and inspect the environment passed to the real stdio launcher. [Review regressions](llm-os/tests/test_phase3_review.py) · [MCP smoke test](llm-os/tests/smoke/phase3_mcp.py) |
+
+##### Verified permission matrix
+
+Each cell describes the expected decision. The implemented routes, scoped tool registries and fixture effects agreed. **Preview** requires a fresh single-use owner decision. **Read** means bounded reads within the pinned root. A missing settings route returns 404 to a paired client. An unpaired protected request returns 401.
+
+| Principal | Documents and local model | Create, edit, rename | Settings / audit | Status integration | Cloud document |
+|---|---|---|---|---|---|
+| Unpaired HTTP | Deny | Deny | Deny / deny | Deny | Deny |
+| Local HTTP owner | Read, local inference when configured | Deny | Route absent / allow | Preview activation with a ready runtime | Deny |
+| Rehearsal HTTP owner | Read disposable root, optional local inference | Preview, root-level files only | Route absent / allow | Same as local HTTP | Deny |
+| Configured HTTP owner | Read, local inference when ready | Deny | Allow / allow | Preview activation | Preview enablement, then preview each exact transfer with a configured key |
+| HTTP parent agent | Read/list tools and loopback model | Deny | Deny / deny | Empty-argument readiness after activation | Deny |
+| CLI chat and gateway parent | Read/list tools and loopback model | Deny | Deny / deny | Deny | Deny |
+| Child agent | Inherited pinned reads and local model | Deny | Deny / deny | Deny | Deny |
+| Scheduled gateway job | Local reads and model in the gateway scope. Delivery jobs are denied before inference | Deny | Deny / deny | Deny | Deny |
+| Bundled MCP child | Fixed readiness operation, no document or command parameter | Deny | Deny / deny | Respond to status | Deny |
+
+Pairing is the unauthenticated exchange for a valid one-use terminal code. A controlled terminal stream supplied the printed code to the actual session endpoint. Its first exchange succeeded, reuse failed, and a simulated clock verified independent code and bearer deadlines. Non-interactive startup emitted no code. The bearer belongs to one tab's memory. Re-pairing invalidates the earlier session and all outstanding previews. Refresh returns to pairing. Stopping the server revokes the session. There is no separate logout endpoint. Unknown capabilities, shell, arbitrary network, upload, external messages, real document writes, deletes, agent delegation and agent-created schedules are denied across the supported execution paths. A saved workspace change takes effect on restart. The currently pinned root and outstanding authority never move to the new directory.
+
+##### Verification evidence
+
+| Gate | Developer handoff | Independent result |
+|---|---|---|
+| Backend on Windows, CPython 3.12.16 | Phase 2 had 163 passes. Phase 3 had 198 passes | Archived Phase 2 reproduced 163 passes. Final tree passed **217**, zero failed, one optional Matrix skip, in 10.86 s. The 19 additional cases are review regressions. |
+| Phase 3 modules alone | 35 cases in the original permission module | **54 passed** with the review module first, in a separate disposable profile |
+| Browser, development proxy and TCP model | 5 passed | **7 passed** in Chrome, including re-pairing across tabs and explicit plaintext migration. Rehearsal bytes changed only on confirmation. |
+| Optional local MCP | 1 passed | **1 passed** with cached MCP 1.30.0. Verified restricted launch environment, a real readiness call, a controlled call failure, teardown, approved reactivation and final deregistration. |
+| Build and packaging | Frontend, bridge and wheel passed | Both production builds passed on Node 24.24.0. Offline dependency check passed for 95 packages. Fresh wheel install using the locked dependencies passed archive inspection, import from the installed package, offline pairing, health and an authenticated file read outside the checkout. |
+| Static analysis and hygiene | 34 backend Ruff findings | **34** remain. All changed Python files and critical rules passed. Tracked diff against the checkpoint and untracked source whitespace passed. Signature scan of 196 working-tree and build files found zero matches for the tested token/private-key patterns. |
+
+The first handoff rerun had 197 passes and one legacy bridge-cache failure in a deeply nested temporary directory. That individual case passed with a shorter temporary root, and the final complete suite passed with the checked-in runner. Browser startup initially failed with a nonstandard disposable profile layout. Creating the usual Windows AppData directories enabled Chrome verification. The runner blocks external Python sockets and DNS, disables subprocesses in the core suite, and uses disposable application data. Browser requests stay on fixture origins. Additional integrations and external accounts were outside the test run. [Offline runner](llm-os/tests/smoke/verify_phase3.py) · [Browser checks](llm-os/tests/smoke/phase2.py)
+
+**Filesystem and recovery evidence.** Exact byte comparisons covered create, edit, rename, rejection and cancellation. Expiry, re-pairing, restart, changed files, changed arguments, wrong root and simultaneous confirmation preserved the required zero-or-one effect. Nested Unicode names with spaces, Windows case aliases, junctions, hard links, missing entries and the preview, download and listing limits were exercised in disposable directories. Publication failure consumed the receipt. A fresh preview lets the owner reconcile the current state before retrying. The file check and mutation are serialized within the process. A separate Windows process can still change a file between filesystem calls. Rehearsal remains the only writable product profile.
+
+**Credential and audit evidence.** A separate writer process exited after flushing an encrypted staging file and before replacement. A fresh process found the original credential intact, one protected staging file and a still-pending migration. Retrying produced a readable DPAPI envelope. An interrupted migration can leave the original legacy plaintext until a successful replacement. Existing backups require separate handling. Synthetic values were absent from public settings, failed responses, captured logs, audit and examined runtime files. Audit uses epoch timestamps, monotonic durations, generated correlation IDs, fixed resource categories and a 512-event memory buffer. It clears on restart. Buffer append failure leaves the permission and executor result intact. The source scan covers specific signatures and cannot identify arbitrary confidential text.
+
+**Measured processing cost.** In the separate 54-case run, median read-policy evaluation took 183 ns over five batches of 10,000 decisions. Median paired ASGI preview took 0.96 ms and median confirmed create took 3.47 ms over 25 fresh seven-byte files. Confirmation includes Windows file flush and publication. These are local fixture measurements. Browser round trips, real models, long-run memory consumption and power-loss durability were outside the measurement. [Reproducible measurement](llm-os/tests/test_phase3_review.py)
+
+**Open issues and Phase 4 prerequisites.** I10 remains open for Phase 6. A 504 can precede an eventual model or tool outcome. Phase 6 needs durable run IDs, persisted effect receipts, terminal states, idempotent recovery and reconciliation after interruption. I16 remains open for Phase 4. The tested model failure returned 503, a tool denial returned 403 and uncertain cloud delivery returned 502. Provider-specific failures, budgets and evaluation remain open. Phase 4 should preserve the typed destination in each approval, keep ordinary inference pinned to loopback, and select an explicit approved provider/model and cost policy before any live evaluation. Real account qualification, real document writes, multi-user isolation and durable audit remain outside acceptance.
+
+| Interview question | Answer from this review |
+|---|---|
+| What does consuming a receipt guarantee if the process loses the response? | The same receipt cannot dispatch twice in that process. The remote service may already have received the request. The audit records uncertainty and recovery needs reconciliation. |
+| Why does migration need an explicit owner action? | A read can safely report a legacy file even when protection or disk writes are unavailable. The owner can retry one atomic replacement without re-entering the old credential. |
+| Which resource should a timeout release? | Release the HTTP waiter. Keep the execution slot until a correlated terminal reply or shutdown, because the worker can still hold the ordering lock. |
+| Why repeat an authority check after an await? | Another tab can pair while a connector is starting. The provisional child must still belong to the active owner before its capability becomes available. |
+
+**Windows commands and recovery procedure.** [Independent verification on Windows](llm-os/SECURITY.md#independent-verification-on-windows)
+
+**Recommended Git commit message** · `feat: enforce and verify local owner permissions and single-use approvals`
 
 ### P04 · Core AI and LLM engineering
 
@@ -1803,9 +2005,13 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P02.03 API, lifecycle and I11 | [x] Completed and verified | Route contracts, degraded readiness, partial startup, repeat cleanup, restart and settings rollback passed. |
 | Independent Phase 2 review | [x] Completed and verified | 163 passed, one optional Matrix skip. Restart recovery, same-runtime routing, scheduler isolation, real MCP cleanup and both browser profiles passed. |
 | Phase 2 owner acceptance | [x] Completed | Owner accepted independent verification and requested the private checkpoint. The browser and TCP model checks are reproducible as [opt-in smoke tests](llm-os/tests/smoke/phase2.py). |
-| P03–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
+| P03.01 local admission and workspace | [x] Independently verified | Pairing, revocation, two-tab browser, refresh, proxy, pinned Windows handles and bounded reads. |
+| P03.02 permissions and approvals | [x] Independently verified | Confirm-once disk effects, expiry, cancellation, ownership changes, late inference, child and scheduled scope. |
+| P03.03 secrets, connectors and audit | [x] Independently verified | DPAPI migration and interruption, exact cloud transport, real local MCP cleanup, redaction and correlated outcomes. |
+| Independent Phase 3 review | [x] Completed and verified | 217 backend passes, one optional Matrix skip, seven browser/proxy/loopback passes, one MCP smoke pass, both builds and installed wheel passed. Owner accepted the review and authorized this checkpoint. |
+| P04–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
 
-Phases 0 through 2 have passed technical verification for their audited profiles. Phase 3 awaits owner authorization. **The project release checklist remains open.**
+Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
 
 ## 37. Research references
 
@@ -1822,6 +2028,8 @@ Official sources reviewed on 26 December 2026. Sources describe external behavio
 - Accessible keyboard operation and transactional local storage. [W3C keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) · [SQLite transactions](https://www.sqlite.org/transactional.html)
 
 ## 38. Known risks and unresolved decisions
+
+**Phase 3 owner decisions.** Single-user Windows, an explicitly selected document directory, read-only real files, supervised rehearsal writes, offline defaults and explicit approval for each external document transfer. Hardware targets, durable recovery, budget and live provider qualification remain open.
 
 | Owner decision | Recommended starting assumption | When it blocks progress |
 |---|---|---|

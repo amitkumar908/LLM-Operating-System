@@ -1,3 +1,4 @@
+import { apiFetch } from '../api';
 import { create } from 'zustand';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -40,7 +41,7 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
   fetch: async () => {
     set({ loading: true, error: null });
     try {
-      const res = await fetch('/config');
+      const res = await apiFetch('/config');
       if (res.status === 404) throw new Error('Settings are unavailable in the local read-only profile.');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const config: AnyRecord = await res.json();
@@ -60,13 +61,16 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
     const { config, patch } = get();
     if (!config) return { ok: false, message: 'No config loaded' };
     try {
-      const res = await fetch('/config', {
+      const res = await apiFetch('/config', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ patch }),
       });
       if (res.ok) {
-        if (get().patch === patch) set({ patch: {}, isDirty: false });
+        set(state => ({
+          config: state.config && { ...state.config, migrationRequired: false },
+          ...(state.patch === patch ? { patch: {}, isDirty: false } : {}),
+        }));
         return { ok: true, message: 'Configuration saved.' };
       } else {
         const data = await res.json().catch(() => ({}));
@@ -79,7 +83,7 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
 
   reload: async () => {
     try {
-      const res = await fetch('/config/reload', { method: 'POST' });
+      const res = await apiFetch('/config/reload', { method: 'POST' });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.detail ?? String(res.status));

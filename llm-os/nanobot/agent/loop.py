@@ -6,8 +6,8 @@ import asyncio
 import json
 import re
 import weakref
-from contextlib import AsyncExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, Awaitable, Callable
 
 from loguru import logger
@@ -16,6 +16,7 @@ from nanobot.agent.context import ContextBuilder
 from nanobot.agent.memory import MemoryStore
 from nanobot.agent.run import RunContext, bind_run
 from nanobot.agent.subagent import SubagentManager
+from nanobot.agent.tools.base import ToolDenied, ToolFailure
 from nanobot.agent.tools.cloud_sync import CloudSyncTool
 from nanobot.agent.tools.cron import CronTool
 from nanobot.agent.tools.message import MessageTool
@@ -23,12 +24,20 @@ from nanobot.agent.tools.spawn import SpawnTool
 from nanobot.agent.tools.workspace import workspace_tools
 from nanobot.bus.events import InboundMessage, OutboundMessage
 from nanobot.bus.queue import MessageBus
+from nanobot.permissions.policy import Audit, C, decide
+from nanobot.permissions.workspace import Workspace
 from nanobot.providers.base import LLMProvider
 from nanobot.session.manager import Session, SessionManager
 
 if TYPE_CHECKING:
     from nanobot.config.schema import ChannelsConfig, ExecToolConfig
     from nanobot.cron.service import CronService
+
+
+class ToolExecutionError(RuntimeError):
+    def __init__(self, failure: ToolFailure):
+        super().__init__(str(failure))
+        self.status = 403 if isinstance(failure, ToolDenied) else 422
 
 
 class AgentLoop:
@@ -65,11 +74,18 @@ class AgentLoop:
         mcp_servers: dict | None = None,
         channels_config: ChannelsConfig | None = None,
         read_only_root: Path | None = None,
+        boundary: Workspace | None = None,
+        audit: Audit | None = None,
     ):
         from nanobot.config.schema import ExecToolConfig
         self.bus = bus
         self.channels_config = channels_config
         self.provider = provider
+        self.document_root = read_only_root if read_only_root is not None else workspace
+        self.boundary = boundary or Workspace(self.document_root)
+        if read_only_root is None:
+            self._scratch = TemporaryDirectory(prefix="llm-os-direct-")
+            workspace = Path(self._scratch.name)
         self.workspace = workspace
         self.model = model or provider.get_default_model()
         self.max_iterations = max_iterations
@@ -83,15 +99,16 @@ class AgentLoop:
         self.cron_service = cron_service
         self.restrict_to_workspace = restrict_to_workspace
 
-        self.context = ContextBuilder(workspace, read_only=read_only_root is not None)
-        self.sessions = session_manager or SessionManager(workspace)
-        self.document_root = read_only_root if read_only_root is not None else workspace
-        self.tools = workspace_tools(self.document_root, restricted=restrict_to_workspace,
+        self.context = ContextBuilder(workspace, read_only=True)
+        self.sessions = session_manager or SessionManager(workspace, migrate_legacy=False)
+        self.tools = workspace_tools(self.document_root, boundary=self.boundary, restricted=restrict_to_workspace,
                                      read_only=read_only_root is not None, execution=self.exec_config,
                                      search_key=brave_api_key, proxy=web_proxy)
+        if audit is not None:
+            self.tools.audit = audit
         self.subagents = SubagentManager(
             provider=provider,
-            workspace=workspace,
+            workspace=self.document_root, boundary=self.boundary, audit=self.tools.audit,
             bus=bus,
             model=self.model,
             temperature=self.temperature,
@@ -104,9 +121,6 @@ class AgentLoop:
         )
 
         self._running = False
-        self._mcp_servers = {} if read_only_root is not None else (mcp_servers or {})
-        self._mcp_stack: AsyncExitStack | None = None
-        self._mcp_lock = asyncio.Lock()
         self._consolidating: set[str] = set()  # Session keys with consolidation in progress
         self._consolidation_tasks: set[asyncio.Task] = set()  # Strong refs to in-flight tasks
         self._consolidation_locks: weakref.WeakValueDictionary[str, asyncio.Lock] = weakref.WeakValueDictionary()
@@ -124,38 +138,12 @@ class AgentLoop:
         if self.cron_service:
             self.tools.register(CronTool(self.cron_service))
 
-    async def _connect_mcp(self) -> None:
-        """Lazily open connectors for callers that construct AgentLoop directly."""
-        if not self._mcp_servers:
-            return
-        from nanobot.agent.tools.mcp import connect_mcp_servers
-
-        async with self._mcp_lock:
-            if self._mcp_stack is None:
-                try:
-                    async with AsyncExitStack() as resources:
-                        await connect_mcp_servers(self._mcp_servers, self.tools, resources)
-                        self._mcp_stack = resources.pop_all()
-                except Exception as exc:
-                    logger.warning("Standalone connector setup failed ({}). Will retry.", type(exc).__name__)
-
     @staticmethod
     def _strip_think(text: str | None) -> str | None:
         """Remove <think>…</think> blocks that some models embed in content."""
         if not text:
             return None
         return re.sub(r"<think>[\s\S]*?</think>", "", text).strip() or None
-
-    @staticmethod
-    def _tool_hint(tool_calls: list) -> str:
-        """Format tool calls as concise hint, e.g. 'web_search("query")'."""
-        def _fmt(tc):
-            args = (tc.arguments[0] if isinstance(tc.arguments, list) else tc.arguments) or {}
-            val = next(iter(args.values()), None) if isinstance(args, dict) else None
-            if not isinstance(val, str):
-                return tc.name
-            return f'{tc.name}("{val[:40]}…")' if len(val) > 40 else f'{tc.name}("{val}")'
-        return ", ".join(_fmt(tc) for tc in tool_calls)
 
     async def _run_agent_loop(
         self,
@@ -201,30 +189,22 @@ class AgentLoop:
                             if "\n\n## Available Tools" not in orig_sys:
                                 messages[0]["content"] = orig_sys + "\n\n" + routed.system_addendum
 
-            response = await self.provider.chat(
-                messages=messages,
-                tools=active_tools,
-                model=self.model,
-                temperature=self.temperature,
-                max_tokens=self.max_tokens,
-                reasoning_effort=self.reasoning_effort,
-            )
+            with self.tools.audit.operation(C.LOCAL_MODEL, decide(C.LOCAL_MODEL), "model"):
+                async with asyncio.timeout(60):
+                    response = await self.provider.chat(
+                        messages=messages,
+                        tools=active_tools,
+                        model=self.model,
+                        temperature=self.temperature,
+                        max_tokens=self.max_tokens,
+                        reasoning_effort=self.reasoning_effort,
+                    )
+                if response.finish_reason == "error":
+                    raise RuntimeError("Model service unavailable")
 
             if response.has_tool_calls:
                 if on_progress:
-                    thoughts = [
-                        self._strip_think(response.content),
-                        response.reasoning_content,
-                        *(
-                            f"Thinking [{b.get('signature', '...')}]:\n{b.get('thought', '...')}"
-                            for b in (response.thinking_blocks or [])
-                            if isinstance(b, dict) and "signature" in b
-                        ),
-                    ]
-                    combined_thoughts = "\n\n".join(filter(None, thoughts))
-                    if combined_thoughts:
-                        await on_progress(combined_thoughts)
-                    await on_progress(self._tool_hint(response.tool_calls), tool_hint=True)
+                    await on_progress("Using a workspace tool", tool_hint=True)
 
                 tool_call_dicts = [
                     {
@@ -245,9 +225,9 @@ class AgentLoop:
 
                 for tool_call in response.tool_calls:
                     tools_used.append(tool_call.name)
-                    args_str = json.dumps(tool_call.arguments, ensure_ascii=False)
-                    logger.info("Tool call: {}({})", tool_call.name, args_str[:200])
                     result = await self.tools.execute(tool_call.name, tool_call.arguments)
+                    if isinstance(result, ToolFailure):
+                        raise ToolExecutionError(result)
                     messages = self.context.add_tool_result(
                         messages, tool_call.id, tool_call.name, result
                     )
@@ -255,10 +235,6 @@ class AgentLoop:
                 clean = self._strip_think(response.content)
                 # Don't persist error responses to session history — they can
                 # poison the context and cause permanent 400 loops (#1303).
-                if response.finish_reason == "error":
-                    logger.error("LLM returned error: {}", (clean or "")[:200])
-                    final_content = clean or "Sorry, I encountered an error calling the AI model."
-                    break
                 messages = self.context.add_assistant_message(
                     messages, clean, reasoning_content=response.reasoning_content,
                     thinking_blocks=response.thinking_blocks,
@@ -278,7 +254,6 @@ class AgentLoop:
     async def run(self) -> None:
         """Run the agent loop, dispatching messages as tasks to stay responsive to /stop."""
         self._running = True
-        await self._connect_mcp()
         logger.info("Agent loop started")
 
         while self._running:
@@ -331,21 +306,14 @@ class AgentLoop:
                         content="", metadata=msg.metadata or {}, request_id=msg.request_id,
                     ))
             except asyncio.CancelledError:
-                logger.info("Task cancelled for session {}", msg.session_key)
+                logger.info("Agent turn cancelled")
                 raise
             except Exception:
-                logger.exception("Error processing message for session {}", msg.session_key)
+                logger.warning("Agent turn failed")
                 await self.bus.publish_outbound(OutboundMessage(
                     channel=msg.channel, chat_id=msg.chat_id,
-                    content="Sorry, I encountered an error.", request_id=msg.request_id,
+                    content="Agent service unavailable", metadata={"_failed": True}, request_id=msg.request_id,
                 ))
-
-    async def close_mcp(self) -> None:
-        """Close connectors owned by a directly constructed loop."""
-        async with self._mcp_lock:
-            if self._mcp_stack is not None:
-                stack, self._mcp_stack = self._mcp_stack, None
-                await stack.aclose()
 
     async def cancel_pending(self) -> None:
         """Drain owned tasks before their provider and workspace are closed."""
@@ -374,17 +342,24 @@ class AgentLoop:
         on_progress: Callable[[str], Awaitable[None]] | None = None,
     ) -> OutboundMessage | None:
         run = RunContext.from_message(msg, self.document_root, session_key)
-        with bind_run(run):
-            if isinstance(tool := self.tools.get("message"), MessageTool):
-                with tool.turn():
+        try:
+            async with asyncio.timeout(120):
+                with bind_run(run):
+                    if isinstance(tool := self.tools.get("message"), MessageTool):
+                        with tool.turn():
+                            return await self._process_turn(msg, run, on_progress)
                     return await self._process_turn(msg, run, on_progress)
-            return await self._process_turn(msg, run, on_progress)
+        except ToolExecutionError as exc:
+            return OutboundMessage(channel=msg.channel, chat_id=msg.chat_id, content=str(exc),
+                                   request_id=msg.request_id, metadata={"_failed": True, "_status": exc.status})
+
+
 
     async def _process_turn(self, msg: InboundMessage, run: RunContext, on_progress) -> OutboundMessage | None:
         # System messages: parse origin from chat_id ("channel:chat_id")
         if msg.channel == "system":
             channel, chat_id = run.channel, run.chat_id
-            logger.info("Processing system message from {}", msg.sender_id)
+            logger.debug("Processing local system message")
             key = run.session_key
             session = self.sessions.get_or_create(key)
             history = session.get_history(max_messages=self.memory_window)
@@ -398,8 +373,7 @@ class AgentLoop:
             return OutboundMessage(channel=channel, chat_id=chat_id,
                                   content=final_content or "Background task completed.", metadata=run.reply_metadata())
 
-        preview = msg.content[:80] + "..." if len(msg.content) > 80 else msg.content
-        logger.info("Processing message from {}:{}: {}", msg.channel, msg.sender_id, preview)
+        logger.debug("Local turn")
 
         key = run.session_key
         session = self.sessions.get_or_create(key)
@@ -421,7 +395,7 @@ class AgentLoop:
                                 content="Memory archival failed, session not cleared. Please try again.",
                             )
             except Exception:
-                logger.exception("/new archival failed for {}", session.key)
+                logger.warning("Session archival failed")
                 return OutboundMessage(
                     channel=msg.channel, chat_id=msg.chat_id,
                     content="Memory archival failed, session not cleared. Please try again.",
@@ -485,8 +459,7 @@ class AgentLoop:
         if (mt := self.tools.get("message")) and isinstance(mt, MessageTool) and mt._sent_in_turn:
             return None
 
-        preview = final_content[:120] + "..." if len(final_content) > 120 else final_content
-        logger.info("Response to {}:{}: {}", msg.channel, msg.sender_id, preview)
+        logger.debug("Local turn")
         return OutboundMessage(
             channel=msg.channel, chat_id=msg.chat_id, content=final_content,
             metadata=run.reply_metadata(),
@@ -543,8 +516,9 @@ class AgentLoop:
         on_progress: Callable[[str], Awaitable[None]] | None = None,
     ) -> str:
         """Process a message directly (for CLI or cron usage)."""
-        await self._connect_mcp()
         msg = InboundMessage(channel=channel, sender_id="user", chat_id=chat_id, content=content)
         async with self._processing_lock:
             response = await self._process_message(msg, session_key=session_key, on_progress=on_progress)
+        if response and response.metadata.get("_failed"):
+            raise RuntimeError(response.content)
         return response.content if response else ""

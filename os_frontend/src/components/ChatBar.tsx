@@ -1,3 +1,4 @@
+import { executePrompt } from '../api';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -228,15 +229,8 @@ export default function ChatBar() {
             { id: uid + '-a', role: 'assistant', content: '', streaming: true },
         ]);
         try {
-            const res = await fetch('/execute', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ prompt, user_id: userId.current }),
-                signal: AbortSignal.timeout(900_000),
-            });
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            const data = await res.json() as { response: string };
-            updateLast({ content: data.response, streaming: false });
+            const content = await executePrompt(prompt, userId.current);
+            updateLast({ content, streaming: false });
         } catch (err) {
             updateLast({
                 content: err instanceof Error ? err.message : 'Request failed',

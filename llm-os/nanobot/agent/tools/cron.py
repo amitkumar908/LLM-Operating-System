@@ -69,7 +69,7 @@ class CronTool(Tool):
             "required": ["action"],
         }
 
-    async def execute(
+    async def _execute(
         self,
         action: str,
         message: str = "",

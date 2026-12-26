@@ -1,7 +1,23 @@
 """Base class for agent tools."""
 
+import asyncio
 from abc import ABC, abstractmethod
 from typing import Any
+
+from nanobot.permissions.policy import TOOL_CAPABILITIES, Audit, C, decide
+from nanobot.permissions.workspace import OUTPUT
+
+
+class ToolFailure(str):
+    """Safe failure text for legacy callers and typed failure for the runtime."""
+
+
+class ToolDenied(ToolFailure):
+    """The executor was unavailable to this principal."""
+
+
+class InvalidToolParametersError(ValueError):
+    """A permitted tool received arguments outside its schema."""
 
 
 class Tool(ABC):
@@ -39,18 +55,37 @@ class Tool(ABC):
         """JSON Schema for tool parameters."""
         pass
 
+    _registry = None
+
+    async def execute(self, *args, **params) -> str:
+        """Authorize direct and registry calls using the same boundary."""
+        return await Tool._authorized_call(self, args, params)
+
+    async def _authorized_call(self, args, params) -> str:
+        capability = TOOL_CAPABILITIES.get(self.name, C.UNKNOWN)
+        registry = self._registry
+        connected = registry is not None and registry.connected and not args and params == {}
+        decision = decide(capability, connected=connected)
+        audit = registry.audit if registry is not None else Audit()
+        try:
+            with audit.operation(capability, decision, "tool"):
+                if not args and self.validate_params(params):
+                    raise InvalidToolParametersError()
+                async with asyncio.timeout(30):
+                    result = await self._execute(*args, **params)
+                return str(result)[:OUTPUT]
+        except PermissionError:
+            return ToolDenied("Error: Operation denied by workspace policy")
+        except InvalidToolParametersError:
+            return ToolFailure("Error: Invalid parameters for tool")
+        except ValueError:
+            return ToolFailure("Error: Resource outside allowed directory, unavailable or over limit")
+        except Exception:
+            return ToolFailure("Error: Tool operation failed")
+
     @abstractmethod
-    async def execute(self, **kwargs: Any) -> str:
-        """
-        Execute the tool with given parameters.
-
-        Args:
-            **kwargs: Tool-specific parameters.
-
-        Returns:
-            String result of the tool execution.
-        """
-        pass
+    async def _execute(self, **params: Any) -> str:
+        """Adapter implementation reached through execute."""
 
     def validate_params(self, params: dict[str, Any]) -> list[str]:
         """Validate tool parameters against JSON schema. Returns error list (empty if valid)."""

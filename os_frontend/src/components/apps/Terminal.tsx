@@ -1,3 +1,4 @@
+import { executePrompt } from '../../api';
 import { useState, useRef, useEffect, useCallback, useId } from 'react';
 
 interface Message {
@@ -44,10 +45,6 @@ export default function Terminal(_props: Record<string, unknown>) {
     });
   }, []);
 
-  /**
-   * Try streaming via POST /execute/stream → text/event-stream.
-   * Falls back to regular POST /execute on 404 or network error.
-   */
   const sendPrompt = useCallback(
     async (prompt: string) => {
       setBusy(true);
@@ -59,58 +56,10 @@ export default function Terminal(_props: Record<string, unknown>) {
       addMsg({ id: aId, role: 'assistant', content: '', streaming: true });
 
       try {
-        // ── Attempt streaming ────────────────────────────────
-        const streamRes = await fetch('/execute/stream', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt, user_id: userId }),
-          signal: AbortSignal.timeout(120_000),
-        });
-
-        if (streamRes.ok && streamRes.body) {
-          const reader = streamRes.body.getReader();
-          const decoder = new TextDecoder();
-          let buffer = '';
-          let assembled = '';
-
-          while (true) {
-            const { done, value } = await reader.read();
-            if (done) break;
-            buffer += decoder.decode(value, { stream: true });
-
-            // Parse SSE lines
-            const lines = buffer.split('\n');
-            buffer = lines.pop() ?? '';
-
-            for (const line of lines) {
-              if (line.startsWith('data:')) {
-                const raw = line.slice(5).trim();
-                try {
-                  const evt = JSON.parse(raw) as {
-                    content?: string; tool_hint?: boolean; response?: string;
-                  };
-                  if (evt.content !== undefined) {
-                    assembled += evt.content;
-                    updateLastAssistant({
-                      content: assembled,
-                      isToolHint: evt.tool_hint ?? false,
-                    });
-                  }
-                  if (evt.response !== undefined) {
-                    updateLastAssistant({ content: evt.response, streaming: false });
-                  }
-                } catch { /* skip malformed */ }
-              }
-            }
-          }
-          updateLastAssistant({ streaming: false });
-
-        } else {
-          // ── Fallback: non-streaming ──────────────────────
-          await fallbackExecute(prompt, userId, updateLastAssistant);
-        }
-      } catch {
-        await fallbackExecute(prompt, userId, updateLastAssistant);
+        const content = await executePrompt(prompt, userId);
+        updateLastAssistant({ content, streaming: false });
+      } catch (err) {
+        updateLastAssistant({ content: err instanceof Error ? err.message : 'Request failed', streaming: false });
       } finally {
         setBusy(false);
       }
@@ -171,34 +120,6 @@ export default function Terminal(_props: Record<string, unknown>) {
       </div>
     </div>
   );
-}
-
-// ── Fallback non-streaming execute ────────────────────────────
-async function fallbackExecute(
-  prompt: string,
-  userId: string,
-  updateLast: (p: Partial<{ content: string; streaming: boolean }>) => void,
-) {
-  try {
-    const res = await fetch('/execute', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, user_id: userId }),
-      signal: AbortSignal.timeout(900_000),
-    });
-    if (!res.ok) {
-      const err = await res.text().catch(() => `HTTP ${res.status}`);
-      updateLast({ content: `❌ Error ${res.status}: ${err}`, streaming: false });
-      return;
-    }
-    const data = await res.json() as { response: string };
-    updateLast({ content: data.response, streaming: false });
-  } catch (err) {
-    updateLast({
-      content: `❌ ${err instanceof Error ? err.message : 'Request failed'}`,
-      streaming: false,
-    });
-  }
 }
 
 // ── Message bubble ───────────────────────────────────────────

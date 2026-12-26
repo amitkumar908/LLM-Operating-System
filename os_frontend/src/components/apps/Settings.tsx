@@ -1,3 +1,4 @@
+import { apiFetch } from '../../api';
 import { useEffect, useState, useCallback } from 'react';
 import { useConfigStore } from '../../stores/configStore';
 
@@ -79,17 +80,21 @@ export default function Settings(_props: Record<string, unknown>) {
 
       {/* ── Content ───────────────────────────────────────────── */}
       <div className="settings-content">
+        {config.migrationRequired === true && <div role="status">
+          <p>This settings file contains legacy unprotected settings. Protect them with your Windows account.</p>
+          <button type="button" disabled={isDirty} onClick={handleSave}>Protect saved settings</button>
+        </div>}
         {section === 'model' && (
           <ModelSection get={get} update={update} />
         )}
         {section === 'provider' && (
-          <ProviderSection get={get} update={update} />
+          <ProviderSection get={get} />
         )}
         {section === 'tools' && (
-          <ToolsSection get={get} update={update} />
+          <p>Workspace access is read-only. Shell execution is disabled.</p>
         )}
         {section === 'mcp' && (
-          <McpSection config={config} />
+          <p>Use the authenticated action preview to enable the bundled local status connector.</p>
         )}
 
         {/* ── Action bar ─────────────────────────────────────── */}
@@ -145,6 +150,8 @@ function ModelSection({
   return (
     <div className="settings-section">
       <h3 className="settings-section-title">Model & Parameters</h3>
+      <button type="button" className="settings-btn" disabled={get(['agents', 'defaults', 'provider']) === 'custom'}
+        onClick={() => update(['agents', 'defaults', 'provider'], 'custom')}>Select loopback model service</button>
 
       <label className="settings-field">
         <span className="field-label">Model</span>
@@ -205,136 +212,24 @@ function ModelSection({
 }
 
 // ── Section: Provider ─────────────────────────────────────────
-function ProviderSection({
-  get,
-  update,
-}: {
-  get: (p: string[]) => unknown;
-  update: (p: string[], v: unknown) => void;
-}) {
+function ProviderSection({ get }: { get: (p: string[]) => unknown }) {
   const providers = Object.keys((get(['providers']) ?? {}) as Record<string, unknown>);
-  const [activeProvider, setActiveProvider] = useState<string>('anthropic');
-
-  return (
-    <div className="settings-section">
-      <h3 className="settings-section-title">API Provider</h3>
-      <p className="settings-hint">⚠️ API key changes require a hot reload to take effect.</p>
-
-      <div className="settings-tabs">
-        {providers.map((p) => (
-          <button
-            key={p}
-            className={`settings-tab${activeProvider === p ? ' settings-tab--active' : ''}`}
-            onClick={() => setActiveProvider(p)}
-          >
-            {p}
-          </button>
-        ))}
-      </div>
-
-      <div className="settings-tab-panel">
-        <label className="settings-field">
-          <span className="field-label">API Key</span>
-          <input
-            type="password"
-            className="settings-input"
-            placeholder="Enter API key (masked on load)"
-            value={(get(['providers', activeProvider, 'apiKey']) as string) ?? ''}
-            onChange={(e) => update(['providers', activeProvider, 'apiKey'], e.target.value)}
-            autoComplete="off"
-          />
-        </label>
-        <label className="settings-field">
-          <span className="field-label">API Base URL <span className="field-value">(optional)</span></span>
-          <input
-            type="url"
-            className="settings-input"
-            placeholder="https://api.example.com/v1"
-            value={(get(['providers', activeProvider, 'apiBase']) as string) ?? ''}
-            onChange={(e) => update(['providers', activeProvider, 'apiBase'], e.target.value)}
-            spellCheck={false}
-          />
-        </label>
-      </div>
-    </div>
-  );
-}
-
-// ── Section: Tools ────────────────────────────────────────────
-function ToolsSection({
-  get,
-  update,
-}: {
-  get: (p: string[]) => unknown;
-  update: (p: string[], v: unknown) => void;
-}) {
-  const restrictPath = ['tools', 'restrictToWorkspace'];
-  const timeoutPath = ['tools', 'exec', 'timeout'];
-  const restricted = (get(restrictPath) as boolean) ?? true;
-  const timeout = (get(timeoutPath) as number) ?? 30;
-
-  return (
-    <div className="settings-section">
-      <h3 className="settings-section-title">Tool Settings</h3>
-
-      <label className="settings-field settings-field--toggle">
-        <span className="field-label">Restrict to workspace</span>
-        <button
-          className={`settings-toggle${restricted ? ' settings-toggle--on' : ''}`}
-          onClick={() => update(restrictPath, !restricted)}
-          role="switch"
-          aria-checked={restricted}
-        >
-          <span className="toggle-knob" />
-        </button>
-      </label>
-
-      <label className="settings-field">
-        <span className="field-label">Exec timeout (seconds)</span>
-        <input
-          type="number" min={5} max={600}
-          className="settings-input"
-          value={timeout}
-          onChange={(e) => update(timeoutPath, parseInt(e.target.value))}
-        />
-      </label>
-    </div>
-  );
-}
-
-// ── Section: MCP Servers ──────────────────────────────────────
-function McpSection({ config }: { config: Record<string, unknown> }) {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const servers: Record<string, any> = (config.tools as { mcpServers?: Record<string, unknown> } | undefined)?.mcpServers ?? {};
-  const names = Object.keys(servers);
-
-  return (
-    <div className="settings-section">
-      <h3 className="settings-section-title">MCP Servers</h3>
-      <p className="settings-hint">
-        ⚠️ MCP server changes require a <strong>full kernel restart</strong>. They cannot be hot-reloaded.
-      </p>
-
-      {names.length === 0 && (
-        <div className="settings-empty">No MCP servers configured.</div>
-      )}
-
-      <div className="mcp-server-list">
-        {names.map((name) => {
-          const s = servers[name] as { command?: string; enabled?: boolean };
-          return (
-            <div key={name} className="mcp-server-card">
-              <div className="mcp-server-name">🔌 {name}</div>
-              {s.command && (
-                <div className="mcp-server-cmd">{s.command}</div>
-              )}
-              <div className={`mcp-server-status${s.enabled !== false ? ' mcp-status--enabled' : ' mcp-status--disabled'}`}>
-                {s.enabled !== false ? 'enabled' : 'disabled'}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+  const [provider, setProvider] = useState('openai');
+  const [message, setMessage] = useState('');
+  return <form className="settings-section" onSubmit={async e => {
+    e.preventDefault();
+    const input = e.currentTarget.elements.namedItem('credential') as HTMLInputElement;
+    const apiKey = input.value;
+    input.value = '';
+    try {
+      const res = await apiFetch('/config', {method: 'PUT', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({patch: {providers: {[provider]: {apiKey}}}})});
+      setMessage(res.ok ? 'Credential saved.' : 'Credential update failed.');
+    } catch { setMessage('Credential update failed.'); }
+  }}>
+    <label>Provider <select value={provider} onChange={e => setProvider(e.target.value)}>
+      {providers.map(p => <option key={p}>{p}</option>)}</select></label>
+    <label>Replacement credential <input key={provider} name="credential" type="password" autoComplete="off" required /></label>
+    <button>Save credential</button><p role="status">{message}</p>
+  </form>;
 }

@@ -2,7 +2,8 @@
 
 from typing import Any
 
-from nanobot.agent.tools.base import Tool
+from nanobot.agent.tools.base import Tool, ToolDenied
+from nanobot.permissions.policy import Audit, C, Decision
 
 
 class ToolRegistry:
@@ -13,15 +14,23 @@ class ToolRegistry:
     """
 
     def __init__(self):
+        self.audit = Audit()
+        self.connected = False
         self._tools: dict[str, Tool] = {}
 
     def register(self, tool: Tool) -> None:
         """Register a tool."""
+        if type(tool).execute is not Tool.execute:
+            raise TypeError("Tools must use the authorized execution method")
+        self.unregister(tool.name)
+        tool._registry = self
         self._tools[tool.name] = tool
 
     def unregister(self, name: str) -> None:
         """Unregister a tool by name."""
-        self._tools.pop(name, None)
+        tool = self._tools.pop(name, None)
+        if tool is not None:
+            tool._registry = None
 
     def get(self, name: str) -> Tool | None:
         """Get a tool by name."""
@@ -37,22 +46,11 @@ class ToolRegistry:
 
     async def execute(self, name: str, params: dict[str, Any]) -> str:
         """Execute a tool by name with given parameters."""
-        _HINT = "\n\n[Analyze the error above and try a different approach.]"
-
         tool = self._tools.get(name)
         if not tool:
-            return f"Error: Tool '{name}' not found. Available: {', '.join(self.tool_names)}"
-
-        try:
-            errors = tool.validate_params(params)
-            if errors:
-                return f"Error: Invalid parameters for tool '{name}': " + "; ".join(errors) + _HINT
-            result = await tool.execute(**params)
-            if isinstance(result, str) and result.startswith("Error"):
-                return result + _HINT
-            return result
-        except Exception as e:
-            return f"Error executing {name}: {str(e)}" + _HINT
+            self.audit.record(C.UNKNOWN, Decision.DENY, "tool", "denied")
+            return ToolDenied("Error: Tool unavailable under workspace policy")
+        return await Tool._authorized_call(tool, (), params)
 
     @property
     def tool_names(self) -> list[str]:

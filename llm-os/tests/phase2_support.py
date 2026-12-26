@@ -33,7 +33,17 @@ def configuration(folder):
 
 
 @asynccontextmanager
+async def paired_client(app):
+    origin = "http://127.0.0.1:8000"
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url=origin,
+                                 headers={"Origin": origin}) as client:
+        response = await client.post("/session", json={"code": app.state.sessions.code})
+        response.raise_for_status()
+        client.headers["Authorization"] = "Bearer " + response.json()["token"]
+        yield client
+
+
+@asynccontextmanager
 async def client_for(app):
-    async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
-            yield client
+    async with app.router.lifespan_context(app), paired_client(app) as client:
+        yield client

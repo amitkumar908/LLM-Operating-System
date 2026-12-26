@@ -10,6 +10,7 @@ from typing import Any
 from uuid import uuid4
 
 from nanobot.bus.events import InboundMessage
+from nanobot.permissions.policy import audit_request
 
 
 @dataclass(frozen=True, slots=True)
@@ -44,7 +45,9 @@ current_run: ContextVar[RunContext | None] = ContextVar("nanobot_run", default=N
 @contextmanager
 def bind_run(run: RunContext) -> Iterator[RunContext]:
     token = current_run.set(run)
+    audit_token = audit_request.set(run.request_id)
     try:
         yield run
     finally:
         current_run.reset(token)
+        audit_request.reset(audit_token)

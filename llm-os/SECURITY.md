@@ -1,5 +1,128 @@
 # Security Policy
 
+## Windows local workspace
+
+Phase 3 targets one interactive Windows user, one server process and one explicitly selected local document directory. Start the default server for browsing. Use `--configured` for owner settings or `--rehearsal` for supervised writes in a new temporary directory. The review record includes the permission matrix, test evidence and remaining work. [Phase 3 review record](../PROJECT_MASTER_PLAN.md#phase-3-review-record)
+
+### Verify on Windows
+
+From the repository root, start the API in an interactive PowerShell terminal. Pairing codes are printed only to an interactive terminal. The following profile creates its own empty workspace.
+
+```powershell
+Set-Location .\llm-os
+.\.venv\Scripts\python.exe server.py --rehearsal
+```
+
+Start the frontend in a second terminal using the repository's installed Node 24 dependencies.
+
+```powershell
+Set-Location .\os_frontend
+npm.cmd run dev
+```
+
+Open the local desktop, enter the code and select **Actions**. Preview creating `trial.txt` with text `first`. Approve. Preview replacing the text with `second` and reject. A fresh edit preview will still show `first`. A rename preview displays the current content and destination. Ctrl+C in the server terminal releases the rehearsal directory. [Local desktop](http://127.0.0.1:5173)
+
+For a separate API check, use the most recent terminal code. This pairs a new session, invalidates the previous bearer and clears pending previews. The code expires after ten minutes. Restart the server to obtain a fresh code after expiry.
+
+```powershell
+$origin = 'http://127.0.0.1:8000'
+$entry = Read-Host 'Terminal pairing code' -AsSecureString
+$body = @{ code = [Net.NetworkCredential]::new('', $entry).Password } | ConvertTo-Json
+$session = Invoke-RestMethod "$origin/session" -Method Post -Headers @{Origin=$origin} -ContentType 'application/json' -Body $body
+$headers = @{Origin=$origin; Authorization="Bearer $($session.token)"}
+Remove-Variable entry,body,session
+Invoke-RestMethod "$origin/health" -Headers $headers
+Invoke-RestMethod "$origin/workspace/files" -Headers $headers
+Invoke-RestMethod "$origin/audit" -Headers $headers
+Remove-Variable headers
+```
+
+To browse synthetic documents, create a dedicated folder and place the sample there before launching the default profile.
+
+```powershell
+$sample = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))
+Set-Content (Join-Path $sample.FullName 'sample.txt') 'Synthetic workspace document'
+$env:LLM_OS_WORKSPACE = $sample.FullName
+.\.venv\Scripts\python.exe server.py
+```
+
+The desktop holds the bearer in tab memory. Refresh requires pairing again. Pairing a second tab revokes the first tab's session and previews. Its next protected request returns it to the pairing screen. Previously displayed text can remain visible until then. Sessions expire after eight hours. Stop the server to revoke all sessions immediately. There is no dedicated logout route. Requests that change state require an exact trusted Origin. The default development origins are `http://127.0.0.1:5173` and `http://localhost:5173`. Programmatic embeddings can set `create_app(trusted_origins=...)` to an explicit set of loopback HTTP origins. Run one worker on loopback. External-facing proxies and multi-worker deployments fall outside this model. [OWASP CSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+
+### Configuration and optional integrations
+
+The ordinary model endpoint is fixed at `http://127.0.0.1:11434/v1`. The default HTTP profile reads the local model name from `LLM_OS_LOCAL_MODEL`. Configured mode uses the `custom` provider selection. A cloud credential can be saved while the model is offline. Settings returns a presence flag for each credential. Enter a new password in the dedicated field to replace it. Any supplied mask is rejected. Ordinary model patches preserve existing credentials.
+
+On Windows a settings save protects non-default provider, channel and tool sections using current-user DPAPI before writing the temporary JSON file, flushing and replacing the previous file. Old plaintext configuration is accepted and migrated on its next successful save. Existing backups and repository history require separate handling. Hosts without Windows DPAPI refuse writes that require this protection. An encrypted config belongs with its Windows user profile. DPAPI and Credential Manager both fit a local user boundary. DPAPI keeps the protected payload and settings in one atomic replacement. Separate Credential Manager entries would need coordination with the JSON transaction. [Microsoft CryptProtectData](https://learn.microsoft.com/en-us/windows/win32/api/dpapi/nf-dpapi-cryptprotectdata)
+
+The optional `mcp` extra enables the bundled no-argument readiness tool. Use **Actions → Enable integration → local-status** on a running agent. The app owns the executable, script, environment, timeout and cleanup. Legacy server definitions stay inactive. Cloud use requires configured mode, an OpenAI key, approval to enable `cloud`, then approval for the exact displayed text of each document. The transfer sends one request to the fixed HTTPS destination and model shown in the preview. Treat a lost response as uncertain delivery. Live cloud billing, availability and account setup were outside verification.
+
+Choose a document-only workspace. Private path and file-type rules recognize common credential stores, links and special files. An arbitrary ordinary text file can contain confidential information. Anyone who controls the Windows account, browser extensions, local model service or Python installation is inside the trust boundary. Application authentication cannot isolate those principals from the owner. A hard crash can leave temporary runtime files. The in-memory audit keeps the latest 512 events and clears on restart. The system provides no durable approval history or recovery guarantee.
+
+### Credential migration and recovery
+
+In configured mode, open **Settings**. A migration notice means the saved file contains an unprotected, non-default provider, channel or tool section. Choose **Protect saved settings** to migrate it. A successful ordinary save also performs migration. The explicit action sends `PUT /config` with `{"patch":{}}`. A subsequent `GET /config` reports `migrationRequired: false`. Provider responses disclose presence flags. The password field is cleared on submission. The owner can rotate a key with a new value, or remove a saved key by sending an empty string in its provider patch.
+
+Protection uses Windows current-user DPAPI. The writer protects sensitive sections before staging, flushes the file and replaces the original. A protection or replacement failure preserves the old settings, including any existing key. On an unsupported platform, a write requiring protection fails. An unreadable protected configuration requires the matching Windows user profile or reconfiguration from an independent credential source. Copying the JSON file alone to another PC or Windows account is insufficient as a recovery plan.
+
+After an interruption, inspect migration status in the original account. If it is pending, retry the save. An abrupt exit before replacement can leave a protected `.settings-*.tmp` beside the original. A legacy original can still contain plaintext. A successful migration does not rewrite other copies, backups or historical commits. Credential inputs are present transiently in the submitting browser request and in the server process. Keep developer-tool network captures private. [Persistence implementation](nanobot/config/loader.py)
+
+### Approval outcomes and privacy
+
+The owner sees the target, destination where applicable, exact before/after text, sizes and expiry. A cloud preview also displays the provider, model and full HTTPS endpoint. Only a receipt is accepted for confirmation. Rejection, cancellation, expiry, re-pairing and restart invalidate pending authority. Expiry is checked on use and a 15-second sweep releases idle records. Confirmation consumes the receipt before dispatch. If execution fails, inspect the current file or delivery status before creating a fresh preview. The service cannot reverse an already completed effect. The rehearsal critical section serializes this server's requests. Keep outside writers away from the rehearsal directory during confirmation.
+
+Audit keeps the latest 512 metadata events in RAM. HTTP responses carry a generated `X-Request-ID`. Model and tool events use that request ID. An approval's preview and decision use its generated run ID. An unavailable receipt records the current request's ID without retaining the submitted receipt. Failed cloud delivery or cancellation after dispatch can have an **uncertain** outcome. There is no automatic retry. A 504 can leave local inference running. The admission slot stays occupied until a terminal reply or shutdown. Durable run recovery belongs to Phase 6. Comprehensive provider error classification belongs to Phase 4.
+
+HTTP turns use fresh, transient histories. CLI and gateway conversations can contain private content in their app-owned scratch directories until shutdown. Normal shutdown removes scratch directories and joins the connector and background tasks. A crash can leave local files. In-memory audit and approvals provide no durable evidence after a restart. Confirm device and account recovery before relying on this profile with personal data. [Verified permission matrix](../PROJECT_MASTER_PLAN.md#verified-permission-matrix)
+
+### Independent verification on Windows
+
+From the repository root, use the installed Node 24 dependencies, CPython 3.12 environment and Chrome. These builds use the existing dependency trees. The test runner creates disposable Windows application-data directories and blocks external Python network access. Run the browser tests with local ports 5173, 8000 and 11434 available. The browser fixture supplies its own loopback model. The MCP suite requires a separate Python environment with the core dependencies and the optional MCP extra.
+
+```powershell
+$env:NPM_CONFIG_OFFLINE = 'true'
+foreach ($project in '.\os_frontend', '.\llm-os\bridge') {
+    Push-Location $project
+    try {
+        npm.cmd run build
+        if ($LASTEXITCODE -ne 0) { throw "Build failed in $project" }
+    } finally { Pop-Location }
+}
+Push-Location .\llm-os
+try {
+    foreach ($suite in 'core', 'permissions', 'browser') {
+        .\.venv\Scripts\python.exe -I -X utf8 tests\smoke\verify_phase3.py $suite
+        if ($LASTEXITCODE -ne 0) { throw "Verification failed in $suite" }
+    }
+    uv pip check --offline --python .\.venv\Scripts\python.exe
+    $wheelOutput = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))).FullName
+    .\.venv\Scripts\python.exe -I -m hatchling build -t wheel -d $wheelOutput
+    .\.venv\Scripts\ruff.exe check --no-cache --select E9,F63,F7,F82 .
+    .\.venv\Scripts\ruff.exe check --no-cache --statistics .
+} finally { Pop-Location }
+git diff --check c57b871
+```
+
+To verify the real bundled connector, run this from `llm-os` with the MCP-capable environment active. The fixture starts the bundled child, checks its launch environment, calls status, exercises failure and reactivation, and closes the child.
+
+```powershell
+python -I -X utf8 tests\smoke\verify_phase3.py mcp
+```
+
+To rehearse migration manually, open a fresh PowerShell terminal in `llm-os`. The following session uses a new disposable settings file and an empty document root. Start the local frontend in a second terminal and pair. In Settings, choose **Protect saved settings**, then refresh Settings and verify the migration notice has cleared. Close the test terminal when finished.
+
+```powershell
+$trial = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid()))).FullName
+$env:USERPROFILE = $trial
+Get-ChildItem Env: | Where-Object { $_.Name -match '^(NANOBOT_|LLM_OS_)' } | Remove-Item
+$sampleDocs = (New-Item -ItemType Directory -Path (Join-Path $trial 'documents')).FullName
+$settingsDir = (New-Item -ItemType Directory -Path (Join-Path $trial '.nanobot')).FullName
+$sampleSettings = @{agents=@{defaults=@{workspace=$sampleDocs}}; providers=@{openai=@{apiKey='synthetic-trial'}}}
+[IO.File]::WriteAllText((Join-Path $settingsDir 'config.json'), ($sampleSettings | ConvertTo-Json -Depth 6))
+.\.venv\Scripts\python.exe server.py --configured
+```
+
+Independent results were 217 backend passes with one optional Matrix skip, 54 focused passes, seven browser/proxy/loopback passes and one real local MCP smoke pass. Both production builds and the offline installed-wheel check passed. Backend-wide Ruff still reports 34 findings. Changed Python files and critical rules passed. [Findings, scope and measured timings](../PROJECT_MASTER_PLAN.md#independent-phase-3-report)
+
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in nanobot, please report it by:
@@ -13,6 +136,9 @@ If you discover a security vulnerability in nanobot, please report it by:
    - Suggested fix (if any)
 
 We aim to respond to security reports within 48 hours.
+
+<details>
+<summary>Original upstream security guidance and historical limitations</summary>
 
 ## Security Best Practices
 
@@ -261,3 +387,5 @@ For the latest security updates and announcements, check:
 ## License
 
 See LICENSE file for details.
+
+</details>

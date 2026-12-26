@@ -9,6 +9,7 @@ import httpx
 import json_repair
 from openai import AsyncOpenAI
 
+from nanobot.permissions.network import local_client
 from nanobot.providers.base import LLMProvider, LLMResponse, ToolCallRequest
 
 
@@ -25,7 +26,9 @@ class CustomProvider(LLMProvider):
         self._client = AsyncOpenAI(
             api_key=api_key,
             base_url=api_base,
-            http_client=http_client,
+            http_client=http_client or local_client(),
+            max_retries=0,
+            timeout=30,
             default_headers={"x-session-affinity": uuid.uuid4().hex},
         )
 
@@ -48,8 +51,8 @@ class CustomProvider(LLMProvider):
             kwargs.update(tools=tools, tool_choice="auto")
         try:
             return self._parse(await self._client.chat.completions.create(**kwargs))
-        except Exception as e:
-            return LLMResponse(content=f"Error: {e}", finish_reason="error")
+        except Exception:
+            return LLMResponse(content="Model service unavailable", finish_reason="error")
 
     def _parse(self, response: Any) -> LLMResponse:
         choice = response.choices[0]

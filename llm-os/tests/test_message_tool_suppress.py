@@ -44,8 +44,7 @@ class TestMessageToolSuppressLogic:
         msg = InboundMessage(channel="feishu", sender_id="user1", chat_id="chat123", content="Send")
         result = await loop._process_message(msg)
 
-        assert len(sent) == 1
-        assert result is None  # suppressed
+        assert sent == [] and result is not None  # Denied send cannot suppress the reply.
 
     @pytest.mark.asyncio
     async def test_not_suppress_when_sent_to_different_target(self, tmp_path: Path) -> None:
@@ -69,8 +68,7 @@ class TestMessageToolSuppressLogic:
         msg = InboundMessage(channel="feishu", sender_id="user1", chat_id="chat123", content="Send email")
         result = await loop._process_message(msg)
 
-        assert len(sent) == 1
-        assert sent[0].channel == "email"
+        assert sent == []
         assert result is not None  # not suppressed
         assert result.channel == "feishu"
 

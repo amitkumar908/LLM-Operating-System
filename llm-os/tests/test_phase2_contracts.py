@@ -13,7 +13,8 @@ def test_api_methods_and_paths(configured):
     schema = server.create_app(configured=configured).openapi()["paths"]
     expected = {
         "/health": {"get"}, "/execute": {"post"}, "/workspace/files": {"get"},
-        "/workspace/files/read": {"get"},
+        "/workspace/files/read": {"get"}, "/session": {"post"}, "/actions": {"post"},
+        "/actions/{run}/{choice}": {"post"}, "/audit": {"get"},
     }
     if configured:
         expected.update({

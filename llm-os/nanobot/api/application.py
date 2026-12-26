@@ -3,10 +3,13 @@
 from collections.abc import Callable
 from pathlib import Path
 
-from fastapi import FastAPI
+import httpx
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from nanobot.agent.tools.mcp import connect_mcp_servers
-from nanobot.api import admin, execution
+from nanobot.api import actions, admin, execution, security
 from nanobot.api import workspace as workspace_routes
 from nanobot.api.lifecycle import lifespan
 from nanobot.config.loader import load_config, save_config
@@ -22,10 +25,26 @@ def read_config() -> Config:
 def create_app(
     *, configured: bool = False, workspace: Path | None = None, local_provider: LLMProvider | None = None,
     config_reader: Callable[[], Config] | None = None, config_writer: Callable[[Config], None] = save_config,
-    provider_factory: Callable[[Config], LLMProvider] | None = None, connector=None,
+    provider_factory: Callable[[Config], LLMProvider] | None = None, connector=None, rehearsal: bool = False, trusted_origins=security.DEV_ORIGINS,
+    cloud_transport: httpx.AsyncBaseTransport | None = None,
 ) -> FastAPI:
     application = FastAPI(title="llm os", version="2.0.0", lifespan=lifespan)
     state = application.state
+    if rehearsal and (workspace is not None or configured):
+        raise ValueError("Rehearsal requires a fresh workspace")
+    if any(not security.HOST.fullmatch(origin.removeprefix("http://")) or not origin.startswith("http://")
+           for origin in trusted_origins):
+        raise ValueError("Trusted origins must be loopback HTTP origins")
+    state.rehearsal = rehearsal
+    state.cloud_transport = cloud_transport
+    application.add_middleware(security.LocalAdmission, origins=frozenset(trusted_origins))
+
+    @application.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc):
+        return JSONResponse({"detail": "Invalid request fields"}, status_code=422)
+
+    application.include_router(security.router)
+    application.include_router(actions.router)
     state.configured = configured
     state.selected_workspace = workspace
     state.local_provider = local_provider

@@ -19,22 +19,18 @@ from nanobot.config.loader import load_config, save_config
 from nanobot.config.schema import Config, MCPServerConfig
 from nanobot.providers.base import LLMResponse, ToolCallRequest
 from nanobot.providers.custom_provider import CustomProvider
-from nanobot.providers.openai_codex_provider import OpenAICodexProvider
-from nanobot.runtime import Profile, make_provider, open_runtime
+from nanobot.runtime import Profile, ProviderNotConfiguredError, make_provider, open_runtime
 
 
 @pytest.mark.parametrize("profile", [Profile.HTTP, Profile.CLI, Profile.GATEWAY])
 async def test_configured_profiles_share_construction(tmp_path, profile, monkeypatch):
-    monkeypatch.setattr("nanobot.runtime.get_data_dir", lambda: tmp_path / "cli-data")
     config = configuration(tmp_path)
     provider = FixtureProvider()
     connector = AsyncMock()
     async with open_runtime(profile, config=config, provider_factory=lambda _: provider, connector=connector) as runtime:
-        expected = {"read_file", "write_file", "edit_file", "list_dir", "exec", "web_search", "web_fetch",
-                    "message", "spawn", "cloud_sync"}
-        if profile != Profile.HTTP:
-            expected.add("cron")
-        assert set(runtime.agent.tools.tool_names) == expected
+        assert set(runtime.agent.tools.tool_names) == {"read_file", "list_dir"}
+        assert runtime.agent.document_root == tmp_path
+        assert runtime.agent.workspace != tmp_path
         assert runtime.agent.provider is runtime.agent.subagents.provider is provider
         assert runtime.agent.model == runtime.agent.subagents.model == "fixture"
         connector.assert_not_called()
@@ -46,29 +42,34 @@ async def test_provider_aliases(selection):
     config = Config()
     config.agents.defaults.model = "openai-codex/fixture"
     config.agents.defaults.provider = selection
+    if selection != "custom":
+        with pytest.raises(ProviderNotConfiguredError):
+            make_provider(config)
+        return
     provider = make_provider(config)
-    assert isinstance(provider, CustomProvider if selection == "custom" else OpenAICodexProvider)
+    assert isinstance(provider, CustomProvider)
     await provider.aclose()
 
 
-async def test_failed_start_unwinds_resources_then_same_app_restarts(tmp_path):
+async def test_failed_start_unwinds_resources_then_same_app_restarts(tmp_path, monkeypatch):
     config = configuration(tmp_path)
     config.tools.mcp_servers = {"fixture": MCPServerConfig()}
-    constructed, cleaned = [], []
+    constructed = []
     def build(_):
         provider = FixtureProvider()
         constructed.append(provider)
         return provider
-    async def connect(_, registry, resources):
-        resources.callback(cleaned.append, len(constructed))
+    original = AgentLoop.__init__
+    def initialize(self, *args, **kwargs):
         if len(constructed) == 1:
             raise RuntimeError("fixture startup failed")
-        return {"fixture": "connected"}
-    app = server.create_app(configured=True, config_reader=lambda: config, provider_factory=build, connector=connect)
+        original(self, *args, **kwargs)
+    monkeypatch.setattr(AgentLoop, "__init__", initialize)
+    app = server.create_app(configured=True, config_reader=lambda: config, provider_factory=build)
     with pytest.raises(RuntimeError, match="fixture startup failed"):
         async with client_for(app):
             pytest.fail("Startup should have failed")
-    assert cleaned == [1] and constructed[0].closed == 1 and app.state.runtime is None
+    assert constructed[0].closed == 1 and app.state.runtime is None
 
     for attempt in (2, 3):
         async with client_for(app) as client:
@@ -82,8 +83,8 @@ async def test_failed_start_unwinds_resources_then_same_app_restarts(tmp_path):
                 active.start_task("agent-run", asyncio.sleep(0))
         await active.stop_tasks()
         assert all(task.done() for task in tasks)
-        assert cleaned[-1] == attempt and constructed[-1].closed == 1
-    assert len(constructed) == len(cleaned) == 3
+        assert constructed[-1].closed == 1
+    assert len(constructed) == 3
 
 
 async def test_lost_consumer_changes_health_and_execution(tmp_path):
@@ -156,11 +157,11 @@ async def test_shared_destination_tools_use_task_local_context(tmp_path):
         context = RunContext.from_message(msg, tmp_path / label, "session-" + label)
         msg.metadata["slack"]["thread_ts"] = "changed after submission"
         with bind_run(context):
-            await message.execute(label)
+            await message._execute(label)
             assert message._sent_in_turn
-            await forward.execute(label, chat_id="another room")
-            await spawn.execute(label)
-            await cron.execute(action="add", message=label, every_seconds=60)
+            await forward._execute(label, chat_id="another room")
+            await spawn._execute(label)
+            await cron._execute(action="add", message=label, every_seconds=60)
         assert current_run.get() is None
     await asyncio.gather(run("first"), run("second"))
     assert set(sent) == {(key, key, key, key) for key in ("first", "second")}
@@ -310,7 +311,8 @@ async def test_subagent_inherits_correct_session_and_workspace(tmp_path):
                                  metadata={"message_id": "thread-" + label, "group_id": "group-" + label})
         ctx = RunContext.from_message(request, root, "session-" + label)
         with bind_run(ctx):
-            await SpawnTool(manager).execute("Read note.txt")
+            assert "denied" in await SpawnTool(manager).execute("Read note.txt")
+            await SpawnTool(manager)._execute("Read note.txt")  # Isolated child routing contract.
         msg = await asyncio.wait_for(bus.consume_inbound(), 3)
         assert msg.chat_id == "cli:" + label and msg.session_key == ctx.session_key
         assert msg.request_id == ctx.request_id and msg.conversation_id == ctx.conversation_id
@@ -332,7 +334,6 @@ def test_cli_one_shot_uses_shared_provider_and_closes_it(tmp_path, monkeypatch):
     provider = FixtureProvider("answer-from-cli")
     monkeypatch.setattr("nanobot.config.loader.load_config", lambda *a, **kw: config)
     monkeypatch.setattr("nanobot.runtime.make_provider", lambda cfg: provider)
-    monkeypatch.setattr("nanobot.runtime.get_data_dir", lambda: tmp_path)
     result = CliRunner().invoke(app, ["agent", "-m", "/help", "--no-markdown"])
     assert result.exit_code == 0, repr(result.exception)
     assert "/stop" in result.output and provider.closed == 1
@@ -365,14 +366,15 @@ def test_litellm_provider_construction_keeps_credentials_instance_local(monkeypa
     cfg.agents.defaults.provider = "openai"
     cfg.providers.openai.api_base = "http://127.0.0.1:1/v1"
     cfg.providers.openai.api_key = "fixture-only"
-    configured = make_provider(cfg)
+    from nanobot.providers.litellm_provider import LiteLLMProvider
+    configured = LiteLLMProvider(api_key=cfg.providers.openai.api_key, api_base=cfg.providers.openai.api_base,
+                                 default_model="fixture", provider_name="openai")
     assert configured.api_base == cfg.providers.openai.api_base and configured.api_key == "fixture-only"
     assert os.environ["OPENAI_API_KEY"] == "unchanged-fixture" and litellm.api_base == original
 
 
-async def test_standalone_connector_cancellation_retries_once_and_reopens(tmp_path, monkeypatch):
-    entered = asyncio.Event()
-    release = asyncio.Event()
+async def test_approved_connector_cancellation_requires_fresh_consent_on_retry_and_restart(tmp_path):
+    entered, release = asyncio.Event(), asyncio.Event()
     opened, closed = [], []
 
     async def connect(config, registry, resources):
@@ -381,20 +383,28 @@ async def test_standalone_connector_cancellation_retries_once_and_reopens(tmp_pa
         resources.callback(closed.append, number)
         entered.set()
         await release.wait()
+        return {"local_status": "connected"}
 
-    monkeypatch.setattr("nanobot.agent.tools.mcp.connect_mcp_servers", connect)
-    loop = AgentLoop(MessageBus(), FixtureProvider(), tmp_path, mcp_servers={"fixture": MCPServerConfig()})
-    first = asyncio.create_task(loop._connect_mcp())
-    await asyncio.wait_for(entered.wait(), timeout=2)
-    first.cancel()
-    with pytest.raises(asyncio.CancelledError):
-        await first
-    assert closed == [1]
-    release.set()
-    await asyncio.gather(loop._connect_mcp(), loop._connect_mcp())
-    await asyncio.gather(loop.close_mcp(), loop.close_mcp())
-    await loop._connect_mcp()
-    await loop.close_mcp()
+    app = server.create_app(workspace=tmp_path, local_provider=FixtureProvider(), connector=connect)
+    async def preview(client):
+        value = (await client.post("/actions", json={"operation": "enable", "target": "local-status"})).json()
+        return client.post(f"/actions/{value['run']}/approve", json={"approval": value["approval"]})
+
+    async with client_for(app) as client:
+        assert not opened
+        first = asyncio.create_task(await preview(client))
+        await asyncio.wait_for(entered.wait(), 2)
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first
+        assert closed == [1] and not app.state.enabled
+        release.set()
+        approvals = [await preview(client), await preview(client)]
+        results = await asyncio.gather(*approvals)
+        assert sorted(r.status_code for r in results) == [200, 409]
+    async with client_for(app) as client:
+        assert not app.state.enabled
+        assert (await (await preview(client))).is_success
     assert opened == closed == [1, 2, 3]
 
 
@@ -423,9 +433,17 @@ async def test_gateway_one_shot_job_runs_once_and_delivers_to_its_destination(tm
             schedule = CronSchedule(kind="at", at_ms=int(time() * 1000) + 100)
             job = cron.add_job("fixture", schedule, "return the fixture reply",
                                deliver=True, channel="fixture", to="fixture-recipient")
-            result = await asyncio.wait_for(runtime.agent.bus.consume_outbound(), timeout=3)
-            assert (result.channel, result.chat_id, result.content) == ("fixture", "fixture-recipient", provider.model)
-            assert job.state.last_status == "ok" and not job.enabled and cron.list_jobs() == []
+            async with asyncio.timeout(3):
+                while job.enabled:
+                    await asyncio.sleep(0.01)
+            assert job.state.last_status == "error" and cron.list_jobs() == []
+            provider.chat.assert_not_awaited()
+            assert runtime.agent.bus.outbound_size == 0
+            local_job = cron.add_job("local", CronSchedule(kind="at", at_ms=int(time() * 1000) + 50), "local")
+            async with asyncio.timeout(3):
+                while local_job.enabled:
+                    await asyncio.sleep(0.01)
+            assert local_job.state.last_status == "ok" and runtime.agent.bus.outbound_size == 0
             provider.chat.assert_awaited_once()
         finally:
             gateway.cancel()

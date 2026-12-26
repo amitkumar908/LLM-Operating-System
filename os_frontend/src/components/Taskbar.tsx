@@ -1,3 +1,5 @@
+import Actions from './Actions';
+import { apiFetch } from '../api';
 import { useEffect, useState, useCallback } from 'react';
 import { useWindowStore } from '../stores/windowStore';
 import ChatBar from './ChatBar';
@@ -32,7 +34,7 @@ export default function Taskbar() {
     let mounted = true;
     const poll = async () => {
       try {
-        const res = await fetch('/health');
+        const res = await apiFetch('/health');
         if (!res.ok) throw new Error('not ok');
         const data: HealthStatus & { agent_ready?: boolean } = await res.json();
         if (mounted) setHealth({ status: data.status === 'ok' && data.agent_ready === false ? 'unconfigured' : data.status, model: data.model });
@@ -82,6 +84,7 @@ export default function Taskbar() {
 
       {/* ── Right: health + clock + settings ──────────────── */}
       <div className="ww-taskbar-right">
+        <Actions />
         <Clock />
         <div className={'ww-health-dot ww-health-dot--' + health.status}
           title={health.status === 'unconfigured' ? 'Workspace ready · no model configured' : (health.status === 'error' ? 'Runtime unavailable' : health.model ?? health.status)} />

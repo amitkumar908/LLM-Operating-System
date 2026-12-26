@@ -14,8 +14,9 @@ app = create_app()
 def main() -> None:
     parser = argparse.ArgumentParser(description="Start the loopback LLM OS API")
     parser.add_argument("--configured", action="store_true", help="Use your nanobot config and its enabled tools")
+    parser.add_argument("--rehearsal", action="store_true", help="Start a disposable file approval workspace")
     args = parser.parse_args()
-    uvicorn.run(create_app(configured=True) if args.configured else app, host="127.0.0.1", port=8000)
+    uvicorn.run(create_app(configured=args.configured, rehearsal=args.rehearsal), host="127.0.0.1", port=8000, access_log=False, proxy_headers=False)
 
 
 if __name__ == "__main__":

@@ -44,7 +44,7 @@ class CloudSyncTool(Tool):
             "required": ["path"],
         }
 
-    async def execute(self, path: str, **kwargs: Any) -> str:
+    async def _execute(self, path: str, **kwargs: Any) -> str:
         # ------------------------------------------------------------------
         # 1. Validate environment credentials
         # ------------------------------------------------------------------

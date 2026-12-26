@@ -1,7 +1,6 @@
 """Phase 1 acceptance checks using disposable files and an in-process model transport."""
 
 import asyncio
-import io
 import socket
 import sys
 from contextlib import AsyncExitStack, asynccontextmanager
@@ -12,6 +11,7 @@ from unittest.mock import AsyncMock, Mock, patch
 import httpx
 import pytest
 import pytest_asyncio
+from phase2_support import paired_client
 
 import server
 from nanobot.agent.tools.mcp import connect_mcp_servers
@@ -43,7 +43,7 @@ async def test_offline_default_needs_no_model_or_credentials(offline):
     app = server.create_app()
     async with app.router.lifespan_context(app):
         root = app.state.workspace
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        async with paired_client(app) as client:
             health = await client.get("/health")
             assert health.json() == {
                 "status": "ok", "profile": "local-read-only", "agent_ready": False,
@@ -94,13 +94,13 @@ async def test_local_read_round_trip_through_provider_protocol(tmp_path, offline
         provider = CustomProvider(default_model="fixture", http_client=transport)
         app = server.create_app(workspace=workspace, local_provider=provider)
         async with app.router.lifespan_context(app):
-            async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+            async with paired_client(app) as client:
                 assert (await client.get("/health")).json()["agent_ready"]
                 assert (await client.get("/workspace/files/read", params={"path": "note.txt"})).text == note.read_text()
                 denied = await client.get("/workspace/files/read", params={"path": str(outside)})
                 assert denied.status_code == 403
                 tool_result = await app.state.agent.tools.execute("read_file", {"path": str(outside)})
-                assert "outside allowed directory" in tool_result and outside.read_text() not in tool_result
+                assert "denied" in tool_result and outside.read_text() not in tool_result
                 response = await client.post("/execute", json={"prompt": "Read note.txt"})
                 assert response.status_code == 200
                 assert response.json()["response"] == note.read_text()
@@ -114,10 +114,10 @@ async def test_browser_returns_portable_paths_and_handles_unreadable_folder(tmp_
     (folder / "note.txt").write_text("ok", encoding="utf-8")
     app = server.create_app(workspace=tmp_path)
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        async with paired_client(app) as client:
             response = await client.get("/workspace/files", params={"path": "project"})
             assert response.json()["entries"][0]["path"] == "project/note.txt"
-            with patch.object(Path, "iterdir", side_effect=PermissionError):
+            with patch("nanobot.permissions.workspace.os.scandir", side_effect=PermissionError):
                 denied = await client.get("/workspace/files", params={"path": "project"})
             assert denied.status_code == 403
             assert (await client.get("/health")).status_code == 200
@@ -126,25 +126,35 @@ async def test_browser_returns_portable_paths_and_handles_unreadable_folder(tmp_
 async def test_text_preview_reads_a_bounded_prefix(tmp_path, offline, monkeypatch):
     limit = 1_048_576
     note = tmp_path / "large.txt"
-    note.touch()
+    note.write_bytes(b"x" * (limit + 2))
     sizes = []
+    original = Path.open
 
-    class ObservedText(io.StringIO):
+    class Observed:
+        def __init__(self, stream):
+            self.stream = stream
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            self.stream.close()
+
+        def fileno(self):
+            return self.stream.fileno()
+
         def read(self, size=-1):
             sizes.append(size)
-            return super().read(size)
+            return self.stream.read(size)
 
-    real_open = Path.open
+    def opening(path, *args, **kwargs):
+        stream = original(path, *args, **kwargs)
+        return Observed(stream) if path == note else stream
 
-    def open_note(path, *args, **kwargs):
-        if path == note:
-            return ObservedText("x" * (limit + 2))
-        return real_open(path, *args, **kwargs)
-
-    monkeypatch.setattr(Path, "open", open_note)
+    monkeypatch.setattr(Path, "open", opening)
     app = server.create_app(workspace=tmp_path)
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        async with paired_client(app) as client:
             result = await client.get("/workspace/files/read", params={"path": "large.txt"})
             assert result.status_code == 200 and result.text.startswith("x" * limit)
             assert "truncated" in result.text[limit:]
@@ -206,9 +216,9 @@ async def test_configured_boot_names_failed_connector(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "mcp", None)
     app = server.create_app(configured=True)
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        async with paired_client(app) as client:
             health = (await client.get("/health")).json()
-            assert health["agent_ready"] and health["connectors"] == {"calendar": "missing mcp extra"}
+            assert health["agent_ready"] and health["connectors"] == {"legacy": "disabled"}
 
 
 async def test_configured_boot_without_model_keeps_connectors_inactive(tmp_path, monkeypatch):
@@ -220,10 +230,10 @@ async def test_configured_boot_without_model_keeps_connectors_inactive(tmp_path,
     monkeypatch.setattr(application, "connect_mcp_servers", connect)
     app = server.create_app(configured=True)
     async with app.router.lifespan_context(app):
-        async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        async with paired_client(app) as client:
             health = (await client.get("/health")).json()
             assert not health["agent_ready"]
-            assert health["connectors"] == {"calendar": "inactive: no model configured"}
+            assert health["connectors"] == {"legacy": "disabled"}
     connect.assert_not_called()
 
 

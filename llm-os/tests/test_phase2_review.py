@@ -55,10 +55,12 @@ async def test_settings_merge_concurrent_edits_and_masked_round_trip(tmp_path):
     app = server.create_app(configured=True, config_reader=lambda: load_config(path, strict=True),
                             config_writer=lambda cfg: save_config(cfg, path), provider_factory=build)
     async with client_for(app) as client:
-        displayed = (await client.get("/config")).json()["providers"]["openai"]["apiKey"]
-        assert displayed != config.providers.openai.api_key
+        displayed = (await client.get("/config")).json()["providers"]["openai"]
+        assert displayed == {"configured": True}
+        masked = await client.put("/config", json={"patch": {"providers": {"openai": {"apiKey": "••••"}}}})
+        assert masked.status_code == 422
         patches = [{"agents": {"defaults": {"temperature": 0.7}}},
-                   {"providers": {"openai": {"apiKey": displayed}, "deepseek": {"apiKey": "synthetic-unused"}}}]
+                   {"providers": {"deepseek": {"apiKey": "synthetic-unused"}}}]
         results = await asyncio.gather(*(client.put("/config", json={"patch": patch}) for patch in patches))
         assert all(response.status_code == 200 for response in results)
         saved = load_config(path, strict=True)
@@ -362,7 +364,6 @@ def test_interactive_cli_only_displays_its_own_destination(tmp_path, monkeypatch
     config = configuration(tmp_path / "docs")
     provider = Messenger()
     monkeypatch.setattr("nanobot.config.loader.load_config", lambda **kwargs: config)
-    monkeypatch.setattr("nanobot.runtime.get_data_dir", lambda: tmp_path)
     monkeypatch.setattr("nanobot.runtime.make_provider", lambda _: provider)
     monkeypatch.setattr(commands, "_init_prompt_session", lambda: None)
     monkeypatch.setattr(commands, "_read_interactive_input_async", AsyncMock(side_effect=["send", "exit"]))
@@ -370,5 +371,5 @@ def test_interactive_cli_only_displays_its_own_destination(tmp_path, monkeypatch
     result = CliRunner().invoke(commands.app, ["agent", "--session", "cli:room", "--no-markdown"])
     assert result.exit_code == 0, repr(result.exception)
     assert "different recipient's message" not in result.output
-    assert "correct CLI response" in result.output
+    assert "workspace policy" in result.output and "correct CLI response" not in result.output
     assert provider.closed == 1 and signal.getsignal(signal.SIGINT) == previous

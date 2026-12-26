@@ -50,7 +50,7 @@ class SpawnTool(Tool):
             "required": ["task"],
         }
 
-    async def execute(self, task: str, label: str | None = None, **kwargs: Any) -> str:
+    async def _execute(self, task: str, label: str | None = None, **kwargs: Any) -> str:
         """Spawn a subagent to execute the given task."""
         run = current_run.get()
         channel, chat_id = (run.channel, run.chat_id) if run else self._destination.get()

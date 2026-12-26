@@ -5,26 +5,16 @@ from pathlib import Path
 from typing import Any
 
 from nanobot.agent.tools.base import Tool
+from nanobot.permissions.workspace import OUTPUT, PROCESS, Workspace
 
 
 def _resolve_path(
     path: str, workspace: Path | None = None, allowed_dir: Path | None = None
 ) -> Path:
     """Resolve path against workspace (if relative) and enforce directory restriction."""
-    p = Path(path).expanduser()
-    if not p.is_absolute() and workspace:
-        p = workspace / p
-    if allowed_dir and p.anchor and p.anchor.casefold() != allowed_dir.absolute().anchor.casefold():
-        # A different drive or network share cannot belong to this workspace.
-        # Reject it before resolving the candidate on the filesystem.
-        raise PermissionError(f"Path {path} is outside allowed directory {allowed_dir}")
-    resolved = p.resolve()
     if allowed_dir:
-        try:
-            resolved.relative_to(allowed_dir.resolve())
-        except ValueError:
-            raise PermissionError(f"Path {path} is outside allowed directory {allowed_dir}")
-    return resolved
+        return Workspace(allowed_dir).path(path, missing=True)
+    return ((workspace or Path.cwd()) / path).resolve()
 
 
 class ReadFileTool(Tool):
@@ -32,9 +22,9 @@ class ReadFileTool(Tool):
 
     _MAX_CHARS = 128_000  # ~128 KB — prevents OOM from reading huge files into LLM context
 
-    def __init__(self, workspace: Path | None = None, allowed_dir: Path | None = None):
-        self._workspace = workspace
-        self._allowed_dir = allowed_dir
+    def __init__(self, workspace: Path | None = None, allowed_dir: Path | None = None, *, boundary=None):
+        root = allowed_dir or workspace
+        self.boundary = boundary if boundary is not None else (Workspace(root) if root else None)
 
     @property
     def name(self) -> str:
@@ -52,29 +42,10 @@ class ReadFileTool(Tool):
             "required": ["path"],
         }
 
-    async def execute(self, path: str, **kwargs: Any) -> str:
-        try:
-            file_path = _resolve_path(path, self._workspace, self._allowed_dir)
-            if not file_path.exists():
-                return f"Error: File not found: {path}"
-            if not file_path.is_file():
-                return f"Error: Not a file: {path}"
-
-            size = file_path.stat().st_size
-            if size > self._MAX_CHARS * 4:  # rough upper bound (UTF-8 chars ≤ 4 bytes)
-                return (
-                    f"Error: File too large ({size:,} bytes). "
-                    f"Use exec tool with head/tail/grep to read portions."
-                )
-
-            content = file_path.read_text(encoding="utf-8")
-            if len(content) > self._MAX_CHARS:
-                return content[: self._MAX_CHARS] + f"\n\n... (truncated — file is {len(content):,} chars, limit {self._MAX_CHARS:,})"
-            return content
-        except PermissionError as e:
-            return f"Error: {e}"
-        except Exception as e:
-            return f"Error reading file: {str(e)}"
+    async def _execute(self, path: str, **kwargs: Any) -> str:
+        if self.boundary is None:
+            raise PermissionError()
+        return self.boundary.read(path, PROCESS).decode("utf-8")[:OUTPUT]
 
 
 class WriteFileTool(Tool):
@@ -103,7 +74,7 @@ class WriteFileTool(Tool):
             "required": ["path", "content"],
         }
 
-    async def execute(self, path: str, content: str, **kwargs: Any) -> str:
+    async def _execute(self, path: str, content: str, **kwargs: Any) -> str:
         try:
             file_path = _resolve_path(path, self._workspace, self._allowed_dir)
             file_path.parent.mkdir(parents=True, exist_ok=True)
@@ -142,7 +113,7 @@ class EditFileTool(Tool):
             "required": ["path", "old_text", "new_text"],
         }
 
-    async def execute(self, path: str, old_text: str, new_text: str, **kwargs: Any) -> str:
+    async def _execute(self, path: str, old_text: str, new_text: str, **kwargs: Any) -> str:
         try:
             file_path = _resolve_path(path, self._workspace, self._allowed_dir)
             if not file_path.exists():
@@ -199,9 +170,9 @@ class EditFileTool(Tool):
 class ListDirTool(Tool):
     """Tool to list directory contents."""
 
-    def __init__(self, workspace: Path | None = None, allowed_dir: Path | None = None):
-        self._workspace = workspace
-        self._allowed_dir = allowed_dir
+    def __init__(self, workspace: Path | None = None, allowed_dir: Path | None = None, *, boundary=None):
+        root = allowed_dir or workspace
+        self.boundary = boundary if boundary is not None else (Workspace(root) if root else None)
 
     @property
     def name(self) -> str:
@@ -219,29 +190,8 @@ class ListDirTool(Tool):
             "required": ["path"],
         }
 
-    async def execute(self, path: str, **kwargs: Any) -> str:
-        try:
-            dir_path = _resolve_path(path, self._workspace, self._allowed_dir)
-            if not dir_path.exists():
-                return f"Error: Directory not found: {path}"
-            if not dir_path.is_dir():
-                return f"Error: Not a directory: {path}"
-
-            items = []
-            for item in sorted(dir_path.iterdir()):
-                if self._allowed_dir:
-                    try:
-                        _resolve_path(str(item), self._workspace, self._allowed_dir)
-                    except (OSError, RuntimeError, ValueError):
-                        continue
-                prefix = "📁 " if item.is_dir() else "📄 "
-                items.append(f"{prefix}{item.name}")
-
-            if not items:
-                return f"Directory {path} is empty"
-
-            return "\n".join(items)
-        except PermissionError as e:
-            return f"Error: {e}"
-        except Exception as e:
-            return f"Error listing directory: {str(e)}"
+    async def _execute(self, path: str, **kwargs: Any) -> str:
+        if self.boundary is None:
+            raise PermissionError()
+        names = [item.name for item, _ in self.boundary.entries(path)]
+        return "\n".join(names) or "Directory is empty"

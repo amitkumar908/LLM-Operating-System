@@ -296,7 +296,7 @@ class HeartbeatConfig(Base):
 class GatewayConfig(Base):
     """Gateway/server configuration."""
 
-    host: str = "0.0.0.0"
+    host: str = "127.0.0.1"
     port: int = 18790
     heartbeat: HeartbeatConfig = Field(default_factory=HeartbeatConfig)
 
@@ -347,6 +347,13 @@ class ToolsConfig(Base):
 
 class Config(BaseSettings):
     """Root configuration for nanobot."""
+
+    # Storage metadata belongs to the reader. It is never serialized as a setting.
+    _migration_required: bool = False
+
+    @property
+    def migration_required(self) -> bool:
+        return self._migration_required
 
     agents: AgentsConfig = Field(default_factory=AgentsConfig)
     channels: ChannelsConfig = Field(default_factory=ChannelsConfig)

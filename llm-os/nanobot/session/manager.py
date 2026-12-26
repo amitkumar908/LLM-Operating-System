@@ -76,8 +76,9 @@ class SessionManager:
     Sessions are stored as JSONL files in the sessions directory.
     """
 
-    def __init__(self, workspace: Path, *, migrate_legacy: bool = True):
+    def __init__(self, workspace: Path, *, migrate_legacy: bool = True, transient: bool = False):
         self.workspace = workspace
+        self.transient = transient
         self.migrate_legacy = migrate_legacy
         self.sessions_dir = ensure_dir(self.workspace / "sessions")
         self.legacy_sessions_dir = Path.home() / ".nanobot" / "sessions"
@@ -103,6 +104,8 @@ class SessionManager:
         Returns:
             The session.
         """
+        if self.transient:
+            return Session(key=key)
         if key in self._cache:
             return self._cache[key]
 
@@ -162,6 +165,8 @@ class SessionManager:
 
     def save(self, session: Session) -> None:
         """Save a session to disk."""
+        if self.transient:
+            return
         path = self._get_session_path(session.key)
 
         with open(path, "w", encoding="utf-8") as f:

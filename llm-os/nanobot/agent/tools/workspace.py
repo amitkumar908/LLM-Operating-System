@@ -9,12 +9,12 @@ from nanobot.agent.tools.web import WebFetchTool, WebSearchTool
 from nanobot.config.schema import ExecToolConfig
 
 
-def workspace_tools(root: Path, *, restricted: bool, read_only: bool,
+def workspace_tools(root: Path, *, boundary=None, restricted: bool, read_only: bool,
                     execution: ExecToolConfig, search_key: str | None, proxy: str | None) -> ToolRegistry:
     tools = ToolRegistry()
     allowed = root if restricted or read_only else None
     for cls in (ReadFileTool, ListDirTool):
-        tools.register(cls(workspace=root, allowed_dir=allowed))
+        tools.register(cls(workspace=root, allowed_dir=allowed, boundary=boundary))
     if not read_only:
         for cls in (WriteFileTool, EditFileTool):
             tools.register(cls(workspace=root, allowed_dir=allowed))

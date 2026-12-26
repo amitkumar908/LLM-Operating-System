@@ -121,8 +121,8 @@ class CronService:
                         delete_after_run=j.get("deleteAfterRun", False),
                     ))
                 self._store = CronStore(jobs=jobs)
-            except Exception as e:
-                logger.warning("Failed to load cron store: {}", e)
+            except Exception:
+                logger.warning("Failed to load cron store")
                 self._store = CronStore()
         else:
             self._store = CronStore()
@@ -270,7 +270,7 @@ class CronService:
     async def _execute_job(self, job: CronJob) -> None:
         """Execute a single job."""
         start_ms = _now_ms()
-        logger.info("Cron: executing job '{}' ({})", job.name, job.id)
+        logger.info("Cron: executing job")
 
         try:
             if self.on_job:
@@ -278,12 +278,12 @@ class CronService:
 
             job.state.last_status = "ok"
             job.state.last_error = None
-            logger.info("Cron: job '{}' completed", job.name)
+            logger.info("Cron job completed")
 
         except Exception as e:
             job.state.last_status = "error"
-            job.state.last_error = str(e)
-            logger.error("Cron: job '{}' failed: {}", job.name, e)
+            job.state.last_error = type(e).__name__
+            logger.warning("Cron job failed ({})", type(e).__name__)
 
         job.state.last_run_at_ms = start_ms
         job.updated_at_ms = _now_ms()
@@ -344,7 +344,7 @@ class CronService:
         self._save_store()
         self._arm_timer()
 
-        logger.info("Cron: added job '{}' ({})", name, job.id)
+        logger.info("Cron: added job")
         return job
 
     def remove_job(self, job_id: str) -> bool:

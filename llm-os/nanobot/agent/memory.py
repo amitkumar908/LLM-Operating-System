@@ -153,5 +153,5 @@ class MemoryStore:
             logger.info("Memory consolidation done: {} messages, last_consolidated={}", len(session.messages), session.last_consolidated)
             return True
         except Exception:
-            logger.exception("Memory consolidation failed")
+            logger.warning("Memory consolidation failed")
             return False
