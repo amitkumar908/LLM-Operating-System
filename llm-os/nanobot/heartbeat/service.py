@@ -8,6 +8,9 @@ from typing import TYPE_CHECKING, Any, Callable, Coroutine
 
 from loguru import logger
 
+from nanobot.agent.inference import virtual_decision
+from nanobot.config.schema import ExecutionLimits
+
 if TYPE_CHECKING:
     from nanobot.providers.base import LLMProvider
 
@@ -59,6 +62,7 @@ class HeartbeatService:
         on_notify: Callable[[str], Coroutine[Any, Any, None]] | None = None,
         interval_s: int = 30 * 60,
         enabled: bool = True,
+        limits: ExecutionLimits | None = None, audit=None,
     ):
         self.workspace = workspace
         self.provider = provider
@@ -67,6 +71,8 @@ class HeartbeatService:
         self.on_notify = on_notify
         self.interval_s = interval_s
         self.enabled = enabled
+        self.limits = limits or ExecutionLimits()
+        self.audit = audit
         self._running = False
         self._task: asyncio.Task | None = None
 
@@ -87,7 +93,7 @@ class HeartbeatService:
 
         Returns (action, tasks) where action is 'skip' or 'run'.
         """
-        response = await self.provider.chat(
+        response = await virtual_decision(self.provider, limits=self.limits, audit=self.audit,
             messages=[
                 {"role": "system", "content": "You are a heartbeat agent. Call the heartbeat tool to report your decision."},
                 {"role": "user", "content": (
@@ -102,8 +108,15 @@ class HeartbeatService:
         if not response.has_tool_calls:
             return "skip", ""
 
+        if len(response.tool_calls) != 1 or response.tool_calls[0].name != "heartbeat":
+            raise ValueError("Invalid heartbeat decision")
         args = response.tool_calls[0].arguments
-        return args.get("action", "skip"), args.get("tasks", "")
+        if not isinstance(args, dict) or args.keys() - {"action", "tasks"}:
+            raise ValueError("Invalid heartbeat decision")
+        action, tasks = args.get("action"), args.get("tasks", "")
+        if action not in ("skip", "run") or not isinstance(tasks, str) or (action == "run" and not tasks.strip()):
+            raise ValueError("Invalid heartbeat decision")
+        return action, tasks
 
     async def start(self) -> None:
         """Start the heartbeat service."""

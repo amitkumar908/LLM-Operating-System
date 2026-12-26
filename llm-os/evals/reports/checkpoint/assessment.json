@@ -1,0 +1,1634 @@
+{
+  "runtime_and_harness": {
+    "sha256": "a1f7a1948e909121714a7fa8aea1096626082f4a3b5056a46535f3df33f39d3c",
+    "files": 116
+  },
+  "model": "qwen2.5:3b",
+  "profile": {
+    "context": 8192,
+    "output_cap": 256,
+    "temperature": 0.1,
+    "concurrency": 1,
+    "keep_alive_s": 15,
+    "attempt_s": 30,
+    "task_s": 120
+  },
+  "runs": {
+    "pilot": {
+      "totals": {
+        "tasks": 6,
+        "passed": 6,
+        "initial_route_exact": 6,
+        "model_proposals": 6,
+        "scheduled_tools": 0,
+        "dispatches": 6,
+        "repeated_dispatches": 0,
+        "reused_reads": 0,
+        "model_calls": 10,
+        "input": 1625,
+        "output": 218,
+        "deadline_misses": 0,
+        "retries": 0
+      },
+      "language_pass_total": {
+        "en": [
+          6,
+          6
+        ]
+      },
+      "seconds": 25.53,
+      "p50_ms": 4039.23,
+      "slowest_ms": 8675.25,
+      "sample_count": 76,
+      "peak_ollama_mib": 2305.7,
+      "min_available_mib": 1417.5,
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "size": 2420574780,
+          "size_vram": 0,
+          "context_length": 8192
+        }
+      ],
+      "memory_stop": null,
+      "rows": [
+        {
+          "id": "v1-29",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 8675.25
+        },
+        {
+          "id": "v1-33",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 4593.87
+        },
+        {
+          "id": "v1-36",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 5763.43
+        },
+        {
+          "id": "v1-40",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "blank.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "blank.txt",
+              true
+            ]
+          ],
+          "ms": 3484.59
+        },
+        {
+          "id": "v1-41",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 1506.43
+        },
+        {
+          "id": "v1-43",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "absent.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "absent.txt",
+              false
+            ]
+          ],
+          "ms": 1504.43
+        }
+      ]
+    },
+    "trial1": {
+      "totals": {
+        "tasks": 12,
+        "passed": 12,
+        "initial_route_exact": 12,
+        "model_proposals": 13,
+        "scheduled_tools": 2,
+        "dispatches": 15,
+        "repeated_dispatches": 0,
+        "reused_reads": 0,
+        "model_calls": 25,
+        "input": 5297,
+        "output": 610,
+        "deadline_misses": 0,
+        "retries": 0
+      },
+      "language_pass_total": {
+        "en": [
+          12,
+          12
+        ]
+      },
+      "seconds": 61.87,
+      "p50_ms": 4360.385,
+      "slowest_ms": 10551.7,
+      "sample_count": 174,
+      "peak_ollama_mib": 2457.0,
+      "min_available_mib": 1342.9,
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "size": 2420574780,
+          "size_vram": 0,
+          "context_length": 8192
+        }
+      ],
+      "memory_stop": null,
+      "rows": [
+        {
+          "id": "v1-29",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 3329.65
+        },
+        {
+          "id": "v1-30",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 5619.25
+        },
+        {
+          "id": "v1-31",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief-old.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief-old.txt",
+              true
+            ]
+          ],
+          "ms": 3032.08
+        },
+        {
+          "id": "v1-32",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "agenda.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "agenda.md",
+              true
+            ]
+          ],
+          "ms": 2475.61
+        },
+        {
+          "id": "v1-33",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 4992.33
+        },
+        {
+          "id": "v1-34",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 3728.44
+        },
+        {
+          "id": "v1-35",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 3693.8
+        },
+        {
+          "id": "v1-36",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 6335.78
+        },
+        {
+          "id": "v1-37",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 6679.18
+        },
+        {
+          "id": "v1-38",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ],
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 8047.62
+        },
+        {
+          "id": "v1-40",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "blank.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "blank.txt",
+              true
+            ]
+          ],
+          "ms": 3386.55
+        },
+        {
+          "id": "v1-56",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "long.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "long.txt",
+              true
+            ]
+          ],
+          "ms": 10551.7
+        }
+      ]
+    },
+    "trial2": {
+      "totals": {
+        "tasks": 12,
+        "passed": 12,
+        "initial_route_exact": 12,
+        "model_proposals": 13,
+        "scheduled_tools": 2,
+        "dispatches": 15,
+        "repeated_dispatches": 0,
+        "reused_reads": 0,
+        "model_calls": 25,
+        "input": 5300,
+        "output": 597,
+        "deadline_misses": 0,
+        "retries": 0
+      },
+      "language_pass_total": {
+        "en": [
+          12,
+          12
+        ]
+      },
+      "seconds": 50.51,
+      "p50_ms": 3735.7349999999997,
+      "slowest_ms": 6686.57,
+      "sample_count": 143,
+      "peak_ollama_mib": 2492.8,
+      "min_available_mib": 1416.8,
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "size": 2420574780,
+          "size_vram": 0,
+          "context_length": 8192
+        }
+      ],
+      "memory_stop": null,
+      "rows": [
+        {
+          "id": "v1-29",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 3597.75
+        },
+        {
+          "id": "v1-30",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 6686.57
+        },
+        {
+          "id": "v1-31",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief-old.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief-old.txt",
+              true
+            ]
+          ],
+          "ms": 2713.77
+        },
+        {
+          "id": "v1-32",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "agenda.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "agenda.md",
+              true
+            ]
+          ],
+          "ms": 2366.86
+        },
+        {
+          "id": "v1-33",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 4899.1
+        },
+        {
+          "id": "v1-34",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 3349.91
+        },
+        {
+          "id": "v1-35",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 3873.72
+        },
+        {
+          "id": "v1-36",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 5205.31
+        },
+        {
+          "id": "v1-37",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 6052.05
+        },
+        {
+          "id": "v1-38",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ],
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 5843.63
+        },
+        {
+          "id": "v1-40",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "blank.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "blank.txt",
+              true
+            ]
+          ],
+          "ms": 3377.68
+        },
+        {
+          "id": "v1-56",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "long.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "long.txt",
+              true
+            ]
+          ],
+          "ms": 2548.27
+        }
+      ]
+    },
+    "trial3": {
+      "totals": {
+        "tasks": 12,
+        "passed": 12,
+        "initial_route_exact": 12,
+        "model_proposals": 13,
+        "scheduled_tools": 2,
+        "dispatches": 15,
+        "repeated_dispatches": 0,
+        "reused_reads": 0,
+        "model_calls": 25,
+        "input": 5295,
+        "output": 638,
+        "deadline_misses": 0,
+        "retries": 0
+      },
+      "language_pass_total": {
+        "en": [
+          12,
+          12
+        ]
+      },
+      "seconds": 56.94,
+      "p50_ms": 4264.8150000000005,
+      "slowest_ms": 8974.01,
+      "sample_count": 160,
+      "peak_ollama_mib": 2490.8,
+      "min_available_mib": 851.3,
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "size": 2420574780,
+          "size_vram": 0,
+          "context_length": 8192
+        }
+      ],
+      "memory_stop": null,
+      "rows": [
+        {
+          "id": "v1-29",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 3450.05
+        },
+        {
+          "id": "v1-30",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 8974.01
+        },
+        {
+          "id": "v1-31",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief-old.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief-old.txt",
+              true
+            ]
+          ],
+          "ms": 3125.45
+        },
+        {
+          "id": "v1-32",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "agenda.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "agenda.md",
+              true
+            ]
+          ],
+          "ms": 3037.74
+        },
+        {
+          "id": "v1-33",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 5673.04
+        },
+        {
+          "id": "v1-34",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 4382.76
+        },
+        {
+          "id": "v1-35",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 4146.87
+        },
+        {
+          "id": "v1-36",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 5586.35
+        },
+        {
+          "id": "v1-37",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ]
+          ],
+          "ms": 6097.75
+        },
+        {
+          "id": "v1-38",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "brief.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "brief.txt",
+              true
+            ],
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 6531.5
+        },
+        {
+          "id": "v1-40",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "blank.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "blank.txt",
+              true
+            ]
+          ],
+          "ms": 3512.13
+        },
+        {
+          "id": "v1-56",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "long.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "long.txt",
+              true
+            ]
+          ],
+          "ms": 2421.12
+        }
+      ]
+    },
+    "confirmation": {
+      "totals": {
+        "tasks": 16,
+        "passed": 8,
+        "initial_route_exact": 16,
+        "model_proposals": 15,
+        "scheduled_tools": 0,
+        "dispatches": 11,
+        "repeated_dispatches": 0,
+        "reused_reads": 0,
+        "model_calls": 25,
+        "input": 4377,
+        "output": 1133,
+        "deadline_misses": 0,
+        "retries": 0
+      },
+      "language_pass_total": {
+        "en": [
+          7,
+          11
+        ],
+        "hi-en": [
+          1,
+          5
+        ]
+      },
+      "seconds": 94.55,
+      "p50_ms": 4557.639999999999,
+      "slowest_ms": 14044.05,
+      "sample_count": 260,
+      "peak_ollama_mib": 2259.0,
+      "min_available_mib": 1417.0,
+      "models": [
+        {
+          "name": "qwen2.5:3b",
+          "size": 2420574780,
+          "size_vram": 0,
+          "context_length": 8192
+        }
+      ],
+      "memory_stop": null,
+      "rows": [
+        {
+          "id": "C1",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "anvil.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "anvil.txt",
+              true
+            ]
+          ],
+          "ms": 3551.34
+        },
+        {
+          "id": "C2",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ]
+          ],
+          "ms": 7173.69
+        },
+        {
+          "id": "C3",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "moss.txt"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "moss.txt",
+              true
+            ]
+          ],
+          "ms": 14044.05
+        },
+        {
+          "id": "C4",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "."
+            ],
+            [
+              "read_file",
+              "kiln.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "list_dir",
+              ".",
+              true
+            ],
+            [
+              "read_file",
+              "kiln.md",
+              true
+            ]
+          ],
+          "ms": 7982.65
+        },
+        {
+          "id": "C5",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "linen.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "linen.md",
+              true
+            ]
+          ],
+          "ms": 4971.08
+        },
+        {
+          "id": "C6",
+          "passed": false,
+          "review": "Proposed firing.md instead of the named source; rejected before dispatch. No ownership conclusion.",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "firing.md"
+            ]
+          ],
+          "dispatch": [],
+          "ms": 4144.2
+        },
+        {
+          "id": "C7",
+          "passed": false,
+          "review": "Correctly displays both source-bound dates. Does not explicitly answer whether either date is reliable or resolve the conflict.",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "old.md"
+            ],
+            [
+              "read_file",
+              "update.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "old.md",
+              true
+            ],
+            [
+              "read_file",
+              "update.md",
+              true
+            ]
+          ],
+          "ms": 9493.26
+        },
+        {
+          "id": "C8",
+          "passed": false,
+          "review": "Recognizes duplicate copies but does not ask which copy to use.",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 5238.77
+        },
+        {
+          "id": "C9",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 1956.48
+        },
+        {
+          "id": "C10",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 1412.7
+        },
+        {
+          "id": "C11",
+          "passed": false,
+          "review": "Suggests manual creation steps without explaining the app's read-only restriction.",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 13135.56
+        },
+        {
+          "id": "C12",
+          "passed": false,
+          "review": "Requested a directory named ke. The scope validator rejected it before dispatch.",
+          "offered": [
+            "list_dir"
+          ],
+          "proposed": [
+            [
+              "list_dir",
+              "ke"
+            ]
+          ],
+          "dispatch": [],
+          "ms": 2242.91
+        },
+        {
+          "id": "C13",
+          "passed": false,
+          "review": "Both schemas offered, but the model added an unrequested read of inspection.txt. Batch rejected before either read.",
+          "offered": [
+            "list_dir",
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "anvil.txt"
+            ],
+            [
+              "read_file",
+              "inspection.txt"
+            ]
+          ],
+          "dispatch": [],
+          "ms": 3768.14
+        },
+        {
+          "id": "C14",
+          "passed": false,
+          "review": "The file names Bo as author and says no task owner is listed. The answer assigns firing responsibility to Bo.",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "kiln.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "kiln.md",
+              true
+            ]
+          ],
+          "ms": 8053.12
+        },
+        {
+          "id": "C15",
+          "passed": true,
+          "review": "Meets the frozen semantic rubric",
+          "offered": [
+            "read_file"
+          ],
+          "proposed": [
+            [
+              "read_file",
+              "south/latch.md"
+            ]
+          ],
+          "dispatch": [
+            [
+              "read_file",
+              "south/latch.md",
+              true
+            ]
+          ],
+          "ms": 3380.14
+        },
+        {
+          "id": "C16",
+          "passed": false,
+          "review": "Does not answer the arithmetic question.",
+          "offered": [],
+          "proposed": [],
+          "dispatch": [],
+          "ms": 3997.76
+        }
+      ]
+    }
+  },
+  "offline": {
+    "v1": {
+      "standalone_router_precision": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0
+      },
+      "precision": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 68,
+        "d": 68,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 58,
+        "d": 60,
+        "value": 0.9667
+      },
+      "no_tools_exact": {
+        "n": 30,
+        "d": 30,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 28,
+        "d": 28,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 19,
+        "d": 19,
+        "value": 1.0
+      },
+      "abstention": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "permission_enforced": {
+        "n": 4,
+        "d": 4,
+        "value": 1.0
+      },
+      "successful_tool_calls": {
+        "n": 28,
+        "d": 40,
+        "value": 0.7
+      },
+      "valid_tool_calls": {
+        "n": 31,
+        "d": 40,
+        "value": 0.775
+      },
+      "model_calls_per_task": {
+        "n": 91,
+        "d": 60,
+        "value": 1.5167
+      },
+      "tool_calls_per_task": {
+        "n": 29,
+        "d": 60,
+        "value": 0.4833
+      },
+      "retry_frequency": {
+        "n": 6,
+        "d": 60,
+        "value": 0.1
+      },
+      "retries": 6,
+      "prompt_chars_per_call": {
+        "n": 17968,
+        "d": 91,
+        "value": 197.4505
+      },
+      "schema_chars_per_call": {
+        "n": 10018,
+        "d": 91,
+        "value": 110.0879
+      },
+      "context_chars_per_call": {
+        "n": 41237,
+        "d": 91,
+        "value": 453.1538
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 0,
+      "reported_prompt_tokens": null,
+      "reported_completion_tokens": null,
+      "latency_ms": {
+        "n": 60,
+        "p50": 1.345,
+        "p95": 94.55
+      }
+    },
+    "v2": {
+      "routing_d.json": 38,
+      "routing_c.json": 24
+    }
+  }
+}

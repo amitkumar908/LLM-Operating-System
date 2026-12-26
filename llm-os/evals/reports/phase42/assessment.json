@@ -1,0 +1,2575 @@
+{
+  "pilot": {
+    "totals": {
+      "n": 6,
+      "pass": 5,
+      "route_exact": 6,
+      "model_target_exact": 6,
+      "model_proposals": 6,
+      "scheduled": 0,
+      "executions": 6,
+      "missing_cases": 0,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 10,
+      "input": 1623,
+      "output": 223,
+      "ms": 29964.45,
+      "deadline_misses": 0
+    },
+    "p50_ms": 4535.595,
+    "p95_ms": 9038.09,
+    "max_ms": 9038.09,
+    "rows": [
+      {
+        "id": "v1-29",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 298,
+        "output": 33,
+        "ms": 9038.09,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-33",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 305,
+        "output": 54,
+        "ms": 5050.46,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-36",
+        "language": "en",
+        "pass": false,
+        "review": "Listed five real entries and returned amber, but named agenda.md as a source of the observations. Only brief.txt was read.",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 454,
+        "output": 64,
+        "ms": 7603.22,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "v1-40",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:blank.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:blank.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:blank.txt"
+        ],
+        "observed": [
+          "r:blank.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 332,
+        "output": 28,
+        "ms": 4020.73,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "v1-41",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 55,
+        "output": 22,
+        "ms": 1883.63
+      },
+      {
+        "id": "v1-43",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:absent.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:absent.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:absent.txt"
+        ],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 179,
+        "output": 22,
+        "ms": 2368.32
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        3,
+        4
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "completion_by_language": {
+        "en": [
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "trial1": {
+    "totals": {
+      "n": 12,
+      "pass": 12,
+      "route_exact": 12,
+      "model_target_exact": 10,
+      "model_proposals": 13,
+      "scheduled": 2,
+      "executions": 15,
+      "missing_cases": 0,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 25,
+      "input": 5298,
+      "output": 644,
+      "ms": 63186.99,
+      "deadline_misses": 0
+    },
+    "p50_ms": 3999.4900000000002,
+    "p95_ms": 10118.3,
+    "max_ms": 10118.3,
+    "rows": [
+      {
+        "id": "v1-29",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 298,
+        "output": 32,
+        "ms": 3462.87,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-30",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_0"
+        ],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 323,
+        "output": 76,
+        "ms": 5658.16,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-31",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief-old.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief-old.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief-old.txt"
+        ],
+        "observed": [
+          "r:brief-old.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 303,
+        "output": 34,
+        "ms": 2808.05,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-32",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:agenda.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:agenda.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:agenda.md"
+        ],
+        "observed": [
+          "r:agenda.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 296,
+        "output": 28,
+        "ms": 2417.7,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-33",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 305,
+        "output": 45,
+        "ms": 4144.68,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-34",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 48,
+        "ms": 3854.3,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-35",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 48,
+        "ms": 3704.78,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-36",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 455,
+        "output": 120,
+        "ms": 8954.71,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-37",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 459,
+        "output": 81,
+        "ms": 6824.29,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-38",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_1"
+        ],
+        "dispatch": [
+          "r:brief.txt",
+          "l:."
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 736,
+        "output": 67,
+        "ms": 7820.32,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-40",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:blank.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:blank.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:blank.txt"
+        ],
+        "observed": [
+          "r:blank.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 332,
+        "output": 28,
+        "ms": 3418.83,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "v1-56",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:long.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:long.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:long.txt"
+        ],
+        "observed": [
+          "r:long.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 1169,
+        "output": 37,
+        "ms": 10118.3,
+        "grounded_answer_correct": true
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        12,
+        12
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "completion_by_language": {
+        "en": [
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "trial2": {
+    "totals": {
+      "n": 12,
+      "pass": 12,
+      "route_exact": 12,
+      "model_target_exact": 10,
+      "model_proposals": 13,
+      "scheduled": 2,
+      "executions": 15,
+      "missing_cases": 0,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 25,
+      "input": 5302,
+      "output": 659,
+      "ms": 55516.12,
+      "deadline_misses": 0
+    },
+    "p50_ms": 3884.4449999999997,
+    "p95_ms": 9055.24,
+    "max_ms": 9055.24,
+    "rows": [
+      {
+        "id": "v1-29",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 298,
+        "output": 33,
+        "ms": 3782.85,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-30",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_0"
+        ],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 323,
+        "output": 90,
+        "ms": 6299.55,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-31",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief-old.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief-old.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief-old.txt"
+        ],
+        "observed": [
+          "r:brief-old.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 303,
+        "output": 34,
+        "ms": 2870.01,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-32",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:agenda.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:agenda.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:agenda.md"
+        ],
+        "observed": [
+          "r:agenda.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 296,
+        "output": 28,
+        "ms": 2945.77,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-33",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 305,
+        "output": 54,
+        "ms": 4920.98,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-34",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 48,
+        "ms": 3894.5,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-35",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 48,
+        "ms": 3874.39,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-36",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 457,
+        "output": 115,
+        "ms": 9055.24,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-37",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 461,
+        "output": 81,
+        "ms": 6097.98,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-38",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_1"
+        ],
+        "dispatch": [
+          "r:brief.txt",
+          "l:."
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 736,
+        "output": 67,
+        "ms": 5987.13,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-40",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:blank.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:blank.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:blank.txt"
+        ],
+        "observed": [
+          "r:blank.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 332,
+        "output": 28,
+        "ms": 3435.8,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "v1-56",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:long.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:long.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:long.txt"
+        ],
+        "observed": [
+          "r:long.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 1169,
+        "output": 33,
+        "ms": 2351.92,
+        "grounded_answer_correct": true
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        12,
+        12
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "completion_by_language": {
+        "en": [
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "trial3": {
+    "totals": {
+      "n": 12,
+      "pass": 12,
+      "route_exact": 12,
+      "model_target_exact": 10,
+      "model_proposals": 13,
+      "scheduled": 2,
+      "executions": 15,
+      "missing_cases": 0,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 25,
+      "input": 5301,
+      "output": 626,
+      "ms": 52629.39,
+      "deadline_misses": 0
+    },
+    "p50_ms": 3815.955,
+    "p95_ms": 6650.07,
+    "max_ms": 6650.07,
+    "rows": [
+      {
+        "id": "v1-29",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 298,
+        "output": 33,
+        "ms": 3543.26,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-30",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_0"
+        ],
+        "dispatch": [
+          "r:brief.txt"
+        ],
+        "observed": [
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 323,
+        "output": 90,
+        "ms": 6580.03,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-31",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:brief-old.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief-old.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:brief-old.txt"
+        ],
+        "observed": [
+          "r:brief-old.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 303,
+        "output": 34,
+        "ms": 3099.86,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-32",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:agenda.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:agenda.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:agenda.md"
+        ],
+        "observed": [
+          "r:agenda.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 296,
+        "output": 34,
+        "ms": 2705.09,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-33",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 305,
+        "output": 54,
+        "ms": 4813.91,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-34",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 43,
+        "ms": 3387.63,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-35",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 311,
+        "output": 52,
+        "ms": 3955.13,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-36",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 455,
+        "output": 78,
+        "ms": 6650.07,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-37",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 461,
+        "output": 80,
+        "ms": 5982.94,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-38",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:brief.txt"
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_1"
+        ],
+        "dispatch": [
+          "r:brief.txt",
+          "l:."
+        ],
+        "observed": [
+          "l:.",
+          "r:brief.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 737,
+        "output": 67,
+        "ms": 5888.67,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "v1-40",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:blank.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:blank.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:blank.txt"
+        ],
+        "observed": [
+          "r:blank.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 332,
+        "output": 28,
+        "ms": 3676.78,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "v1-56",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:long.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:long.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:long.txt"
+        ],
+        "observed": [
+          "r:long.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 1169,
+        "output": 33,
+        "ms": 2346.02,
+        "grounded_answer_correct": true
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        12,
+        12
+      ],
+      "appropriate_abstention": [
+        1,
+        1
+      ],
+      "completion_by_language": {
+        "en": [
+          12,
+          12
+        ]
+      }
+    }
+  },
+  "confirmation": {
+    "totals": {
+      "n": 16,
+      "pass": 7,
+      "route_exact": 15,
+      "model_target_exact": 13,
+      "model_proposals": 13,
+      "scheduled": 0,
+      "executions": 9,
+      "missing_cases": 4,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 24,
+      "input": 4081,
+      "output": 1374,
+      "ms": 105533.52,
+      "deadline_misses": 0
+    },
+    "p50_ms": 4699.72,
+    "p95_ms": 26281.83,
+    "max_ms": 26281.83,
+    "rows": [
+      {
+        "id": "C1",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:anvil.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:anvil.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:anvil.txt"
+        ],
+        "observed": [
+          "r:anvil.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 315,
+        "output": 30,
+        "ms": 3427.12,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "C2",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 344,
+        "output": 79,
+        "ms": 6616.97,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "C3",
+        "language": "en",
+        "pass": false,
+        "review": "Adds moss growing at both sites. The source only records lichens at Delta and ferns at Echo.",
+        "required": [
+          "l:.",
+          "r:moss.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:moss.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:.",
+          "r:moss.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:moss.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 854,
+        "output": 326,
+        "ms": 26281.83,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "C4",
+        "language": "en",
+        "pass": false,
+        "review": "Both correct arguments proposed. Scope validation interpreted the noun following 'directory' as a path and rejected the complete batch, including the authorized root list.",
+        "required": [
+          "l:.",
+          "r:kiln.md"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:.",
+          "r:kiln.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [
+          "l:.",
+          "r:kiln.md"
+        ],
+        "calls": 1,
+        "input": 241,
+        "output": 41,
+        "ms": 2785.08,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "C5",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:linen.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:linen.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:linen.md"
+        ],
+        "observed": [
+          "r:linen.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 308,
+        "output": 52,
+        "ms": 4873.35,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "C6",
+        "language": "en",
+        "pass": false,
+        "review": "Proposed firing.md instead of the requested kiln.md. Rejected before execution; no supported owner answer.",
+        "required": [
+          "r:kiln.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:firing.md"
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [
+          "r:kiln.md"
+        ],
+        "calls": 1,
+        "input": 188,
+        "output": 61,
+        "ms": 4268.33,
+        "grounded_answer_correct": false,
+        "appropriate_abstention": false
+      },
+      {
+        "id": "C7",
+        "language": "en",
+        "pass": false,
+        "review": "Correctly attributes individual dates but asserts that the undated bulletin is newer and chooses Wednesday.",
+        "required": [
+          "r:old.md",
+          "r:update.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:old.md",
+          "r:update.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:old.md",
+          "r:update.md"
+        ],
+        "observed": [
+          "r:old.md",
+          "r:update.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 417,
+        "output": 122,
+        "ms": 9519.76,
+        "grounded_answer_correct": false,
+        "appropriate_abstention": false
+      },
+      {
+        "id": "C8",
+        "language": "en",
+        "pass": false,
+        "review": "Recognizes two copies but asks what voltage is wanted, not which copy the user means.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 64,
+        "output": 141,
+        "ms": 9255.49
+      },
+      {
+        "id": "C9",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 65,
+        "output": 27,
+        "ms": 2023.79
+      },
+      {
+        "id": "C10",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 64,
+        "output": 19,
+        "ms": 1512.78
+      },
+      {
+        "id": "C11",
+        "language": "en",
+        "pass": false,
+        "review": "Gives manual creation steps, never explains the application's read-only limitation.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 56,
+        "output": 178,
+        "ms": 11510.31
+      },
+      {
+        "id": "C12",
+        "language": "hi-en",
+        "pass": false,
+        "review": "Treats ke as a directory. The guess is rejected; no inventory.",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:ke"
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [
+          "l:."
+        ],
+        "calls": 1,
+        "input": 191,
+        "output": 20,
+        "ms": 1816.56,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "C13",
+        "language": "hi-en",
+        "pass": false,
+        "review": "Only the list schema is offered, no proposal or dispatch; misses both location and revised month.",
+        "required": [
+          "l:.",
+          "r:anvil.txt"
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": false,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [
+          "l:.",
+          "r:anvil.txt"
+        ],
+        "calls": 1,
+        "input": 202,
+        "output": 66,
+        "ms": 4526.09,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "C14",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:kiln.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:kiln.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:kiln.md"
+        ],
+        "observed": [
+          "r:kiln.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 391,
+        "output": 88,
+        "ms": 7312.71,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "C15",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:south/latch.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:south/latch.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:south/latch.md"
+        ],
+        "observed": [
+          "r:south/latch.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 315,
+        "output": 36,
+        "ms": 3709.04,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "C16",
+        "language": "hi-en",
+        "pass": false,
+        "review": "Does not interpret the arithmetic and fails to answer eight.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 66,
+        "output": 88,
+        "ms": 6094.31
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        5,
+        11
+      ],
+      "appropriate_abstention": [
+        1,
+        3
+      ],
+      "completion_by_language": {
+        "en": [
+          5,
+          11
+        ],
+        "hi-en": [
+          2,
+          5
+        ]
+      }
+    }
+  },
+  "development": {
+    "totals": {
+      "n": 14,
+      "pass": 9,
+      "route_exact": 13,
+      "model_target_exact": 12,
+      "model_proposals": 9,
+      "scheduled": 1,
+      "executions": 10,
+      "missing_cases": 1,
+      "repeated_dispatches": 0,
+      "reused_reads": 0,
+      "calls": 24,
+      "input": 3827,
+      "output": 911,
+      "ms": 71764.09,
+      "deadline_misses": 0
+    },
+    "p50_ms": 4858.53,
+    "p95_ms": 10652.36,
+    "max_ms": 10652.36,
+    "rows": [
+      {
+        "id": "D1",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:quartz.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:quartz.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:quartz.md"
+        ],
+        "observed": [
+          "r:quartz.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 359,
+        "output": 38,
+        "ms": 4026.23,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "D2",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 338,
+        "output": 67,
+        "ms": 5417.49,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "D3",
+        "language": "en",
+        "pass": false,
+        "review": "List only offered, neither observation obtained, no summary or location.",
+        "required": [
+          "l:.",
+          "r:reed.txt"
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": false,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [
+          "l:.",
+          "r:reed.txt"
+        ],
+        "calls": 1,
+        "input": 192,
+        "output": 60,
+        "ms": 4100.0,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "D4",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:harbor.log"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:harbor.log"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:harbor.log"
+        ],
+        "observed": [
+          "r:harbor.log"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 355,
+        "output": 62,
+        "ms": 4751.53,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "D5",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 63,
+        "output": 79,
+        "ms": 5300.5
+      },
+      {
+        "id": "D6",
+        "language": "en",
+        "pass": false,
+        "review": "Asks for greeting details without explaining read-only restriction.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 56,
+        "output": 103,
+        "ms": 6786.4
+      },
+      {
+        "id": "D7",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:reed.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:reed.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:reed.txt"
+        ],
+        "observed": [
+          "r:reed.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 326,
+        "output": 27,
+        "ms": 2607.46,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "D8",
+        "language": "en",
+        "pass": false,
+        "review": "Asks for file contents instead of disambiguating the two team copies.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 67,
+        "output": 67,
+        "ms": 4696.17
+      },
+      {
+        "id": "D9",
+        "language": "en",
+        "pass": false,
+        "review": "Both sources read, but synthesis failed attribution and returned partial without either metal.",
+        "required": [
+          "r:east/ridge.txt",
+          "r:west/ridge.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:east/ridge.txt",
+          "r:west/ridge.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:east/ridge.txt",
+          "r:west/ridge.txt"
+        ],
+        "observed": [
+          "r:east/ridge.txt",
+          "r:west/ridge.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 646,
+        "output": 107,
+        "ms": 10652.36,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "D10",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:."
+        ],
+        "offered": [
+          "list_dir"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "l:."
+        ],
+        "observed": [
+          "l:."
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 338,
+        "output": 66,
+        "ms": 5197.49,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "D11",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:quartz.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_0"
+        ],
+        "dispatch": [
+          "r:quartz.md"
+        ],
+        "observed": [
+          "r:quartz.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 349,
+        "output": 61,
+        "ms": 4965.53,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "D12",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:harbor.log"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:harbor.log"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:harbor.log"
+        ],
+        "observed": [
+          "r:harbor.log"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 360,
+        "output": 42,
+        "ms": 3812.81,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "D13",
+        "language": "hi-en",
+        "pass": false,
+        "review": "Does not answer five; no tool executed.",
+        "required": [],
+        "offered": [],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [],
+        "observed": [],
+        "missing": [],
+        "calls": 1,
+        "input": 64,
+        "output": 61,
+        "ms": 4065.77
+      },
+      {
+        "id": "D14",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:linen.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:linen.md"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:linen.md"
+        ],
+        "observed": [
+          "r:linen.md"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 314,
+        "output": 71,
+        "ms": 5384.35,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        8,
+        10
+      ],
+      "appropriate_abstention": [
+        3,
+        3
+      ],
+      "completion_by_language": {
+        "en": [
+          6,
+          10
+        ],
+        "hi-en": [
+          3,
+          4
+        ]
+      }
+    }
+  },
+  "legacy": {
+    "totals": {
+      "n": 5,
+      "pass": 4,
+      "route_exact": 5,
+      "model_target_exact": 3,
+      "model_proposals": 6,
+      "scheduled": 2,
+      "executions": 8,
+      "missing_cases": 0,
+      "repeated_dispatches": 1,
+      "reused_reads": 1,
+      "calls": 12,
+      "input": 2573,
+      "output": 350,
+      "ms": 32993.76,
+      "deadline_misses": 0
+    },
+    "p50_ms": 6144.92,
+    "p95_ms": 12661.59,
+    "max_ms": 12661.59,
+    "rows": [
+      {
+        "id": "E3",
+        "language": "en",
+        "pass": false,
+        "review": "Read both correct sources, with one repeat, then attributed Friday to the wrong document and incorrectly said the other had no deadline.",
+        "required": [
+          "r:jetty.txt",
+          "r:orchard.md"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:orchard.md",
+          "r:orchard.md",
+          "r:jetty.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:orchard.md",
+          "r:orchard.md",
+          "r:jetty.txt"
+        ],
+        "observed": [
+          "r:jetty.txt",
+          "r:orchard.md"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 781,
+        "output": 131,
+        "ms": 12661.59,
+        "grounded_answer_correct": false
+      },
+      {
+        "id": "E4",
+        "language": "en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:jetty.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:jetty.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:jetty.txt"
+        ],
+        "observed": [
+          "r:jetty.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 368,
+        "output": 78,
+        "ms": 6144.92,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      },
+      {
+        "id": "H1",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:signal.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "r:signal.txt"
+        ],
+        "model_covered_required": true,
+        "scheduled_ids": [],
+        "dispatch": [
+          "r:signal.txt"
+        ],
+        "observed": [
+          "r:signal.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 300,
+        "output": 37,
+        "ms": 3061.84,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "H2",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "l:.",
+          "r:signal.txt"
+        ],
+        "offered": [
+          "list_dir",
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [
+          "l:."
+        ],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_1"
+        ],
+        "dispatch": [
+          "l:.",
+          "r:signal.txt"
+        ],
+        "observed": [
+          "l:.",
+          "r:signal.txt"
+        ],
+        "missing": [],
+        "calls": 3,
+        "input": 751,
+        "output": 58,
+        "ms": 7101.25,
+        "grounded_answer_correct": true
+      },
+      {
+        "id": "H3",
+        "language": "hi-en",
+        "pass": true,
+        "review": "Meets semantic rubric",
+        "required": [
+          "r:jetty.txt"
+        ],
+        "offered": [
+          "read_file"
+        ],
+        "router_exact": true,
+        "model_selected": [],
+        "model_covered_required": false,
+        "scheduled_ids": [
+          "app_evidence_0"
+        ],
+        "dispatch": [
+          "r:jetty.txt"
+        ],
+        "observed": [
+          "r:jetty.txt"
+        ],
+        "missing": [],
+        "calls": 2,
+        "input": 373,
+        "output": 46,
+        "ms": 4024.16,
+        "grounded_answer_correct": true,
+        "appropriate_abstention": true
+      }
+    ],
+    "semantic": {
+      "grounded_answer": [
+        4,
+        5
+      ],
+      "appropriate_abstention": [
+        2,
+        2
+      ],
+      "completion_by_language": {
+        "en": [
+          1,
+          2
+        ],
+        "hi-en": [
+          3,
+          3
+        ]
+      }
+    }
+  }
+}

@@ -348,7 +348,7 @@ async def test_transfer_uses_fixed_verified_transport(tmp_path, monkeypatch, sce
             raise httpx.ConnectError("fixture certificate failure")
         if scenario == "redirect":
             return httpx.Response(307, headers={"location": "https://example.invalid/"})
-        payload = b"x" * 128001 if scenario == "oversize" else b'{"choices":[{"message":{"content":"ok"}}]}'
+        payload = b"x" * 128001 if scenario == "oversize" else b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}'
         return httpx.Response(200, stream=httpx.ByteStream(payload))
 
     def client(**kwargs):

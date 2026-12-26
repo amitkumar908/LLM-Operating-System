@@ -71,8 +71,8 @@ async def test_local_read_round_trip_through_provider_protocol(tmp_path, offline
     def model_response(request):
         body = json.loads(request.content)
         calls.append(body)
-        assert {tool["function"]["name"] for tool in body["tools"]} == {"read_file", "list_dir"}
         if len(calls) == 1:
+            assert {tool["function"]["name"] for tool in body["tools"]} == {"read_file"}
             message = {"role": "assistant", "content": None, "tool_calls": [{
                 "id": "read1", "type": "function", "function": {
                     "name": "read_file", "arguments": json.dumps({"path": "note.txt"}),
@@ -80,6 +80,7 @@ async def test_local_read_round_trip_through_provider_protocol(tmp_path, offline
             }]}
             reason = "tool_calls"
         else:
+            assert not body.get("tools")
             observation = body["messages"][-1]
             assert observation["role"] == "tool" and observation["tool_call_id"] == "read1"
             assert observation["content"] == note.read_text(encoding="utf-8")

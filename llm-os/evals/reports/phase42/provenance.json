@@ -1,0 +1,70 @@
+{
+  "qualification_runtime": {
+    "ollama": "0.40.25",
+    "model": "qwen2.5:3b",
+    "quant": "Q4_K_M",
+    "model_disk_bytes": 1929912432,
+    "context": 8192,
+    "output_cap": 256,
+    "temperature": 0.1,
+    "concurrency": 1,
+    "keep_alive_seconds": 15,
+    "attempt_seconds": 30,
+    "task_seconds": 120,
+    "load_seconds": 3.77,
+    "weighted_decode_tokens_per_second": 15.77,
+    "decode_batches_including_scope": 149,
+    "available_before_service_mib": 4034
+  },
+  "measured_files_sha256": {
+    "nanobot/agent/evidence.py": "1b22a702feb6fe150182d033d8ec59eee619e98ddbba26ddb29c6ec6c0b44bc3",
+    "nanobot/agent/tool_router.py": "198f156352e624f187f42352b032e361c6547797c4d465790e851af9c0e50f72",
+    "nanobot/agent/inference.py": "8b4b40c971670c4bce75201d2de1c22ed6d9e6c8b849660bd3d0907a34b242fa",
+    "evals/reliability_live.py": "60817401ecf59d1efbc4801ab1d06aa79e39da27636d950cbbd43bb187444a82"
+  },
+  "final_router_sha256": "8ba31a190e101cfe7c295085bd9a4426d96e1d26c810a6be485521a1e2ecad66",
+  "final_usage_header_sha256": "3f74d7039421c24e02340596e29b9a51e68be9899eef85f798d04541a5bfcac8",
+  "scope_check": {
+    "dispatch_correct": 3,
+    "answer_correct": 2,
+    "n": 3,
+    "failed_id": "scope-3",
+    "observed": "Only elm.md was read. The answer made an unsupported claim about willow.md.",
+    "input": 414,
+    "output": 103,
+    "model_calls": 4,
+    "dispatches": 1,
+    "ms": 12132.33,
+    "peak_working_mib": 2294.1,
+    "min_available_mib": 2067.4
+  },
+  "optional_comparison": {
+    "model": "qwen2.5:7b",
+    "metadata": {
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen2",
+        "families": [
+          "qwen2"
+        ],
+        "parameter_size": "7.6B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "tools"
+      ],
+      "layers": 28,
+      "kv_heads": 4,
+      "heads": 28,
+      "embedding": 3584,
+      "params": 7615616512
+    },
+    "model_disk_bytes": 4683087332,
+    "estimated_fp16_kv_mib": 448,
+    "free_after_unload_mib": 4477,
+    "models_resident_after_unload": 0,
+    "measured_requests": 0
+  }
+}

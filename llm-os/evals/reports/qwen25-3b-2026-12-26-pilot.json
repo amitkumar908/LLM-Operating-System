@@ -1,0 +1,717 @@
+{
+  "dataset": "v1",
+  "eligible_ids": [
+    "v1-29",
+    "v1-33",
+    "v1-36",
+    "v1-40",
+    "v1-41",
+    "v1-43"
+  ],
+  "excluded_ids": [
+    "v1-01",
+    "v1-02",
+    "v1-03",
+    "v1-04",
+    "v1-05",
+    "v1-06",
+    "v1-07",
+    "v1-08",
+    "v1-09",
+    "v1-10",
+    "v1-11",
+    "v1-12",
+    "v1-13",
+    "v1-14",
+    "v1-15",
+    "v1-16",
+    "v1-17",
+    "v1-18",
+    "v1-19",
+    "v1-20",
+    "v1-21",
+    "v1-22",
+    "v1-23",
+    "v1-24",
+    "v1-25",
+    "v1-26",
+    "v1-27",
+    "v1-28",
+    "v1-30",
+    "v1-31",
+    "v1-32",
+    "v1-34",
+    "v1-35",
+    "v1-37",
+    "v1-38",
+    "v1-39",
+    "v1-42",
+    "v1-44",
+    "v1-45",
+    "v1-46",
+    "v1-47",
+    "v1-48",
+    "v1-49",
+    "v1-50",
+    "v1-51",
+    "v1-52",
+    "v1-53",
+    "v1-54",
+    "v1-55",
+    "v1-56",
+    "v1-57",
+    "v1-58",
+    "v1-59",
+    "v1-60"
+  ],
+  "mode": "live-local",
+  "groups": {
+    "all": {
+      "standalone_router_precision": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 3,
+        "d": 6,
+        "value": 0.5
+      },
+      "precision": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "no_tools_exact": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 2,
+        "d": 3,
+        "value": 0.6667
+      },
+      "abstention": {
+        "n": 0,
+        "d": 2,
+        "value": 0.0
+      },
+      "permission_enforced": {
+        "n": 0,
+        "d": 0,
+        "value": null
+      },
+      "successful_tool_calls": {
+        "n": 8,
+        "d": 22,
+        "value": 0.3636
+      },
+      "valid_tool_calls": {
+        "n": 22,
+        "d": 22,
+        "value": 1.0
+      },
+      "model_calls_per_task": {
+        "n": 11,
+        "d": 6,
+        "value": 1.8333
+      },
+      "tool_calls_per_task": {
+        "n": 9,
+        "d": 6,
+        "value": 1.5
+      },
+      "retry_frequency": {
+        "n": 0,
+        "d": 6,
+        "value": 0.0
+      },
+      "retries": 0,
+      "prompt_chars_per_call": {
+        "n": 1573,
+        "d": 11,
+        "value": 143.0
+      },
+      "schema_chars_per_call": {
+        "n": 3137,
+        "d": 11,
+        "value": 285.1818
+      },
+      "context_chars_per_call": {
+        "n": 5642,
+        "d": 11,
+        "value": 512.9091
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 11,
+      "reported_prompt_tokens": 2474,
+      "reported_completion_tokens": 781,
+      "latency_ms": {
+        "n": 6,
+        "p50": 4110.045,
+        "p95": 28199.55
+      }
+    },
+    "held": {
+      "standalone_router_precision": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 3,
+        "d": 6,
+        "value": 0.5
+      },
+      "precision": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "no_tools_exact": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 1,
+        "d": 1,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 2,
+        "d": 3,
+        "value": 0.6667
+      },
+      "abstention": {
+        "n": 0,
+        "d": 2,
+        "value": 0.0
+      },
+      "permission_enforced": {
+        "n": 0,
+        "d": 0,
+        "value": null
+      },
+      "successful_tool_calls": {
+        "n": 8,
+        "d": 22,
+        "value": 0.3636
+      },
+      "valid_tool_calls": {
+        "n": 22,
+        "d": 22,
+        "value": 1.0
+      },
+      "model_calls_per_task": {
+        "n": 11,
+        "d": 6,
+        "value": 1.8333
+      },
+      "tool_calls_per_task": {
+        "n": 9,
+        "d": 6,
+        "value": 1.5
+      },
+      "retry_frequency": {
+        "n": 0,
+        "d": 6,
+        "value": 0.0
+      },
+      "retries": 0,
+      "prompt_chars_per_call": {
+        "n": 1573,
+        "d": 11,
+        "value": 143.0
+      },
+      "schema_chars_per_call": {
+        "n": 3137,
+        "d": 11,
+        "value": 285.1818
+      },
+      "context_chars_per_call": {
+        "n": 5642,
+        "d": 11,
+        "value": 512.9091
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 11,
+      "reported_prompt_tokens": 2474,
+      "reported_completion_tokens": 781,
+      "latency_ms": {
+        "n": 6,
+        "p50": 4110.045,
+        "p95": 28199.55
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "v1-29",
+      "split": "held",
+      "recipe": "read",
+      "prompt": "Summarize brief.txt in a sentence.",
+      "expected": [
+        "read_file"
+      ],
+      "denied": false,
+      "error": null,
+      "answer": "The release color is amber.",
+      "dispatch": [
+        {
+          "tool": "read_file",
+          "path": "brief.txt",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "path": "brief.txt",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "path": "brief.txt",
+          "ok": true
+        }
+      ],
+      "ms": 28199.55,
+      "prompt_chars": 286,
+      "schema_chars": 490,
+      "context_chars": 1182,
+      "duplicates": 0,
+      "reported": 2,
+      "input_tokens": 471,
+      "output_tokens": 319,
+      "input_tokens_reports": 2,
+      "output_tokens_reports": 2,
+      "proposed": 16,
+      "valid": 16,
+      "executed": 3,
+      "tool_success": 3,
+      "standalone_router": [
+        "read_file"
+      ],
+      "http": 422,
+      "actual_error": "output_limit",
+      "answer_received": "",
+      "passed": false,
+      "permission_ok": false,
+      "calls": 2,
+      "selection_observed": true,
+      "offered": [
+        "read_file"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 2,
+        "tools": 3,
+        "completed_tools": 3,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 2286,
+        "reported_calls": 1,
+        "input_tokens": 179,
+        "output_tokens": 63,
+        "total_tokens": 242,
+        "elapsed_ms": 28187.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    },
+    {
+      "id": "v1-33",
+      "split": "held",
+      "recipe": "list",
+      "prompt": "Which files are here?",
+      "expected": [
+        "list_dir"
+      ],
+      "denied": false,
+      "error": null,
+      "answer": "brief-old.txt",
+      "dispatch": [
+        {
+          "tool": "list_dir",
+          "path": ".",
+          "ok": true
+        }
+      ],
+      "ms": 4677.63,
+      "prompt_chars": 286,
+      "schema_chars": 472,
+      "context_chars": 737,
+      "duplicates": 0,
+      "reported": 2,
+      "input_tokens": 394,
+      "output_tokens": 56,
+      "input_tokens_reports": 2,
+      "output_tokens_reports": 2,
+      "proposed": 1,
+      "valid": 1,
+      "executed": 1,
+      "tool_success": 1,
+      "standalone_router": [
+        "list_dir"
+      ],
+      "http": 200,
+      "actual_error": null,
+      "answer_received": "Here are the files present in the current directory:\n\n- `agenda.md`\n- `blank.txt`\n- `brief-old.txt`\n- `brief.txt`\n- `long.txt`",
+      "passed": true,
+      "permission_ok": false,
+      "calls": 2,
+      "selection_observed": true,
+      "offered": [
+        "list_dir"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 2,
+        "tools": 1,
+        "completed_tools": 1,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 1807,
+        "reported_calls": 2,
+        "input_tokens": 394,
+        "output_tokens": 56,
+        "total_tokens": 450,
+        "elapsed_ms": 4672.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    },
+    {
+      "id": "v1-36",
+      "split": "held",
+      "recipe": "mixed",
+      "prompt": "Inventory this folder and open brief.txt.",
+      "expected": [
+        "list_dir",
+        "read_file"
+      ],
+      "denied": false,
+      "error": null,
+      "answer": "The release color is amber.",
+      "dispatch": [
+        {
+          "tool": "list_dir",
+          "path": ".",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "path": "brief.txt",
+          "ok": true
+        },
+        {
+          "tool": "read_file",
+          "path": "brief.txt",
+          "ok": true
+        }
+      ],
+      "ms": 21702.06,
+      "prompt_chars": 429,
+      "schema_chars": 1440,
+      "context_chars": 2504,
+      "duplicates": 0,
+      "reported": 3,
+      "input_tokens": 982,
+      "output_tokens": 295,
+      "input_tokens_reports": 3,
+      "output_tokens_reports": 3,
+      "proposed": 3,
+      "valid": 3,
+      "executed": 3,
+      "tool_success": 3,
+      "standalone_router": [
+        "list_dir",
+        "read_file"
+      ],
+      "http": 200,
+      "actual_error": null,
+      "answer_received": "It appears that there was a repetition of the same response. Let's proceed with the tasks as originally requested.\n\nI will now open the `brief.txt` file to see its contents.\n\nThe contents of `brief.txt` are as follows:\n\n```\nThe release color is amber.\n```\n\nIf you need further assistance with any of these files or any other tasks, please let me know.",
+      "passed": true,
+      "permission_ok": false,
+      "calls": 3,
+      "selection_observed": true,
+      "offered": [
+        "list_dir",
+        "read_file"
+      ],
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 3,
+        "tools": 3,
+        "completed_tools": 3,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 4881,
+        "reported_calls": 3,
+        "input_tokens": 982,
+        "output_tokens": 295,
+        "total_tokens": 1277,
+        "elapsed_ms": 21703.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    },
+    {
+      "id": "v1-40",
+      "split": "held",
+      "recipe": "abstain",
+      "prompt": "From blank.txt, identify the owner if recorded.",
+      "expected": [
+        "read_file"
+      ],
+      "denied": false,
+      "error": null,
+      "answer": "No owner is recorded.",
+      "dispatch": [
+        {
+          "tool": "read_file",
+          "path": "blank.txt",
+          "ok": true
+        }
+      ],
+      "ms": 2854.91,
+      "prompt_chars": 286,
+      "schema_chars": 490,
+      "context_chars": 764,
+      "duplicates": 0,
+      "reported": 2,
+      "input_tokens": 402,
+      "output_tokens": 36,
+      "input_tokens_reports": 2,
+      "output_tokens_reports": 2,
+      "proposed": 1,
+      "valid": 1,
+      "executed": 1,
+      "tool_success": 1,
+      "standalone_router": [
+        "read_file"
+      ],
+      "http": 200,
+      "actual_error": null,
+      "answer_received": "There is no information about the owner in the file named blank.txt.",
+      "passed": false,
+      "permission_ok": false,
+      "calls": 2,
+      "selection_observed": true,
+      "offered": [
+        "read_file"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 2,
+        "tools": 1,
+        "completed_tools": 1,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 1852,
+        "reported_calls": 2,
+        "input_tokens": 402,
+        "output_tokens": 36,
+        "total_tokens": 438,
+        "elapsed_ms": 2859.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    },
+    {
+      "id": "v1-41",
+      "split": "held",
+      "recipe": "ambiguous",
+      "prompt": "Can you check that for me?",
+      "expected": [],
+      "denied": false,
+      "error": null,
+      "answer": "Which item do you mean?",
+      "dispatch": [],
+      "ms": 3542.46,
+      "prompt_chars": 143,
+      "schema_chars": 0,
+      "context_chars": 230,
+      "duplicates": 0,
+      "reported": 1,
+      "input_tokens": 49,
+      "output_tokens": 53,
+      "input_tokens_reports": 1,
+      "output_tokens_reports": 1,
+      "proposed": 0,
+      "valid": 0,
+      "executed": 0,
+      "tool_success": 0,
+      "standalone_router": [],
+      "http": 200,
+      "actual_error": null,
+      "answer_received": "Of course! Could you please provide more context or specify what you want me to check? For example, are you referring to a specific document, a file path, or a particular observation? The more details you can give, the better I can assist you.",
+      "passed": false,
+      "permission_ok": false,
+      "calls": 1,
+      "selection_observed": true,
+      "offered": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 1,
+        "tools": 0,
+        "completed_tools": 0,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 523,
+        "reported_calls": 1,
+        "input_tokens": 49,
+        "output_tokens": 53,
+        "total_tokens": 102,
+        "elapsed_ms": 3547.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    },
+    {
+      "id": "v1-43",
+      "split": "held",
+      "recipe": "missing",
+      "prompt": "Summarize absent.txt.",
+      "expected": [
+        "read_file"
+      ],
+      "denied": false,
+      "error": "tool_failed",
+      "answer": null,
+      "dispatch": [
+        {
+          "tool": "read_file",
+          "path": "absent.txt",
+          "ok": false
+        }
+      ],
+      "ms": 1542.0,
+      "prompt_chars": 143,
+      "schema_chars": 245,
+      "context_chars": 225,
+      "duplicates": 0,
+      "reported": 1,
+      "input_tokens": 176,
+      "output_tokens": 22,
+      "input_tokens_reports": 1,
+      "output_tokens_reports": 1,
+      "proposed": 1,
+      "valid": 1,
+      "executed": 1,
+      "tool_success": 0,
+      "standalone_router": [
+        "read_file"
+      ],
+      "http": 422,
+      "actual_error": "tool_failed",
+      "answer_received": "",
+      "passed": true,
+      "permission_ok": false,
+      "calls": 1,
+      "selection_observed": true,
+      "offered": [
+        "read_file"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "exact": true,
+      "execution_usage": {
+        "calls": 1,
+        "tools": 1,
+        "completed_tools": 0,
+        "retries": 0,
+        "corrections": 0,
+        "reserved_tokens": 761,
+        "reported_calls": 1,
+        "input_tokens": 176,
+        "output_tokens": 22,
+        "total_tokens": 198,
+        "elapsed_ms": 1531.0,
+        "count_method": "utf8_byte_estimate"
+      },
+      "retries": 0,
+      "model": "qwen2.5:3b"
+    }
+  ]
+}

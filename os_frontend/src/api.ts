@@ -43,6 +43,10 @@ export async function executePrompt(prompt: string, userId: string): Promise<str
     throw new Error('The response was interrupted. The turn may still be running.');
   }
   const data = await response.json();
-  if (!response.ok) throw new Error(data.detail || `HTTP ${response.status}`);
+  if (!response.ok) {
+    const code = response.headers.get('X-Agent-Error');
+    const detail = typeof data.detail === 'string' ? data.detail : `HTTP ${response.status}`;
+    throw new Error(code ? `${detail} (${code})` : detail);
+  }
   return data.response;
 }

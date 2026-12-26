@@ -218,6 +218,21 @@ class ChannelsConfig(Base):
     matrix: MatrixConfig = Field(default_factory=MatrixConfig)
 
 
+class ExecutionLimits(Base):
+    """Owner-configured ceilings. Token estimates reserve UTF-8 bytes when no tokenizer is available."""
+
+    model_config = ConfigDict(extra="forbid")
+    request_seconds: float = Field(30, gt=0, le=120)
+    task_seconds: float = Field(120, gt=0, le=600)
+    model_calls: int = Field(12, ge=1, le=64)
+    tool_calls: int = Field(12, ge=0, le=64)
+    retries: int = Field(1, ge=0, le=3)
+    context_tokens: int = Field(32768, ge=64, le=1048576)
+    output_tokens: int = Field(4096, ge=1, le=32768)
+    observation_chars: int = Field(4096, ge=32, le=65536)
+    task_tokens: int = Field(131072, ge=64, le=4194304)
+
+
 class AgentDefaults(Base):
     """Default agent configuration."""
 
@@ -230,6 +245,7 @@ class AgentDefaults(Base):
     temperature: float = Field(0.1, ge=0, le=2)
     max_tool_iterations: int = Field(40, gt=0)
     memory_window: int = Field(100, gt=0)
+    execution: ExecutionLimits = Field(default_factory=ExecutionLimits)
     reasoning_effort: str | None = None  # low / medium / high — enables LLM thinking mode
 
     @field_validator("model", "workspace")

@@ -52,6 +52,8 @@ class Session:
             if m.get("role") == "user":
                 sliced = sliced[i:]
                 break
+        else:
+            return []
 
         out: list[dict[str, Any]] = []
         for m in sliced:

@@ -103,6 +103,8 @@ async def test_scheduler_is_detached_and_rearming_preserves_inflight_job(tmp_pat
 
 @pytest.mark.parametrize("outcome", ["raise", "cancel"])
 async def test_direct_turn_restores_outer_context_after_failure(tmp_path, outcome):
+    from nanobot.providers.errors import Failure, InferenceError
+
     entered, seen = asyncio.Event(), []
 
     class Interrupted(FixtureProvider):
@@ -122,8 +124,10 @@ async def test_direct_turn_restores_outer_context_after_failure(tmp_path, outcom
         tool = agent.tools.get("message")
         with bind_run(outer):
             tool._sent_in_turn = True
-            with pytest.raises(asyncio.CancelledError if outcome == "cancel" else ValueError):
+            with pytest.raises(asyncio.CancelledError if outcome == "cancel" else InferenceError) as failure:
                 await agent.process_direct("first", "session-a", chat_id="a")
+            if outcome == "raise":
+                assert failure.value.code == Failure.INVALID_RESPONSE
             assert current_run.get() is outer and tool._sent_in_turn
             assert await agent.process_direct("second", "session-b", chat_id="b") == "b"
             assert current_run.get() is outer

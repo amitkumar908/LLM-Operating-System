@@ -10,7 +10,8 @@ from typing import Any, AsyncGenerator
 import httpx
 from oauth_cli_kit import get_token as get_codex_token
 
-from nanobot.providers.base import LLMProvider, LLMResponse, ToolCallRequest
+from nanobot.providers.base import LLMProvider, LLMResponse, ModelCapabilities, ToolCallRequest
+from nanobot.providers.errors import Failure, InferenceError, arguments
 
 DEFAULT_CODEX_URL = "https://chatgpt.com/backend-api/codex/responses"
 DEFAULT_ORIGINATOR = "nanobot"
@@ -35,12 +36,16 @@ class OpenAICodexProvider(LLMProvider):
         model = model or self.default_model
         system_prompt, input_items = _convert_messages(messages)
 
-        token = await asyncio.to_thread(get_codex_token)
-        headers = _build_headers(token.account_id, token.access)
+        try:
+            token = await asyncio.to_thread(get_codex_token)
+            headers = _build_headers(token.account_id, token.access)
+        except Exception:
+            return LLMResponse.failed(InferenceError(Failure.AUTH))
 
         body: dict[str, Any] = {
             "model": _strip_model_prefix(model),
             "store": False,
+            "max_output_tokens": max_tokens,
             "stream": True,
             "instructions": system_prompt,
             "input": input_items,
@@ -60,17 +65,17 @@ class OpenAICodexProvider(LLMProvider):
         url = DEFAULT_CODEX_URL
 
         try:
-            content, tool_calls, finish_reason = await _request_codex(url, headers, body)
+            content, tool_calls, finish_reason, usage = await _request_codex(url, headers, body)
             return LLMResponse(
-                content=content,
+                content=content, model=model, usage=usage,
                 tool_calls=tool_calls,
                 finish_reason=finish_reason,
             )
         except Exception as e:
-            return LLMResponse(
-                content=f"Error calling Codex: {str(e)}",
-                finish_reason="error",
-            )
+            return LLMResponse.failed(e)
+
+    def capabilities(self, model):
+        return ModelCapabilities(streaming=True, location="remote")
 
     def get_default_model(self) -> str:
         return self.default_model
@@ -98,12 +103,12 @@ async def _request_codex(
     url: str,
     headers: dict[str, str],
     body: dict[str, Any],
-) -> tuple[str, list[ToolCallRequest], str]:
+) -> tuple[str, list[ToolCallRequest], str, dict]:
     async with httpx.AsyncClient(timeout=60.0, verify=True) as client:
         async with client.stream("POST", url, headers=headers, json=body) as response:
             if response.status_code != 200:
-                text = await response.aread()
-                raise RuntimeError(_friendly_error(response.status_code, text.decode("utf-8", "ignore")))
+                await response.aread()
+                response.raise_for_status()
             return await _consume_sse(response)
 
 
@@ -223,7 +228,7 @@ async def _iter_sse(response: httpx.Response) -> AsyncGenerator[dict[str, Any], 
     async for line in response.aiter_lines():
         if line == "":
             if buffer:
-                data_lines = [l[5:].strip() for l in buffer if l.startswith("data:")]
+                data_lines = [line[5:].strip() for line in buffer if line.startswith("data:")]
                 buffer = []
                 if not data_lines:
                     continue
@@ -232,26 +237,32 @@ async def _iter_sse(response: httpx.Response) -> AsyncGenerator[dict[str, Any], 
                     continue
                 try:
                     yield json.loads(data)
-                except Exception:
-                    continue
+                except ValueError:
+                    raise InferenceError(Failure.INVALID_RESPONSE) from None
             continue
         buffer.append(line)
 
 
-async def _consume_sse(response: httpx.Response) -> tuple[str, list[ToolCallRequest], str]:
+async def _consume_sse(response: httpx.Response) -> tuple[str, list[ToolCallRequest], str, dict]:
     content = ""
     tool_calls: list[ToolCallRequest] = []
     tool_call_buffers: dict[str, dict[str, Any]] = {}
-    finish_reason = "stop"
+    finished_calls = set()
+    finish_reason = None
+    usage = {}
 
     async for event in _iter_sse(response):
+        if finish_reason is not None:
+            raise InferenceError(Failure.INVALID_RESPONSE)
         event_type = event.get("type")
         if event_type == "response.output_item.added":
             item = event.get("item") or {}
             if item.get("type") == "function_call":
                 call_id = item.get("call_id")
                 if not call_id:
-                    continue
+                    raise InferenceError(Failure.MALFORMED)
+                if call_id in tool_call_buffers:
+                    raise InferenceError(Failure.MALFORMED)
                 tool_call_buffers[call_id] = {
                     "id": item.get("id") or "fc_0",
                     "name": item.get("name"),
@@ -272,13 +283,13 @@ async def _consume_sse(response: httpx.Response) -> tuple[str, list[ToolCallRequ
             if item.get("type") == "function_call":
                 call_id = item.get("call_id")
                 if not call_id:
-                    continue
-                buf = tool_call_buffers.get(call_id) or {}
-                args_raw = buf.get("arguments") or item.get("arguments") or "{}"
-                try:
-                    args = json.loads(args_raw)
-                except Exception:
-                    args = {"raw": args_raw}
+                    raise InferenceError(Failure.MALFORMED)
+                if call_id in finished_calls:
+                    raise InferenceError(Failure.MALFORMED)
+                finished_calls.add(call_id)
+                buf = tool_call_buffers.pop(call_id, {})
+                args_raw = item.get("arguments") or buf.get("arguments")
+                args = arguments(args_raw)
                 tool_calls.append(
                     ToolCallRequest(
                         id=f"{call_id}|{buf.get('id') or item.get('id') or 'fc_0'}",
@@ -286,23 +297,32 @@ async def _consume_sse(response: httpx.Response) -> tuple[str, list[ToolCallRequ
                         arguments=args,
                     )
                 )
-        elif event_type == "response.completed":
+        elif event_type in {"response.refusal.delta", "response.refusal.done"}:
+            raise InferenceError(Failure.REFUSAL)
+        elif event_type in {"response.completed", "response.incomplete"}:
             status = (event.get("response") or {}).get("status")
+            if event_type == "response.incomplete" and status != "incomplete":
+                raise InferenceError(Failure.INVALID_RESPONSE)
             finish_reason = _map_finish_reason(status)
+            raw = (event.get("response") or {}).get("usage") or {}
+            usage = {target: raw[key] for key, target in (("input_tokens", "prompt_tokens"),
+                     ("output_tokens", "completion_tokens"), ("total_tokens", "total_tokens")) if key in raw}
         elif event_type in {"error", "response.failed"}:
-            raise RuntimeError("Codex response failed")
+            detail = (event.get("response") or {}).get("error") or event
+            code = detail.get("code")
+            failures = {"insufficient_quota": Failure.QUOTA, "usage_limit_reached": Failure.QUOTA,
+                        "rate_limit_exceeded": Failure.RATE, "context_length_exceeded": Failure.CONTEXT}
+            raise InferenceError(failures.get(code, Failure.UNAVAILABLE), temporary=code == "rate_limit_exceeded")
 
-    return content, tool_calls, finish_reason
+    if finish_reason is None or tool_call_buffers:
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    return content, tool_calls, finish_reason, usage
 
 
-_FINISH_REASON_MAP = {"completed": "stop", "incomplete": "length", "failed": "error", "cancelled": "error"}
+_FINISH_REASON_MAP = {"completed": "stop", "incomplete": "length", "failed": "error", "cancelled": "cancelled"}
 
 
 def _map_finish_reason(status: str | None) -> str:
-    return _FINISH_REASON_MAP.get(status or "completed", "stop")
-
-
-def _friendly_error(status_code: int, raw: str) -> str:
-    if status_code == 429:
-        return "ChatGPT usage quota exceeded or rate limit triggered. Please try again later."
-    return f"HTTP {status_code}: {raw}"
+    if status not in _FINISH_REASON_MAP:
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    return _FINISH_REASON_MAP[status]

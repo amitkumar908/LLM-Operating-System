@@ -3,7 +3,7 @@ import { useState, useRef, useEffect, useCallback, useId } from 'react';
 
 interface Message {
   id: string;
-  role: 'user' | 'assistant' | 'system';
+  role: 'user' | 'assistant' | 'system' | 'error';
   content: string;
   streaming?: boolean;
   isToolHint?: boolean;
@@ -59,7 +59,7 @@ export default function Terminal(_props: Record<string, unknown>) {
         const content = await executePrompt(prompt, userId);
         updateLastAssistant({ content, streaming: false });
       } catch (err) {
-        updateLastAssistant({ content: err instanceof Error ? err.message : 'Request failed', streaming: false });
+        updateLastAssistant({ role: 'error', content: err instanceof Error ? err.message : 'Request failed', streaming: false });
       } finally {
         setBusy(false);
       }
@@ -136,6 +136,7 @@ function TerminalMessage({ msg }: { msg: Message }) {
   return (
     <div className={cls}>
       {msg.role === 'user' && <span className="term-msg-prefix">you</span>}
+      {msg.role === 'error' && <span className="term-msg-prefix">Request failed</span>}
       {msg.role === 'assistant' && (
         <span className="term-msg-prefix">
           {msg.isToolHint ? '🔧' : '◈'} llm-os

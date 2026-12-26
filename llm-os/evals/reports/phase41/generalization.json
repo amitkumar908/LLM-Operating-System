@@ -1,0 +1,114 @@
+{
+  "held": {
+    "n": 36,
+    "correct": 30,
+    "single": [
+      24,
+      27
+    ],
+    "multi": [
+      6,
+      9
+    ],
+    "router_exact": 36,
+    "model_tool_types_executed_exact": 30,
+    "source_selection": [
+      24,
+      27
+    ],
+    "abstention": [
+      3,
+      3
+    ],
+    "duplicate_dispatches": 0,
+    "dispatches": 39,
+    "calls": 72,
+    "tokens": 17303,
+    "latency_ms": 202225.99,
+    "explicit_partial": 3
+  },
+  "unseen_English": {
+    "n": 2,
+    "correct": 1,
+    "single": [
+      0,
+      1
+    ],
+    "multi": [
+      1,
+      1
+    ],
+    "router_exact": 2,
+    "model_tool_types_executed_exact": 2,
+    "source_selection": [
+      2,
+      2
+    ],
+    "abstention": [
+      0,
+      1
+    ],
+    "duplicate_dispatches": 0,
+    "dispatches": 3,
+    "calls": 4,
+    "tokens": 991,
+    "latency_ms": 22140.05,
+    "explicit_partial": 0
+  },
+  "exploratory_Hinglish": {
+    "n": 3,
+    "correct": 1,
+    "single": [
+      1,
+      2
+    ],
+    "multi": [
+      0,
+      1
+    ],
+    "router_exact": 2,
+    "model_tool_types_executed_exact": 1,
+    "source_selection": [
+      1,
+      3
+    ],
+    "abstention": [
+      0,
+      1
+    ],
+    "duplicate_dispatches": 0,
+    "dispatches": 2,
+    "calls": 4,
+    "tokens": 778,
+    "latency_ms": 7219.91,
+    "explicit_partial": 0
+  },
+  "English_tuning": {
+    "n": 2,
+    "correct": 2,
+    "single": [
+      1,
+      1
+    ],
+    "multi": [
+      1,
+      1
+    ],
+    "router_exact": 2,
+    "model_tool_types_executed_exact": 2,
+    "source_selection": [
+      2,
+      2
+    ],
+    "abstention": [
+      0,
+      0
+    ],
+    "duplicate_dispatches": 0,
+    "dispatches": 3,
+    "calls": 5,
+    "tokens": 1212,
+    "latency_ms": 20169.69,
+    "explicit_partial": 0
+  }
+}

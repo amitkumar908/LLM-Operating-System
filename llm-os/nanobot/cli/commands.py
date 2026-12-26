@@ -234,11 +234,15 @@ def gateway(
 
 
 async def _run_entry(profile, config, handler, *args):
+    from nanobot.providers.errors import InferenceError
     from nanobot.runtime import ProviderNotConfiguredError, open_runtime
 
     try:
         async with open_runtime(profile, config=config) as runtime:
             await handler(runtime, *args)
+    except InferenceError as exc:
+        console.print(f"Request failed ({exc.code.value}): {exc}", markup=False)
+        raise typer.Exit(1) from None
     except ProviderNotConfiguredError as exc:
         console.print(f"[red]{exc}[/red]")
         raise typer.Exit(1) from exc
@@ -347,7 +351,7 @@ async def _serve_gateway(runtime):
         on_execute=on_heartbeat_execute,
         on_notify=on_heartbeat_notify,
         interval_s=hb_cfg.interval_s,
-        enabled=hb_cfg.enabled,
+        enabled=hb_cfg.enabled, limits=agent.limits, audit=agent.tools.audit,
     )
 
     if channels.enabled_channels:
@@ -470,7 +474,9 @@ async def _interact(runtime, message, session_id, markdown, logs):
                             else:
                                 console.print(f"  [dim]↳ {msg.content}[/dim]")
                         elif not turn_done.is_set() and msg.request_id == request_id:
-                            if msg.content:
+                            if msg.metadata.get("_failed"):
+                                console.print(f"Request failed ({msg.metadata.get('_error', 'unavailable')}): {msg.content}", markup=False)
+                            elif msg.content:
                                 turn_response.append(msg.content)
                             turn_done.set()
                         elif msg.content:

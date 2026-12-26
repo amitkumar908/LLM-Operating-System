@@ -8,6 +8,8 @@ from typing import TYPE_CHECKING
 
 from loguru import logger
 
+from nanobot.agent.inference import virtual_decision
+from nanobot.config.schema import ExecutionLimits
 from nanobot.utils.helpers import ensure_dir
 
 if TYPE_CHECKING:
@@ -73,7 +75,7 @@ class MemoryStore:
         model: str,
         *,
         archive_all: bool = False,
-        memory_window: int = 50,
+        memory_window: int = 50, limits: ExecutionLimits | None = None, audit=None, usage=None,
     ) -> bool:
         """Consolidate old messages into MEMORY.md + HISTORY.md via LLM tool call.
 
@@ -111,7 +113,7 @@ class MemoryStore:
 {chr(10).join(lines)}"""
 
         try:
-            response = await provider.chat(
+            response = await virtual_decision(provider, limits=limits or ExecutionLimits(), audit=audit, usage=usage,
                 messages=[
                     {"role": "system", "content": "You are a memory consolidation agent. Call the save_memory tool with your consolidation of the conversation."},
                     {"role": "user", "content": prompt},
@@ -120,7 +122,7 @@ class MemoryStore:
                 model=model,
             )
 
-            if not response.has_tool_calls:
+            if len(response.tool_calls) != 1 or response.tool_calls[0].name != "save_memory":
                 logger.warning("Memory consolidation: LLM did not call save_memory, skipping")
                 return False
 
@@ -139,6 +141,10 @@ class MemoryStore:
                 logger.warning("Memory consolidation: unexpected arguments type {}", type(args).__name__)
                 return False
 
+            if (set(args) != {"history_entry", "memory_update"}
+                    or not all(isinstance(value, (str, dict, list)) for value in args.values())
+                    or not args["history_entry"] or not str(args["history_entry"]).strip()):
+                return False
             if entry := args.get("history_entry"):
                 if not isinstance(entry, str):
                     entry = json.dumps(entry, ensure_ascii=False)

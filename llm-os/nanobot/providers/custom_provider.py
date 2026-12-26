@@ -6,11 +6,17 @@ import uuid
 from typing import Any
 
 import httpx
-import json_repair
 from openai import AsyncOpenAI
 
 from nanobot.permissions.network import local_client
-from nanobot.providers.base import LLMProvider, LLMResponse, ToolCallRequest
+from nanobot.providers.base import (
+    LLMProvider,
+    LLMResponse,
+    ModelCapabilities,
+    ToolCallRequest,
+    reported_usage,
+)
+from nanobot.providers.errors import Failure, InferenceError, arguments
 
 
 class CustomProvider(LLMProvider):
@@ -51,23 +57,32 @@ class CustomProvider(LLMProvider):
             kwargs.update(tools=tools, tool_choice="auto")
         try:
             return self._parse(await self._client.chat.completions.create(**kwargs))
-        except Exception:
-            return LLMResponse(content="Model service unavailable", finish_reason="error")
+        except Exception as exc:
+            return LLMResponse.failed(exc)
 
     def _parse(self, response: Any) -> LLMResponse:
         choice = response.choices[0]
         msg = choice.message
+        if getattr(msg, "refusal", None):
+            raise InferenceError(Failure.REFUSAL)
         tool_calls = [
             ToolCallRequest(id=tc.id, name=tc.function.name,
-                            arguments=json_repair.loads(tc.function.arguments) if isinstance(tc.function.arguments, str) else tc.function.arguments)
+                            arguments=arguments(tc.function.arguments))
             for tc in (msg.tool_calls or [])
         ]
         u = response.usage
         return LLMResponse(
-            content=msg.content, tool_calls=tool_calls, finish_reason=choice.finish_reason or "stop",
-            usage={"prompt_tokens": u.prompt_tokens, "completion_tokens": u.completion_tokens, "total_tokens": u.total_tokens} if u else {},
+            model=getattr(response, "model", None), content=msg.content, tool_calls=tool_calls,
+            finish_reason=choice.finish_reason,
+            usage=reported_usage(u),
             reasoning_content=getattr(msg, "reasoning_content", None) or None,
         )
+
+    def capabilities(self, model):
+        from urllib.parse import urlsplit
+
+        host = urlsplit(self.api_base).hostname
+        return ModelCapabilities(location="loopback" if host in {"127.0.0.1", "localhost", "::1"} else "remote")
 
     def get_default_model(self) -> str:
         return self.default_model

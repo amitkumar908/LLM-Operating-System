@@ -1,25 +1,27 @@
 """LiteLLM provider implementation for multi-provider support."""
 
+import json
 import os
-import secrets
-import string
+from functools import lru_cache
+from importlib import resources
 from typing import Any
 
-import json_repair
 from litellm import acompletion
 from loguru import logger
 
-from nanobot.providers.base import LLMProvider, LLMResponse, ToolCallRequest
+from nanobot.providers.base import (
+    LLMProvider,
+    LLMResponse,
+    ModelCapabilities,
+    ToolCallRequest,
+    reported_usage,
+)
+from nanobot.providers.errors import Failure, InferenceError, arguments
 from nanobot.providers.registry import find_by_model, find_gateway
 
 # Standard chat-completion message keys.
 _ALLOWED_MSG_KEYS = frozenset({"role", "content", "tool_calls", "tool_call_id", "name", "reasoning_content"})
 _ANTHROPIC_EXTRA_KEYS = frozenset({"thinking_blocks"})
-_ALNUM = string.ascii_letters + string.digits
-
-def _short_tool_id() -> str:
-    """Generate a 9-char alphanumeric ID compatible with all providers (incl. Mistral)."""
-    return "".join(secrets.choice(_ALNUM) for _ in range(9))
 
 
 class LiteLLMProvider(LLMProvider):
@@ -186,6 +188,7 @@ class LiteLLMProvider(LLMProvider):
             "max_tokens": max_tokens,
             "temperature": temperature,
             "drop_params": True,
+            "num_retries": 0,
         }
 
         # Apply model-specific overrides (e.g. kimi-k2.5 temperature)
@@ -215,11 +218,7 @@ class LiteLLMProvider(LLMProvider):
             response = await acompletion(**kwargs)
             return self._parse_response(response)
         except Exception as e:
-            # Return error as content for graceful handling
-            return LLMResponse(
-                content=f"Error calling LLM: {str(e)}",
-                finish_reason="error",
-            )
+            return LLMResponse.failed(e)
 
     def _parse_response(self, response: Any) -> LLMResponse:
         """Parse LiteLLM response into our standard format."""
@@ -232,7 +231,11 @@ class LiteLLMProvider(LLMProvider):
         # across multiple choices. Merge them so tool_calls are not lost.
         raw_tool_calls = []
         for ch in response.choices:
+            if ch.finish_reason not in {"stop", "end_turn", "tool_calls", "function_call"}:
+                return LLMResponse(None, finish_reason=ch.finish_reason)
             msg = ch.message
+            if getattr(msg, "refusal", None):
+                raise InferenceError(Failure.REFUSAL)
             if hasattr(msg, "tool_calls") and msg.tool_calls:
                 raw_tool_calls.extend(msg.tool_calls)
                 if ch.finish_reason in ("tool_calls", "stop"):
@@ -248,34 +251,54 @@ class LiteLLMProvider(LLMProvider):
         for tc in raw_tool_calls:
             # Parse arguments from JSON string if needed
             args = tc.function.arguments
-            if isinstance(args, str):
-                args = json_repair.loads(args)
+            args = arguments(args)
 
             tool_calls.append(ToolCallRequest(
-                id=_short_tool_id(),
+                id=tc.id,
                 name=tc.function.name,
                 arguments=args,
             ))
 
-        usage = {}
-        if hasattr(response, "usage") and response.usage:
-            usage = {
-                "prompt_tokens": response.usage.prompt_tokens,
-                "completion_tokens": response.usage.completion_tokens,
-                "total_tokens": response.usage.total_tokens,
-            }
+        usage = reported_usage(getattr(response, "usage", None))
 
         reasoning_content = getattr(message, "reasoning_content", None) or None
         thinking_blocks = getattr(message, "thinking_blocks", None) or None
 
         return LLMResponse(
-            content=content,
+            model=getattr(response, "model", None), content=content,
             tool_calls=tool_calls,
-            finish_reason=finish_reason or "stop",
+            finish_reason=finish_reason,
             usage=usage,
             reasoning_content=reasoning_content,
             thinking_blocks=thinking_blocks,
         )
+
+    def capabilities(self, model):
+        from litellm import model_cost
+
+        entry = model_cost.get(model) or model_cost.get(self._resolve_model(model)) or {}
+        return ModelCapabilities(tool_calls=entry.get("supports_function_calling"),
+                                 structured_output=entry.get("supports_response_schema"),
+                                 context_tokens=entry.get("max_input_tokens"))
+
+    @staticmethod
+    @lru_cache(maxsize=1)
+    def _deepseek_tokenizer():
+        from tokenizers import Tokenizer
+
+        data = resources.files("litellm.litellm_core_utils.tokenizers").joinpath("deepseek_tokenizer.json")
+        return Tokenizer.from_str(data.read_text(encoding="utf8"))
+
+    def count_input_tokens(self, messages, tools, model):
+        # These model IDs map to the bundled vocabulary in the locked LiteLLM distribution.
+        if model not in {"deepseek/deepseek-chat", "deepseek/deepseek-reasoner"}:
+            return None
+        try:
+            tokenizer = self._deepseek_tokenizer()
+        except (OSError, ImportError, ValueError):
+            return None
+        wire = json.dumps([messages, tools], separators=(",", ":"), ensure_ascii=False)
+        return len(tokenizer.encode(wire).ids) + 8 * len(messages) + 16
 
     def get_default_model(self) -> str:
         """Get the default model."""

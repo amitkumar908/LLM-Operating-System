@@ -5,6 +5,21 @@ import stat
 from itertools import islice
 from pathlib import Path, PureWindowsPath
 
+if os.name == "nt":
+    import msvcrt
+    from ctypes import wintypes
+
+    class _FileBasicInfo(ctypes.Structure):
+        _fields_ = [("created", ctypes.c_longlong), ("accessed", ctypes.c_longlong),
+                    ("written", ctypes.c_longlong), ("changed", ctypes.c_longlong),
+                    ("attributes", wintypes.DWORD)]
+
+    _kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    _open_file = _kernel.CreateFileW
+    _open_file.argtypes = [wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD, wintypes.LPVOID,
+                           wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE]
+    _open_file.restype = wintypes.HANDLE
+
 PREVIEW = 1_048_576
 PROCESS = 512_000
 LIST_LIMIT = 256
@@ -30,6 +45,38 @@ def checked_stat(path):
     if not stat.S_ISDIR(info.st_mode) and (not stat.S_ISREG(info.st_mode) or info.st_nlink != 1):
         raise PermissionError("Restricted workspace resource")
     return info
+
+
+def open_for_observation(target, track):
+    """On Windows, unflushed writes can delay timestamps. Only reuse with writers excluded."""
+    if not track or os.name != "nt":
+        return target.open("rb"), track
+    # GENERIC_READ, FILE_SHARE_READ, OPEN_EXISTING
+    handle = _open_file(str(target), 0x80000000, 1, None, 3, 0, None)
+    if handle == wintypes.HANDLE(-1).value:
+        if ctypes.get_last_error() == 32:  # Sharing violation: perform the ordinary authorized read.
+            return target.open("rb"), False
+        raise ctypes.WinError(ctypes.get_last_error())
+    try:
+        fd = msvcrt.open_osfhandle(handle, os.O_RDONLY | os.O_BINARY)
+    except OSError:
+        _kernel.CloseHandle(wintypes.HANDLE(handle))
+        raise
+    return os.fdopen(fd, "rb"), True
+
+
+def read_version(stream, info):
+    """Identify a content revision on the already-authorized open handle."""
+    change = info.st_ctime_ns
+    if os.name == "nt":
+        basic = _FileBasicInfo()
+        handle = wintypes.HANDLE(msvcrt.get_osfhandle(stream.fileno()))
+        if not _kernel.GetFileInformationByHandleEx(handle, 0, ctypes.byref(basic), ctypes.sizeof(basic)):
+            return None
+        change = basic.changed
+    if not info.st_ino or not change:
+        return None
+    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, change
 
 
 class Workspace:
@@ -106,21 +153,38 @@ class Workspace:
             if final_path != expected:
                 raise PermissionError("Opened file has a different location")
 
-    def read(self, value, limit, *, truncate=False):
+    def read(self, value, limit, *, truncate=False, observed=None, complete_limit=0):
         target = self.path(value)
         before = checked_stat(target)
         if not stat.S_ISREG(before.st_mode):
             raise FileNotFoundError()
-        with target.open("rb") as source:
+        stream, track = open_for_observation(target, observed is not None)
+        with stream as source:
             self.check_handle(source, target)
             opened = os.fstat(source.fileno())
             if not os.path.samestat(before, opened) or opened.st_nlink != 1:
                 raise PermissionError("File identity changed")
             self.path(value)
-            data = source.read(limit + 1)
+            # An open handle rechecks OS read access even when a prior observation is usable.
+            key = self, target
+            version = read_version(source, opened) if track else None
+            reused = version is not None and observed.get(key) == version
+            data = None if reused else source.read(limit + 1)
             self.path(value)
             if not os.path.samestat(opened, checked_stat(target)):
                 raise PermissionError("File identity changed")
+            if observed is not None:
+                after = read_version(source, os.fstat(source.fileno()))
+                if version is None or after != version:
+                    observed.pop(key, None)
+                    if reused:
+                        raise ValueError("File changed during observation validation")
+                elif data is not None and len(data) <= min(limit, complete_limit):
+                    observed[key] = version
+                elif not reused:
+                    observed.pop(key, None)
+        if reused:
+            return None
         if len(data) > limit and not truncate:
             raise ValueError("File exceeds processing limit")
         return data

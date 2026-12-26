@@ -107,6 +107,40 @@ def test_read_only_desktop(tmp_path):
         assert page.request.get(page.url + "config", headers={"Authorization": "Bearer " + app.state.sessions.token}).status == 404
 
 
+def test_terminal_displays_model_failure_as_error(tmp_path):
+    with desktop(create_app(workspace=tmp_path)) as page:
+        page.get_by_role("button", name="workspace", exact=True).click()
+        page.get_by_text("Terminal", exact=True).last.click()
+        prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        prompt.fill("Say hello")
+        prompt.press("Enter")
+        page.locator(".term-msg--error").get_by_text("No model configured for this profile").wait_for()
+
+
+def test_terminal_preserves_provider_error_codes(tmp_path):
+    from nanobot.providers.base import LLMProvider
+    from nanobot.providers.errors import Failure, InferenceError
+
+    failures = list(Failure)
+    pending = iter(failures)
+
+    class Faults(LLMProvider):
+        def get_default_model(self):
+            return "fixture"
+
+        async def chat(self, **kwargs):
+            raise InferenceError(next(pending))
+
+    with desktop(create_app(workspace=tmp_path, local_provider=Faults())) as page:
+        page.get_by_role("button", name="workspace", exact=True).click()
+        page.get_by_text("Terminal", exact=True).last.click()
+        prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        for code in failures:
+            prompt.fill("A short synthetic question")
+            prompt.press("Enter")
+            page.locator(".term-msg--error").get_by_text(f"({code.value})").wait_for()
+
+
 def test_configured_settings(tmp_path):
     config = Config()
     config.agents.defaults.workspace = str(tmp_path / "workspace")
@@ -162,8 +196,8 @@ def test_local_model_file_tool_over_tcp(tmp_path, monkeypatch):
             response.raise_for_status()
             assert response.json()["response"] == note.read_text()
     assert len(requests) == 2
-    assert all({tool["function"]["name"] for tool in call["tools"]} == {"read_file", "list_dir"}
-               for call in requests)
+    assert {tool["function"]["name"] for tool in requests[0]["tools"]} == {"read_file"}
+    assert not requests[1].get("tools")
     assert requests[1]["messages"][-1]["tool_call_id"] == "read1"
     assert list(tmp_path.iterdir()) == [note]
 

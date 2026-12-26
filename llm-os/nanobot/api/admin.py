@@ -7,7 +7,7 @@ from pydantic.alias_generators import to_camel
 
 from nanobot.api.lifecycle import reload_runtime
 from nanobot.api.security import require_owner
-from nanobot.config.schema import Config
+from nanobot.config.schema import Config, ExecutionLimits
 from nanobot.permissions.policy import C, decide
 from nanobot.permissions.workspace import Workspace
 from nanobot.runtime import provider_selection
@@ -25,6 +25,7 @@ class PublicDefaults(BaseModel):
     temperature: float
     max_tokens: int
     max_tool_iterations: int
+    execution: ExecutionLimits
     memory_window: int
     reasoning_effort: str | None
 
@@ -61,7 +62,13 @@ def apply_patch(config, patch):
         if section == "agents" and set(value) == {"defaults"} and isinstance(value["defaults"], dict):
             if set(value["defaults"]) - ({f.alias for f in PublicDefaults.model_fields.values()} | {"workspace"}):
                 raise HTTPException(422, "Unsupported agent setting")
-            data["agents"]["defaults"].update(value["defaults"])
+            updates = dict(value["defaults"])
+            if "execution" in updates:
+                limits = updates["execution"]
+                if not isinstance(limits, dict):
+                    raise HTTPException(422, "Invalid execution settings")
+                updates["execution"] = {**data["agents"]["defaults"]["execution"], **limits}
+            data["agents"]["defaults"].update(updates)
         elif section == "providers":
             for name, fields in value.items():
                 if name not in data["providers"] or not isinstance(fields, dict) or set(fields) != {"apiKey"}:

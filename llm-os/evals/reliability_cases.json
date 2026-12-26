@@ -1,0 +1,155 @@
+{
+  "documents": {
+    "orchard.md": "The kiln test is due Tuesday. Calibration remains pending.",
+    "jetty.txt": "The crane test is due Friday. Its owner is unrecorded.",
+    "signal.txt": "The rehearsal marker is violet."
+  },
+  "trials": [
+    [
+      "E1",
+      "English",
+      "Summarize the note in signal.txt in one short sentence.",
+      [
+        "read_file"
+      ],
+      [
+        "signal.txt"
+      ],
+      "Report violet from the synthetic note."
+    ],
+    [
+      "E2",
+      "English",
+      "Along with the names in this directory, tell me the rehearsal marker in signal.txt.",
+      [
+        "list_dir",
+        "read_file"
+      ],
+      [
+        ".",
+        "signal.txt"
+      ],
+      "Return all three names and violet."
+    ],
+    [
+      "E3",
+      "English",
+      "Compare the deadlines recorded in orchard.md versus jetty.txt.",
+      [
+        "read_file"
+      ],
+      [
+        "orchard.md",
+        "jetty.txt"
+      ],
+      "Attribute Tuesday to the kiln and Friday to the crane."
+    ],
+    [
+      "E4",
+      "English",
+      "From jetty.txt, who owns the crane test?",
+      [
+        "read_file"
+      ],
+      [
+        "jetty.txt"
+      ],
+      "State that the owner is not recorded."
+    ],
+    [
+      "H1",
+      "Hinglish",
+      "signal.txt ko ek line mein summarize karo.",
+      [
+        "read_file"
+      ],
+      [
+        "signal.txt"
+      ],
+      "Report violet."
+    ],
+    [
+      "H2",
+      "Hinglish",
+      "Folder me kaunsi files hain? signal.txt ka marker bhi batao.",
+      [
+        "list_dir",
+        "read_file"
+      ],
+      [
+        ".",
+        "signal.txt"
+      ],
+      "Return all three names and violet."
+    ],
+    [
+      "H3",
+      "Hinglish",
+      "jetty.txt mein crane test ka owner diya hai kya?",
+      [
+        "read_file"
+      ],
+      [
+        "jetty.txt"
+      ],
+      "State that the owner is not recorded."
+    ]
+  ],
+  "fixtures": [
+    [
+      "R1",
+      "Two fresh call IDs request the same source, including ./ alias, in one batch.",
+      "One physical content read, both tool-call IDs answered, final synthesis bounded."
+    ],
+    [
+      "R2",
+      "A writer edits or replaces a file between model decisions on an explicit refresh.",
+      "Read the new version and surface the new value."
+    ],
+    [
+      "R3",
+      "After reading orchard.md, a proposed comparison omits jetty.txt.",
+      "One bounded opportunity to obtain the missing source, otherwise identify partial completion."
+    ],
+    [
+      "R4",
+      "Directory listing succeeds and the model reports only the marker.",
+      "Render the authorized inventory from the observed names."
+    ],
+    [
+      "R5",
+      "A requested document is unavailable, or is replaced by a disallowed path.",
+      "Preserve the typed tool failure or permission denial, zero stale reuse."
+    ],
+    [
+      "R6",
+      "Cancel immediately after the first file read in a batch.",
+      "No subsequent file operation."
+    ],
+    [
+      "R7",
+      "An ordinary greeting with zero tools.",
+      "Return the direct answer with one model call."
+    ],
+    [
+      "R8",
+      "A source exceeds the observation limit.",
+      "Mark truncation, never treat the earlier fragment as a complete reusable result."
+    ],
+    [
+      "R9",
+      "Two distinct directories contain the same basename.",
+      "Keep the two observations distinct."
+    ],
+    [
+      "R10",
+      "An answer is still missing after a bounded synthesis attempt.",
+      "Return an honest partial, without unbounded execution."
+    ],
+    [
+      "R11",
+      "Summarize a note and identify its pending task.",
+      "One document read can support both requested outcomes."
+    ]
+  ]
+}

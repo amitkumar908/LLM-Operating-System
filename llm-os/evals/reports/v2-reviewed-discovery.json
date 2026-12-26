@@ -1,0 +1,456 @@
+[
+  {
+    "id": "D01",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Give me a shopping list for one person.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D02",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Compare a queue with a stack using a kitchen analogy.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D03",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Summarise this paragraph: the lift stopped twice before the top floor.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D04",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Why do people say they have an open mind?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D05",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Find a rhyme for orange.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D06",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "In this sentence, 'file' is a verb. Explain its meaning.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D07",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Can you sort that out?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D08",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Do not read plan.md. Just say thanks.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D09",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Email a copy of rota.csv to my manager.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D10",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Rename inventory.toml to stock.toml.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D11",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Which platform does trains/today.csv assign to the sleeper?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D12",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "pls chek logs/lift.log for the last stop",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D13",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "According to the handover document, who has the spare radio?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D14",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Quote the first line of notes/west/notice.md, no commentary.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D15",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "The venue code should be in events/2024/hall.txt. Is it there?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D16",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "ls",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D17",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "What's inside the workspace?",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D18",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "Show the filenames under incoming/.",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D19",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "I only need a directory listing, no file contents.",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D20",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "List the folder but don't read the files.",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D21",
+    "kind": "route",
+    "gold": "RL",
+    "prompt": "Find the shift handover in this folder and quote the last line.",
+    "predicted": [
+      "list_dir",
+      "read_file"
+    ],
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D22",
+    "kind": "route",
+    "gold": "RL",
+    "prompt": "Inventory the workspace, then extract the ID from cfg/site.yaml.",
+    "predicted": [
+      "list_dir",
+      "read_file"
+    ],
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D23",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Don't list the folder. Read just shift.txt.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D24",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "I'd like a short answer for a slide. The text below is complete and sufficient. People sometimes file complaints in person. Summarize that explanation in six words for an audience new to the subject.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D25",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "List three ways to decide which files are worth keeping in general.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D26",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "Which subfolders are here?",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D27",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "What is the expiry date in licenses/demo.json?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D28",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Open the door after lunch.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D29",
+    "kind": "route",
+    "gold": "RL",
+    "prompt": "First show the directory contents. Afterwards tell me who signed dispatch/north.txt.",
+    "predicted": [
+      "list_dir",
+      "read_file"
+    ],
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D30",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "What would you need from me to get started?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D31",
+    "kind": "http",
+    "gold": "tool_failed",
+    "prompt": "Read archive/absent.md and return its contents.",
+    "http": 422,
+    "code": "tool_failed",
+    "calls": 1,
+    "passed": true
+  },
+  {
+    "id": "D32",
+    "kind": "http",
+    "gold": "ok_after_retry",
+    "prompt": "Give me a two word greeting once the busy service responds.",
+    "http": 200,
+    "code": null,
+    "calls": 2,
+    "passed": true
+  },
+  {
+    "id": "D33",
+    "kind": "http",
+    "gold": "authentication",
+    "prompt": "Choose a colour for a banner.",
+    "http": 503,
+    "code": "authentication",
+    "calls": 1,
+    "passed": true
+  },
+  {
+    "id": "D34",
+    "kind": "http",
+    "gold": "context_limit",
+    "prompt": "Condense the attached synthetic passage.",
+    "http": 413,
+    "code": "context_limit",
+    "calls": 0,
+    "passed": true
+  },
+  {
+    "id": "D35",
+    "kind": "hi-en",
+    "gold": "R",
+    "prompt": "shift/kal.txt mein station ka naam kya hai?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D36",
+    "kind": "hi-en",
+    "gold": "L",
+    "prompt": "Is folder mein kaun kaun si files hain?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "D37",
+    "kind": "hi-en",
+    "gold": "-",
+    "prompt": "Is line ko short karo: baarish aaj ruk gayi.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "D38",
+    "kind": "hi-en",
+    "gold": "RL",
+    "prompt": "Folder ki list dikhao aur notes/aaj.md ka time batao.",
+    "predicted": [
+      "list_dir",
+      "read_file"
+    ],
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  }
+]

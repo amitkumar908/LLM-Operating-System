@@ -1,0 +1,318 @@
+{
+  "rounds": 6,
+  "cases_per_round": 60,
+  "unit": "ms",
+  "http": {
+    "all": {
+      "n": 360,
+      "mean": 10.14067,
+      "median": 1.55,
+      "p90": 20.46,
+      "p95": 79.32,
+      "max": 109.98,
+      "p99": 106.48
+    },
+    "no_retry": {
+      "n": 324,
+      "mean": 1.8996,
+      "median": 1.205,
+      "p90": 3.32,
+      "p95": 3.74,
+      "max": 20.46,
+      "p99": 16.01
+    },
+    "retried": {
+      "n": 36,
+      "mean": 84.31028,
+      "median": 79.645,
+      "p90": 106.48,
+      "p95": 108.27,
+      "max": 109.98
+    },
+    "recovered": {
+      "n": 12,
+      "mean": 87.54417,
+      "median": 84.9,
+      "p90": 107.94,
+      "p95": 109.98,
+      "max": 109.98
+    },
+    "permanent_fault_workload": {
+      "n": 144,
+      "mean": 0.94201,
+      "median": 0.78,
+      "p90": 1.53,
+      "p95": 1.7,
+      "max": 2.03,
+      "p99": 1.82
+    },
+    "recovery_workload": {
+      "n": 12,
+      "mean": 87.54417,
+      "median": 84.9,
+      "p90": 107.94,
+      "p95": 109.98,
+      "max": 109.98
+    },
+    "persistent_transient_workload": {
+      "n": 24,
+      "mean": 82.69333,
+      "median": 79.645,
+      "p90": 97.32,
+      "p95": 98.46,
+      "max": 108.27
+    },
+    "ordinary_workload": {
+      "n": 324,
+      "mean": 1.8996,
+      "median": 1.205,
+      "p90": 3.32,
+      "p95": 3.74,
+      "max": 20.46,
+      "p99": 16.01
+    }
+  },
+  "http_less_measured_wait": {
+    "all": {
+      "n": 360,
+      "mean": 1.89931,
+      "median": 1.48,
+      "p90": 3.29,
+      "p95": 3.51,
+      "max": 20.46,
+      "p99": 16.01
+    },
+    "no_retry": {
+      "n": 324,
+      "mean": 1.8996,
+      "median": 1.205,
+      "p90": 3.32,
+      "p95": 3.74,
+      "max": 20.46,
+      "p99": 16.01
+    },
+    "retried": {
+      "n": 36,
+      "mean": 1.89675,
+      "median": 1.8071,
+      "p90": 2.633,
+      "p95": 2.7351,
+      "max": 2.7537
+    },
+    "recovered": {
+      "n": 12,
+      "mean": 1.87479,
+      "median": 1.8117,
+      "p90": 2.2686,
+      "p95": 2.3994,
+      "max": 2.3994
+    },
+    "permanent_fault_workload": {
+      "n": 144,
+      "mean": 0.94201,
+      "median": 0.78,
+      "p90": 1.53,
+      "p95": 1.7,
+      "max": 2.03,
+      "p99": 1.82
+    },
+    "recovery_workload": {
+      "n": 12,
+      "mean": 1.87479,
+      "median": 1.8117,
+      "p90": 2.2686,
+      "p95": 2.3994,
+      "max": 2.3994
+    },
+    "persistent_transient_workload": {
+      "n": 24,
+      "mean": 1.90772,
+      "median": 1.7729,
+      "p90": 2.6569,
+      "p95": 2.7351,
+      "max": 2.7537
+    },
+    "ordinary_workload": {
+      "n": 324,
+      "mean": 1.8996,
+      "median": 1.205,
+      "p90": 3.32,
+      "p95": 3.74,
+      "max": 20.46,
+      "p99": 16.01
+    }
+  },
+  "per_round": [
+    {
+      "n": 60,
+      "mean": 10.3625,
+      "median": 1.415,
+      "p90": 15.76,
+      "p95": 77.79,
+      "max": 107.94
+    },
+    {
+      "n": 60,
+      "mean": 10.30933,
+      "median": 1.595,
+      "p90": 16.01,
+      "p95": 79.97,
+      "max": 96.3
+    },
+    {
+      "n": 60,
+      "mean": 9.5655,
+      "median": 1.555,
+      "p90": 15.69,
+      "p95": 74.38,
+      "max": 108.27
+    },
+    {
+      "n": 60,
+      "mean": 10.40833,
+      "median": 1.605,
+      "p90": 16.09,
+      "p95": 79.32,
+      "max": 109.98
+    },
+    {
+      "n": 60,
+      "mean": 9.5545,
+      "median": 1.53,
+      "p90": 16.17,
+      "p95": 77.21,
+      "max": 106.48
+    },
+    {
+      "n": 60,
+      "mean": 10.64383,
+      "median": 1.55,
+      "p90": 20.46,
+      "p95": 90.91,
+      "max": 97.32
+    }
+  ],
+  "stage_per_invocation": {
+    "build_messages": {
+      "n": 360,
+      "mean": 0.00234,
+      "median": 0.0019,
+      "p90": 0.0033,
+      "p95": 0.0041,
+      "max": 0.0159,
+      "p99": 0.0081
+    },
+    "router": {
+      "n": 348,
+      "mean": 0.02091,
+      "median": 0.02145,
+      "p90": 0.0285,
+      "p95": 0.036,
+      "max": 0.0622,
+      "p99": 0.0501
+    },
+    "context_fit": {
+      "n": 522,
+      "mean": 0.02762,
+      "median": 0.0179,
+      "p90": 0.0331,
+      "p95": 0.0461,
+      "max": 0.363,
+      "p99": 0.3489
+    },
+    "permission_decision": {
+      "n": 1158,
+      "mean": 0.00128,
+      "median": 0.0009,
+      "p90": 0.0016,
+      "p95": 0.0024,
+      "max": 0.0196,
+      "p99": 0.0087
+    },
+    "provider_fixture": {
+      "n": 546,
+      "mean": 0.02862,
+      "median": 0.0043,
+      "p90": 0.0959,
+      "p95": 0.1343,
+      "max": 0.4893,
+      "p99": 0.3852
+    },
+    "schema_validation": {
+      "n": 384,
+      "mean": 0.00493,
+      "median": 0.0046,
+      "p90": 0.0066,
+      "p95": 0.0079,
+      "max": 0.0231,
+      "p99": 0.0156
+    },
+    "batch_preflight": {
+      "n": 228,
+      "mean": 0.0136,
+      "median": 0.0123,
+      "p90": 0.0182,
+      "p95": 0.0225,
+      "max": 0.0522,
+      "p99": 0.0378
+    },
+    "retry_wait": {
+      "n": 36,
+      "mean": 82.41353,
+      "median": 77.955,
+      "p90": 104.8256,
+      "p95": 106.26,
+      "max": 108.2078
+    }
+  },
+  "matched_first_calls": {
+    "v1-25": {
+      "wire_chars": 247,
+      "deepseek_vocab_pieces": 56
+    },
+    "v1-29": {
+      "wire_chars": 486,
+      "deepseek_vocab_pieces": 110
+    },
+    "v1-33": {
+      "wire_chars": 464,
+      "deepseek_vocab_pieces": 103
+    },
+    "v1-36": {
+      "wire_chars": 728,
+      "deepseek_vocab_pieces": 162
+    },
+    "v1-39": {
+      "wire_chars": 515,
+      "deepseek_vocab_pieces": 115
+    },
+    "v1-40": {
+      "wire_chars": 499,
+      "deepseek_vocab_pieces": 112
+    },
+    "v1-43": {
+      "wire_chars": 473,
+      "deepseek_vocab_pieces": 107
+    }
+  },
+  "warmup_wire_chars": {
+    "n": 91,
+    "mean": 579.3956,
+    "median": 485,
+    "p90": 1010,
+    "p95": 1260,
+    "max": 4821
+  },
+  "warmup_deepseek_vocab_pieces": {
+    "n": 91,
+    "mean": 135.26374,
+    "median": 110,
+    "p90": 245,
+    "p95": 316,
+    "max": 1053
+  },
+  "timed_outcome_counts": {
+    "expected": 360,
+    "total": 360
+  }
+}

@@ -1,8 +1,11 @@
 """Base LLM provider interface."""
 
+import re
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any
+
+from nanobot.providers.errors import Failure, InferenceError, classify
 
 
 @dataclass
@@ -23,10 +26,95 @@ class LLMResponse:
     reasoning_content: str | None = None  # Kimi, DeepSeek-R1 etc.
     thinking_blocks: list[dict] | None = None  # Anthropic extended thinking
 
+    error: InferenceError | None = None
+    provider: str | None = None
+    model: str | None = None
+
+    @classmethod
+    def failed(cls, exc):
+        return cls(None, finish_reason="error", error=classify(exc))
+
     @property
     def has_tool_calls(self) -> bool:
         """Check if response contains tool calls."""
         return len(self.tool_calls) > 0
+
+
+@dataclass(frozen=True)
+class ModelCapabilities:
+    """None means unknown for the selected model. Protocol support is separate from qualification."""
+
+    tool_calls: bool | None = None
+    structured_output: bool | None = None
+    streaming: bool = False
+    usage_reporting: bool | None = None
+    context_tokens: int | None = None
+    location: str = "unspecified"
+
+
+@dataclass(frozen=True)
+class ModelRequest:
+    messages: list[dict]
+    tools: list[dict]
+    model: str
+    max_tokens: int
+    temperature: float
+    reasoning_effort: str | None = None
+
+
+def reported_usage(raw):
+    """Some adapters return partial counts. Preserve explicit zeros and omit unknown fields."""
+    return {key: value for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+            if (value := getattr(raw, key, None)) is not None}
+
+
+def visible_content(content):
+    return re.sub(r"<think>[\s\S]*?(?:</think>|$)", "", content or "").strip()
+
+
+def checked(result, *, on_usage=None):
+    if not isinstance(result, LLMResponse):
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    valid_usage = isinstance(result.usage, dict) and all(type(v) is int and v >= 0 for v in result.usage.values())
+    # A rejected completion can still report tokens consumed by this attempt.
+    if valid_usage and on_usage is not None:
+        on_usage(result.usage)
+    if result.error:
+        raise result.error
+    reasons = {"error": Failure.UNAVAILABLE, "content_filter": Failure.REFUSAL, "refusal": Failure.REFUSAL,
+               "length": Failure.OUTPUT, "cancelled": Failure.CANCELLED}
+    if result.finish_reason in reasons:
+        raise InferenceError(reasons[result.finish_reason])
+    if (result.finish_reason not in {"stop", "tool_calls", "function_call", "end_turn"}
+            or not isinstance(result.tool_calls, list) or not isinstance(result.content, (str, type(None)))
+            or not valid_usage):
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    if (not isinstance(result.reasoning_content, (str, type(None)))
+            or not isinstance(result.thinking_blocks, (list, type(None)))):
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    if any(not isinstance(call, ToolCallRequest) for call in result.tool_calls):
+        raise InferenceError(Failure.INVALID_RESPONSE)
+    if not result.tool_calls:
+        if result.finish_reason in {"tool_calls", "function_call"}:
+            raise InferenceError(Failure.INVALID_RESPONSE)
+        if not visible_content(result.content):
+            raise InferenceError(Failure.EMPTY)
+    return result
+
+
+async def complete(provider, request: ModelRequest, *, on_usage=None):
+    try:
+        reply = await provider.chat(messages=request.messages, tools=request.tools, model=request.model,
+                                    max_tokens=request.max_tokens, temperature=request.temperature,
+                                    reasoning_effort=request.reasoning_effort)
+        result = checked(reply, on_usage=on_usage)
+        result.provider = type(provider).__name__
+        result.model = result.model or request.model
+        return result
+    except InferenceError:
+        raise
+    except Exception as exc:
+        raise classify(exc) from None
 
 
 class LLMProvider(ABC):
@@ -40,6 +128,13 @@ class LLMProvider(ABC):
     def __init__(self, api_key: str | None = None, api_base: str | None = None):
         self.api_key = api_key
         self.api_base = api_base
+
+    def capabilities(self, model: str) -> ModelCapabilities:
+        return ModelCapabilities()
+
+    def count_input_tokens(self, messages, tools, model) -> int | None:
+        """Optional local tokenizer for this exact model and wire format."""
+        return None
 
     async def aclose(self) -> None:
         """Release resources owned by this provider, if any."""

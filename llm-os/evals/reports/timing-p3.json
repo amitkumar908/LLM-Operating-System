@@ -1,0 +1,263 @@
+{
+  "rounds": 6,
+  "cases_per_round": 60,
+  "unit": "ms",
+  "http": {
+    "all": {
+      "n": 360,
+      "mean": 2.03986,
+      "median": 1.165,
+      "p90": 3.8,
+      "p95": 4.87,
+      "max": 21.78,
+      "p99": 16.26
+    },
+    "no_retry": {
+      "n": 360,
+      "mean": 2.03986,
+      "median": 1.165,
+      "p90": 3.8,
+      "p95": 4.87,
+      "max": 21.78,
+      "p99": 16.26
+    },
+    "retried": {
+      "n": 0
+    },
+    "recovered": {
+      "n": 0
+    },
+    "permanent_fault_workload": {
+      "n": 144,
+      "mean": 1.17792,
+      "median": 0.89,
+      "p90": 2.04,
+      "p95": 2.91,
+      "max": 6.6,
+      "p99": 4.87
+    },
+    "recovery_workload": {
+      "n": 12,
+      "mean": 0.95,
+      "median": 0.855,
+      "p90": 1.6,
+      "p95": 1.68,
+      "max": 1.68
+    },
+    "persistent_transient_workload": {
+      "n": 24,
+      "mean": 0.81958,
+      "median": 0.74,
+      "p90": 1.01,
+      "p95": 1.08,
+      "max": 1.61
+    },
+    "ordinary_workload": {
+      "n": 324,
+      "mean": 2.17062,
+      "median": 1.455,
+      "p90": 4.02,
+      "p95": 4.97,
+      "max": 21.78,
+      "p99": 16.26
+    }
+  },
+  "http_less_measured_wait": {
+    "all": {
+      "n": 360,
+      "mean": 2.03986,
+      "median": 1.165,
+      "p90": 3.8,
+      "p95": 4.87,
+      "max": 21.78,
+      "p99": 16.26
+    },
+    "no_retry": {
+      "n": 360,
+      "mean": 2.03986,
+      "median": 1.165,
+      "p90": 3.8,
+      "p95": 4.87,
+      "max": 21.78,
+      "p99": 16.26
+    },
+    "retried": {
+      "n": 0
+    },
+    "recovered": {
+      "n": 0
+    },
+    "permanent_fault_workload": {
+      "n": 144,
+      "mean": 1.17792,
+      "median": 0.89,
+      "p90": 2.04,
+      "p95": 2.91,
+      "max": 6.6,
+      "p99": 4.87
+    },
+    "recovery_workload": {
+      "n": 12,
+      "mean": 0.95,
+      "median": 0.855,
+      "p90": 1.6,
+      "p95": 1.68,
+      "max": 1.68
+    },
+    "persistent_transient_workload": {
+      "n": 24,
+      "mean": 0.81958,
+      "median": 0.74,
+      "p90": 1.01,
+      "p95": 1.08,
+      "max": 1.61
+    },
+    "ordinary_workload": {
+      "n": 324,
+      "mean": 2.17062,
+      "median": 1.455,
+      "p90": 4.02,
+      "p95": 4.97,
+      "max": 21.78,
+      "p99": 16.26
+    }
+  },
+  "per_round": [
+    {
+      "n": 60,
+      "mean": 1.72033,
+      "median": 0.945,
+      "p90": 3.21,
+      "p95": 3.37,
+      "max": 15.5
+    },
+    {
+      "n": 60,
+      "mean": 2.12767,
+      "median": 1.11,
+      "p90": 4.42,
+      "p95": 4.87,
+      "max": 16.26
+    },
+    {
+      "n": 60,
+      "mean": 2.28867,
+      "median": 1.14,
+      "p90": 4.24,
+      "p95": 5.05,
+      "max": 20.22
+    },
+    {
+      "n": 60,
+      "mean": 2.68567,
+      "median": 1.67,
+      "p90": 5.06,
+      "p95": 5.3,
+      "max": 20.17
+    },
+    {
+      "n": 60,
+      "mean": 1.67483,
+      "median": 0.875,
+      "p90": 3.22,
+      "p95": 3.59,
+      "max": 15.99
+    },
+    {
+      "n": 60,
+      "mean": 1.742,
+      "median": 0.845,
+      "p90": 3.04,
+      "p95": 3.23,
+      "max": 21.78
+    }
+  ],
+  "stage_per_invocation": {
+    "build_messages": {
+      "n": 360,
+      "mean": 0.0234,
+      "median": 0.0189,
+      "p90": 0.0367,
+      "p95": 0.0464,
+      "max": 0.0863,
+      "p99": 0.0591
+    },
+    "permission_decision": {
+      "n": 756,
+      "mean": 0.00146,
+      "median": 0.0012,
+      "p90": 0.0023,
+      "p95": 0.0035,
+      "max": 0.0085,
+      "p99": 0.0044
+    },
+    "provider_fixture": {
+      "n": 540,
+      "mean": 0.01646,
+      "median": 0.0053,
+      "p90": 0.0744,
+      "p95": 0.088,
+      "max": 0.1921,
+      "p99": 0.1388
+    },
+    "schema_validation": {
+      "n": 216,
+      "mean": 0.00694,
+      "median": 0.0059,
+      "p90": 0.0099,
+      "p95": 0.0118,
+      "max": 0.0557,
+      "p99": 0.0197
+    }
+  },
+  "matched_first_calls": {
+    "v1-25": {
+      "wire_chars": 924,
+      "deepseek_vocab_pieces": 233
+    },
+    "v1-29": {
+      "wire_chars": 920,
+      "deepseek_vocab_pieces": 228
+    },
+    "v1-33": {
+      "wire_chars": 907,
+      "deepseek_vocab_pieces": 226
+    },
+    "v1-36": {
+      "wire_chars": 927,
+      "deepseek_vocab_pieces": 228
+    },
+    "v1-39": {
+      "wire_chars": 949,
+      "deepseek_vocab_pieces": 233
+    },
+    "v1-40": {
+      "wire_chars": 933,
+      "deepseek_vocab_pieces": 230
+    },
+    "v1-43": {
+      "wire_chars": 907,
+      "deepseek_vocab_pieces": 227
+    }
+  },
+  "warmup_wire_chars": {
+    "n": 90,
+    "mean": 2942.65556,
+    "median": 926.5,
+    "p90": 1414,
+    "p95": 1470,
+    "max": 72917
+  },
+  "warmup_deepseek_vocab_pieces": {
+    "n": 90,
+    "mean": 1126.14444,
+    "median": 230.0,
+    "p90": 362,
+    "p95": 384,
+    "max": 36228
+  },
+  "timed_outcome_counts": {
+    "expected": 180,
+    "total": 360
+  }
+}

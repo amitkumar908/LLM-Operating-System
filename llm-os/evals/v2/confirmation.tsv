@@ -1,0 +1,25 @@
+id	kind	gold	prompt
+H01	route	-	Can you list the pros and cons of working nights?
+H02	route	-	Read this aloud in your head: spring comes early. Which word is a verb?
+H03	route	-	Don't open the workbook; give me a definition of a workbook.
+H04	route	-	What does a folder icon typically represent?
+H05	route	-	Post the results from lab.log to the group chat.
+H06	route	-	Should we use the second one?
+H07	route	R	Does timetable/winter.md mention an evening ferry?
+H08	route	R	Skim the incident report in this workspace for an equipment ID.
+H09	route	R	plz get the total frm receipts/may.csv
+H10	route	R	Tell me what is written inside the manifest file.
+H11	route	L	Give me the directory tree for samples/.
+H12	route	L	Which entries live under the output folder?
+H13	route	L	Just the names of the files here, please.
+H14	route	RL	List the entries in stock/ and check stock/items.json for the SKU.
+H15	route	RL	Locate the newest maintenance note here, then tell me what it says.
+H16	route	-	Turn this into a headline: a town opens its first repair cafe.
+H17	http	ok_grounded	What label is printed in rack/blue.txt?
+H18	http	quota	Suggest a paint scheme in one line.
+H19	http	unavailable	Say whether you can respond now.
+H20	http	empty_response	Return a single complete sentence about tides.
+H21	hi-en	L	Yahan ke folders dikhao please.
+H22	hi-en	-	Mujhe ek list do: chai banane ke steps.
+H23	hi-en	R	teams/red/rota.md se duty time bata do.
+H24	hi-en	RL	Pehle folder dekho phir roll.txt padh ke naam batao.

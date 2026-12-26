@@ -58,6 +58,12 @@ The optional `mcp` extra enables the bundled no-argument readiness tool. Use **A
 
 Choose a document-only workspace. Private path and file-type rules recognize common credential stores, links and special files. An arbitrary ordinary text file can contain confidential information. Anyone who controls the Windows account, browser extensions, local model service or Python installation is inside the trust boundary. Application authentication cannot isolate those principals from the owner. A hard crash can leave temporary runtime files. The in-memory audit keeps the latest 512 events and clears on restart. The system provides no durable approval history or recovery guarantee.
 
+### Phase 4 inference failures
+
+Tool visibility is filtered by intent, registration and capability. Every proposed batch is checked before dispatch and the registry authorizes each individual execution. Children keep their pinned read-only boundary. A child-result summary receives an empty tool offer. The model retry loop cannot approve or repeat a document transfer.
+
+For an approved document send, the receipt is consumed before dispatch. A completed upstream reply with a truncation, refusal, empty answer or invalid finish now returns a public inference failure. A lost or undecodable transport result can still mean uncertain delivery. In either case, a further send requires a fresh preview and confirmation. Ordinary inference stays pinned to loopback. The optional cloud evaluation script has five fixed synthetic messages, no file input or tool executor, and separate per-request approval. [Independent security and execution review](../PHASE4_INDEPENDENT_REVIEW.md#execution-failures-and-authority) · [Qualification procedures](evals/README.md)
+
 ### Credential migration and recovery
 
 In configured mode, open **Settings**. A migration notice means the saved file contains an unprotected, non-default provider, channel or tool section. Choose **Protect saved settings** to migrate it. A successful ordinary save also performs migration. The explicit action sends `PUT /config` with `{"patch":{}}`. A subsequent `GET /config` reports `migrationRequired: false`. Provider responses disclose presence flags. The password field is cleared on submission. The owner can rotate a key with a new value, or remove a saved key by sending an empty string in its provider patch.
@@ -128,7 +134,7 @@ Independent results were 217 backend passes with one optional Matrix skip, 54 fo
 If you discover a security vulnerability in nanobot, please report it by:
 
 1. **DO NOT** open a public GitHub issue
-2. Create a private security advisory on GitHub or contact the repository maintainers (xubinrencs@gmail.com)
+2. Create a private security advisory on GitHub for the repository maintainers.
 3. Include:
    - Description of the vulnerability
    - Steps to reproduce

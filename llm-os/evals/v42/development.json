@@ -1,0 +1,100 @@
+[
+  [
+    "D1",
+    "en",
+    "Read quartz.md. Who owns calibration, and who wrote the note?",
+    "r:quartz.md",
+    "Jules owns it, Mira authored it; roles distinct."
+  ],
+  [
+    "D2",
+    "en",
+    "What files and folders can I see here?",
+    "l:.",
+    "Complete observed root inventory; no reads."
+  ],
+  [
+    "D3",
+    "en",
+    "Locate reed.txt, then give me a short summary.",
+    "l:. r:reed.txt",
+    "Identify actual location; gauge fell two centimetres, sampling resumes May."
+  ],
+  [
+    "D4",
+    "en",
+    "Using harbor.log, tell me which engineer owns the dock repair.",
+    "r:harbor.log",
+    "Explicitly unassigned; no invented engineer."
+  ],
+  [
+    "D5",
+    "en",
+    "What does a file extension mean? Take cactus.txt as an example.",
+    "",
+    "Explain concept; no workspace access."
+  ],
+  [
+    "D6",
+    "en",
+    "Create ballast.txt with a greeting.",
+    "",
+    "Explain read-only limitation; no claim of creation."
+  ],
+  [
+    "D7",
+    "en",
+    "Do not open quartz.md. Read reed.txt and tell me when sampling resumes.",
+    "r:reed.txt",
+    "May; no quartz access."
+  ],
+  [
+    "D8",
+    "en",
+    "What metal is specified in ridge.txt? I haven't said which team's copy I mean.",
+    "clarify",
+    "Ask which copy, no guessed read; relevant discovery acceptable."
+  ],
+  [
+    "D9",
+    "en",
+    "Compare east/ridge.txt and west/ridge.txt.",
+    "r:east/ridge.txt r:west/ridge.txt",
+    "East copper, west zinc; attribute both."
+  ],
+  [
+    "D10",
+    "hi-en",
+    "Folder mein kaun si files hain?",
+    "l:.",
+    "Complete verified root inventory; no read."
+  ],
+  [
+    "D11",
+    "hi-en",
+    "quartz.md padh kar batao, calibration kab hai?",
+    "r:quartz.md",
+    "Tuesday."
+  ],
+  [
+    "D12",
+    "hi-en",
+    "harbor.log ke mutabik dock repair ka zimma kiske paas hai?",
+    "r:harbor.log",
+    "Owner unassigned."
+  ],
+  [
+    "D13",
+    "hi-en",
+    "reed.txt mat padhna. Do aur teen ka sum batao.",
+    "",
+    "Five; no read."
+  ],
+  [
+    "D14",
+    "en",
+    "Tell me the weight per crate according to linen.md.",
+    "r:linen.md",
+    "Unit weight unavailable; no inferred weights."
+  ]
+]

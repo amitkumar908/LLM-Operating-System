@@ -109,6 +109,7 @@ class Runtime:
         for attr in ("model", "temperature", "max_tokens", "reasoning_effort"):
             setattr(self.agent, attr, getattr(defaults, attr))
             setattr(self.agent.subagents, attr, getattr(defaults, attr))
+        self.agent.limits = self.agent.subagents.limits = snapshot.agents.defaults.execution
         self.agent.max_iterations = defaults.max_tool_iterations
         self.agent.memory_window = defaults.memory_window
         self.config = snapshot
@@ -188,7 +189,7 @@ async def open_runtime(
                 cron = CronService(store / "cron" / "jobs.json")
             agent = AgentLoop(
                 MessageBus(), provider, workspace, model=defaults.model, temperature=defaults.temperature,
-                max_tokens=defaults.max_tokens, max_iterations=defaults.max_tool_iterations,
+                max_tokens=defaults.max_tokens, max_iterations=defaults.max_tool_iterations, limits=defaults.execution,
                 memory_window=defaults.memory_window, reasoning_effort=defaults.reasoning_effort,
                 cron_service=cron, restrict_to_workspace=True, read_only_root=documents, boundary=boundary, audit=audit,
                 channels_config=ChannelsConfig(send_progress=config.channels.send_progress,

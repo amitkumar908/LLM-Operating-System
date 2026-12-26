@@ -1,19 +1,21 @@
 """Message-bus HTTP adapter and public readiness contract."""
 
 import asyncio
+import json
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, HTTPException, Request, Response
 from loguru import logger
 from pydantic import BaseModel, Field
 
 from nanobot.bus.events import InboundMessage
 from nanobot.bus.queue import MessageBus
 from nanobot.permissions.policy import C, audit_request, decide
+from nanobot.providers.errors import PUBLIC, Failure
 
 router = APIRouter()
 
-async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[str]], inflight: set[str]) -> None:
+async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[tuple[str, dict]]], inflight: set[str]) -> None:
     """Continuously consume outbound messages and resolve pending futures.
 
     This mirrors ChannelManager._dispatch_outbound() but instead of routing
@@ -43,12 +45,28 @@ async def dispatch_outbound(bus: MessageBus, pending: dict[str, asyncio.Future[s
         inflight.discard(session_key)
         future = pending.get(session_key)
         if future and not future.done():
+            usage = msg.metadata.get("_usage", {})
+            safe_usage = {key: usage[key] for key in ("calls", "tools", "completed_tools", "retries", "corrections", "reserved_tokens",
+                          "reused_reads", "synthesis_repairs", "scheduled_tools", "reported_calls", "input_tokens",
+                          "output_tokens", "total_tokens", "elapsed_ms")
+                          if key in usage and type(usage[key]) in (int, float)}
+            if usage.get("count_method") in {"model_tokenizer_estimate", "utf8_byte_estimate"}:
+                safe_usage["count_method"] = usage["count_method"]
+            headers = {"X-Agent-Usage": json.dumps(safe_usage, separators=(",", ":"))} if safe_usage else {}
             if msg.metadata.get("_failed"):
-                status = msg.metadata.get("_status")
-                detail = {403: "Workspace operation denied", 422: "Workspace operation failed"}.get(status)
-                future.set_exception(HTTPException(status if detail else 503, detail or "Agent service unavailable"))
+                try:
+                    code = Failure(msg.metadata.get("_error"))
+                except ValueError:
+                    code = Failure.UNAVAILABLE
+                status, detail = PUBLIC[code]
+                completed = safe_usage.get("completed_tools", 0)
+                failed = usage.get("failed_operation")
+                if completed and failed in ("read_file", "list_dir") and code in {Failure.DENIED, Failure.TOOL}:
+                    operation = "file read" if failed == "read_file" else "directory listing"
+                    detail = f"Partial result. {completed} completed before the failed {operation}. {detail}"
+                future.set_exception(HTTPException(status, detail, headers={**headers, "X-Agent-Error": code.value}))
             else:
-                future.set_result(msg.content or "")
+                future.set_result((msg.content or "", headers))
 
 
 class ExecuteRequest(BaseModel):
@@ -74,7 +92,7 @@ MAX_INFLIGHT = 16
 
 
 @router.post("/execute", response_model=ExecuteResponse)
-async def execute(req: ExecuteRequest, request: Request):
+async def execute(req: ExecuteRequest, request: Request, response: Response):
     """Publish a prompt to the MessageBus and await the agent's response.
 
     The full ReAct loop (tool calling, multi-step reasoning) runs natively
@@ -85,8 +103,8 @@ async def execute(req: ExecuteRequest, request: Request):
     pending = request.app.state.pending
     if agent is None:
         if request.app.state.provider_failed:
-            raise HTTPException(503, "Configured provider could not initialize")
-        raise HTTPException(503, "No model configured for this profile")
+            raise HTTPException(503, "Configured provider could not initialize", headers={"X-Agent-Error": "configuration"})
+        raise HTTPException(503, "No model configured for this profile", headers={"X-Agent-Error": "configuration"})
     if not request.app.state.runtime.routing_ready:
         raise HTTPException(503, "Runtime is unavailable")
 
@@ -100,7 +118,7 @@ async def execute(req: ExecuteRequest, request: Request):
 
     # Create a future that the outbound dispatcher will resolve
     loop = asyncio.get_running_loop()
-    future: asyncio.Future[str] = loop.create_future()
+    future: asyncio.Future[tuple[str, dict]] = loop.create_future()
     pending[session_key] = future
     inflight.add(session_key)
     submitted = False
@@ -122,12 +140,13 @@ async def execute(req: ExecuteRequest, request: Request):
 
         submitted = True
         # A disconnected waiter leaves its slot with the worker until a terminal reply.
-        response_text = await asyncio.wait_for(future, timeout=REQUEST_TIMEOUT_SECONDS)
+        response_text, headers = await asyncio.wait_for(future, timeout=REQUEST_TIMEOUT_SECONDS)
+        response.headers.update(headers)
 
     except asyncio.TimeoutError:
         logger.warning("Agent request timed out")
         raise HTTPException(
-            status_code=504,
+            status_code=504, headers={"X-Agent-Error": "uncertain"},
             detail=f"Agent did not respond within {REQUEST_TIMEOUT_SECONDS}s. "
                    "The task may still be running. Retrying can repeat its actions.",
         )

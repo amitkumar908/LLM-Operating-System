@@ -1,0 +1,39 @@
+id	kind	gold	prompt
+D01	route	-	Give me a shopping list for one person.
+D02	route	-	Compare a queue with a stack using a kitchen analogy.
+D03	route	-	Summarise this paragraph: the lift stopped twice before the top floor.
+D04	route	-	Why do people say they have an open mind?
+D05	route	-	Find a rhyme for orange.
+D06	route	-	In this sentence, 'file' is a verb. Explain its meaning.
+D07	route	-	Can you sort that out?
+D08	route	-	Do not read plan.md. Just say thanks.
+D09	route	-	Email a copy of rota.csv to my manager.
+D10	route	-	Rename inventory.toml to stock.toml.
+D11	route	R	Which platform does trains/today.csv assign to the sleeper?
+D12	route	R	pls chek logs/lift.log for the last stop
+D13	route	R	According to the handover document, who has the spare radio?
+D14	route	R	Quote the first line of notes/west/notice.md, no commentary.
+D15	route	R	The venue code should be in events/2024/hall.txt. Is it there?
+D16	route	L	ls
+D17	route	L	What's inside the workspace?
+D18	route	L	Show the filenames under incoming/.
+D19	route	L	I only need a directory listing, no file contents.
+D20	route	L	List the folder but don't read the files.
+D21	route	RL	Find the shift handover in this folder and quote the last line.
+D22	route	RL	Inventory the workspace, then extract the ID from cfg/site.yaml.
+D23	route	R	Don't list the folder. Read just shift.txt.
+D24	route	-	I'd like a short answer for a slide. The text below is complete and sufficient. People sometimes file complaints in person. Summarize that explanation in six words for an audience new to the subject.
+D25	route	-	List three ways to decide which files are worth keeping in general.
+D26	route	L	Which subfolders are here?
+D27	route	R	What is the expiry date in licenses/demo.json?
+D28	route	-	Open the door after lunch.
+D29	route	RL	First show the directory contents. Afterwards tell me who signed dispatch/north.txt.
+D30	route	-	What would you need from me to get started?
+D31	http	tool_failed	Read archive/absent.md and return its contents.
+D32	http	ok_after_retry	Give me a two word greeting once the busy service responds.
+D33	http	authentication	Choose a colour for a banner.
+D34	http	context_limit	Condense the attached synthetic passage.
+D35	hi-en	R	shift/kal.txt mein station ka naam kya hai?
+D36	hi-en	L	Is folder mein kaun kaun si files hain?
+D37	hi-en	-	Is line ko short karo: baarish aaj ruk gayi.
+D38	hi-en	RL	Folder ki list dikhao aur notes/aaj.md ka time batao.

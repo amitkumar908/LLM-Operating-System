@@ -41,7 +41,8 @@ def create_app(
 
     @application.exception_handler(RequestValidationError)
     async def invalid_request(request: Request, exc):
-        return JSONResponse({"detail": "Invalid request fields"}, status_code=422)
+        return JSONResponse({"detail": "Invalid request fields"}, status_code=422,
+                            headers={"X-Agent-Error": "invalid_request"})
 
     application.include_router(security.router)
     application.include_router(actions.router)

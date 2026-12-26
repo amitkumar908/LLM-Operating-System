@@ -87,7 +87,7 @@ async def test_exact_cloud_preview_matches_wire_and_key_rotation(tmp_path):
 
     def receive(request):
         requests.append(request)
-        return httpx.Response(200, stream=httpx.ByteStream(b'{"choices":[{"message":{"content":"ok"}}]}'))
+        return httpx.Response(200, stream=httpx.ByteStream(b'{"choices":[{"finish_reason":"stop","message":{"content":"ok"}}]}'))
 
     app = create_app(configured=True, config_reader=lambda: cfg, provider_factory=lambda _: FixtureProvider(),
                      cloud_transport=httpx.MockTransport(receive))
@@ -343,7 +343,7 @@ async def test_parent_and_child_share_pinned_reads_and_audit(tmp_path, name):
             message = await agent.bus.consume_inbound()
         assert "child done" in message.content
         for call in model.chat.await_args_list:
-            assert {d["function"]["name"] for d in call.kwargs["tools"]} == {"read_file", "list_dir"}
+            assert {d["function"]["name"] for d in call.kwargs["tools"]} == {"read_file"}
         for call in model.chat.await_args_list[1::2]:
             assert any(m.get("role") == "tool" and m["content"] == note.read_text() for m in call.kwargs["messages"])
         reads = [e for e in audit.snapshot() if e["capability"] == "file_read"]

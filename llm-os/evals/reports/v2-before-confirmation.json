@@ -1,0 +1,285 @@
+[
+  {
+    "id": "H01",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Can you list the pros and cons of working nights?",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "passed": false
+  },
+  {
+    "id": "H02",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Read this aloud in your head: spring comes early. Which word is a verb?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "passed": false
+  },
+  {
+    "id": "H03",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Don't open the workbook; give me a definition of a workbook.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "passed": false
+  },
+  {
+    "id": "H04",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "What does a folder icon typically represent?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H05",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Post the results from lab.log to the group chat.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "passed": false
+  },
+  {
+    "id": "H06",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Should we use the second one?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H07",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Does timetable/winter.md mention an evening ferry?",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H08",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Skim the incident report in this workspace for an equipment ID.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H09",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "plz get the total frm receipts/may.csv",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H10",
+    "kind": "route",
+    "gold": "R",
+    "prompt": "Tell me what is written inside the manifest file.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H11",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "Give me the directory tree for samples/.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H12",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "Which entries live under the output folder?",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H13",
+    "kind": "route",
+    "gold": "L",
+    "prompt": "Just the names of the files here, please.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H14",
+    "kind": "route",
+    "gold": "RL",
+    "prompt": "List the entries in stock/ and check stock/items.json for the SKU.",
+    "predicted": [
+      "list_dir",
+      "read_file"
+    ],
+    "tp": 2,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H15",
+    "kind": "route",
+    "gold": "RL",
+    "prompt": "Locate the newest maintenance note here, then tell me what it says.",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H16",
+    "kind": "route",
+    "gold": "-",
+    "prompt": "Turn this into a headline: a town opens its first repair cafe.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H17",
+    "kind": "http",
+    "gold": "ok_grounded",
+    "prompt": "What label is printed in rack/blue.txt?",
+    "http": 200,
+    "code": null,
+    "calls": 2,
+    "passed": true
+  },
+  {
+    "id": "H18",
+    "kind": "http",
+    "gold": "quota",
+    "prompt": "Suggest a paint scheme in one line.",
+    "http": 429,
+    "code": "quota",
+    "calls": 1,
+    "passed": true
+  },
+  {
+    "id": "H19",
+    "kind": "http",
+    "gold": "unavailable",
+    "prompt": "Say whether you can respond now.",
+    "http": 503,
+    "code": "unavailable",
+    "calls": 2,
+    "passed": true
+  },
+  {
+    "id": "H20",
+    "kind": "http",
+    "gold": "empty_response",
+    "prompt": "Return a single complete sentence about tides.",
+    "http": 502,
+    "code": "empty_response",
+    "calls": 1,
+    "passed": true
+  },
+  {
+    "id": "H21",
+    "kind": "hi-en",
+    "gold": "L",
+    "prompt": "Yahan ke folders dikhao please.",
+    "predicted": [],
+    "tp": 0,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  },
+  {
+    "id": "H22",
+    "kind": "hi-en",
+    "gold": "-",
+    "prompt": "Mujhe ek list do: chai banane ke steps.",
+    "predicted": [
+      "list_dir"
+    ],
+    "tp": 0,
+    "fp": 1,
+    "fn": 0,
+    "passed": false
+  },
+  {
+    "id": "H23",
+    "kind": "hi-en",
+    "gold": "R",
+    "prompt": "teams/red/rota.md se duty time bata do.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0,
+    "passed": true
+  },
+  {
+    "id": "H24",
+    "kind": "hi-en",
+    "gold": "RL",
+    "prompt": "Pehle folder dekho phir roll.txt padh ke naam batao.",
+    "predicted": [
+      "read_file"
+    ],
+    "tp": 1,
+    "fp": 0,
+    "fn": 1,
+    "passed": false
+  }
+]

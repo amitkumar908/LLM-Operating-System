@@ -1,0 +1,128 @@
+{
+  "pilot": {
+    "samples": 88,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 3994.3,
+    "min_free_mib": 1323.8,
+    "peak_working_mib": 2305.8,
+    "cpu_system_mean_pct": 61.4,
+    "cpu_ollama_peak_pct_machine": 52.2,
+    "gpu_peak_pct": null
+  },
+  "trial1": {
+    "samples": 178,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 1439.2,
+    "min_free_mib": 1375.3,
+    "peak_working_mib": 2456.8,
+    "cpu_system_mean_pct": 55.8,
+    "cpu_ollama_peak_pct_machine": 52.5,
+    "gpu_peak_pct": null
+  },
+  "trial2": {
+    "samples": 156,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 1827.8,
+    "min_free_mib": 1468.8,
+    "peak_working_mib": 2495.3,
+    "cpu_system_mean_pct": 58.0,
+    "cpu_ollama_peak_pct_machine": 52.9,
+    "gpu_peak_pct": null
+  },
+  "trial3": {
+    "samples": 148,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 1887.2,
+    "min_free_mib": 1697.1,
+    "peak_working_mib": 2489.7,
+    "cpu_system_mean_pct": 57.2,
+    "cpu_ollama_peak_pct_machine": 52.8,
+    "gpu_peak_pct": null
+  },
+  "confirmation": {
+    "samples": 288,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 2239.1,
+    "min_free_mib": 1907.2,
+    "peak_working_mib": 2263.6,
+    "cpu_system_mean_pct": 58.4,
+    "cpu_ollama_peak_pct_machine": 53.0,
+    "gpu_peak_pct": null
+  },
+  "development": {
+    "samples": 199,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 2058.6,
+    "min_free_mib": 1950.8,
+    "peak_working_mib": 2199.4,
+    "cpu_system_mean_pct": 58.6,
+    "cpu_ollama_peak_pct_machine": 52.5,
+    "gpu_peak_pct": null
+  },
+  "legacy": {
+    "samples": 95,
+    "stop": null,
+    "models": [
+      {
+        "name": "qwen2.5:3b",
+        "size": 2420574780,
+        "size_vram": 0,
+        "context_length": 8192
+      }
+    ],
+    "first_free_mib": 2301.1,
+    "min_free_mib": 2118.2,
+    "peak_working_mib": 2177.1,
+    "cpu_system_mean_pct": 55.0,
+    "cpu_ollama_peak_pct_machine": 52.4,
+    "gpu_peak_pct": null
+  }
+}

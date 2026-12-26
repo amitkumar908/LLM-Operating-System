@@ -98,7 +98,8 @@ class Tool(ABC):
 
     def _validate(self, val: Any, schema: dict[str, Any], path: str) -> list[str]:
         t, label = schema.get("type"), path or "parameter"
-        if t in self._TYPE_MAP and not isinstance(val, self._TYPE_MAP[t]):
+        if t in self._TYPE_MAP and (not isinstance(val, self._TYPE_MAP[t])
+                                    or (t in ("integer", "number") and isinstance(val, bool))):
             return [f"{label} should be {t}"]
 
         errors = []

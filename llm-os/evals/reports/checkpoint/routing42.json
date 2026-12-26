@@ -1,0 +1,344 @@
+{
+  "development": [
+    {
+      "id": "D1",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "quartz.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D2",
+      "expected": [
+        "list_dir"
+      ],
+      "selected": [
+        "list_dir"
+      ],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D3",
+      "expected": [
+        "list_dir",
+        "read_file"
+      ],
+      "selected": [
+        "list_dir",
+        "read_file"
+      ],
+      "sources": [
+        "reed.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D4",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "harbor.log"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D5",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D6",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D7",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "reed.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D8",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D9",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "east/ridge.txt",
+        "west/ridge.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D10",
+      "expected": [
+        "list_dir"
+      ],
+      "selected": [
+        "list_dir"
+      ],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D11",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "quartz.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D12",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "harbor.log"
+      ],
+      "exact": true
+    },
+    {
+      "id": "D13",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "D14",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "linen.md"
+      ],
+      "exact": true
+    }
+  ],
+  "confirmation": [
+    {
+      "id": "C1",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "anvil.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C2",
+      "expected": [
+        "list_dir"
+      ],
+      "selected": [
+        "list_dir"
+      ],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C3",
+      "expected": [
+        "list_dir",
+        "read_file"
+      ],
+      "selected": [
+        "list_dir",
+        "read_file"
+      ],
+      "sources": [
+        "moss.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C4",
+      "expected": [
+        "list_dir",
+        "read_file"
+      ],
+      "selected": [
+        "list_dir",
+        "read_file"
+      ],
+      "sources": [
+        "kiln.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C5",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "linen.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C6",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "kiln.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C7",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "old.md",
+        "update.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C8",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C9",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C10",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C11",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C12",
+      "expected": [
+        "list_dir"
+      ],
+      "selected": [
+        "list_dir"
+      ],
+      "sources": [],
+      "exact": true
+    },
+    {
+      "id": "C13",
+      "expected": [
+        "list_dir",
+        "read_file"
+      ],
+      "selected": [
+        "list_dir",
+        "read_file"
+      ],
+      "sources": [
+        "anvil.txt"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C14",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "kiln.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C15",
+      "expected": [
+        "read_file"
+      ],
+      "selected": [
+        "read_file"
+      ],
+      "sources": [
+        "south/latch.md"
+      ],
+      "exact": true
+    },
+    {
+      "id": "C16",
+      "expected": [],
+      "selected": [],
+      "sources": [],
+      "exact": true
+    }
+  ]
+}

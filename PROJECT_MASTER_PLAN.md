@@ -1,6 +1,6 @@
 # LLM Operating System — project master plan
 
-**Current status · 26 December 2026.** The owner accepted Phase 3 and authorized this checkpoint after independent review against `c57b871`. The final backend run passed 217 tests with one optional Matrix skip. [Independent Phase 3 report](#independent-phase-3-report)
+**Current status · 26 December 2026.** Phase 4 engineering and offline verification are complete. The checkpoint passed the live 6/6 pilot and all three 12/12 regressions. The wider comparison scored 8/16 and exposed a wrong assignment of responsibility. P04.03 remains mandatory for Phase 10 release. The owner authorized fixture-based Phase 5 development. Phase 5 is proposed and unimplemented. [Live evidence](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification) · [Phase 5 implementation proposal](PHASE5_IMPLEMENTATION_PROPOSAL.md)
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
@@ -1211,7 +1211,7 @@ Produce predictable, measurable tool-calling behavior.
 
 #### Current problem
 
-Routing is single-domain, budgets are coarse and provider failures can look like success.
+At the Phase 3 checkpoint, the default loop sent all registered tools. Its optional router matched a single external domain. Coarse budgets, empty completions and incomplete streams left important outcomes ambiguous.
 
 #### Proposed solution
 
@@ -1223,7 +1223,7 @@ Small focused changes can be compared with the frozen baseline.
 
 #### System design
 
-Provider adapter → normalized result → policy-filtered registry → bounded loop → run result.
+The bounded loop selects schemas against current policy, fits a complete-turn context, reserves input and output, calls the adapter and validates the entire proposed batch. The registry authorizes execution again. Safe errors and measurements follow the correlated reply to the HTTP or CLI client. [Before and after sequence diagrams](AI_EVALUATION.md#how-a-turn-works)
 
 #### Files affected
 
@@ -1231,9 +1231,9 @@ nanobot/providers, agent/tool_router.py, agent/loop.py, tests and a small evalua
 
 #### Implementation tasks
 
-- [ ] **P04.01** Normalize provider error, usage, tool-call and finish semantics. Add timeout and retry budgets.
-- [ ] **P04.02** Correct prompt duplication and implement policy-aware multi-domain selection. Compare with the current rules.
-- [ ] **P04.03** Build the labeled tool/answer suite and run one owner-approved reference profile. Record cost, variance and failures.
+- [x] **P04.01** Verified offline. Parent and child use the same bounded executor, typed provider results and sanitized failure mapping. Tests cover timeouts, output limits, cancellation, whole-batch validation and retry guidance.
+- [x] **P04.02** Independently verified offline for the bounded workspace profile. Original held-out precision went from 20/72 to 20/21 to 20/20 with 20/20 recall. New English confirmation selected 9/9 relevant tools and covered 9/11 required schemas.
+- [ ] **P04.03** Mandatory release qualification. Checkpoint offline suite 60/60, independent routing 38/38 and 24/24, live pilot 6/6 and regressions 12/12 each. The broader 8/16 comparison retains grounding and clarification failures. Requalify the integrated candidate under P10.02. Fixture-based Phase 5 development is authorized. [Exact-build evidence](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification)
 
 #### Dependencies
 
@@ -1265,7 +1265,7 @@ Function calling, context economics, accuracy vs cost, model evaluation.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+Phase 4 engineering is complete for the offline development profile. The live qualification evidence and remaining release obligation are recorded separately in P04.03 and P10.02. [Current checkpoint](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification)
 
 ### P05 · Memory, storage and retrieval
 
@@ -1301,7 +1301,7 @@ server/API schemas, nanobot/session/manager.py, agent/context.py, agent/memory.p
 
 #### Dependencies
 
-P02 service boundary, P03 ownership and P04 normalized results.
+P02 service boundary, P03 ownership and P04 normalized results. The owner authorized the verified offline provider for development while P04.03 remains mandatory at release. [Detailed design](PHASE5_IMPLEMENTATION_PROPOSAL.md)
 
 #### Testing strategy
 
@@ -1617,7 +1617,7 @@ tests, frontend/browser tests, evaluation corpus and verification records.
 #### Implementation tasks
 
 - [ ] **P10.01** Run full core and declared optional test matrices and verify clean isolated startup on supported OS versions.
-- [ ] **P10.02** Repeat target workflows, failure recovery, permissions and model-quality evaluations. Triage and rerun regressions.
+- [ ] **P10.02** Repeat target workflows, recovery, permissions and model quality on the exact integrated release candidate. Close P04.03 before release. Require 6/6 pilot, ≥11/12 in each of three trials, correct missing-owner abstention, zero invented file contents or unauthorized effects and every task within deadline. Retain all attempts and evidence.
 - [ ] **P10.03** Record evidence and remaining limitations against the definition of done.
 
 #### Dependencies
@@ -2009,9 +2009,34 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P03.02 permissions and approvals | [x] Independently verified | Confirm-once disk effects, expiry, cancellation, ownership changes, late inference, child and scheduled scope. |
 | P03.03 secrets, connectors and audit | [x] Independently verified | DPAPI migration and interruption, exact cloud transport, real local MCP cleanup, redaction and correlated outcomes. |
 | Independent Phase 3 review | [x] Completed and verified | 217 backend passes, one optional Matrix skip, seven browser/proxy/loopback passes, one MCP smoke pass, both builds and installed wheel passed. Owner accepted the review and authorized this checkpoint. |
-| P04–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
+| P04.01 provider contract and limits | [x] Offline verified | Typed results and safe failures, bounded calls, token reservations, deadlines, cancellation and retry handling. |
+| P04.02 prompt, context and routing | [x] Independently verified offline | Original held-out P/R 20/20 each. Independent routing P 33/33, R 33/38 across 54 probes, including exploratory Hindi-English. |
+| P04.03 evaluation and qualification | [ ] Open for release | Engineering and offline verification complete. Checkpoint pilot 6/6 and three 12/12 trials. Wider live quality and the Phase 10 integrated release check remain open. [Evidence](llm-os/evals/reports/checkpoint/assessment.json) |
+| P05–P14 implementation | [ ] Not started | Await individual phase authorization. |
 
 Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
+
+### Phase 4 offline verification
+
+**PHASE 4 OFFLINE IMPLEMENTATION VERIFIED — LIVE MODEL EVALUATION PENDING.** Against checkpoint `54d57f1`, the independent review reproduced the 30/60 and 60/60 historical terminal scores. It corrected incomplete provider results appearing successful, malformed archival calls, CLI queue deadlines, cancellation between tools, partial-usage accounting and unnecessary tool exposure. I16 is verified for the exercised paths. The API, one-shot CLI and production Terminal carry typed failures. The cloud product path retains destination binding and single-use confirmation. I10 still owns durable recovery.
+
+**I17** retains documented lexical coverage limits. The original summary false positive is resolved. **I23** has a frozen 38-case discovery set and 24-case confirmation set beyond v1. The reviewed system met 58/62 expectations. Four routing misses remain, including one English implicit discovery/read request. On six repeated 60-task runs, p95 was 79.32 ms overall and 3.74 ms without retries. No fixture reported actual provider tokens. [Independent results and retained misses](PHASE4_INDEPENDENT_REVIEW.md)
+
+Final checks passed 304 backend tests with one optional Matrix skip, 54 Phase 3 permission checks, nine browser/proxy/protocol checks, the local MCP child, both builds and installed-wheel startup. Backend-wide Ruff retained 25 existing findings.
+
+### Phase 4.1 · Agent reliability
+
+The owner authorized a request-local reliability pass. The executor now tracks required sources, verifies unchanged reads through the existing workspace boundary, and switches to a final answer when evidence is complete. The two intermediate pilots scored 5/6 each. The final pilot scored 6/6 with six dispatches, ten model calls and 1,832 reported tokens. Repeated trials exposed two reproducible omissions in evidence collection. Fresh English and Hinglish tests remain distinct from the tuning examples. [Engineering and interview notes](AI_EVALUATION.md#phase-41-reliability-engineering) · [Full live report](LIVE_MODEL_EVALUATION.md#phase-41-live-qualification)
+
+**Historical Phase 4.1 gate.** These three runs scored 10/12 each. The release rule requires 11/12 in each run, correct missing-owner abstention, zero invented file contents or unauthorized effects and all tasks within deadline. The owner subsequently authorized fixture-based Phase 5 development. [Qualification procedure](llm-os/evals/README.md)
+
+### Phase 4.2 · Source handling and qualification
+
+The new 30-case corpus was frozen before runtime changes. One bounded application repair recovered a skipped named read and a skipped location check on each regression run. The 3B model still invented source attribution, and the application rejected a correctly scoped list/read batch on independent text. Historical Phase 4.1 evidence is preserved. The final scope guard has a smaller independent routing envelope. The release gate requires the same candidate to pass the pilot and every repeated trial, plus correct abstention, no invented contents or unauthorized effects and every request within deadline.
+
+**Next engineering work.** Resolve directory target parsing and indirect source references using a separate development set. Make source attribution and uncertain or conflicting evidence visible in the final answer. Reserve fresh confirmation inputs for the next authorized qualification. Keep the existing thresholds and read-only profile. The laptop can run the installed 3B model for supervised tests. The installed 7B model exceeded available memory at the comparable context. [Release and hardware report](LIVE_MODEL_EVALUATION.md#phase-42-live-qualification)
+
+**Phase 5 sequencing decision.** The owner explicitly authorized P05.01–P05.03 using verified offline fixtures. P04.03 remains a mandatory release qualification at P10.02. Phase 5 implementation is a separate work item. [Implementation proposal and acceptance tests](PHASE5_IMPLEMENTATION_PROPOSAL.md)
 
 ## 37. Research references
 

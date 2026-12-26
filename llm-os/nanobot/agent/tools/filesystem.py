@@ -1,11 +1,24 @@
 """File system tools: read, write, edit."""
 
 import difflib
+from contextvars import ContextVar
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
 from nanobot.agent.tools.base import Tool
 from nanobot.permissions.workspace import OUTPUT, PROCESS, Workspace
+
+
+@dataclass
+class ObservedReads:
+    """Version receipts only, scoped to a single agent turn."""
+    complete_limit: int
+    versions: dict = field(default_factory=dict)
+    reused: int = 0
+
+
+observed_reads: ContextVar[ObservedReads | None] = ContextVar("observed_reads", default=None)
 
 
 def _resolve_path(
@@ -32,20 +45,27 @@ class ReadFileTool(Tool):
 
     @property
     def description(self) -> str:
-        return "Read the contents of a file at the given path."
+        return "Read one workspace file."
 
     @property
     def parameters(self) -> dict[str, Any]:
         return {
             "type": "object",
-            "properties": {"path": {"type": "string", "description": "The file path to read"}},
+            "properties": {"path": {"type": "string", "description": "Exact relative path of the requested file."}},
             "required": ["path"],
         }
 
     async def _execute(self, path: str, **kwargs: Any) -> str:
         if self.boundary is None:
             raise PermissionError()
-        return self.boundary.read(path, PROCESS).decode("utf-8")[:OUTPUT]
+        history = observed_reads.get()
+        if history is None:
+            return self.boundary.read(path, PROCESS).decode("utf-8")[:OUTPUT]
+        data = self.boundary.read(path, PROCESS, observed=history.versions, complete_limit=min(history.complete_limit, OUTPUT))
+        if data is None:
+            history.reused += 1
+            return "Already read and unchanged. Use the earlier observation to answer."
+        return data.decode("utf-8")[:OUTPUT]
 
 
 class WriteFileTool(Tool):
@@ -180,13 +200,13 @@ class ListDirTool(Tool):
 
     @property
     def description(self) -> str:
-        return "List the contents of a directory."
+        return "List names in a workspace directory."
 
     @property
     def parameters(self) -> dict[str, Any]:
         return {
             "type": "object",
-            "properties": {"path": {"type": "string", "description": "The directory path to list"}},
+            "properties": {"path": {"type": "string", "description": "Use '.' for this folder, or a named relative directory."}},
             "required": ["path"],
         }
 

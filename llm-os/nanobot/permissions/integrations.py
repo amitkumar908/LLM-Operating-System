@@ -13,6 +13,8 @@ from fastapi import HTTPException
 from nanobot.config.schema import MCPServerConfig
 from nanobot.permissions.policy import UncertainOutcomeError
 from nanobot.permissions.workspace import OUTPUT
+from nanobot.providers.base import LLMResponse, checked, visible_content
+from nanobot.providers.errors import Failure, InferenceError
 
 
 @dataclass(frozen=True)
@@ -88,9 +90,16 @@ async def send_document(state, text, key):
                     if len(data) + len(chunk) > OUTPUT:
                         raise ValueError()
                     data.extend(chunk)
-                content = json.loads(data)["choices"][0]["message"]["content"]
-                if not isinstance(content, str):
+                choice = json.loads(data)["choices"][0]
+                message = choice["message"]
+                if not isinstance(choice, dict) or not isinstance(message, dict):
                     raise ValueError()
-                return content
+                if message.get("refusal"):
+                    raise InferenceError(Failure.REFUSAL)
+                answer = checked(LLMResponse(message.get("content"), finish_reason=choice.get("finish_reason")))
+                return visible_content(answer.content)
+    except InferenceError as exc:
+        raise HTTPException(exc.status, str(exc), headers={"X-Agent-Error": exc.code.value}) from None
     except (httpx.HTTPError, TimeoutError, ValueError, KeyError, IndexError, TypeError) as exc:
-        raise DeliveryUncertainError(502, "Cloud operation failed. Delivery is uncertain.") from exc
+        raise DeliveryUncertainError(502, "Cloud operation failed. Delivery is uncertain.",
+                                    headers={"X-Agent-Error": "uncertain"}) from exc
