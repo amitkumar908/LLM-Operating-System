@@ -94,7 +94,6 @@ include = [
 "bridge/package.json" = "nanobot/bridge/package.json"
 "bridge/package-lock.json" = "nanobot/bridge/package-lock.json"
 "bridge/tsconfig.json" = "nanobot/bridge/tsconfig.json"
-"server.py" = "nanobot/server.py"
 
 [tool.ruff]
 line-length = 100

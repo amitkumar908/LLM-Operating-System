@@ -1,6 +1,6 @@
 # LLM Operating System — project master plan
 
-**Current status · 26 December 2026.** The independent review verified all three Phase 1 gates on Windows x64 after correcting startup, file browsing and bridge regressions. The [Phase 1 review](#independent-phase-1-review) records the final tests and exceptions. Section 36 tracks current status. The Phase 0 findings below describe the imported revision.
+**Current status · 26 December 2026.** The owner accepted Phase 2 after independent verification against Phase 1 checkpoint `da6b3d5` and requested a private Git checkpoint. The core suite passed 163 tests and skipped one optional Matrix module. Phase 3 awaits separate authorization. [Independent Phase 2 review](#independent-phase-2-review)
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
@@ -84,6 +84,8 @@ Sources include [Python manifest](llm-os/pyproject.toml) · [frontend lock](os_f
 The inventory covered tracked paths, all Python syntax trees, both Node manifests, lock/config files, tests and documentation. Source tracing focused on entry points, data boundaries and cross-component contracts. Integration reachability was assessed from code where external services were unavailable. The previous import preserved upstream bytes and attribution. The independent history provides no earlier trend data for performance or regressions.
 
 ## 8. Current architecture
+
+This section records the imported architecture. The [Phase 2 diagrams and capability table](#phase-2-implementation-and-verification) describe the current working tree.
 
 The browser posts to a Vite proxy in development. FastAPI converts the request to an `InboundMessage` and awaits an in-memory future. An `AgentLoop` consumes the queue, consults its provider, runs tools, saves the turn and publishes outbound messages. The HTTP dispatcher resolves the waiting future. The CLI can call the same core directly. The gateway runs channel-specific adapters plus scheduling and heartbeat services. These entry points share classes and build different service graphs. [HTTP lifespan](llm-os/server.py) · [CLI/gateway](llm-os/nanobot/cli/commands.py) · [bus](llm-os/nanobot/bus/queue.py)
 
@@ -354,6 +356,8 @@ Priority sets ordering. Severity describes consequence. P0 gates the affected re
 | I23 · P2 | Context and evaluation · Medium | `memory_window` counts messages. Model usage exists but no aggregate task counters or quality evaluation is tracked. | Large prompts and bad tool choices remain invisible or expensive. | Token/call budgets, usage ledger and an offline plus opt-in live evaluation suite. | Medium · I16, I17 | Report completion, permission outcomes, tokens, latency and failures by workflow/model. |
 | I24 · P3 | Optional search · Low | No implemented document index or evidence-ranked answer workflow. | Large-folder discovery may be poor, but the benefit of semantic retrieval is unknown. | Evaluate bounded text search with file/line references first. Only trial embeddings after measured misses. | Medium · P05, I23 | Held-out relevance and answer-evidence comparisons justify the extra disk/RAM and time. |
 
+**Phase 2 disposition.** I11 passed disk, cold-start, live-runtime and browser checks after independent review. I10 remains open. A slow-provider fixture reproduced duplicate completion after a timeout and retry on both revisions. I05 still requires a public settings and secret-handling contract. For I15, the shared factory, scheduled delivery and real local MCP lifecycle passed. Live external account readiness remains unverified. [Independent findings](#independent-phase-2-review)
+
 ## 19. Recommended features
 
 Effort is engineering days for one developer, including tests. Features overlap roadmap tasks. Adding these estimates to the phase estimates would double-count work.
@@ -381,7 +385,7 @@ Effort is engineering days for one developer, including tests. Features overlap 
 
 ## 20. Proposed system architecture
 
-one local Python service, one browser UI and one optional provider connection. Build the frontend once and serve it same-origin for local distribution. Keep a Vite proxy for development. Start with one worker. CLI and gateway use the same composition root and policies, with separate explicitly enabled profiles.
+The target is one local Python service, one browser UI and one optional provider connection. Build the frontend once and serve it same-origin for local distribution. Keep a Vite proxy for development. Start with one worker. CLI and gateway use the same composition root and policies, with separate explicitly enabled profiles.
 
 ```mermaid
 flowchart LR
@@ -403,7 +407,7 @@ flowchart LR
 
 A run owns deadlines, tool grants, cancellation and usage. The model proposes an action. The application decides whether it can execute. Keep connectors private to their adapter. If unrestricted code execution ever becomes essential, put it behind a separately designed OS isolation boundary. It is excluded from the initial product scope.
 
-**Proposed repository layout.** Keep the two existing application roots so current commands and imports can be migrated incrementally. The following are future paths and responsibilities.
+**Proposed repository layout.** Keep the two existing application roots so current commands and imports can be migrated incrementally. The shared runtime, API package and thin server entry points now exist. The permission package and durable storage layout remain proposals.
 
 | Path | Responsibility and compatibility |
 |---|---|
@@ -433,6 +437,8 @@ A run owns deadlines, tool grants, cancellation and usage. The model proposes an
 | A05 | Keep existing agent/provider interfaces, qualify one model | Preserves useful tests and keeps integration work bounded. Advertised coverage will initially be narrower than adapter source coverage. | A second model passes the same task set for a concrete user need. |
 | A06 | Explicit connector startup and separate readiness | Offline startup remains possible and a failed integration has a visible status. Extra configuration is intentional. | A specific managed profile has documented privileges and repeatable provisioning. |
 
+**Implemented in P02.** A03 now has separate in-memory run/request and conversation identities. A05 and A06 use the shared provider factory, explicit profiles and named connector diagnostics. The existing per-agent ordering lock remains in service. SQLite, approval records and durable cancellation are future decisions. [Implementation and trade-offs](#phase-2-implementation-and-verification)
+
 ## 23. Database and storage design
 
 config holds provider and tool settings, workspace sessions store JSONL, `memory/MEMORY.md` stores facts, `memory/HISTORY.md` stores a text log, and `cron/jobs.json` stores schedules. Sessions are logically appended in memory but rewritten on save. Documents remain ordinary files. Cloud sync is object storage. There are no SQL queries or database migrations in the audited request path.
@@ -449,6 +455,8 @@ config holds provider and tool settings, workspace sessions store JSONL, `memory
 Keep secrets in a platform credential store behind opaque references. User-facing history and metadata require an explicit retention policy. First migration must be copy/import with a versioned manifest, preserve legacy JSONL/Markdown, verify counts and restore from a temporary backup. Start with a single writer. Introduce WAL or secondary indices only after a workload demonstrates a benefit.
 
 ## 24. API design
+
+**Working API after P02.** Both profiles expose health, execution and workspace reads. Configured mode adds settings and Google operator routes. Losing a routing consumer drains admitted work, sets health to `status=error` and returns HTTP 503 for execution and reload. PUT checks changed provider construction before saving, returns 422 on rejection, 409 for a conflicting edit detected during validation and 503 on a failed file write. Reload returns `reloaded` or `restart_required`, HTTP 409 for a busy live swap and 422 for a failed candidate. A configured provider constructor failure at cold start keeps operator routes available for repair. The following run and approval contracts are roadmap targets.
 
 | Current contract | Verified implementation behavior |
 |---|---|
@@ -472,6 +480,8 @@ Validate ownership and bounds before work. Use `401/403` for identity/authority,
 6. **Recover and audit.** Log decision, operation class, sanitized target reference, outcome and elapsed time. Keep private payloads out of diagnostic logs. Offer reviewed rollback only for owned file operations that still match the recorded result.
 
 ## 26. Testing strategy
+
+The [Phase 2 verification record](#phase-2-implementation-and-verification) distinguishes passing offline tests, real loopback fixtures, production builds and checks that still need live services.
 
 | Level | Exercise | Pass condition |
 |---|---|---|
@@ -711,9 +721,9 @@ llm-os/server.py, nanobot/cli/commands.py, nanobot/agent/loop.py, agent/subagent
 
 #### Implementation tasks
 
-- [ ] **P02.01** Unify provider/tool construction and represent entry-point-specific capabilities explicitly.
-- [ ] **P02.02** Inject run-local destination and workspace context into tools. Retain ordering until concurrency tests pass.
-- [ ] **P02.03** Extract typed routes and lifespan ownership. Exercise shutdown, failure to initialize and repeat initialization.
+- [x] **P02.01** Unify provider/tool construction and represent entry-point-specific capabilities explicitly.
+- [x] **P02.02** Inject run-local destination and workspace context into tools. Retain ordering until concurrency tests pass.
+- [x] **P02.03** Extract typed routes and lifespan ownership. Exercise shutdown, failure to initialize and repeat initialization.
 
 #### Dependencies
 
@@ -745,7 +755,187 @@ Dependency inversion, composition root, resource lifetime and cohesion.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+#### Phase 2 implementation and verification
+
+**26 December 2026 · Windows x64 · based on `da6b3d5`.** P02.01, P02.02 and P02.03 passed developer verification. The following record describes the implementation as submitted. The independent review below supersedes its I11 limitation and records additional fixes. [Final review](#independent-phase-2-review)
+
+**Before.** HTTP and CLI selected providers separately. A large server module combined routes, settings, queues, resources and process startup. The agent and its children registered similar tools in different places. Reusable tools carried the last turn's recipient. HTTP constructed a cron tool without a running scheduler.
+
+```mermaid
+flowchart LR
+  HTTP["server.py"] --> H["HTTP provider and agent setup"]
+  CLI["CLI / gateway"] --> C["CLI provider and agent setup"]
+  H --> L["AgentLoop and mutable tool destination"]
+  C --> L
+  L --> S["Separate child tool setup"]
+  HTTP --> A["Health, files, execute, settings and cleanup"]
+```
+
+**After.** The startup adapter picks a profile and supplies dependencies. The runtime takes a configuration snapshot, constructs the agent and optional integrations, then yields them to the adapter. FastAPI registers the appropriate routers once. The lifespan owns the live runtime and its pending HTTP replies.
+
+```mermaid
+flowchart LR
+  HTTP["HTTP routers and lifespan"] --> R["open_runtime(profile)"]
+  CLI["CLI / gateway adapters"] --> R
+  R --> P["Provider and session manager"]
+  R --> T["Workspace tool factory"]
+  R --> C["Named consumers and optional connectors"]
+  P --> A["AgentLoop with one ordering lock"]
+  T --> A
+  A --> X["Task-local RunContext"]
+  X --> D["Tools and child tasks"]
+  D --> B["Originating session and reply destination"]
+```
+
+| Entry point | Model and tools | Services and limits |
+|---|---|---|
+| Local HTTP | Browsing without a model. An explicitly selected loopback model gets `read_file` and `list_dir`. | Separate temporary runtime state. No admin routes, connectors or scheduler. |
+| Configured HTTP | Configured provider, workspace tools, shell/web, message, spawn and cloud tools. Tool router uses the available registry. | API worker and reply dispatcher. Explicit MCP servers and operator routes. Cron requires a scheduler and is omitted here. |
+| CLI agent | Same configured provider and native tools, plus the legacy cron job store. | One-shot runs directly. Interactive mode starts a worker and reply consumer. Explicit MCP is available. The CLI does not run scheduled jobs. |
+| Gateway | Configured provider and tools, including cron. | Starts the workspace scheduler, configured heartbeat and enabled channels. Explicit MCP is available. |
+| Configured child agent | Inherits the parent's model, workspace boundary and origin. Uses workspace, shell and web tools. | Returns a result to its parent session. Its registry excludes spawning children, messaging, cloud, cron and MCP. |
+
+**Execution ownership.** A request gets a unique request ID and a run gets its own ID. The internal conversation identity, session key, workspace, channel, chat and source message travel together in a frozen `RunContext`. A context token restores the previous value even after an exception. An asyncio child inherits the context at task creation. The session key groups work for existing stop/cancel behavior. Future policy and persistence code can consume the identities independently. HTTP still returns the existing per-submission session key.
+
+**Resource ownership.** The HTTP app owns pending responses and the runtime scope. The runtime cancels and joins its consumers, agent turns, memory work and children before connector and provider cleanup. The SDK task owns its connector session and unregisters its tools on exit. A constructed provider belongs to the runtime. A supplied local provider belongs to its caller. The gateway owns its cron, heartbeat and channel services. One failure during startup unwinds earlier acquisitions. A failed bus consumer makes execution unavailable and updates health. Connector status is reported separately from model readiness.
+
+**I11 settings consistency.** `PUT /config` validates and saves the edited fields with an atomic file replacement. `POST /config/reload` reads that saved candidate. Model/provider selection, temperature, token limit, reasoning effort, loop iteration limit and memory window are live settings. A required provider is built first. The running agent, child manager and active snapshot change together. Failure to build returns 422 and preserves the old binding. Active work returns 409 for a live swap. Workspace, tool, channel or gateway changes return `restart_required` and leave the entire live configuration intact. An invalid saved candidate may still need correction on disk. Saving and applying are separate operator actions. Readiness covers initialization and consumers. Live provider credentials and model responses require a separate check. I05 public settings and secret handling remain assigned to P03.
+
+**Changed file inventory.** Paths below are relative to the repository. Braces group sibling files.
+
+| Change | Paths | Responsibility |
+|---|---|---|
+| Created | `llm-os/nanobot/runtime.py`, `llm-os/nanobot/server.py` | Shared composition, ownership and installed entry point |
+| Created | `llm-os/nanobot/api/{__init__,application,lifecycle,execution,workspace,admin}.py` | Application factory, resource lifetime and focused route groups |
+| Created | `llm-os/nanobot/agent/run.py`, `llm-os/nanobot/agent/tools/workspace.py` | Task-local identity and workspace tool construction |
+| Created | `llm-os/tests/{test_phase2_contracts,test_phase2_runtime}.py` | Route, capability, isolation, lifecycle and settings contracts |
+| Modified | `llm-os/{server.py,pyproject.toml}`, `llm-os/nanobot/cli/commands.py` | Source/package compatibility and CLI/gateway adapters |
+| Modified | `llm-os/nanobot/agent/{loop,subagent}.py`, `llm-os/nanobot/agent/tools/{cron,message,spawn}.py`, `llm-os/nanobot/bus/events.py` | Boundaries between run, session, child, routing and workspace |
+| Modified | `llm-os/nanobot/config/{loader,schema}.py`, `llm-os/nanobot/providers/{base,custom_provider,litellm_provider}.py` | Validation, atomic saves, lifecycle and instance-specific provider settings |
+| Modified | `llm-os/nanobot/{cron,heartbeat}/service.py`, `llm-os/tests/test_local_startup.py` | Join service tasks and adapt existing startup test injection |
+| Modified | `os_frontend/src/stores/configStore.ts`, `os_frontend/src/components/{Taskbar.tsx,apps/Settings.tsx}` | Patch only edited fields and surface runtime/reload status |
+| Modified | `README.md`, `PROJECT_MASTER_PLAN.md` | Operator behavior, verification and phase tracking |
+
+No tracked files removed. Source launch commands, lockfiles, original license and attribution are preserved.
+
+**Verification record.**
+
+| Check | Actual result |
+|---|---|
+| Before major refactoring | Phase 1 baseline of 124 passing tests plus three new contract cases gave 127 passed and one optional Matrix module skipped. |
+| Final backend suite | **148 passed, one optional Matrix module skipped, zero failures.** The additional 24 collected cases cover Phase 2. A disposable home and workspace isolated the tests. External socket connections and process creation were blocked during pytest. |
+| Lifecycle and entry points | Exercised all four profiles, provider aliases, one-shot CLI, partial startup, missing and failed connectors, retry, repeat close, restart, dead consumer, and recovery from no configured model. A gateway one-shot fixture checked the scheduled reply and destination. |
+| Isolation | Forced two HTTP requests to pause together before reading different `note.txt` files. Their text, request/run IDs, sessions, workspace paths and recipients matched their own requests. Additional tests overlapped shared tools and real child tasks. |
+| Settings | Covered invalid patches, invalid disk data, failed provider selection, retained live responses, busy reload, successful swap, no-op, restart-required response and failed atomic file replacement. An unsavable settings file returned 503 with unchanged disk contents. A bundled Zustand store check confirmed an unrelated edit omitted masked credentials and preserved busy/restart feedback. |
+| Build and startup | CPython 3.12.16 Windows wheel built and installed offline after dependency sync. Installed dependency check passed. Node 24.24.0 built both the TypeScript/Vite frontend and the TypeScript bridge from their locks. |
+| Browser and loopback protocol | Chrome loaded the production desktop, opened a nested note and navigated back. Twelve loopback page requests, zero external page requests and zero browser runtime exceptions. No-model execution returned 503 and admin routing returned 404 under the default profile. A separate two-call model fixture invoked the real file tool and returned the exact contents without writing into the selected folder. |
+| Optional MCP | With MCP 1.30.0 installed separately, a stdio fixture exposed a tool, returned its note and removed the tool on shutdown. Unavailable SSE and streamable HTTP fixtures both reported unavailable while the configured agent stayed ready. |
+| Static checks | Changed Python files passed Ruff. The repository-wide critical-error selection passed. Using the same Ruff binary on the Phase 1 checkpoint and this tree, `ruff check llm-os` decreased from 71 to 56. From the repository root, `ruff check .` decreased from 73 to 58. Both root counts include two existing findings in `auto_commit.py`. Git whitespace checks covered tracked diffs and all new text files. |
+
+**Verification corrections.** An intermediate failure came from patching the framework state object in the disk-error test. Injecting the filesystem replacement failure exercised the real save path and restored the passing suite. A bridge import probe initially used a nonexistent output filename. The compiled `dist/server.js` and `dist/whatsapp.js` both loaded successfully.
+
+**Design decisions and interview questions.**
+
+| Question | Answer from this implementation |
+|---|---|
+| Where are the parts put together? | `open_runtime` is the composition root. The adapters supply a profile and dependencies, then receive a connected agent and its resources. The provider factory chooses a concrete adapter from the selected model and provider. |
+| How does dependency injection help? | `create_app(provider_factory=..., config_reader=...)` lets a test supply a known model and a temporary settings file. The test still runs the real HTTP handlers and message bus. |
+| How can two requests mix up a recipient? | A shared field can be overwritten while the first task is awaiting a reply. Each task now reads its own bound context. The interleaving test makes both tasks reach the risky point before either continues. |
+| Why retain the lock? | The loop still updates session and memory state. A per-agent lock serializes those turns, including direct calls. Async waits still let other runtimes and independent I/O make progress. Higher throughput needs separate evidence. |
+| Who closes a partly opened service? | The owner records cleanup when it acquires a resource. An async exit stack unwinds that record backwards on failure or shutdown. Draining tasks first lets them release resources they are still using. |
+| Why split the API? | File path and preview rules belong together. Execute and health share routing state. Operator settings have a separate boundary and can be left out of the default application entirely. |
+
+**Limitations and rollback.** No throughput, memory or latency benchmark was taken. The local fixture verifies the tool protocol. Live model quality, external account delivery, container startup and the optional Matrix suite still need their own environments. Existing HTTP timeouts can leave a turn running, and conversation IDs are process-local metadata. Authorization and secret DTOs belong to P03, durable SQLite state to P05. To compare or roll back locally, stop the Phase 2 processes with Ctrl+C and open a separate detached Phase 1 worktree from the repository root. This leaves the Phase 2 edits available for review.
+
+```powershell
+git worktree add --detach ..\llmos-phase1-check da6b3d5
+```
+
+**Manual verification.** Follow the Windows setup and start the API and desktop in separate terminals. For the targeted checks, run these commands from the repository root after creating the documented locked Python environment. The gateway test uses a temporary workspace and an offline provider.
+
+```powershell
+$env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
+Push-Location .\llm-os
+.\.venv\Scripts\python.exe -m pytest -q -rs
+.\.venv\Scripts\python.exe -m pytest -q tests/test_phase2_contracts.py tests/test_phase2_runtime.py
+Pop-Location
+Push-Location .\os_frontend
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+Pop-Location
+Push-Location .\llm-os\bridge
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+Pop-Location
+git diff --check
+```
+
+The [Windows setup](README.md#windows-development-setup) includes the installation, startup and two-terminal workspace smoke test. Recommended commit after acceptance is `refactor: unify agent runtime construction and isolate execution context`.
+
+#### Independent Phase 2 review
+
+**Decision, 26 December 2026. PHASE 2 VERIFIED — READY FOR PHASE 3.** Reviewed the uncommitted source and new files against `da6b3d5`. The checkpoint archive and the developer tree both reproduced their reported backend results before corrections. The final tree has 22 modified tracked files and 14 new files. The review added a focused regression module and shared offline test fixtures.
+
+**Architecture assessment.** P02.01 puts provider selection, workspace tools and runtime ownership behind one construction path for all four profiles. Profile-specific services stay with their entry point. P02.02 separates conversation identity, individual submissions and delivery addresses. The global ordering lock still protects session and memory writes. P02.03 preserves four local HTTP operations and nine configured operations while giving routes separate responsibilities. Dependency injection let the tests run the real routers, queue, agent and persistence code with a controlled provider. The API module imports reviewed form an acyclic graph. Shared mutable FastAPI state still couples lifecycle, execution and reload. The provider binding's separate ownership record is justified because an old provider can still need cleanup after a swap. The evidence measures functional parity, recovery and isolation. Throughput and memory benchmarks remain open.
+
+| Severity | Defect and root cause | Implemented correction and evidence |
+|---|---|---|
+| High · I11 | PUT could persist a provider that its constructor rejected. Reload preserved memory but the next startup could fail. A workspace beneath an existing file also passed validation. | Validate changed provider construction and the workspace directory chain before atomic replace. Preserve the original bytes on rejection. If a previously valid provider later fails on cold start, report degraded health and retain configured administration so the operator can fix it and reload. Tested both fresh-app restarts. [Settings routes](llm-os/nanobot/api/admin.py) · [Lifespan](llm-os/nanobot/api/lifecycle.py) |
+| High · configuration integrity | A client echoing a masked key could save the placeholder. CLI onboarding refresh could reserialize an unknown field away. Editing an inactive provider also rebuilt the active provider. | Merge under the same lock as reload, preserve matching masks, reject stale ones and re-read after asynchronous preflight. Compare effective provider settings. The CLI refresh uses strict reading. Concurrent patches, an intervening external edit, masked credentials and a byte-preserving CLI refusal have regressions. [Settings merge](llm-os/nanobot/api/admin.py) · [Runtime](llm-os/nanobot/runtime.py) · [CLI](llm-os/nanobot/cli/commands.py) |
+| High · isolation | HTTP correlated outbound replies using the chat ID alone. The interactive CLI completed its pending turn on any non-progress message. | Match the originating request and destination. Two same-runtime HTTP submissions and a scripted interactive CLI turn received their own replies. The existing two-workspace test also read distinct observations from identically named files. [HTTP dispatcher](llm-os/nanobot/api/execution.py) · [Bus envelopes](llm-os/nanobot/bus/events.py) · [CLI consumer](llm-os/nanobot/cli/commands.py) |
+| High · scheduler | A timer inherited the submitting task's context. Rearming while a job was awaiting its callback could cancel that job and run the same due instruction again. | Start timers with an empty context and let the executing tick schedule the next wake. Keep cancelled service task handles available to join. A suspended job survived a concurrent schedule edit and completed once. The gateway fixture verified scheduled delivery. [Cron service](llm-os/nanobot/cron/service.py) · [Heartbeat](llm-os/nanobot/heartbeat/service.py) |
+| High · lifecycle | A failed reply consumer released HTTP waiters while admitted work could continue. Reload treated the failed router as busy or available. | Consumer failure and lifespan shutdown share one drain. Admission closes, sibling workers and turns are joined, pending requests receive 503 and health reports an error. Reload also returns 503 until restart. A real dispatcher exception exercised this path with a live turn. [Lifecycle](llm-os/nanobot/api/lifecycle.py) · [Runtime drain](llm-os/nanobot/runtime.py) |
+| Medium · run context | Direct calls restored the outer run but lost its message-send flag on exception or cancellation. Child completion and tool replies dropped connector routing details, including thread and group metadata. | Scope the send flag with a reset token. Snapshot inbound metadata, give each same-destination reply a copy and carry it across the child announcement. An explicitly different destination gets no inherited thread metadata. Tests exercise nested metadata mutation, exceptions, cancellation, sequential recovery and child file observations. [Message tool](llm-os/nanobot/agent/tools/message.py) · [Agent loop](llm-os/nanobot/agent/loop.py) · [Child manager](llm-os/nanobot/agent/subagent.py) |
+
+**Settings decision.** Save and reload remain separate API operations. A provider-changing save constructs and closes a validation instance. Reload constructs the live instance when the agent is quiescent. This adds a constructor call for a provider-changing edit and avoids keeping a second credential-bearing recovery file. No inference request is part of validation. A failed live replacement leaves the serving generation usable. A failed cold constructor exposes the saved settings for explicit operator repair. Manually malformed JSON still requires file correction. Atomic replace and the in-process lock cover this single-process API. Independent writer processes have no shared transaction or revision token.
+
+| Verification on Windows x64 | Phase 1 | Phase 2 developer tree | Independent final result |
+|---|---:|---:|---|
+| Full backend suite | 124 passed, 1 skipped | 148 passed, 1 skipped | **163 passed, 1 optional Matrix module skipped, 0 failed**. The offline harness recorded zero external networking or subprocess attempts. |
+| Phase 2 contracts, runtime and review cases | — | 24 | **39 passed** in reverse collection order. Fifteen additional cases cover failure paths. Existing child, gateway and settings tests gained assertions. Barrier waits are bounded and unexpected gateway exceptions surface. |
+| Backend Ruff findings | 71 | 56 | **56**. All changed and new Python files pass configured Ruff rules. The tree passes critical-error checks and compilation. The repository root has 58 findings, including two in `auto_commit.py`. |
+| Packaging and builds | Passed | Passed | CPython 3.12.16, 91 locked dependencies and the offline-built wheel passed the 92-package consistency check. Installed CLI and API entry points loaded. Clean offline lockfile installs on Node 24.24.0 built the frontend and bridge. Vite 6.4.6 processed 44 modules. Both compiled bridge modules imported. |
+| Production browser and local tools | Passed | Passed | Chrome 159 opened a nested note and returned to its directory. Local profile had 14 loopback page requests, no external requests, no page exceptions, execute 503 and admin 404. Configured Settings sent only the edited token-limit field and hot-reloaded it. The underlying credential survived. That pass made 11 loopback page requests with no exceptions. A real loopback model fixture received only the two read tools and returned the exact note in two calls. |
+| Lifecycle and optional integration | Passed | Passed | Partial startup, repeated shutdown, restart, background consumer failure, active reload and provider recovery passed. Three separate lifespans with MCP 1.30.0 each called a live stdio tool while a second loopback transport failed. The tool was removed on close and live asyncio task counts returned to baseline each time. |
+| Git and scope | `da6b3d5` | 22 modified / 12 new | Tracked diff and new-file whitespace checks passed. Phase 3 remains unstarted. |
+
+**Timeout experiment and remaining debt.** On both revisions a 200 ms server deadline returned 504 and released the HTTP waiter. The slow provider still held the ordering lock. A retry waited behind it. Releasing the fixture produced two completed synthetic operations. Shutdown cancelled and joined blocked work in a separate regression. I10 and P06.01/P06.03 own bounded admission, durable run status, idempotency, disconnect handling and cancellation outcomes. The 504 now tells callers that retrying can repeat actions. A separate fixture returning model-service 503 still produced HTTP 200 with error text through the legacy adapter. I16/P04 owns that error contract. Live model quality, external account delivery, Matrix and container startup remain outside this verified profile.
+
+**Integration boundary.** Live tool replies and child results preserve connector thread metadata. The existing persisted schedule format addresses a channel and chat. The scheduler fixture verified that supported destination. Thread-specific scheduled delivery would require a persisted thread address.
+
+**Phase 3 prerequisites.** Use the reviewed composition root, profile tool sets, task-local identity and local read-only checks as the baseline. The owner still needs to select the workspace/write policy and authorize P03. Its public settings contract, tool authorization and redacted audit trail remain open. [Review regressions](llm-os/tests/test_phase2_review.py) · [Runtime regressions](llm-os/tests/test_phase2_runtime.py)
+
+**Manual Windows verification.** From the repository root with the documented Python environment and Node 24.24.0 installed, run the following in PowerShell. The README gives the setup and two-terminal browser launch procedure. [Windows setup](README.md#windows-development-setup)
+
+```powershell
+$env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
+Push-Location .\llm-os
+$originalProfile = $env:USERPROFILE
+$env:USERPROFILE = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP ("llmos-qa-" + [guid]::NewGuid()))).FullName
+try {
+    .\.venv\Scripts\python.exe -m pytest -q -rs
+    .\.venv\Scripts\python.exe -m pytest -q tests/test_phase2_contracts.py tests/test_phase2_runtime.py tests/test_phase2_review.py
+} finally {
+    $env:USERPROFILE = $originalProfile
+}
+uv pip check --python .\.venv\Scripts\python.exe
+Pop-Location
+foreach ($project in '.\os_frontend', '.\llm-os\bridge') {
+    Push-Location $project
+    npm.cmd ci --ignore-scripts
+    npm.cmd run build
+    Pop-Location
+}
+.\llm-os\.venv\Scripts\ruff.exe check --select E9,F63,F7,F82 .
+.\llm-os\.venv\Scripts\ruff.exe check --statistics llm-os
+git diff --check da6b3d5
+```
+
+**Design lessons.** Queue boundaries need explicit correlation because task-local variables travel only with task creation. Timers need a fresh context while children performing a parent's work need the parent's context. A successful in-memory rollback says little about the file the next process will boot. A request deadline, cancellation of owned work and reversal of completed effects are three different guarantees.
+
+**Recommended commit after owner acceptance** · `refactor: unify runtime ownership and isolate agent execution`
+
+**Checkpoint verification.** The core suite passed again with 163 passes and one optional Matrix skip. Three opt-in smoke tests passed for read-only browser navigation, configured Settings save/reload and a real loopback file-tool call. Both production builds passed on Node 24.24.0. [Smoke test commands](README.md#repeat-the-phase-2-integration-smoke-tests)
 
 ### P03 · Security and permission management
 
@@ -970,6 +1160,8 @@ API run endpoints, agent/loop.py, agent/tools/filesystem.py, session/run store, 
 - [ ] **P06.01** Implement authenticated run creation/status with request-key deduplication and bounded admission.
 - [ ] **P06.02** Expose read-and-cite and preview-edit flows, with truthful results and tested stale-file conflict behavior.
 - [ ] **P06.03** Propagate cancellation to owned tasks, record unknown outcomes and reconcile interrupted runs at startup.
+
+The Phase 2 slow-provider experiment reproduced a duplicate completion after a 504 and retry. Use that sequence as an acceptance case for P06.01 and P06.03, including a retry on the same request key and shutdown with a blocked provider. [Review evidence](#independent-phase-2-review)
 
 #### Dependencies
 
@@ -1606,9 +1798,14 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P01.02 developer environment | [x] Completed and verified | Windows x64 hash lock, offline wheel build, dependency checks and optional bridge build passed. |
 | Optional Matrix integration on Windows | [!] Blocked for this extra | The native encryption wheel is unavailable on the binary-only Windows profile. The default suite explicitly skips the optional module. |
 | P01.03 restricted local profile | [x] Completed and verified | Independent review passed the browser and model-fixture round trips, real local MCP success/failure checks and verified TLS failure. The final suite passed 124 tests and skipped the optional Matrix module. |
-| P02–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
+| P02.01 shared runtime and profiles | [x] Completed and verified | Four entry profiles, provider aliases, child tools, offline wheel and gateway one-shot fixture passed. |
+| P02.02 run-local identity | [x] Completed and verified | Forced interleaving across workspaces, destinations, shared tools and child agents passed with the ordering lock retained. |
+| P02.03 API, lifecycle and I11 | [x] Completed and verified | Route contracts, degraded readiness, partial startup, repeat cleanup, restart and settings rollback passed. |
+| Independent Phase 2 review | [x] Completed and verified | 163 passed, one optional Matrix skip. Restart recovery, same-runtime routing, scheduler isolation, real MCP cleanup and both browser profiles passed. |
+| Phase 2 owner acceptance | [x] Completed | Owner accepted independent verification and requested the private checkpoint. The browser and TCP model checks are reproducible as [opt-in smoke tests](llm-os/tests/smoke/phase2.py). |
+| P03–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
 
-Phases 0 and 1 are complete for the audited baseline and the qualified Windows developer profile. **The project release checklist remains open.**
+Phases 0 through 2 have passed technical verification for their audited profiles. Phase 3 awaits owner authorization. **The project release checklist remains open.**
 
 ## 37. Research references
 

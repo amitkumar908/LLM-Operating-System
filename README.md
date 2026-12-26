@@ -226,9 +226,9 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 Invoke-RestMethod 'http://127.0.0.1:8000/workspace/files/read?path=TOOLS.md'
 ```
 
-With no model selected, health returns `status=ok` and `agent_ready=false`. Browsing works and `POST /execute` returns HTTP 503. Agent readiness means the runtime was constructed. A live inference request is a separate check. The model can see only the `read_file` and `list_dir` tool schemas in this profile. Session state goes into a disposable directory separate from the selected folder.
+With no model selected, health returns `status=ok` and `agent_ready=false`. Browsing works and `POST /execute` returns HTTP 503. Agent readiness requires the runtime and both HTTP message-bus consumers to be active. A live inference request is a separate check. The model can see only the `read_file` and `list_dir` tool schemas in this profile. Session state goes into a disposable directory separate from the selected folder.
 
-To use an already running, tool-capable OpenAI-compatible local model, set `LLM_OS_LOCAL_MODEL` to its installed model name before starting the server. The endpoint is fixed to `http://127.0.0.1:11434/v1`. Phase 1 exercised the tool-call protocol with a test fixture. Model quality and performance on the owner's PC remain open.
+To use an already running, tool-capable OpenAI-compatible local model, set `LLM_OS_LOCAL_MODEL` to its installed model name before starting the server. The endpoint is fixed to `http://127.0.0.1:11434/v1`. Phases 1 and 2 exercised the tool-call protocol with a local fixture. Model quality and performance on the owner's PC remain open.
 
 ### Build and launch the frontend
 
@@ -244,6 +244,17 @@ npm.cmd run dev -- --host 127.0.0.1 --strictPort
 Open [the local desktop](http://127.0.0.1:5173). Vite proxies API requests to `127.0.0.1:8000`. Stop each terminal with Ctrl+C. The production bundle is generated under `os_frontend/dist`.
 
 To check the file browser, select a workspace with a nested folder and a text file. Open the file from **workspace**, then select its parent in the breadcrumb. Text previews read up to 1,048,576 characters. Downloads return the full file. The desktop uses locally available fonts.
+
+### Repeat the Phase 2 integration smoke tests
+
+Build the production frontend first. From `llm-os`, run the following with the documented Windows environment and Google Chrome installed. The opt-in tests use disposable settings, workspaces and browser profiles. The model fixture needs the application's fixed loopback port 11434 free.
+
+```powershell
+uv pip install --python .\.venv\Scripts\python.exe playwright==1.57.0
+.\.venv\Scripts\python.exe -m pytest -q tests/smoke/phase2.py
+```
+
+The browser opens a nested note, navigates back and checks a configured Settings save and reload. A separate fixture serves an OpenAI-compatible response over TCP and checks the agent's file-tool observation.
 
 ### Configured mode and optional packages
 
@@ -266,11 +277,13 @@ The [master plan](PROJECT_MASTER_PLAN.md) records the acceptance results, limita
 
 ### Hot-Reload the LLM Config
 
-The configured API exposes these administration routes. Changes to model and provider settings have open issues tracked in the master plan.
+In configured mode, Settings saves only the fields you edit. When a patch changes the selected provider, Save constructs a validation instance before replacing the settings file. A rejected selection returns 422 and preserves the previous file. Hot Reload applies eligible changes together. If the provider has become unavailable, a failed reload leaves the running model in service. If the server next starts with a provider it cannot construct, health reports an error and Settings remains available. Correct the selection, save and reload to restore execution.
+
+Reload returns 409 while a live turn is active. Changes to the workspace, tools, channels or gateway return `restart_required`. Restart the configured server to apply those changes. An execution timeout can leave the original turn running, so submitting it again can repeat actions. [Independent Phase 2 verification](PROJECT_MASTER_PLAN.md#independent-phase-2-review)
 
 ```bash
 curl -X POST http://localhost:8000/config/reload
-# → {"status": "reloaded", "changes": ["model → gemini/gemini-2.5-pro"]}
+# Example after changing the model: {"status": "reloaded", "changes": ["model", "provider re-instantiated"]}
 ```
 
 Or update via the API:
@@ -286,9 +299,8 @@ curl -X PUT http://localhost:8000/config \
 1. Create a new file in `nanobot/agent/tools/` (e.g., `my_tool.py`)
 2. Subclass `Tool` from `base.py`
 3. Implement `execute(**kwargs)` and `to_schema()` (OpenAI function-calling format)
-4. Register it in `nanobot/agent/tools/__init__.py`
-
-The tool is immediately available to the ReAct engine — no config changes needed.
+4. Register it in the intended profile. Workspace tools are assembled in `nanobot/agent/tools/workspace.py`. Parent-only tools are added by `AgentLoop._register_default_tools`.
+5. Update the capability test for that profile. The default local profile exposes only `read_file` and `list_dir`.
 
 ### Use the Skills System
 

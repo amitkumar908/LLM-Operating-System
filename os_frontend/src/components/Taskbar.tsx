@@ -35,7 +35,7 @@ export default function Taskbar() {
         const res = await fetch('/health');
         if (!res.ok) throw new Error('not ok');
         const data: HealthStatus & { agent_ready?: boolean } = await res.json();
-        if (mounted) setHealth({ status: data.agent_ready === false ? 'unconfigured' : data.status, model: data.model });
+        if (mounted) setHealth({ status: data.status === 'ok' && data.agent_ready === false ? 'unconfigured' : data.status, model: data.model });
       } catch { if (mounted) setHealth({ status: 'error', model: null }); }
     };
     poll();
@@ -84,7 +84,7 @@ export default function Taskbar() {
       <div className="ww-taskbar-right">
         <Clock />
         <div className={'ww-health-dot ww-health-dot--' + health.status}
-          title={health.status === 'unconfigured' ? 'Workspace ready · no model configured' : (health.model ?? health.status)} />
+          title={health.status === 'unconfigured' ? 'Workspace ready · no model configured' : (health.status === 'error' ? 'Runtime unavailable' : health.model ?? health.status)} />
         <button className="ww-settings-btn"
           onClick={() => open('settings-main', { title: '⚙️ Settings', component: 'Settings' })}
           title="Settings">

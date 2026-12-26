@@ -113,6 +113,8 @@ class HeartbeatService:
         if self._running:
             logger.warning("Heartbeat already running")
             return
+        if self._task is not None:
+            await self.aclose()
 
         self._running = True
         self._task = asyncio.create_task(self._run_loop())
@@ -120,10 +122,20 @@ class HeartbeatService:
 
     def stop(self) -> None:
         """Stop the heartbeat service."""
+        if not self._running:
+            return
         self._running = False
         if self._task:
             self._task.cancel()
-            self._task = None
+
+    async def aclose(self) -> None:
+        """Cancel and join the service task before releasing its dependencies."""
+        task = self._task
+        self.stop()
+        if task is not None:
+            await asyncio.gather(task, return_exceptions=True)
+            if self._task is task:
+                self._task = None
 
     async def _run_loop(self) -> None:
         """Main heartbeat loop."""

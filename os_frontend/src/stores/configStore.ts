@@ -5,6 +5,7 @@ type AnyRecord = Record<string, any>;
 
 interface ConfigStore {
   config: AnyRecord | null;
+  patch: AnyRecord;
   isDirty: boolean;
   loading: boolean;
   error: string | null;
@@ -13,7 +14,7 @@ interface ConfigStore {
   /** Deep-update a value at a key-path, e.g. ['agents','defaults','model'] */
   update: (path: string[], value: unknown) => void;
   save: () => Promise<{ ok: boolean; message: string }>;
-  reload: () => Promise<{ changes: string[] }>;
+  reload: () => Promise<{ status: string; changes: string[] }>;
 }
 
 function deepSet(obj: AnyRecord, path: string[], value: unknown): AnyRecord {
@@ -31,6 +32,7 @@ function deepSet(obj: AnyRecord, path: string[], value: unknown): AnyRecord {
 
 export const useConfigStore = create<ConfigStore>((set, get) => ({
   config: null,
+  patch: {},
   isDirty: false,
   loading: false,
   error: null,
@@ -42,7 +44,7 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
       if (res.status === 404) throw new Error('Settings are unavailable in the local read-only profile.');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const config: AnyRecord = await res.json();
-      set({ config, loading: false, isDirty: false });
+      set({ config, patch: {}, loading: false, isDirty: false });
     } catch (err) {
       set({ loading: false, error: (err as Error).message });
     }
@@ -51,20 +53,20 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
   update: (path, value) => {
     const { config } = get();
     if (!config) return;
-    set({ config: deepSet(config, path, value), isDirty: true });
+    set({ config: deepSet(config, path, value), patch: deepSet(get().patch, path, value), isDirty: true });
   },
 
   save: async () => {
-    const { config } = get();
+    const { config, patch } = get();
     if (!config) return { ok: false, message: 'No config loaded' };
     try {
       const res = await fetch('/config', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ patch: config }),
+        body: JSON.stringify({ patch }),
       });
       if (res.ok) {
-        set({ isDirty: false });
+        if (get().patch === patch) set({ patch: {}, isDirty: false });
         return { ok: true, message: 'Configuration saved.' };
       } else {
         const data = await res.json().catch(() => ({}));
@@ -78,10 +80,13 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
   reload: async () => {
     try {
       const res = await fetch('/config/reload', { method: 'POST' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return res.json() as Promise<{ changes: string[] }>;
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.detail ?? String(res.status));
+      }
+      return res.json() as Promise<{ status: string; changes: string[] }>;
     } catch (err) {
-      return { changes: [`Error: ${(err as Error).message}`] };
+      return { status: 'error', changes: [`Error: ${(err as Error).message}`] };
     }
   },
 }));

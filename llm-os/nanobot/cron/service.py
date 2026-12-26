@@ -4,6 +4,7 @@ import asyncio
 import json
 import time
 import uuid
+from contextvars import Context
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Coroutine
@@ -73,6 +74,7 @@ class CronService:
         self._store: CronStore | None = None
         self._last_mtime: float = 0.0
         self._timer_task: asyncio.Task | None = None
+        self._executing = False
         self._running = False
 
     def _load_store(self) -> CronStore:
@@ -171,9 +173,13 @@ class CronService:
 
         self.store_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
         self._last_mtime = self.store_path.stat().st_mtime
-    
+
     async def start(self) -> None:
         """Start the cron service."""
+        if self._running:
+            return
+        if self._timer_task is not None:
+            await self.aclose()
         self._running = True
         self._load_store()
         self._recompute_next_runs()
@@ -183,10 +189,20 @@ class CronService:
 
     def stop(self) -> None:
         """Stop the cron service."""
+        if not self._running:
+            return
         self._running = False
         if self._timer_task:
             self._timer_task.cancel()
-            self._timer_task = None
+
+    async def aclose(self) -> None:
+        """Cancel and join the service task before releasing its dependencies."""
+        task = self._timer_task
+        self.stop()
+        if task is not None:
+            await asyncio.gather(task, return_exceptions=True)
+            if self._timer_task is task:
+                self._timer_task = None
 
     def _recompute_next_runs(self) -> None:
         """Recompute next run times for all enabled jobs."""
@@ -207,11 +223,14 @@ class CronService:
 
     def _arm_timer(self) -> None:
         """Schedule the next timer tick."""
+        if not self._running or self._executing:
+            return  # The active tick will use the updated store when it finishes.
         if self._timer_task:
             self._timer_task.cancel()
+            self._timer_task = None
 
         next_wake = self._get_next_wake_ms()
-        if not next_wake or not self._running:
+        if not next_wake:
             return
 
         delay_ms = max(0, next_wake - _now_ms())
@@ -220,9 +239,15 @@ class CronService:
         async def tick():
             await asyncio.sleep(delay_s)
             if self._running:
-                await self._on_timer()
+                self._executing = True
+                try:
+                    await self._on_timer()
+                finally:
+                    self._executing = False
+                    self._timer_task = None
+                self._arm_timer()
 
-        self._timer_task = asyncio.create_task(tick())
+        self._timer_task = asyncio.create_task(tick(), context=Context())
 
     async def _on_timer(self) -> None:
         """Handle timer tick - run due jobs."""
@@ -237,10 +262,10 @@ class CronService:
         ]
 
         for job in due_jobs:
-            await self._execute_job(job)
+            if job.enabled and job in self._store.jobs:
+                await self._execute_job(job)
 
         self._save_store()
-        self._arm_timer()
 
     async def _execute_job(self, job: CronJob) -> None:
         """Execute a single job."""
@@ -248,9 +273,8 @@ class CronService:
         logger.info("Cron: executing job '{}' ({})", job.name, job.id)
 
         try:
-            response = None
             if self.on_job:
-                response = await self.on_job(job)
+                await self.on_job(job)
 
             job.state.last_status = "ok"
             job.state.last_error = None

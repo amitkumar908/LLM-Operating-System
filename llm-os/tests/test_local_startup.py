@@ -16,6 +16,7 @@ import pytest_asyncio
 import server
 from nanobot.agent.tools.mcp import connect_mcp_servers
 from nanobot.agent.tools.registry import ToolRegistry
+from nanobot.api import application
 from nanobot.config.schema import Config, MCPServerConfig
 from nanobot.providers.custom_provider import CustomProvider
 from nanobot.providers.openai_codex_provider import OpenAICodexProvider
@@ -31,8 +32,8 @@ async def offline(monkeypatch):
         scoped.setattr(socket.socket, "connect", deny)
         scoped.setattr(socket.socket, "connect_ex", deny)
         scoped.setattr(socket, "getaddrinfo", deny)
-        scoped.setattr(server, "connect_mcp_servers", deny)
-        scoped.setattr(server, "load_config", deny)
+        scoped.setattr(application, "connect_mcp_servers", deny)
+        scoped.setattr(application, "read_config", deny)
         scoped.delenv("LLM_OS_LOCAL_MODEL", raising=False)
         scoped.delenv("LLM_OS_WORKSPACE", raising=False)
         yield
@@ -200,8 +201,8 @@ async def test_configured_boot_names_failed_connector(tmp_path, monkeypatch):
     config = Config()
     config.agents.defaults.workspace = str(tmp_path)
     config.tools.mcp_servers = {"calendar": MCPServerConfig()}
-    monkeypatch.setattr(server, "load_config", lambda: config)
-    monkeypatch.setattr(server, "_make_provider", lambda config: Mock(spec=LLMProvider))
+    monkeypatch.setattr(application, "read_config", lambda: config)
+    monkeypatch.setattr(application, "make_provider", lambda config: Mock(spec=LLMProvider))
     monkeypatch.setitem(sys.modules, "mcp", None)
     app = server.create_app(configured=True)
     async with app.router.lifespan_context(app):
@@ -214,9 +215,9 @@ async def test_configured_boot_without_model_keeps_connectors_inactive(tmp_path,
     config = Config()
     config.agents.defaults.workspace = str(tmp_path)
     config.tools.mcp_servers = {"calendar": MCPServerConfig()}
-    monkeypatch.setattr(server, "load_config", lambda: config)
+    monkeypatch.setattr(application, "read_config", lambda: config)
     connect = Mock(side_effect=AssertionError("Connector should stay inactive"))
-    monkeypatch.setattr(server, "connect_mcp_servers", connect)
+    monkeypatch.setattr(application, "connect_mcp_servers", connect)
     app = server.create_app(configured=True)
     async with app.router.lifespan_context(app):
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:

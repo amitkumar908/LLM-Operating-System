@@ -9,7 +9,6 @@ from pathlib import Path
 
 # Force UTF-8 encoding for Windows console
 if sys.platform == "win32":
-    import locale
     if sys.stdout.encoding != "utf-8":
         os.environ["PYTHONIOENCODING"] = "utf-8"
         # Re-open stdout/stderr with UTF-8 encoding
@@ -169,7 +168,6 @@ def main(
 def onboard():
     """Initialize nanobot configuration and workspace."""
     from nanobot.config.loader import get_config_path, load_config, save_config
-    from nanobot.config.schema import Config
     from nanobot.utils.helpers import get_workspace_path
 
     config_path = get_config_path()
@@ -183,7 +181,11 @@ def onboard():
             save_config(config)
             console.print(f"[green]✓[/green] Config reset to defaults at {config_path}")
         else:
-            config = load_config()
+            try:
+                config = load_config(strict=True)
+            except ValueError as exc:
+                console.print("[red]Cannot refresh an invalid or unrecognized configuration.[/red]")
+                raise typer.Exit(1) from exc
             save_config(config)
             console.print(f"[green]✓[/green] Config refreshed at {config_path} (existing values preserved)")
     else:
@@ -210,44 +212,6 @@ def onboard():
 
 
 
-def _make_provider(config: Config):
-    """Create the appropriate LLM provider from config."""
-    from nanobot.providers.openai_codex_provider import OpenAICodexProvider
-
-    model = config.agents.defaults.model
-    provider_name = config.get_provider_name(model)
-    p = config.get_provider(model)
-
-    # OpenAI Codex (OAuth)
-    if provider_name == "openai_codex" or model.startswith("openai-codex/"):
-        return OpenAICodexProvider(default_model=model)
-
-    # Custom: direct OpenAI-compatible endpoint, bypasses LiteLLM
-    from nanobot.providers.custom_provider import CustomProvider
-    if provider_name == "custom":
-        return CustomProvider(
-            api_key=p.api_key if p else "no-key",
-            api_base=config.get_api_base(model) or "http://localhost:8000/v1",
-            default_model=model,
-        )
-
-    from nanobot.providers.litellm_provider import LiteLLMProvider
-    from nanobot.providers.registry import find_by_name
-    spec = find_by_name(provider_name)
-    if not model.startswith("bedrock/") and not (p and p.api_key) and not (spec and spec.is_oauth):
-        console.print("[red]Error: No API key configured.[/red]")
-        console.print("Set one in ~/.nanobot/config.json under providers section")
-        raise typer.Exit(1)
-
-    return LiteLLMProvider(
-        api_key=p.api_key if p else None,
-        api_base=config.get_api_base(model),
-        default_model=model,
-        extra_headers=p.extra_headers if p else None,
-        provider_name=provider_name,
-    )
-
-
 # ============================================================================
 # Gateway / Server
 # ============================================================================
@@ -261,61 +225,49 @@ def gateway(
     verbose: bool = typer.Option(False, "--verbose", "-v", help="Verbose output"),
 ):
     """Start the nanobot gateway."""
-    from nanobot.agent.loop import AgentLoop
-    from nanobot.bus.queue import MessageBus
-    from nanobot.channels.manager import ChannelManager
     from nanobot.config.loader import load_config
-    from nanobot.cron.service import CronService
-    from nanobot.cron.types import CronJob
-    from nanobot.heartbeat.service import HeartbeatService
-    from nanobot.session.manager import SessionManager
+    from nanobot.runtime import Profile
 
     if verbose:
         import logging
         logging.basicConfig(level=logging.DEBUG)
 
     config_path = Path(config) if config else None
-    config = load_config(config_path)
+    config = load_config(config_path, strict=True)
     if workspace:
         config.agents.defaults.workspace = workspace
 
     console.print(f"{__logo__} Starting nanobot gateway on port {port}...")
-    sync_workspace_templates(config.workspace_path)
-    bus = MessageBus()
-    provider = _make_provider(config)
-    session_manager = SessionManager(config.workspace_path)
+    asyncio.run(_run_entry(Profile.GATEWAY, config, _serve_gateway))
 
-    # Create cron service first (callback set after agent creation)
-    # Use workspace path for per-instance cron store
-    cron_store_path = config.workspace_path / "cron" / "jobs.json"
-    cron = CronService(cron_store_path)
 
-    # Create agent with cron service
-    agent = AgentLoop(
-        bus=bus,
-        provider=provider,
-        workspace=config.workspace_path,
-        model=config.agents.defaults.model,
-        temperature=config.agents.defaults.temperature,
-        max_tokens=config.agents.defaults.max_tokens,
-        max_iterations=config.agents.defaults.max_tool_iterations,
-        memory_window=config.agents.defaults.memory_window,
-        reasoning_effort=config.agents.defaults.reasoning_effort,
-        brave_api_key=config.tools.web.search.api_key or None,
-        web_proxy=config.tools.web.proxy or None,
-        exec_config=config.tools.exec,
-        cron_service=cron,
-        restrict_to_workspace=config.tools.restrict_to_workspace,
-        session_manager=session_manager,
-        mcp_servers=config.tools.mcp_servers,
-        channels_config=config.channels,
-    )
+async def _run_entry(profile, config, handler, *args):
+    from nanobot.runtime import ProviderNotConfiguredError, open_runtime
+
+    try:
+        async with open_runtime(profile, config=config) as runtime:
+            await handler(runtime, *args)
+    except ProviderNotConfiguredError as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(1) from exc
+
+
+async def _serve_gateway(runtime):
+    from contextlib import AsyncExitStack
+    from contextvars import ContextVar
+
+    from nanobot.channels.manager import ChannelManager
+    from nanobot.cron.types import CronJob
+    from nanobot.heartbeat.service import HeartbeatService
+
+    agent = runtime.agent
+    bus, provider, cron, session_manager = agent.bus, agent.provider, agent.cron_service, agent.sessions
+    config = runtime.config
 
     # Set cron callback (needs agent)
     async def on_cron_job(job: CronJob) -> str | None:
         """Execute a cron job through the agent."""
         from nanobot.agent.tools.cron import CronTool
-        from nanobot.agent.tools.message import MessageTool
         reminder_note = (
             "[Scheduled Task] Timer finished.\n\n"
             f"Task '{job.name}' has been triggered.\n"
@@ -337,10 +289,6 @@ def gateway(
         finally:
             if isinstance(cron_tool, CronTool) and cron_token is not None:
                 cron_tool.reset_cron_context(cron_token)
-
-        message_tool = agent.tools.get("message")
-        if isinstance(message_tool, MessageTool) and message_tool._sent_in_turn:
-            return response
 
         if job.payload.deliver and job.payload.to and response:
             from nanobot.bus.events import OutboundMessage
@@ -372,9 +320,13 @@ def gateway(
         return "cli", "direct"
 
     # Create heartbeat service
+    target = ContextVar("heartbeat_destination", default=("cli", "direct"))
+
     async def on_heartbeat_execute(tasks: str) -> str:
         """Phase 2: execute heartbeat tasks through the full agent loop."""
         channel, chat_id = _pick_heartbeat_target()
+
+        target.set((channel, chat_id))
 
         async def _silent(*_args, **_kwargs):
             pass
@@ -390,7 +342,7 @@ def gateway(
     async def on_heartbeat_notify(response: str) -> None:
         """Deliver a heartbeat response to the user's channel."""
         from nanobot.bus.events import OutboundMessage
-        channel, chat_id = _pick_heartbeat_target()
+        channel, chat_id = target.get()
         if channel == "cli":
             return  # No external channel available to deliver to
         await bus.publish_outbound(OutboundMessage(channel=channel, chat_id=chat_id, content=response))
@@ -415,28 +367,18 @@ def gateway(
     if cron_status["jobs"] > 0:
         console.print(f"[green]✓[/green] Cron: {cron_status['jobs']} scheduled jobs")
 
-    console.print(f"[green]✓[/green] Heartbeat: every {hb_cfg.interval_s}s")
-
-    async def run():
-        try:
-            await cron.start()
-            await heartbeat.start()
-            await asyncio.gather(
-                agent.run(),
-                channels.start_all(),
-            )
-        except KeyboardInterrupt:
-            console.print("\nShutting down...")
-        finally:
-            await agent.close_mcp()
-            heartbeat.stop()
-            cron.stop()
-            agent.stop()
-            await channels.stop_all()
-
-    asyncio.run(run())
-
-
+    async with AsyncExitStack() as services:
+        services.push_async_callback(cron.aclose)
+        await cron.start()
+        services.push_async_callback(heartbeat.aclose)
+        await heartbeat.start()
+        if heartbeat.enabled:
+            console.print(f"[green]✓[/green] Heartbeat: every {hb_cfg.interval_s}s")
+        else:
+            console.print("Heartbeat disabled")
+        services.push_async_callback(channels.stop_all)
+        await asyncio.gather(runtime.start_task("agent-run", agent.run()),
+                             runtime.start_task("channels", channels.start_all()))
 
 
 # ============================================================================
@@ -452,48 +394,22 @@ def agent(
     logs: bool = typer.Option(False, "--logs/--no-logs", help="Show nanobot runtime logs during chat"),
 ):
     """Interact with the agent directly."""
+    from nanobot.config.loader import load_config
+    from nanobot.runtime import Profile
+
+    asyncio.run(_run_entry(Profile.CLI, load_config(strict=True), _interact, message, session_id, markdown, logs))
+
+
+async def _interact(runtime, message, session_id, markdown, logs):
     from loguru import logger
 
-    from nanobot.agent.loop import AgentLoop
-    from nanobot.bus.queue import MessageBus
-    from nanobot.config.loader import get_data_dir, load_config
-    from nanobot.cron.service import CronService
-
-    config = load_config()
-    sync_workspace_templates(config.workspace_path)
-
-    bus = MessageBus()
-    provider = _make_provider(config)
-
-    # Create cron service for tool usage (no callback needed for CLI unless running)
-    cron_store_path = get_data_dir() / "cron" / "jobs.json"
-    cron = CronService(cron_store_path)
-
+    agent_loop = runtime.agent
+    bus = agent_loop.bus
     if logs:
         logger.enable("nanobot")
     else:
         logger.disable("nanobot")
 
-    agent_loop = AgentLoop(
-        bus=bus,
-        provider=provider,
-        workspace=config.workspace_path,
-        model=config.agents.defaults.model,
-        temperature=config.agents.defaults.temperature,
-        max_tokens=config.agents.defaults.max_tokens,
-        max_iterations=config.agents.defaults.max_tool_iterations,
-        memory_window=config.agents.defaults.memory_window,
-        reasoning_effort=config.agents.defaults.reasoning_effort,
-        brave_api_key=config.tools.web.search.api_key or None,
-        web_proxy=config.tools.web.proxy or None,
-        exec_config=config.tools.exec,
-        cron_service=cron,
-        restrict_to_workspace=config.tools.restrict_to_workspace,
-        mcp_servers=config.tools.mcp_servers,
-        channels_config=config.channels,
-    )
-
-    # Show spinner when logs are off (no output to miss); skip when logs are on
     def _thinking_ctx():
         if logs:
             from contextlib import nullcontext
@@ -511,15 +427,13 @@ def agent(
 
     if message:
         # Single message mode — direct call, no bus needed
-        async def run_once():
-            with _thinking_ctx():
-                response = await agent_loop.process_direct(message, session_id, on_progress=_cli_progress)
-            _print_agent_response(response, render_markdown=markdown)
-            await agent_loop.close_mcp()
-
-        asyncio.run(run_once())
+        with _thinking_ctx():
+            response = await agent_loop.process_direct(message, session_id, on_progress=_cli_progress)
+        _print_agent_response(response, render_markdown=markdown)
     else:
         # Interactive mode — route through bus like other channels
+        from uuid import uuid4
+
         from nanobot.bus.events import InboundMessage
         _init_prompt_session()
         console.print(f"{__logo__} Interactive mode (type [bold]exit[/bold] or [bold]Ctrl+C[/bold] to quit)\n")
@@ -535,26 +449,25 @@ def agent(
             console.print(f"\nReceived {sig_name}, goodbye!")
             sys.exit(0)
 
-        signal.signal(signal.SIGINT, _handle_signal)
-        signal.signal(signal.SIGTERM, _handle_signal)
-        # SIGHUP is not available on Windows
-        if hasattr(signal, 'SIGHUP'):
-            signal.signal(signal.SIGHUP, _handle_signal)
-        # Ignore SIGPIPE to prevent silent process termination when writing to closed pipes
-        # SIGPIPE is not available on Windows
-        if hasattr(signal, 'SIGPIPE'):
-            signal.signal(signal.SIGPIPE, signal.SIG_IGN)
+        handlers = {signal.SIGINT: _handle_signal, signal.SIGTERM: _handle_signal}
+        if hasattr(signal, "SIGHUP"):
+            handlers[signal.SIGHUP] = _handle_signal
+        if hasattr(signal, "SIGPIPE"):
+            handlers[signal.SIGPIPE] = signal.SIG_IGN
 
         async def run_interactive():
-            bus_task = asyncio.create_task(agent_loop.run())
+            runtime.start_task("agent-run", agent_loop.run())
             turn_done = asyncio.Event()
             turn_done.set()
             turn_response: list[str] = []
+            request_id = None
 
             async def _consume_outbound():
                 while True:
                     try:
                         msg = await asyncio.wait_for(bus.consume_outbound(), timeout=1.0)
+                        if (msg.channel, msg.chat_id) != (cli_channel, cli_chat_id):
+                            continue
                         if msg.metadata.get("_progress"):
                             is_tool_hint = msg.metadata.get("_tool_hint", False)
                             ch = agent_loop.channels_config
@@ -564,7 +477,7 @@ def agent(
                                 pass
                             else:
                                 console.print(f"  [dim]↳ {msg.content}[/dim]")
-                        elif not turn_done.is_set():
+                        elif not turn_done.is_set() and msg.request_id == request_id:
                             if msg.content:
                                 turn_response.append(msg.content)
                             turn_done.set()
@@ -576,7 +489,7 @@ def agent(
                     except asyncio.CancelledError:
                         break
 
-            outbound_task = asyncio.create_task(_consume_outbound())
+            runtime.start_task("cli-outbound", _consume_outbound())
 
             try:
                 while True:
@@ -594,12 +507,14 @@ def agent(
 
                         turn_done.clear()
                         turn_response.clear()
+                        request_id = uuid4().hex
 
                         await bus.publish_inbound(InboundMessage(
                             channel=cli_channel,
                             sender_id="user",
                             chat_id=cli_chat_id,
                             content=user_input,
+                            request_id=request_id,
                         ))
 
                         with _thinking_ctx():
@@ -616,12 +531,17 @@ def agent(
                         console.print("\nGoodbye!")
                         break
             finally:
-                agent_loop.stop()
-                outbound_task.cancel()
-                await asyncio.gather(bus_task, outbound_task, return_exceptions=True)
-                await agent_loop.close_mcp()
+                _restore_terminal()
 
-        asyncio.run(run_interactive())
+        previous = {}
+        try:
+            for sig, handler in handlers.items():
+                previous[sig] = signal.signal(sig, handler)
+            await run_interactive()
+        finally:
+            for sig, handler in previous.items():
+                signal.signal(sig, handler)
+            _restore_terminal()
 
 
 # ============================================================================

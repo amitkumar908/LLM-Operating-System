@@ -1,0 +1,33 @@
+"""Contracts recorded against the Phase 1 checkpoint before moving the entry points."""
+
+import pytest
+
+import server
+from nanobot.agent.loop import AgentLoop
+from nanobot.bus.queue import MessageBus
+from nanobot.providers.base import LLMProvider
+
+
+@pytest.mark.parametrize("configured", [False, True])
+def test_api_methods_and_paths(configured):
+    schema = server.create_app(configured=configured).openapi()["paths"]
+    expected = {
+        "/health": {"get"}, "/execute": {"post"}, "/workspace/files": {"get"},
+        "/workspace/files/read": {"get"},
+    }
+    if configured:
+        expected.update({
+            "/config": {"get", "put"}, "/config/reload": {"post"},
+            "/auth/google/start": {"post"}, "/auth/google/status": {"get"},
+        })
+    assert {path: set(methods) for path, methods in schema.items()} == expected
+
+
+def test_direct_read_only_agent_contract(tmp_path):
+    from unittest.mock import Mock
+
+    agent = AgentLoop(
+        MessageBus(), Mock(spec=LLMProvider), tmp_path / "runtime",
+        model="fixture", read_only_root=tmp_path / "documents",
+    )
+    assert set(agent.tools.tool_names) == {"read_file", "list_dir"}

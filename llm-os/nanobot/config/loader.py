@@ -1,7 +1,9 @@
 """Configuration loading utilities."""
 
 import json
+import os
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 from nanobot.config.schema import Config
 
@@ -17,7 +19,7 @@ def get_data_dir() -> Path:
     return get_data_path()
 
 
-def load_config(config_path: Path | None = None) -> Config:
+def load_config(config_path: Path | None = None, *, strict: bool = False) -> Config:
     """
     Load configuration from file or create default.
 
@@ -34,8 +36,10 @@ def load_config(config_path: Path | None = None) -> Config:
             with open(path, encoding="utf-8") as f:
                 data = json.load(f)
             data = _migrate_config(data)
-            return Config.model_validate(data)
-        except (json.JSONDecodeError, ValueError) as e:
+            return Config.model_validate(data, extra="forbid" if strict else None)
+        except (ValueError, TypeError, AttributeError) as e:
+            if strict:
+                raise ValueError("Invalid configuration file") from e
             print(f"Warning: Failed to load config from {path}: {e}")
             print("Using default configuration.")
 
@@ -55,8 +59,17 @@ def save_config(config: Config, config_path: Path | None = None) -> None:
 
     data = config.model_dump(by_alias=True)
 
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
+    staging = None
+    try:
+        with NamedTemporaryFile("w", dir=path.parent, encoding="utf-8", delete=False) as file:
+            staging = Path(file.name)
+            json.dump(data, file, indent=2, ensure_ascii=False)
+            file.flush()
+            os.fsync(file.fileno())
+        os.replace(staging, path)
+    finally:
+        if staging is not None:
+            staging.unlink(missing_ok=True)
 
 
 def _migrate_config(data: dict) -> dict:

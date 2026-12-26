@@ -40,6 +40,10 @@ test_onboard_data/
 pytest-of-*/
 llm-os-local-*/
 .tmp/
+.dist/
+playwright-report/
+playwright_chromiumdev_profile-*/
+test-results/
 /tmp/
 /llm-os/tmp/
 junit.xml

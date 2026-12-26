@@ -18,7 +18,7 @@ export default function Settings(_props: Record<string, unknown>) {
     useConfigStore();
   const [section, setSection] = useState<Section>('model');
   const [saveMsg, setSaveMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [reloadChanges, setReloadChanges] = useState<string[] | null>(null);
+  const [reloadResult, setReloadResult] = useState<{ status: string; changes: string[] } | null>(null);
 
   useEffect(() => {
     if (!config) fetchConfig();
@@ -32,8 +32,8 @@ export default function Settings(_props: Record<string, unknown>) {
 
   const handleReload = useCallback(async () => {
     const result = await reload();
-    setReloadChanges(result.changes);
-    setTimeout(() => setReloadChanges(null), 6000);
+    setReloadResult(result);
+    setTimeout(() => setReloadResult(null), 6000);
   }, [reload]);
 
   const get = useCallback(
@@ -114,9 +114,9 @@ export default function Settings(_props: Record<string, unknown>) {
             {saveMsg.ok ? '✅' : '❌'} {saveMsg.text}
           </div>
         )}
-        {reloadChanges && (
-          <div className="settings-toast settings-toast--ok">
-            🔄 Reloaded: {reloadChanges.join(', ')}
+        {reloadResult && (
+          <div className={reloadResult.status === 'reloaded' ? 'settings-toast settings-toast--ok' : 'settings-toast settings-toast--err'}>
+            {reloadResult.changes.join(', ')}
           </div>
         )}
       </div>
@@ -212,7 +212,7 @@ function ProviderSection({
   get: (p: string[]) => unknown;
   update: (p: string[], v: unknown) => void;
 }) {
-  const providers = ['anthropic', 'openai', 'google', 'ollama'] as const;
+  const providers = Object.keys((get(['providers']) ?? {}) as Record<string, unknown>);
   const [activeProvider, setActiveProvider] = useState<string>('anthropic');
 
   return (
@@ -305,7 +305,7 @@ function ToolsSection({
 // ── Section: MCP Servers ──────────────────────────────────────
 function McpSection({ config }: { config: Record<string, unknown> }) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const servers: Record<string, any> = (config['mcpServers'] as Record<string, unknown>) ?? {};
+  const servers: Record<string, any> = (config.tools as { mcpServers?: Record<string, unknown> } | undefined)?.mcpServers ?? {};
   const names = Object.keys(servers);
 
   return (

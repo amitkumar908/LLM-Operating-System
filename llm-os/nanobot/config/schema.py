@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from pydantic.alias_generators import to_camel
 from pydantic_settings import BaseSettings
 
@@ -222,15 +222,32 @@ class AgentDefaults(Base):
     """Default agent configuration."""
 
     workspace: str = "~/.nanobot/workspace"
-    model: str = "anthropic/claude-opus-4-5"
+    model: str = Field("anthropic/claude-opus-4-5", min_length=1)
     provider: str = (
         "auto"  # Provider name (e.g. "anthropic", "openrouter") or "auto" for auto-detection
     )
-    max_tokens: int = 8192
-    temperature: float = 0.1
-    max_tool_iterations: int = 40
-    memory_window: int = 100
+    max_tokens: int = Field(8192, gt=0)
+    temperature: float = Field(0.1, ge=0, le=2)
+    max_tool_iterations: int = Field(40, gt=0)
+    memory_window: int = Field(100, gt=0)
     reasoning_effort: str | None = None  # low / medium / high — enables LLM thinking mode
+
+    @field_validator("model", "workspace")
+    @classmethod
+    def nonempty_value(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("An empty model or workspace is not valid")
+        return value
+
+    @field_validator("provider")
+    @classmethod
+    def known_provider(cls, value: str) -> str:
+        from nanobot.providers.registry import find_by_name
+
+        name = value.replace("-", "_")
+        if name != "auto" and find_by_name(name) is None:
+            raise ValueError("Unknown provider")
+        return name
 
 
 class AgentsConfig(Base):
@@ -348,7 +365,7 @@ class Config(BaseSettings):
         """Match provider config and its registry name. Returns (config, spec_name)."""
         from nanobot.providers.registry import PROVIDERS
 
-        forced = self.agents.defaults.provider
+        forced = self.agents.defaults.provider.replace("-", "_")
         if forced != "auto":
             p = getattr(self.providers, forced, None)
             return (p, forced) if p else (None, None)
@@ -408,9 +425,7 @@ class Config(BaseSettings):
         p, name = self._match_provider(model)
         if p and p.api_base:
             return p.api_base
-        # Only gateways get a default api_base here. Standard providers
-        # (like Moonshot) set their base URL via env vars in _setup_env
-        # to avoid polluting the global litellm.api_base.
+        # Gateways supply a registry default. Other provider defaults are resolved by the adapter.
         if name:
             spec = find_by_name(name)
             if spec and spec.is_gateway and spec.default_api_base:
