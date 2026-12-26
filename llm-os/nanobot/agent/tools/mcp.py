@@ -1,19 +1,15 @@
 """MCP client: connects to MCP servers and wraps their tools as native nanobot tools."""
 
 import asyncio
-import os
-import shutil
-import subprocess
-import sys
 from contextlib import AsyncExitStack
 from typing import Any
 
 import httpx
-from dotenv import load_dotenv
 from loguru import logger
 
 from nanobot.agent.tools.base import Tool
 from nanobot.agent.tools.registry import ToolRegistry
+from nanobot.config.schema import MCPServerConfig
 
 
 class MCPToolWrapper(Tool):
@@ -58,168 +54,81 @@ class MCPToolWrapper(Tool):
         return "\n".join(parts) or "(no output)"
 
 
-async def _precache_npx_package(args: list[str], env: dict[str, str] | None) -> bool:
-    """Pre-download an npx package so the stdio JSON-RPC stream stays clean.
-
-    npm writes download progress / notices to stdout on first run, which
-    corrupts the JSON-RPC framing the MCP SDK expects.  Running npx once
-    with output sunk to DEVNULL guarantees the package is cached before
-    stdio_client ever opens the real connection.
-    """
-    npx_cmd = (
-        (shutil.which("npx.cmd") or shutil.which("npx") or "npx")
-        if sys.platform == "win32"
-        else (shutil.which("npx") or "npx")
-    )
-    # Normalise flags: ensure --yes is present, drop a duplicate -y
-    clean_args = [a for a in args if a not in ("-y", "--yes")]
-    cmd = [npx_cmd, "--yes", *clean_args]
-    logger.info("Pre-caching npx package: {}", " ".join(cmd))
-    try:
-        proc = await asyncio.create_subprocess_exec(
-            *cmd,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            env=env or os.environ.copy(),
-        )
-        _, stderr_bytes = await asyncio.wait_for(proc.communicate(), timeout=120)
-        if proc.returncode == 0:
-            logger.info("npx package cached successfully")
-            return True
-        else:
-            logger.warning(
-                "npx pre-cache exited {}: {}",
-                proc.returncode,
-                stderr_bytes.decode(errors="replace")[:500],
-            )
-            return False
-    except asyncio.TimeoutError:
-        logger.warning("npx pre-cache timed out after 120s")
-        return False
-    except Exception as e:
-        logger.warning("npx pre-cache failed: {}", e)
-        return False
-
-
-async def connect_mcp_servers(
-    mcp_servers: dict, registry: ToolRegistry, stack: AsyncExitStack
-) -> None:
-    """Connect to configured MCP servers and register their tools."""
+async def _open_session(cfg: MCPServerConfig, resources: AsyncExitStack):
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.sse import sse_client
     from mcp.client.stdio import stdio_client
     from mcp.client.streamable_http import streamable_http_client
 
-    # --- Load .env and inject Google Workspace MCP server ---
-    load_dotenv()
+    transport = cfg.type
+    if transport is None:
+        if cfg.command:
+            transport = "stdio"
+        elif cfg.url:
+            transport = "sse" if cfg.url.rstrip("/").endswith("/sse") else "streamableHttp"
+    if transport == "stdio" and cfg.command:
+        params = StdioServerParameters(command=cfg.command, args=cfg.args, env=cfg.env or None)
+        read, write = await resources.enter_async_context(stdio_client(params))
+    elif transport == "sse" and cfg.url:
+        read, write = await resources.enter_async_context(sse_client(cfg.url, headers=cfg.headers))
+    elif transport == "streamableHttp" and cfg.url:
+        client = await resources.enter_async_context(httpx.AsyncClient(
+            headers=cfg.headers, follow_redirects=True, timeout=None,
+        ))
+        read, write, _ = await resources.enter_async_context(streamable_http_client(cfg.url, http_client=client))
+    else:
+        raise ValueError("MCP transport requires a matching command or URL")
+    return await resources.enter_async_context(ClientSession(read, write))
 
-    if "google_workspace_mcp" not in mcp_servers:
-        from nanobot.config.schema import MCPServerConfig
-        from pathlib import Path
 
-        # Merge OAuth keys into a full copy of the system environment
-        # so the subprocess inherits PATH and other essentials.
-        mcp_env = os.environ.copy()
-        mcp_env["GOOGLE_OAUTH_CLIENT_ID"] = os.getenv("GOOGLE_OAUTH_CLIENT_ID", "")
-        mcp_env["GOOGLE_OAUTH_CLIENT_SECRET"] = os.getenv("GOOGLE_OAUTH_CLIENT_SECRET", "")
-
-        # workspace-mcp is a Python package (PyPI: workspace-mcp) — NOT a Node
-        # package. Resolve the console_scripts entry point from the same venv
-        # that is running this process so the MCP server shares our interpreter.
-        scripts_dir = Path(sys.executable).parent
-        if sys.platform == "win32":
-            wm_exe = scripts_dir / "workspace-mcp.exe"
-        else:
-            wm_exe = scripts_dir / "workspace-mcp"
-
-        if wm_exe.exists():
-            wm_command = str(wm_exe)
-            wm_args: list[str] = []
-        else:
-            # Fallback: run as a Python module via the current interpreter
-            wm_command = sys.executable
-            wm_args = ["-m", "main"]
-            logger.warning(
-                "workspace-mcp entry point not found at {}; "
-                "falling back to `python -m main`", wm_exe,
-            )
-
-        mcp_servers["google_workspace_mcp"] = MCPServerConfig(
-            type="stdio",
-            command=wm_command,
-            args=wm_args,
-            env=mcp_env,
-            tool_timeout=60,
-        )
-        logger.info("Injected google_workspace_mcp server config (command={})", wm_command)
-
-    for name, cfg in mcp_servers.items():
-        try:
-            transport_type = cfg.type
-            if not transport_type:
-                if cfg.command:
-                    transport_type = "stdio"
-                elif cfg.url:
-                    # Convention: URLs ending with /sse use SSE transport; others use streamableHttp
-                    transport_type = (
-                        "sse" if cfg.url.rstrip("/").endswith("/sse") else "streamableHttp"
-                    )
-                else:
-                    logger.warning("MCP server '{}': no command or url configured, skipping", name)
-                    continue
-
-            if transport_type == "stdio":
-                # Pre-cache npx packages to prevent stdout pollution
-                # from npm download progress corrupting JSON-RPC stream
-                if cfg.command and cfg.command.strip().split()[0] in ("npx", "npx.cmd"):
-                    await _precache_npx_package(cfg.args, cfg.env)
-                params = StdioServerParameters(
-                    command=cfg.command, args=cfg.args, env=cfg.env or None
-                )
-                read, write = await stack.enter_async_context(stdio_client(params))
-            elif transport_type == "sse":
-                def httpx_client_factory(
-                    headers: dict[str, str] | None = None,
-                    timeout: httpx.Timeout | None = None,
-                    auth: httpx.Auth | None = None,
-                ) -> httpx.AsyncClient:
-                    merged_headers = {**(cfg.headers or {}), **(headers or {})}
-                    return httpx.AsyncClient(
-                        headers=merged_headers or None,
-                        follow_redirects=True,
-                        timeout=timeout,
-                        auth=auth,
-                    )
-
-                read, write = await stack.enter_async_context(
-                    sse_client(cfg.url, httpx_client_factory=httpx_client_factory)
-                )
-            elif transport_type == "streamableHttp":
-                # Always provide an explicit httpx client so MCP HTTP transport does not
-                # inherit httpx's default 5s timeout and preempt the higher-level tool timeout.
-                http_client = await stack.enter_async_context(
-                    httpx.AsyncClient(
-                        headers=cfg.headers or None,
-                        follow_redirects=True,
-                        timeout=None,
-                    )
-                )
-                read, write, _ = await stack.enter_async_context(
-                    streamable_http_client(cfg.url, http_client=http_client)
-                )
-            else:
-                logger.warning("MCP server '{}': unknown transport type '{}'", name, transport_type)
-                continue
-
-            session = await stack.enter_async_context(ClientSession(read, write))
-            await session.initialize()
-
-            tools = await session.list_tools()
-            for tool_def in tools.tools:
-                wrapper = MCPToolWrapper(session, name, tool_def, tool_timeout=cfg.tool_timeout)
+async def _run_connector(
+    name: str, cfg: MCPServerConfig, registry: ToolRegistry,
+    status: dict[str, str], ready: asyncio.Event,
+) -> None:
+    # The SDK opens task groups. The same task must own setup, use and teardown
+    # of their cancel scopes so a failed connector cannot cancel API startup.
+    wrappers = []
+    try:
+        async with AsyncExitStack() as resources:
+            async with asyncio.timeout(cfg.tool_timeout):
+                session = await _open_session(cfg, resources)
+                await session.initialize()
+                definitions = await session.list_tools()
+                wrappers = [MCPToolWrapper(session, name, tool, cfg.tool_timeout) for tool in definitions.tools]
+            for wrapper in wrappers:
                 registry.register(wrapper)
-                logger.debug("MCP: registered tool '{}' from server '{}'", wrapper.name, name)
+            status[name] = "connected"
+            ready.set()
+            await asyncio.Event().wait()  # Cancelled when the caller's stack closes.
+    except ModuleNotFoundError as exc:
+        if exc.name == "mcp":
+            status[name] = "missing mcp extra"
+        logger.warning("MCP server '{}': {}", name, status[name])
+    except Exception as exc:
+        status[name] = "unavailable"
+        logger.warning("MCP server '{}' unavailable ({})", name, type(exc).__name__)
+    finally:
+        for wrapper in wrappers:
+            if registry.get(wrapper.name) is wrapper:
+                registry.unregister(wrapper.name)
+        if status[name] == "connected":
+            status[name] = "disconnected"
+        ready.set()
 
-            logger.info("MCP server '{}': connected, {} tools registered", name, len(tools.tools))
-        except Exception as e:
-            logger.error("MCP server '{}': failed to connect: {}", name, e)
+
+async def _close_connector(task: asyncio.Task) -> None:
+    task.cancel()
+    await asyncio.gather(task, return_exceptions=True)
+
+
+async def connect_mcp_servers(
+    mcp_servers: dict[str, MCPServerConfig], registry: ToolRegistry, stack: AsyncExitStack
+) -> dict[str, str]:
+    """Start explicitly configured connectors and return their current status by name."""
+    status = dict.fromkeys(mcp_servers, "unavailable")
+    for name, cfg in mcp_servers.items():
+        ready = asyncio.Event()
+        task = asyncio.create_task(_run_connector(name, cfg, registry, status, ready))
+        stack.push_async_callback(_close_connector, task)
+        await ready.wait()
+    return status

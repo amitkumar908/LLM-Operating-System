@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
+import httpx
 import json_repair
 from openai import AsyncOpenAI
 
@@ -13,13 +14,17 @@ from nanobot.providers.base import LLMProvider, LLMResponse, ToolCallRequest
 
 class CustomProvider(LLMProvider):
 
-    def __init__(self, api_key: str = "no-key", api_base: str = "http://localhost:8000/v1", default_model: str = "default"):
+    def __init__(
+        self, api_key: str = "no-key", api_base: str = "http://localhost:8000/v1",
+        default_model: str = "default", *, http_client: httpx.AsyncClient | None = None,
+    ):
         super().__init__(api_key, api_base)
         self.default_model = default_model
         # Keep affinity stable for this provider instance to improve backend cache locality.
         self._client = AsyncOpenAI(
             api_key=api_key,
             base_url=api_base,
+            http_client=http_client,
             default_headers={"x-session-affinity": uuid.uuid4().hex},
         )
 

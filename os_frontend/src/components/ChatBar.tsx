@@ -25,7 +25,7 @@ function ChatPanel({
     onMinimize: () => void;
     onClear: () => void;
     onClose: () => void;
-    bottomRef: React.RefObject<HTMLDivElement>;
+    bottomRef: React.RefObject<HTMLDivElement | null>;
 }) {
     return createPortal(
         <div

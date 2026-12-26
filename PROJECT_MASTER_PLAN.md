@@ -1,0 +1,1638 @@
+# LLM Operating System — project master plan
+
+**Current status · 26 December 2026.** The independent review verified all three Phase 1 gates on Windows x64 after correcting startup, file browsing and bridge regressions. The [Phase 1 review](#independent-phase-1-review) records the final tests and exceptions. Section 36 tracks current status. The Phase 0 findings below describe the imported revision.
+
+**Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
+
+**Audited baseline** · Independent import `1c2beba` on `main`. The baseline has 147 tracked files and one commit. The upstream history is linked in [ATTRIBUTION.md](ATTRIBUTION.md). Phase 0 used the local checkout as the implementation record. Later sections describe proposals. A checked task means its specified evidence exists. An integration with source support still needs a live acceptance test before it can be advertised.
+
+[Architecture and flows](#9-architecture-diagrams) · [Measured baseline](#15-performance-assessment) · [Issue register](#18-complete-issue-register) · [Roadmap and estimates](#28-phased-implementation-roadmap) · [Decisions for the owner](#38-known-risks-and-unresolved-decisions)
+
+## 1. Project overview
+
+LLM OS is a user-space application that accepts natural-language requests, asks a model to select actions, executes those actions on the host or through connected services, and returns a response. The web interface resembles a desktop. Its windows are React components. Host process scheduling, filesystem permissions and device management belong to the underlying OS. The distinctive engineering work is the action loop, the adapters and the management of state across turns. See [AgentLoop](llm-os/nanobot/agent/loop.py), [server](llm-os/server.py) and [App](os_frontend/src/App.tsx).
+
+The hackathon submission frames the original motivation as reducing context switching across research, files and communication. The impact model projects time savings from explicit assumptions. Neither document establishes realized productivity gains. The original nanobot contributor notice remains in [LICENSE](llm-os/LICENSE). [Submission](llm_os_hackathon_submission.md) · [Impact model](llm_os_impact_model.md)
+
+## 2. Problem statement
+
+A user who asks “summarize this file” needs the assistant to locate an authorized file, read the right bytes, give the model usable context and explain the result. A follow-up should refer to the same conversation. An action such as sharing the result requires a different permission from reading it. The code already handles much of the first turn. The current web session identity, unrestricted capabilities and limited execution feedback undermine the rest of the experience.
+
+## 3. Target users
+
+| Audience | Job to be done | Evidence or assumption |
+|---|---|---|
+| Individual laptop user | Work inside one chosen folder, optionally using a personal model account | Desktop UI and workspace-based config exist. A single trusted local operator is the proposed support boundary. |
+| Developers and students | Add a tool, trace its schema and examine how a model uses it | `Tool`, `ToolRegistry`, `LLMProvider` and test modules expose these seams. |
+| Messaging gateway operator | Receive requests in a selected channel and deliver answers there | `ChannelManager` and the gateway CLI configure sender allowlists and adapters. Live services require separate setup. |
+| Interview reviewer | See one repeatable, explainable workflow with real evidence | A future demonstration goal. There is no measured adoption or validated enterprise workload in this checkout. |
+
+## 4. Real-world use cases
+
+| Workflow | Current evidence | Acceptance demonstration to earn the claim |
+|---|---|---|
+| Read a project note and answer a follow-up | `ReadFileTool` works in the isolated HTTP harness. Each web turn currently gets a new session. | Select a folder, summarize a public sample with line references and ask a second question in the same conversation. |
+| Draft a local change | `WriteFileTool` and `EditFileTool` can write workspace files. | Preview the diff, decline it once, then approve it. Compare bytes and retain recovery information. |
+| Schedule a reminder | `CronService` has timer and persistence logic. The gateway starts it. HTTP boot only constructs it. | Restart the supported host and verify one due reminder with the intended destination. |
+| Retrieve information from a connected service | Search/fetch and MCP wrappers exist. The Google flow depends on an external server, consent and compatible tools. | Connect a test account intentionally, start with a read-only scope and show the source and outcome. |
+| Work without sending documents to a cloud model | Custom endpoints exist in the CLI. Model compatibility and local resource needs remain unverified. | Disable external connections and complete the same read-only workflow using a tool-capable local model. |
+
+## 5. Existing functionality
+
+| Capability | Implementation state at the baseline | Evidence and limits |
+|---|---|---|
+| Tool-calling conversation | Exercised with a deterministic model fixture | 30 executions crossed the real HTTP, queue, agent, registry, file read and session paths. Live model quality is open. See section 15. |
+| CLI and gateway | Implemented entry points with partial unit coverage | `commands.onboard`, `agent`, `gateway` and `channels_status`. Interactive terminal behavior on a clean PC remains open. |
+| Desktop shell | Components implemented, production build fails | Windows, taskbar, chat, settings, file viewer and terminal mount through `App`. The terminal sends agent prompts. It is not a directly attached OS console. |
+| Provider abstraction | Implemented, boot paths diverge | HTTP constructs `LiteLLMProvider`. CLI also selects `CustomProvider` and `OpenAICodexProvider`. Provider registry entries do not establish live compatibility. |
+| Files, web, scheduling, cloud and background work | Implemented adapters with different prerequisites | Native tools register at boot. Cloud uploads use a Supabase bucket and a public URL helper. The HTTP scheduler has no running timer. |
+| Channel gateway | Ten configurable messaging adapters in source | Telegram, WhatsApp, Discord, Feishu, MoChat, DingTalk, email, Slack, QQ and Matrix. HTTP is a separate bus consumer. No external account was exercised. |
+| Sessions, memory and skills | Implemented with local files | `SessionManager` uses JSONL. `MemoryStore` maintains Markdown memory and history. `SkillsLoader` loads skill instructions. Browser continuity is incomplete. |
+| MCP and Google authorization | Conditional integration | `connect_mcp_servers` discovers tools. `auth.py` and HTTP auth handlers depend on a specific external tool name and URL format. Status checks local token-file presence. |
+| Streamed browser output and live configuration | Partial | Terminal attempts an absent streaming route and falls back. The API drops progress events. Settings persistence and runtime reload have distinct defects. |
+| Semantic routing, vector memory, quantified savings, passing build | Documentation claims or unsupported interpretations | ToolRouter uses fixed keywords. No runtime vector index, document retrieval/reranking pipeline or measured savings was found. The build badge has no CI evidence. |
+| Parallel execution | Partially implemented | Subagents are asyncio tasks with their own tools and a 15-step limit. The bus-driven main dispatcher serializes turns under a shared lock. |
+
+## 6. Current technology stack
+
+| Layer | What is actually used | Why it fits or deserves review |
+|---|---|---|
+| Runtime | Python ≥3.11 declared, Hatchling packaging, Typer CLI, Pydantic settings, asyncio, Loguru | Typed configuration and cooperative I/O serve a laptop application well. Hard imports and optional integrations complicate setup. |
+| Web | FastAPI, Uvicorn, HTTPX clients, native asyncio queues | Typed HTTP input and a lifespan hook fit one process. FastAPI and Uvicorn are direct imports, absent as direct project dependencies. The app metadata version `2.0.0` is the API’s version. |
+| Models | LiteLLM, OpenAI-compatible client, dedicated OAuth provider, JSON argument repair | Normalized messages and tool calls support multiple providers. SDK-specific failures need consistent classification and time budgets. |
+| UI | React 19, TypeScript, Zustand, Vite, CSS | Ephemeral window state suits a small client store. The frontend lock resolves React 19.2.4, TypeScript 5.7.3, Vite 6.4.1 and Zustand 5.0.12. |
+| Integration | MCP over stdio, SSE and streamable HTTP. Optional external Google server. Node/TypeScript WhatsApp WebSocket bridge with Baileys. Brave search and Supabase Storage. | Clear adapter roles. Each adds independent credentials, failure modes and setup. The bridge binds to loopback and supports a token handshake. |
+| Data | JSON config/jobs, JSONL sessions, Markdown memory/templates, ordinary files | Inspectable local state. There is no general application database, embedding index or database query layer to benchmark. |
+| Packaging and QA | npm frontend lock, unlocked Python ranges and bridge install, Dockerfile, Compose, pytest and async tests | The frontend dependency graph is reproducible from its lock. Python and bridge resolution need equivalent verification. |
+
+Sources include [Python manifest](llm-os/pyproject.toml) · [frontend lock](os_frontend/package-lock.json) · [bridge manifest](llm-os/bridge/package.json) · [provider registry](llm-os/nanobot/providers/registry.py) · [container](llm-os/Dockerfile).
+
+## 7. Repository structure
+
+| Location | Responsibilities and audit scope |
+|---|---|
+| Root | README, architecture image, attribution, hackathon documents and `auto_commit.py`. The last script manufactures dated commits and is unrelated to running the app. Exclude it from development and release workflows. |
+| `llm-os/server.py` and `auth.py` | REST API, process lifecycle, settings, Google OAuth helper and workspace browser. |
+| `llm-os/nanobot/{cli,config,utils}` | Onboarding, command entry points, configuration, template sync, path and format helpers. |
+| `llm-os/nanobot/{agent,bus,providers,session}` | Agent loop, background agents, native/MCP tools, prompt builder, transport envelopes, provider abstraction and persistence. |
+| `llm-os/nanobot/{channels,cron,heartbeat}` | External adapters and dispatch, persisted schedules, periodic decision/notification loop. |
+| `llm-os/nanobot/{templates,skills}` | Packaged prompt inputs and capability descriptions, including runtime agent instructions. Treat changes here as behavior changes. |
+| `llm-os/bridge` and `llm-os/tests` | WhatsApp gateway companion, Python tests and a Docker shell smoke script. |
+| `os_frontend/src` | App composition, desktop/window/taskbar components, three window apps, chat, stores and CSS. `public` holds backgrounds. |
+| Deployment and examples | `llm-os/.env.example`, `config.example.json`, compose, Dockerfile and ignore files. `case/` contains four demonstration GIFs. The generated boot log is ignored. |
+
+The inventory covered tracked paths, all Python syntax trees, both Node manifests, lock/config files, tests and documentation. Source tracing focused on entry points, data boundaries and cross-component contracts. Integration reachability was assessed from code where external services were unavailable. The previous import preserved upstream bytes and attribution. The independent history provides no earlier trend data for performance or regressions.
+
+## 8. Current architecture
+
+The browser posts to a Vite proxy in development. FastAPI converts the request to an `InboundMessage` and awaits an in-memory future. An `AgentLoop` consumes the queue, consults its provider, runs tools, saves the turn and publishes outbound messages. The HTTP dispatcher resolves the waiting future. The CLI can call the same core directly. The gateway runs channel-specific adapters plus scheduling and heartbeat services. These entry points share classes and build different service graphs. [HTTP lifespan](llm-os/server.py) · [CLI/gateway](llm-os/nanobot/cli/commands.py) · [bus](llm-os/nanobot/bus/queue.py)
+
+This is one stateful process per entry point. A second web worker would have its own futures, queues, locks, sessions in memory and MCP connections while sharing disk state. There is no measured need for that topology.
+
+## 9. Architecture diagrams
+
+All eight diagrams in this section describe the baseline. The proposal appears in section 20.
+
+**High-level system**
+```mermaid
+flowchart LR
+  Person[User] --> UI[Browser desktop]
+  UI --> API[FastAPI]
+  Person --> CLI[Typer CLI]
+  Channels[Messaging adapters] --> Bus[In-process bus]
+  API --> Bus
+  Bus --> Agent[AgentLoop]
+  CLI --> Agent
+  Agent <--> Model[Configured provider]
+  Agent --> Tools[Native and MCP tools]
+  Tools --> Resources[Workspace or external service]
+```
+
+**Component ownership**
+```mermaid
+flowchart TB
+  HTTP[HTTP lifespan] --> Boot[HTTP agent factory]
+  Gateway[CLI gateway] --> Factory[CLI provider factory]
+  Boot --> Loop[AgentLoop]
+  Factory --> Loop
+  Gateway --> Timer[Cron and heartbeat services]
+  Gateway --> CM[ChannelManager]
+  Loop --> Context[ContextBuilder and SkillsLoader]
+  Loop --> Session[SessionManager]
+  Loop --> Reg[ToolRegistry]
+  Loop --> Sub[SubagentManager]
+  HTTP --> Router[Keyword ToolRouter]
+  Router --> Reg
+```
+
+**Browser request and response**
+```mermaid
+sequenceDiagram
+  participant U as Browser
+  participant H as FastAPI
+  participant Q as MessageBus
+  participant A as AgentLoop
+  U->>H: POST /execute
+  H->>H: Allocate session key and future
+  H->>Q: Publish inbound
+  Q->>A: Dispatch under shared lock
+  A->>Q: Progress and outbound answer
+  Q->>H: Dispatcher skips progress and resolves future
+  H-->>U: JSON response or timeout
+```
+
+**Model execution**
+```mermaid
+flowchart TD
+  Msg[User request] --> C[Build prompt and slice history]
+  C --> M[Call provider with tool schemas]
+  M --> Choice{Tool calls returned?}
+  Choice -->|Yes| E[Execute each call in order]
+  E --> O[Append observations]
+  O --> Budget{Iterations remaining?}
+  Budget -->|Yes| M
+  Budget -->|No| Limit[Report step limit]
+  Choice -->|No| Finish[Handle final text or provider error]
+```
+
+**Tool lifecycle**
+```mermaid
+flowchart LR
+  Native[Built-in tools] --> R[Registry]
+  MCP[MCP discovery] --> R
+  R --> Schemas[Available schemas]
+  Schemas --> L[Model proposes call]
+  L --> Lookup[Look up registered name]
+  Lookup --> Check[Validate supported schema fields]
+  Check --> Run[Native tool or MCP call]
+  Run --> Result[Text result or error]
+  Result --> L
+```
+
+**Memory and data flow**
+```mermaid
+flowchart LR
+  JSONL[Session JSONL] <--> S[SessionManager]
+  S --> C[Recent history]
+  Boot[Templates and skills] --> P[ContextBuilder]
+  C --> P
+  Facts[Workspace MEMORY.md] --> P
+  P --> L[Model turn]
+  L --> S
+  S --> Archive[Consolidation model call]
+  Archive --> Facts
+  Archive --> Hist[Workspace HISTORY.md]
+```
+
+**Security and permission boundaries**
+```mermaid
+flowchart TB
+  B[Browser] --> H[HTTP handlers]
+  Remote[Messaging sender] --> Sender[Channel allowlist]
+  Sender --> A[Agent process]
+  H --> A
+  A <--> Provider[Local or cloud provider]
+  A --> Registry[Registered capabilities]
+  Registry --> OS[Host account and files]
+  Registry --> Conn[MCP process or network client]
+  Conn --> Ext[Authorized external account]
+  External[Untrusted documents and tool results] --> A
+```
+
+**Deployment paths**
+```mermaid
+flowchart LR
+  UI[Vite dev server on 5173] --> Web[Host API on 8000]
+  Web --> W[Host workspace]
+  Web --> P[Model endpoint]
+  Compose[Compose build context llm-os] --> Image[Gateway or CLI image]
+  Image --> Mount[Mounted nanobot data]
+  Image --> Adapter[Enabled gateway adapters]
+```
+
+The container diagram describes the intended Compose path. The current Dockerfile references a missing build input. No image build or running service was validated.
+
+## 10. Complete execution flow
+
+1. **Start.** Frontend `main.tsx` mounts `App`. Vite proxies five route prefixes to port 8000. The `server.py` entry point starts Uvicorn. `lifespan` loads user configuration, syncs workspace templates, constructs the model and agent, mounts MCP tools, initializes the router and starts the bus and dispatcher tasks. `_make_provider` can exit on missing configuration. [Vite config](os_frontend/vite.config.ts) · [server](llm-os/server.py)
+2. **Submit.** `ChatBar.send` posts `prompt` and `user_id`. `execute` checks minimum lengths and creates `api:{user_id}:{short_uuid}`. That key serves both as session identity and response correlation. The same browser identity receives a new history on its next request. [ChatBar](os_frontend/src/components/ChatBar.tsx) · [events](llm-os/nanobot/bus/events.py)
+3. **Interpret.** `_dispatch` holds a process-wide lock. `_process_message` obtains a session, sets routing context on stateful tools and builds messages from user text, templates, recent turns, skills and workspace memory. The provider receives text and tool descriptions. Its returned function name and arguments are proposals. [ContextBuilder](llm-os/nanobot/agent/context.py) · [AgentLoop](llm-os/nanobot/agent/loop.py)
+4. **Act and observe.** For “read the sample file,” a provider can return `read_file` with a path. `ToolRegistry.execute` checks declared argument constraints. `ReadFileTool.execute` resolves the path and reads it. `add_tool_result` associates the result with a call ID. The next model turn receives the observation. The isolated test exercised this path using a temporary file. [Registry](llm-os/nanobot/agent/tools/registry.py) · [filesystem](llm-os/nanobot/agent/tools/filesystem.py)
+5. **Respond.** A final model message ends the loop. `_save_turn` filters runtime metadata and limits saved tool text. `SessionManager.save` rewrites the session file. The HTTP dispatcher skips progress and resolves a matching waiter on a non-progress outbound message. The UI replaces the pending bubble. A messaging tool may emit its own outbound content and suppress the usual final message. [Session manager](llm-os/nanobot/session/manager.py) · [message tool](llm-os/nanobot/agent/tools/message.py)
+6. **Fail or stop.** Requests can time out after 900 seconds. Removing a waiter does not stop the agent's work. Provider errors and dispatcher exceptions can appear as ordinary response text. `/stop` cancels active tasks by session in the bus path. One fresh session per web request prevents that from being reliable browser cancellation. Shutdown cancels top-level tasks and rejects pending HTTP futures. The lifetime of every child task is not accounted for.
+
+## 11. AI and LLM workflow
+
+| Topic | Actual behavior | Consequence |
+|---|---|---|
+| Model choice | Schema default is an Anthropic model, while the shipped example selects Gemini. CLI provider matching also supports explicit custom endpoints and OAuth. | A model label in settings is insufficient to establish availability, credentials, tool support or local compatibility. |
+| Prompt | Identity, bootstrap Markdown, skills and long-term memory enter the system prompt. Runtime metadata accompanies user content. | The model sees useful context but workspace text can influence a privileged instruction layer. Treat editable memory and documents as data with provenance. |
+| Tool selection | Web router uses the last paragraph of user text, an ordered substring match and all native tools. One MCP domain wins. CLI can use the full registry. | Multi-domain and paraphrased requests can lose relevant schemas. `top_k` passed at startup has no ranking effect. The addendum guard checks a different heading from the one appended, so repeated steps can grow the prompt. |
+| Planning and structured output | The provider proposes zero or more calls. Registry validates a subset of JSON Schema. Calls in a round execute sequentially and feed the next round. Arguments may be repaired by the provider adapter. | This supports multi-step work. There is no durable checked plan, exhaustive schema enforcement or automatic proof of factual correctness. |
+| Context and tokens | Defaults are 100 history messages, up to 40 primary iterations and 8,192 output tokens per call. A subagent has a 15-step budget. Saved tool messages cap at 500 characters. | Counts bound steps and history entries. Large current tool outputs, memory or many subagents can still exceed context, time or budget. |
+| Memory and retrieval | `get_history` slices unconsolidated turns. Consolidation asks the provider for a `save_memory` call, appends history and rewrites long-term facts. | Long-term memory is shared at workspace scope. There is no measured retrieval accuracy, semantic document RAG, vector database or reranker. Sentence Transformers and FAISS are declared with no identified runtime import. |
+| Failure and cost | LiteLLM and custom providers normalize usage and finish reasons. LiteLLM also supplies cache-control hints for supported models, with no measured hit rate in this audit. A provider error may become a text answer. SDK retries vary. There is no request-level spend accounting or common rate-limit/deadline policy. | An operator cannot reliably explain the cost, failure reason or retry safety of a task. Consolidation, heartbeat and subagents can add model calls. |
+| Streaming and verification | The Codex provider consumes an upstream stream internally. The public execute API returns one result. No measured model benchmark or grounded-answer evaluation is tracked. | Progress events, provider tokens and a verified tool result are three different signals. Only display observable application events. |
+
+The implementation is in [provider base](llm-os/nanobot/providers/base.py) · [LiteLLM adapter](llm-os/nanobot/providers/litellm_provider.py) · [custom provider](llm-os/nanobot/providers/custom_provider.py) · [tool router](llm-os/nanobot/agent/tool_router.py) · [subagents](llm-os/nanobot/agent/subagent.py) · [memory](llm-os/nanobot/agent/memory.py) · [defaults](llm-os/nanobot/config/schema.py).
+
+## 12. Existing strengths
+
+- A normalized provider response, explicit tool registry and async bus make it possible to exercise a real tool without a paid model call. The offline fixture in section 15 demonstrates this separation.
+- Channel adapters implement distinct transport responsibilities. The base sender allowlist denies an empty list. The native file tools already have a reusable resolved-path containment check when given an allowed directory. [Channel boundary](llm-os/nanobot/channels/base.py) · [filesystem tools](llm-os/nanobot/agent/tools/filesystem.py)
+- Existing regression tests cover subtle behaviors such as memory offsets, tool-message alignment, message suppression, prompt caching and cancellation. These are valuable when refactoring the dispatcher. [Tests](llm-os/tests)
+- The frontend has real loading, error and empty states, workspace browsing, a health poll and window state. It already provides a place to put action previews and post-action evidence. [File viewer](os_frontend/src/components/apps/FileViewer.tsx) · [taskbar](os_frontend/src/components/Taskbar.tsx)
+
+## 13. Current limitations
+
+| Dimension | Readiness assessment and supporting evidence |
+|---|---|
+| Functionality | A real core loop and adapters exist. section 15 exercises one read-only workflow. Live provider, external channels, OAuth and uploads remain unverified. |
+| Architecture | Suitable core decomposition for one person. Different boot paths build incompatible capabilities and the global lock preserves shared mutable tool context. |
+| Code quality | Typed models, named abstractions and focused tests coexist with a large server module, duplicated factories and loosely typed frontend config. |
+| AI engineering | Tool observations and compacted history exist. Model quality, cross-domain selection, context budgets and evidence-grounded answers are unmeasured. |
+| Security | A public release is blocked. HTTP identity, effective tool authority, secret handling and provider TLS need fixes. See section 14 and section 18. |
+| Performance | A local fixture baseline exists. Real inference, concurrency saturation, startup with live integrations and hardware sizing remain open. |
+| Reliability | Time and iteration caps exist. File rewrites, unbounded queues and ambiguous terminal results leave recovery and retry gaps. |
+| UX | Desktop metaphor, app launcher and file browser communicate the workspace concept. Missing approvals, history and reliable status make actions difficult to supervise. |
+| Testing | 113 tests passed in the audited configuration. A Matrix collection error, the frontend compilation failure and missing browser-to-provider acceptance coverage prevent a green release. |
+| Documentation | Detailed design narrative and attribution exist. Broken links, a static build badge and unmeasured claims reduce credibility. |
+| Production readiness | Appropriate as a private development project. The clean-install, security, operational and release gates remain open. |
+| Interview and résumé | The agent loop, boundary design and measured audit are explainable now. Live integration success, productivity gains and secure public deployment need evidence before use as achievements. |
+
+## 14. Security assessment
+
+The default web script binds all interfaces. Its business routes have no application authentication or ownership checks. Messaging allowlists and Google OAuth cover other boundaries. The default workspace restriction is off. A host-account shell, file tools, a public-link upload and configuration changes have materially different consequences yet lack a shared authorization gate. These are release blockers even if the first intended operator is local.
+
+| Boundary | Current defensive observation | Required design |
+|---|---|---|
+| Browser → host agent | Caller supplies identity. Caps on payload size, concurrent work and trusted origins are incomplete. | Loopback binding, same-origin UI, explicit origin/host checks, authenticated session, scoped resources and bounded admission. |
+| Model → tool → OS | Regex shell checks and optional path restrictions cannot provide process isolation. Subagents construct another registry. Router filtering only changes the advertised schemas. | Capability policy at execution for every caller. Default read-only scope, no general shell, resolved workspace root, OS-enforced confinement for any future execution. |
+| Remote text → model | Web results, external tool descriptions, memory and editable bootstrap content enter context. Human approval is absent for most side effects. | Separate trusted instructions from data, validate outputs, require action-specific approval, minimize available tools and limit outbound destinations. |
+| Connectors → accounts | MCP can auto-inject Google and copy the full process environment. Cloud upload uses service credentials, reads a whole file and requests a public URL. | Explicit activation, minimal environment/scopes, destination preview, short-lived access and a private storage policy. |
+| Secrets and transport | Config responses mask by key name and expose partial values. Free-form headers/environment fields need separate protection. The Codex adapter retries certificate failure with verification disabled. | Write-only secret updates, allowlisted response DTOs, platform secret store, safe error codes and mandatory peer verification. |
+| Logs and memory | Prompt/response previews, tool arguments, provider reasoning/progress and plaintext conversation state can contain private material. | Redacted metadata-only audit events, reviewable retention, separate storage for credentials and a local export/delete procedure. |
+
+The review used source inspection, benign fixtures, dependency metadata and published remediation guidance. External accounts, unrelated personal files and vulnerability reproduction were outside the test workload. [HTTP routes](llm-os/server.py) · [shell tool](llm-os/nanobot/agent/tools/shell.py) · [MCP client](llm-os/nanobot/agent/tools/mcp.py) · [Codex adapter](llm-os/nanobot/providers/openai_codex_provider.py) · [OWASP excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+
+## 15. Performance assessment
+
+**Measured on Windows, 26 December 2026.** The baseline used temporary project copies, Python 3.12.0 and existing runtime libraries. Only required test tooling and locked frontend dependencies were staged in temporary directories. No real credentials, provider account, live connector, production server or deployment was used.
+
+| Measurement | Actual result | Method and interpretation |
+|---|---|---|
+| Tracked footprint | 33,536,836 bytes, including 31,525,450 bytes in four GIFs | Sum of working-file sizes for the 147 tracked paths. Excludes Git objects, packages, generated logs and the plan. |
+| Source checks | 78 Python files parsed, 9 JSON files decoded, 9 HTTP route registrations, 159 Python test definitions in 16 modules | AST and strict JSON inspection. A test definition count is not a coverage percentage. |
+| Backend suite | **113 passed, 1 collection error in 9.19 s** | `pytest` with async plugin and continue-on-collection-errors in the temporary copy. Matrix's 46 definitions did not run. `nh3` was missing. A wheel-only resolution of the declared Matrix extra could not find a compatible `python-olm` binary for this interpreter/platform. |
+| Frontend build | **Failed**, two compiler diagnostics before Vite bundling | Offline `npm ci --ignore-scripts` succeeded using the existing cache. `npm run build` reported TS2322 at `ChatBar.tsx:291` and TS2307 at `main.tsx:3`. Node 22.14.0, npm 11.2.0, TypeScript 5.7.3. The CSS file exists. Its module typing is missing in this configuration. |
+| Isolated startup | 5,676.4 ms import and harness library loading, 23.6 ms test lifespan startup | One process, one observation each. The provider and MCP connection were replaced in memory. This excludes actual connector discovery, model load and a listening network socket. |
+| Local HTTP-to-tool round trip | **30/30 successful**, p50 **65.49 ms**, p95 **72.59 ms** | Sequential HTTPX in-process ASGI requests with a constant user ID. Each invoked the actual registry and read a disposable file. A deterministic provider requested the read and checked the observation on turn two. Median and nearest-rank p95. |
+| Resource and continuity sample | 60 fixture provider calls, 1,953.1 ms aggregate process CPU during the 30 requests, 155.6 MiB process RSS at end, 30 session keys/files, 21,510 session-file bytes | One run includes interpreter, dependencies and test harness. Same-user history fragmentation was reproduced. RSS is a point sample, not peak memory. |
+
+**Unmeasured.** Live inference and Internet latency, provider costs, GPU/CPU model throughput, per-tool/network latency distribution, wire bytes, clean-machine cold start, long-run memory, database query time, browser render timings and actual concurrent-user capacity. No database query applies to the current filesystem store. The 900-second HTTP timeout and 60-second shell default are configured ceilings, not observed latencies. Proposed performance targets and a repeat protocol are in section 27.
+
+## 16. Code quality assessment
+
+| Principle | Evidence and engineering consequence |
+|---|---|
+| Separation of concerns, SOLID, extensibility | `Tool` and `LLMProvider` isolate decisions behind small interfaces. Adapters can be substituted in tests. `server.py` owns configuration, OAuth, browsing, response correlation and lifecycle. Extract along those boundaries while preserving the public API. |
+| Modularity, reusability, DRY | Provider factories in the CLI and server differ. The subagent rebuilds part of the main registry. Centralize capability and provider construction with explicit entry-point profiles. |
+| KISS and dependency management | A single async service and local files fit current scale. FAISS and Sentence Transformers add installation cost without an identified use in the router. Move optional packages into tested extras after import and compatibility checks. |
+| Concurrency and resource management | Shared message/cron tool context and one global lock prevent independent turns from progressing concurrently. Removing the lock first could misdirect results. Pass immutable per-run context, set per-conversation serialization, then measure limited concurrency. |
+| Consistency, fault tolerance, availability | Sessions are cached, rewritten synchronously and reloaded from JSONL. The config and cron store use whole-file writes. Interrupted writes and concurrent consolidation of shared memory need explicit recovery. Queues, futures and active tasks are process-local. |
+| API design and observability | Typed execute input and health endpoints help discovery. `user_id` has no ownership semantics. `/health` checks agent construction, while provider readiness, tool availability and queue delay remain invisible. |
+| Maintainability and portability | `nanobot.agent.__init__` re-exports heavy classes on import. Several components defer imports to avoid coupling. Circular import failure was not established. Preserve narrow imports during extraction. Shell, terminal, optional native packages and Docker use platform-specific behavior. |
+| Type safety and error handling | Pydantic structures configuration, but the config API accepts a generic nested patch and the UI uses `Record<string, any>`. Unknown tool fields are accepted by design in current tests. Use a versioned strict schema for effectful tools so existing integrations can be migrated deliberately. Some broad exception handlers collapse distinct failures into strings. |
+| UX and accessibility | `Desktop` exposes an app menu, `Window` handles movement, `FileViewer` has breadcrumbs and empty/error states. File rows rely on pointer handlers, windows use fixed default sizes and the CSS repeats large selector groups. Font downloads affect offline first paint. Reduced-motion CSS exists. Test focus order, keyboard resizing/navigation, narrow screens and contrast in a real browser. |
+| Git and docs | One independent import. The frontend has a lock. No tracked CI workflow, frontend test suite or backend lock was found. `auto_commit.py` has no role in verified history. README links to four missing relative targets. |
+
+**First refactoring candidates.** Split handlers from `server.py`, unify service construction in `nanobot/cli/commands.py`, move per-request tool context out of `agent/loop.py`, introduce atomic persistence behind `SessionManager`, and give `configStore.ts` a narrow DTO. Keep `bridge`, `channels` and `os_frontend` in place. A directory move by itself has no acceptance criterion.
+
+## 17. Current industry standards comparison
+
+| Comparison | Relevant practice | Application here |
+|---|---|---|
+| MCP tools and transports | The tool protocol describes schemas and user oversight. Stdio and streamable HTTP have distinct lifecycles. [Tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) · [Transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) | Keep registry discovery. Require trusted connector configuration, constrain authority at execution and show a human-readable action preview. Validate with one pinned test connector. |
+| Desktop agent interaction | VS Code documents tool availability and approval controls in its agent interface. [Agent tools](https://code.visualstudio.com/docs/agents/run/tools) | A user should see which file or account an action affects, approve or deny it and inspect what happened. A single clear event stream is enough for the first release. |
+| Agent engineering | Composable workflows and evaluation provide a practical starting point for multi-step agents. [Anthropic engineering](https://www.anthropic.com/research/building-effective-agents) | Keep the existing bounded loop. Measure tool choice and task completion before adopting a larger orchestration framework. |
+| Delegated authority | Excessive functionality, permission and autonomy compound the consequences of an incorrect tool decision. [OWASP](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) | Separate read, write, outbound and administrative privileges. Require deterministic authorization across UI, CLI, MCP, scheduling and subagents. |
+| Local model integration | Ollama supports tool calls and exposes a native Windows runtime. Model and context size determine available headroom. [Tool calling](https://docs.ollama.com/capabilities/tool-calling) · [Windows support](https://docs.ollama.com/windows) | Prove one local model on the owner's hardware. Support a cloud profile for small machines if the user permits egress. |
+| Lifecycle and TLS | FastAPI supports lifespan-managed initialization and cleanup. HTTPX verifies peers and supports explicit trust configuration. [FastAPI](https://fastapi.tiangolo.com/advanced/lifespan/) · [HTTPX](https://www.python-httpx.org/advanced/ssl/) | Keep managed startup, make optional components explicit and fail closed for certificate errors. |
+| Runtimes and supply chain | Node's release schedule lists 24 and 26 as LTS and 20 as EOL at audit time. The locked Vite 6.4.1 falls in the vendor advisory range for a network-exposed dev server. The named issue was fixed in 6.4.2 on the 6.x line. [Node releases](https://nodejs.org/en/about/previous-releases) · [Vite advisory](https://github.com/vitejs/vite/security/advisories/GHSA-p9ff-h696-f583) | Qualify a supported runtime and a currently maintained, patched Vite release. Keep the development server local. One advisory check does not establish a clean dependency graph. |
+| Accessibility and persistence | Keyboard equivalents are a WCAG requirement. SQLite provides transactional changes across records. [W3C](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) · [SQLite](https://www.sqlite.org/transactional.html) | Keyboard access is an essential product feature. A local transaction for a run plus its approval/event is justified once durable tasks are introduced. |
+
+A student-sized differentiator is a **verifiable, permission-scoped local workflow** demonstrated end to end. Global search, a vector service, an orchestration platform and multi-tenant hosting each add work without addressing the current release blockers.
+
+## 18. Complete issue register
+
+Priority sets ordering. Severity describes consequence. P0 gates the affected release or capability. P1 covers essential reliability, P2 covers product/engineering improvements, and P3 covers optional enhancements. Complexity is a relative estimate for one engineer. Dependencies reference earlier issues or roadmap gates. Each row includes an observable retest.
+
+| ID / priority | Category · severity | Current behavior and evidence | Problem and user impact | Proposed solution | Complexity · dependencies | Verification |
+|---|---|---|---|---|---|---|
+| I01 · P0 | API security · Critical | `server.py` main binds all interfaces. Business routes have no caller authentication. | Reachable clients can request host actions or change settings. | Loopback deployment, origin validation, authenticated local sessions and ownership checks. | Medium · P01 environment | Unauthorized calls perform zero work. Separate sessions cannot access another workspace. |
+| I02 · P0 | Tool authority · Critical | `ToolsConfig.restrict_to_workspace` defaults false. `ExecTool` runs a host shell. `SubagentManager` constructs its own tools. | A model decision can create unintended host effects. Sender authentication alone cannot limit an authorized task. | Default to scoped reads, disable arbitrary execution, share an execution-time policy and require scoped approvals. | High · I01, P02 composition | Instrument executor calls. Denied and expired requests have zero effects in all supported entry points. |
+| I03 · P0 | Files and egress · High | Workspace HTTP routes perform a string-prefix containment check. Native paths enforce an allowed root only when set. Web fetch follows redirects. | Local-file and network authority exceed the intended workspace boundary. | One canonical component-aware resolver, explicit allowed destinations, redirect validation and byte budgets. | Medium · I02 | Boundary decisions for synthetic path/URL fixtures match the policy, including Windows links and inaccessible files. |
+| I04 · P0 | Transport · High | `OpenAICodexProvider.chat` retries certificate failure with verification disabled. | Provider credentials and content lose authenticated transport on that branch. | Keep verification enabled, return a typed trust error and support explicit trusted CA configuration. | Low · none | A mocked trust failure yields one failed attempt and zero unverified requests. |
+| I05 · P0 | Secrets/config · High | `_mask_keys` exposes prefixes and misses free-form fields. `configStore.save` sends the whole masked object. `update_config` persists merged values. | Settings reads can reveal sensitive fields and an unrelated edit can destroy a working key. | Public settings DTO, write-only secret operations, field-level patches and atomic writes. | Medium · I01 | Seed temporary sentinel credentials, change temperature, verify storage unchanged and responses/logs contain zero sentinel text. |
+| I06 · P0 | Frontend · High | Production build gives TS2322 in `ChatBar.tsx:291` and TS2307 in `main.tsx:3`. | No verified distributable UI bundle. | Correct React ref nullability and load Vite client asset types under strict TS. | Low · none | Locked install and normal production build succeed from an empty directory. |
+| I07 · P0 | Packaging · High | HTTP imports exceed direct dependencies. Docker copies an absent `llm-os/README.md`. Bridge uses `npm install` without a lock. Matrix wheel resolution failed. | Existing laptop packages can hide failures. Docker target cannot consume its declared build inputs. | Choose core/API/test/connector profiles, lock, test fresh installs and align Docker inputs with supported target. | Medium · none | Fresh Windows core install works. Each advertised optional profile has a separate build or explicit unsupported status. |
+| I08 · P0 | Dependency security · High | Locked Vite 6.4.1 is in a published dev-server advisory. Container installs EOL Node 20. [Vendor advisory](https://github.com/vitejs/vite/security/advisories/GHSA-p9ff-h696-f583) | An exposed dev server and unsupported runtime are unsuitable release defaults. | Qualify a maintained patched Vite and supported Node LTS, lock and scan complete resolved profiles. | Medium · I06, I07 | Advisory checks and UI/bridge compatibility gates pass for the chosen versions. |
+| I09 · P1 | Session identity · High | `execute` generates a fresh session key each call. 30 repeated same-user calls produced 30 files. | Browser follow-ups have no stable history. | Distinct authenticated conversation ID and per-run ID. | Medium · I01 | Two turns retain context, two conversations stay isolated and replay returns the original run. |
+| I10 · P1 | Task lifecycle · High | `MessageBus` queues are unbounded. `_dispatch` uses one lock. Timing out the waiter leaves work active. | Slow requests delay others and a client retry may repeat effects. | Bounded admission, explicit run state, safe cancellation, idempotency and per-conversation ordering. | High · I02, I09 | Two conversations make progress within limits, a duplicate has one effect, cancellation reaches a terminal state. |
+| I11 · P1 | Settings/runtime · High | `reload_config` compares missing private provider fields while the base class defines public fields. It updates some fields first and omits iterations. UI provider keys include names outside the schema. | A save can appear successful while reload fails or the process is partly updated. | Typed settings contract and validate/build/swap as one operation. Advertise restart-required changes. | Medium · I05, P02 | Change each supported setting, then induce a failed build and verify the last valid runtime remains usable. |
+| I12 · P1 | Integration trust · High | `connect_mcp_servers` auto-adds Google, passes broad environment data and may precache a command. `CloudSyncTool` upserts data and requests a public link. | Surprise startup I/O and accidental external disclosure. | Optional, pinned connectors. Minimal child environment, private storage by default and confirmation of destination/overwrite. | Medium · I02, I07 | Offline startup launches no optional process. Denied export sends zero bytes. |
+| I13 · P1 | Privacy · High | `AgentLoop` logs previews and tool arguments. Progress can include provider reasoning. Workspace memory and transcripts persist plaintext. | Sensitive content may outlive a task or be repeated in the wrong place. | Safe event schema, provenance, redaction, retention and opt-in export. | Medium · I02, I09 | Sentinel data stays out of audit events and UI progress. Expiry/delete covers every owned store. |
+| I14 · P1 | Storage · High | `SessionManager.save` rewrites JSONL. Settings/jobs use whole-file writes. Shared memory updates have no workspace-wide transaction. | An interruption or concurrent consolidation can lose data or repeat history. | Atomic replace for configuration, transactional run/event records, serialize memory updates, preserve originals on migration. | Medium · I09 | Restart/interruption tests preserve prior complete state, offsets and session ordering. |
+| I15 · P1 | Integration parity · Medium | CLI and HTTP construct different providers. HTTP creates cron without starting it or wiring its callback. Google status tests for cached token files. | Successful setup or scheduling messages can imply a capability that is unavailable in this mode. | Shared composition with explicit profiles, capability/readiness probes and accurate UI labels. | Medium · I07, P02 | Each entry point reports exactly the enabled integrations. An accepted scheduled job fires once in the supported mode. |
+| I16 · P1 | Model failures · High | `LiteLLMProvider.chat` returns error finish reasons. `_run_agent_loop` and `_dispatch` can turn failure into ordinary answer text. | The client may report success after a model error. Repeated effects are unsafe. | Typed errors, time and token budgets, bounded transient retries only where side-effect safe. | Medium · I10 | Simulated quota, malformed output, unavailable model and timeout produce distinct terminal states. |
+| I17 · P2 | AI selection · Medium | `ToolRouter.query` matches one domain and retains all native tools. Its addendum heading differs from the guard in `_run_agent_loop`. | Mixed requests miss tools and repeated steps can inflate context. | Fix repeated prompts, multi-label rule baseline, share approved tool set and evaluate before changing algorithms. | Low–medium · I02 | Frozen mixed-domain cases, bounded schema token size and one addendum per prompt. |
+| I18 · P1 | Resource limits · High | Shell and web output can be buffered before truncation. Cloud sync does a synchronous whole-file read/upload inside async execution. HTTP directory listing counts children. | Large work can block the event loop or exhaust local memory. | Bounded reads, paging, streamed output, controlled thread offload and cancel-safe cleanup. | Medium · I02, I10 | Large benign fixtures respect byte limits. Health remains responsive while a slow adapter runs. |
+| I19 · P1 | Web events · Medium | Terminal calls absent `/execute/stream` and retries via fallback. HTTP ignores progress. Browser has no durable run handle. | Extra requests and ambiguous work state. Future stream interruptions could cause resubmission. | Create once, subscribe to sanitized events, resume by ID and cancel explicitly. | Medium · I09, I10 | Disconnect and reconnect to a run without a second execution. |
+| I20 · P2 | UX/accessibility · Medium | `FileViewer` file rows use click/double-click. Fixed window defaults and desktop drag make constrained screens challenging. `Taskbar` polls health every 15 s. | Keyboard users and first-time users lack clear actionable state. | Keyboard navigation, responsive single-panel view, genuine readiness and accessible progress/error messages. | Medium · I19 | Complete chosen workflow by keyboard at laptop and narrow viewport sizes. |
+| I21 · P1 | QA and evidence · High | No tracked web contract, frontend or CI tests found. 46 Matrix definitions were unavailable here. Demo/compose/security/license README links do not resolve at root. | A passing badge or feature list cannot establish a releasable build. | CI core tests/build/contracts, separate optional profiles, repair links and ground claims in reproducible evidence. | Medium · I06, I07 | Fresh runner publishes truthful results and all local README links resolve. |
+| I22 · P2 | Architecture · Medium | `server.py` stores mutable process singletons and mixes unrelated routes. Tool context is mutable and boot wiring is duplicated. | Parallel access, controlled shutdown and changes to one mode are difficult to reason about. | One composition root, request-scoped context, intentional lifecycle ownership and narrow adapters. | Medium · P01 | Contract parity and existing regressions pass before and after each extraction. |
+| I23 · P2 | Context and evaluation · Medium | `memory_window` counts messages. Model usage exists but no aggregate task counters or quality evaluation is tracked. | Large prompts and bad tool choices remain invisible or expensive. | Token/call budgets, usage ledger and an offline plus opt-in live evaluation suite. | Medium · I16, I17 | Report completion, permission outcomes, tokens, latency and failures by workflow/model. |
+| I24 · P3 | Optional search · Low | No implemented document index or evidence-ranked answer workflow. | Large-folder discovery may be poor, but the benefit of semantic retrieval is unknown. | Evaluate bounded text search with file/line references first. Only trial embeddings after measured misses. | Medium · P05, I23 | Held-out relevance and answer-evidence comparisons justify the extra disk/RAM and time. |
+
+## 19. Recommended features
+
+Effort is engineering days for one developer, including tests. Features overlap roadmap tasks. Adding these estimates to the phase estimates would double-count work.
+
+| Group · priority | User problem and practical benefit | Implementation, dependencies and design impact | Security and testing | Effort · interview value |
+|---|---|---|---|---|
+| Must-have · P0 · supervised workspace | Read notes without granting broad host control. Approve a precise file edit before it occurs. | Shared policy in the registry plus HTTP file handlers. Resolve workspace paths, create a diff and a single-use approval tied to arguments. Depends on local identity and typed operations. | Read-only default, confirmation for writes, separate external grants. Test approve/decline/expiry and file-changed-since-preview using disposable files. | 4–7 days · authority, race prevention and least privilege. |
+| Must-have · P1 · conversations and runs | Ask a follow-up, see whether work finished and safely cancel it. | Stable conversation IDs, idempotent runs, SQLite events, same-origin event stream. Depends on policy and a stable HTTP contract. | Enforce ownership, sanitize event payloads, cancel children and record uncertain external outcomes. Test restart, reconnect and duplicate submission. | 5–8 days · state machines, idempotency and async lifetimes. |
+| High-value · P1 · grounded file answers | Find the source of a summary or resolve two similarly named notes. | Bounded text search/read within grant, line-span references, empty-result response. No external index. Depends on file scope and real model evaluation. | Filter before retrieval. Validate cited paths and line bounds. Compare answers to a human-labeled mini corpus. | 3–5 days · retrieval quality and evidence. |
+| High-value · P1 · provider diagnostics and evals | Know whether a model can use tools and why a run failed. | Normalize capability, usage and errors. One reference provider, optional local profile and repeatable task set. Depends on shared factories. | No credentials in output, offline fixture in CI, explicit cost allowance for live samples. Verify failures and report denominators. | 3–5 days · separating orchestration correctness from model quality. |
+| Advanced differentiator · P2 · reversible edits | Recover when an approved edit changes the wrong content. | Store bounded before/after metadata for workspace-owned edits. Revert only if current content matches the recorded result. Depends on event history and approvals. | Snapshots inherit file sensitivity. Expire them. Test concurrent modification and decline recovery on conflict. | 2–4 days · optimistic concurrency and compensating actions. |
+| Future · P3 · optional local inference/retrieval experiment | Work offline or find relevant evidence when keyword search misses paraphrases. | Qualify one local model first. If the retrieval baseline fails, build an optional small local index and compare it under the same corpus. | Respect workspace scope and delete/refresh semantics. Benchmark cold/warm behavior on the target PC. | 3–7 days per experiment · model–hardware trade-offs and ablation. |
+| Avoid in this scope | A full OS kernel, unrestricted public agent, general-purpose remote shell, autonomous outbound workflows, Kubernetes, shared hosted vector service and multi-agent expansion. | These enlarge authority or operations before the target workflow passes its gates. | Revisit individual capabilities only against a measured user need and a bounded design. | No scheduled effort. |
+
+**AI experiment economics.** Each proposal below has a stopping rule.
+
+| Change and rationale | Compute / cost / limits | Evaluation gate |
+|---|---|---|
+| Multi-label routing plus a stable addendum addresses mixed-domain misses and repeated prompt text. Use simple rules against the set the policy allows. | Small CPU string checks, no new model call. Language coverage remains limited. | Compare tool-set recall, false inclusions, schema tokens and task success to existing rules on fixed paraphrases. |
+| Bound context by provider capacity. Retain recent complete tool/answer pairs, compress eligible older turns and record provenance. | Counting is CPU work. Model summaries add latency and billed tokens and can lose details. | Compare input tokens, retained facts and complete valid tool-call pairs on the same long conversations. Keep compaction only if quality holds. |
+| Bounded grounded search gives answers verifiable sources. Start with exact text and bounded chunks. | Linear local I/O for a small folder, no index service or embedding cost. Lexical matching misses synonyms. | Measure recall@k on labeled files, valid citation fraction, abstention on missing evidence and p95 latency. |
+| One local model plus one cloud reference separates model quality from transport bugs. Use identical routines and actual outputs. | CPU-only is possible with small quantized models. RAM, context, latency and accuracy vary. Cloud tokens incur provider-specific charges. | Record model revision, output quality, tool success, tokens, peak RAM and latency. Disable unsupported features for that profile. |
+| Evaluate failure recovery with a fixed suite, typed tool errors and budgets. Retry pre-effect requests under a deadline. | Offline fixtures are cheap and cannot measure model intelligence. Live repeated runs cost tokens and vary. | Every deterministic case passes. Report live successes/trials, cost per completed task, failure class and variation. |
+| Optional semantic retrieval only after measured search failures. Keep indices scoped and compare against lexical retrieval. | Model download, embedding CPU/RAM and reindex cost. No hosted vector database required. Stale chunks can hurt answers. | Predeclare minimum relevance lift and maximum laptop cost with owner. Remove the experiment if either gate fails. |
+
+## 20. Proposed system architecture
+
+one local Python service, one browser UI and one optional provider connection. Build the frontend once and serve it same-origin for local distribution. Keep a Vite proxy for development. Start with one worker. CLI and gateway use the same composition root and policies, with separate explicitly enabled profiles.
+
+```mermaid
+flowchart LR
+  User[Browser or CLI] --> Entry[Authenticated local entry point]
+  Entry --> Runs[Conversation and run service]
+  Runs --> State[(Local SQLite state)]
+  Runs --> Loop[Bounded agent loop]
+  Loop <--> Model[Provider adapter]
+  Loop --> Policy[Policy and argument validation]
+  Policy --> Read[Scoped read tools]
+  Policy --> Approval[Action preview and approval]
+  Approval --> Exec[Approved typed operation]
+  Read --> Files[Selected workspace]
+  Exec --> Files
+  Exec --> Connector[Optional scoped connector]
+  Runs --> Events[Sanitized run events]
+  Events --> User
+```
+
+A run owns deadlines, tool grants, cancellation and usage. The model proposes an action. The application decides whether it can execute. Keep connectors private to their adapter. If unrestricted code execution ever becomes essential, put it behind a separately designed OS isolation boundary. It is excluded from the initial product scope.
+
+**Proposed repository layout.** Keep the two existing application roots so current commands and imports can be migrated incrementally. The following are future paths and responsibilities.
+
+| Path | Responsibility and compatibility |
+|---|---|
+| `llm-os/server.py` and `nanobot/cli/` | Thin HTTP and CLI entry points. Keep existing launch commands while delegating construction to `nanobot/runtime.py`. |
+| `llm-os/nanobot/api/` | Route modules for runs, conversations, workspace and public settings. HTTP objects stop at this boundary. |
+| `llm-os/nanobot/agent/`, `providers/` and `channels/` | Retain the current loop, tool, model and channel interfaces. Pass explicit run context and inject capability policy at dispatch. |
+| `llm-os/nanobot/permissions/` | Capability definitions, workspace scopes, operation previews and approval validation shared by all entry points. |
+| `llm-os/nanobot/session/` | Conversation/run repository, atomic persistence and legacy importer. Add a separate storage package only if other consumers genuinely need it. |
+| `os_frontend/src/` | Keep current components and stores. Add a small typed API client and shared run/approval state before porting individual windows. |
+| `llm-os/tests/` and a frontend test directory | Retain current unit tests and add contract, policy and chosen workflow tests alongside their natural entry points. |
+
+## 21. Recommended technology stack
+
+- Qualify a patched Python 3.12 release for the first Windows profile. The source permits ≥3.11 and the container uses 3.12. Select a newer minor only after wheel compatibility and CI verification. Keep FastAPI, Pydantic and asyncio. [Python support status](https://devguide.python.org/versions/)
+- Keep React, TypeScript, Zustand and Vite. Start compatibility testing on a supported Node 24 LTS release. Use a maintained patched Vite version and generate the lock with the chosen npm version. [Node releases](https://nodejs.org/en/about/previous-releases)
+- Keep LiteLLM behind the existing provider interface. Support one validated model first. Make Google, WhatsApp, Matrix, cloud storage and embeddings opt-in. Maintain an explicit compatibility table by entry point.
+- Use standard-library SQLite for transactional run and approval state. Retain ordinary user documents and inspectable Markdown exports. Use pytest/asyncio for the backend, a small frontend test setup and one browser E2E runner when implementing the UI phase.
+
+## 22. Architectural decision records
+
+| ADR | Proposed decision | Why / trade-off | Revisit when |
+|---|---|---|---|
+| A01 | One local service, same-origin UI, one worker | Small trust boundary and reproducible demo. No high availability across host failure. | A measured workload or explicit multi-user product requires a different topology. |
+| A02 | Read-only default with typed approved writes | A narrowly scoped edit can be previewed and tested. General shell commands cannot offer equivalent guarantees. | A specific missing workflow has an OS-isolated design and owner approval. |
+| A03 | Separate conversation, run and event identities | Durable history, idempotency and cancellation have different lifetimes. More state is justified by existing session fragmentation. | A simpler implementation passes the same restart and reconnect tests. |
+| A04 | SQLite transaction for workflow state, files for user content | Recoverable local transitions without a service dependency. A database transaction cannot roll back a remote side effect. | Storage contention appears in a measured laptop workload. |
+| A05 | Keep existing agent/provider interfaces, qualify one model | Preserves useful tests and keeps integration work bounded. Advertised coverage will initially be narrower than adapter source coverage. | A second model passes the same task set for a concrete user need. |
+| A06 | Explicit connector startup and separate readiness | Offline startup remains possible and a failed integration has a visible status. Extra configuration is intentional. | A specific managed profile has documented privileges and repeatable provisioning. |
+
+## 23. Database and storage design
+
+config holds provider and tool settings, workspace sessions store JSONL, `memory/MEMORY.md` stores facts, `memory/HISTORY.md` stores a text log, and `cron/jobs.json` stores schedules. Sessions are logically appended in memory but rewritten on save. Documents remain ordinary files. Cloud sync is object storage. There are no SQL queries or database migrations in the audited request path.
+
+**Proposed minimum schema**
+
+| Entity | Fields and constraints | Lifecycle |
+|---|---|---|
+| Workspace and conversation | Opaque workspace ID, owner, approved root reference. Conversation ID, workspace FK, created/updated times. Index by workspace/time. | Check ownership at read/write. Export or delete under explicit user control. |
+| Run | ID, conversation FK, client request key, state, timestamps, provider/model and aggregate usage. Unique request key within conversation. | States include queued, running, awaiting approval, succeeded, failed, cancelled and interrupted. Persist valid transitions transactionally. |
+| Event / message | Run or conversation FK, monotonically ordered sequence, type, bounded content or sanitized summary. Unique sequence per parent. | Append in order, reconnect after last event, apply retention. Keep tool results scoped and bounded. |
+| Approval | ID, run FK, canonical action description or digest, target/version, expiry, decision and consumption time. | Consume once with a conditional transaction. Revalidate the target before performing the effect. Record indeterminate outcomes explicitly. |
+
+Keep secrets in a platform credential store behind opaque references. User-facing history and metadata require an explicit retention policy. First migration must be copy/import with a versioned manifest, preserve legacy JSONL/Markdown, verify counts and restore from a temporary backup. Start with a single writer. Introduce WAL or secondary indices only after a workload demonstrates a benefit.
+
+## 24. API design
+
+| Current contract | Verified implementation behavior |
+|---|---|
+| `POST /execute` | Accepts prompt and caller-provided user ID. Returns response, user ID and fresh session key. Waits up to 900 seconds. |
+| `GET /health` | Reports agent existence, model label and bus-routing flag. |
+| `GET /config`, `PUT /config`, `POST /config/reload` | Masked config read, nested update and partial live reload. Persistence and successful activation are separate. |
+| `POST /auth/google/start`, `GET /auth/google/status` | Invokes a named MCP tool for a consent URL or checks local token files. |
+| `GET /workspace/files`, `GET /workspace/files/read` | List metadata, preview text or deliver files. All need the same workspace boundary as agent tools. |
+
+**Proposed contract.** Create a conversation, then `POST /conversations/{id}/runs` with a prompt and a client request ID. Respond `202` with a run ID. `GET /runs/{id}` returns state and sanitized error information. `GET /runs/{id}/events` streams observable events with sequence numbers. `POST /runs/{id}/cancel` is idempotent. A separate approval-decision endpoint accepts the decision for one pending action. Provide paginated conversation history, bounded workspace browsing and a minimal settings DTO with explicit changed fields. Maintain `/execute` as a compatibility adapter during transition.
+
+Validate ownership and bounds before work. Use `401/403` for identity/authority, `409` for conflicting state, `413` for size, `422` for invalid input, `429` for capacity and `503` for unavailable required services. Mark an external effect's unknown completion explicitly. A UI reconnect reads the existing run instead of submitting the prompt again.
+
+## 25. Permission and security model
+
+1. **Establish identity and scope.** Bind locally, validate host/origin, authenticate the local client and associate each conversation with its owner and approved workspace. Check browser state-changing requests against cross-origin use.
+2. **Policy precedes execution.** Maintain capability metadata for each native and MCP operation. Default reads to the selected workspace. Deny unsupported operations. Validate schema, bounds, resolved target, ownership and network destination on every execution path.
+3. **Approve specific effects.** Preview target, operation, size and expected change. Bind the decision to run, action arguments, target version, expiry and owner. Denial, expiry or changed inputs terminate that proposal. Support dry-run for operations with a meaningful preview.
+4. **Bound resources and cleanup.** Enforce byte, time, iteration, cost and concurrency limits. Propagate cancellation to the run tree. Track uncertain external effects for reconciliation. Disable general shell, external send and public upload by default.
+5. **Control data leaving the machine.** Make the selected provider and egress visible. Separate secret storage from public settings. Restrict connector environments and destinations. Treat retrieved text and tool descriptions as untrusted. Never stream hidden model reasoning or secret tool parameters.
+6. **Recover and audit.** Log decision, operation class, sanitized target reference, outcome and elapsed time. Keep private payloads out of diagnostic logs. Offer reviewed rollback only for owned file operations that still match the recorded result.
+
+## 26. Testing strategy
+
+| Level | Exercise | Pass condition |
+|---|---|---|
+| Unit | Registry, provider normalization, paths, model budgets, state transitions, config patches and secret redaction | Repeatable offline cases include failure and boundary results. |
+| Integration | In-process API → queue → agent → actual scoped file tool → temporary store. Stub provider deterministically. Add a contract-only MCP fixture. | Correct responses, effects, history and terminal states with no network access or user profile data. |
+| Contract | Frontend DTOs and routes against OpenAPI. Legacy CLI/HTTP boot and channel profiles against one capability matrix. | Build and tests detect a missing route, secret field, unsupported setting or changed error type. |
+| Browser and accessibility | Start clean, choose workspace, submit query, inspect evidence, decline/approve edit, cancel and reconnect. | Keyboard-only path and agreed viewport matrix pass with truthful loading, error, empty and approval states. |
+| AI evaluation | Held-out prompts covering exact file choice, mixed intent, missing evidence, abstention and recovery. Opt-in live model runs. | Show successes/trials, grounded citations, valid calls, tokens and latency. No unsupported accuracy claim. |
+| Reliability | Interrupt lifecycle at commit boundaries, simulate slow models/429, disconnect UI, duplicate run and restart. | No duplicate effects or lost terminal records. Unknown external results surface for review. |
+| Release | Fresh Windows install and clean CI runner, locked frontend build, dependency advisories, optional-profile matrix and local-link check. | Every advertised capability has evidence or an explicit unsupported label. Never use personal files or production credentials for CI. |
+
+## 27. Performance optimization strategy
+
+Start with instrumentation at admission, first model call, each tool boundary, final persistence and response delivery. Use monotonic time, per-run model call/token totals, bounded error categories and aggregate counts. Keep prompt bodies out of telemetry. Measure with synthetic local files at several sizes, plus a separately authorized live-provider workload. Record runtime versions, model identity, input size, cold/warm state, sample size and p50/p95. Separate wall time from process CPU and peak RSS.
+
+**Proposed gates for target-PC validation.** Repeat the section 15 harness for at least 30 sequential requests per condition, then exercise two conversations and the configured capacity limit. Aim for local read-only orchestration p95 below 150 ms on the agreed reference machine. A cancellation acknowledgement under one second is a UI target. Completion depends on safe cleanup of the active operation. Assert configured byte limits, zero duplicate side effects and no growing live task count after 100 completed fixture runs. Profile before optimizing. Model latency, dollars per task and local-model RAM targets require owner-selected hardware/model data.
+
+## 28. Phased implementation roadmap
+
+**Recommended order** · P00 → P01 → P02 → P03 → P04 → P05 → P06 → P07 → P08 → optional P09 → P10 → P11 → P12 → P13 → P14. A phase identifier such as P01 is distinct from issue priority P1. P01 includes immediate containment. Keep demonstrations offline and supervised until P03 passes. Each phase requires an explicit instruction to begin, verified acceptance criteria, an updated tracker and a completion report before proceeding.
+
+Estimates are ranges for one developer familiarizing themselves with the code, with tests included. They are planning allowances, not observed durations. User availability, native-package support, provider access and release-scope changes can extend the schedule.
+
+| Phase | Deliverable | Estimated effort |
+|---|---|---|
+| P00 | Repository analysis and planning | Completed this audit session |
+| P01 | Stabilization and development environment | 3–5 days |
+| P02 | Architecture and code refactoring | 3–5 days |
+| P03 | Security and permission management | 5–8 days |
+| P04 | Core AI and LLM engineering | 3–5 days |
+| P05 | Memory, storage and retrieval | 3–5 days |
+| P06 | Core product workflows | 3–5 days |
+| P07 | UI and user experience | 3–5 days |
+| P08 | Performance and reliability | 2–4 days |
+| P09 | Optional differentiator | 2–4 days if selected |
+| P10 | Release-candidate QA | 3–5 days |
+| P11 | Installation on the owner's Windows PC | 1–3 days |
+| P12 | Documentation and private GitHub preparation | 2–3 days |
+| P13 | Distribution decision | 1–3 days for decision and local package check |
+| P14 | Final review and interview preparation | 2–3 days |
+
+### P00 · Repository analysis and planning
+
+#### Objective
+
+Establish an evidence-backed baseline and a bounded modernization plan.
+
+#### Current problem
+
+Documentation mixes implemented, partial and aspirational behavior.
+
+#### Proposed solution
+
+Trace entry points, compare contracts, run safe checks and maintain one plan.
+
+#### Why this approach
+
+A recorded baseline makes later improvements measurable.
+
+#### System design
+
+Inventory → source trace → isolated fixture → evidence and release gates.
+
+#### Files affected
+
+PROJECT_MASTER_PLAN.md only.
+
+#### Implementation tasks
+
+- [x] **P00.01** Inventory the baseline and trace all user entry points. Record the commit, main components and data stores.
+- [x] **P00.02** Run isolated checks and compare the implementation with first-party standards. Record tests, build failures and measurement boundaries.
+- [x] **P00.03** Write and verify the master plan, cross-check its references and confirm the only repository change is this file.
+
+#### Dependencies
+
+Read-only access to the independent import.
+
+#### Testing strategy
+
+Check inventory, source anchors, document structure, measurements and Git status.
+
+#### Edge cases
+
+Missing optional native packages and integrations without a test account.
+
+#### Acceptance criteria
+
+All 38 sections, current/proposed diagrams, issue register, owner decisions and phased gates present. Record failures honestly.
+
+#### Risks
+
+Mock provider results can be mistaken for live inference.
+
+#### Rollback plan
+
+At the end of Phase 0, the plan was the sole uncommitted artifact.
+
+#### Interview learning
+
+Distinguish source support, execution evidence and measured product quality.
+
+#### Completion status
+
+[x] Completed and verified against the inventory, test and build results in section 15, and the document checks in section 36.
+
+### P01 · Stabilization and development environment
+
+#### Objective
+
+Produce a repeatable, safe developer baseline on Windows.
+
+#### Current problem
+
+The UI build fails, profiles mix optional dependencies, and the API starts optional services eagerly.
+
+#### Proposed solution
+
+Fix the two build diagnostics, declare direct dependencies, lock the core profile and provide a loopback-only offline startup path.
+
+#### Why this approach
+
+A reliable baseline is needed before refactoring. Apply immediate containment to any path used by tests or demonstrations.
+
+#### System design
+
+One core/API profile, disabled external connectors, temporary workspace, explicit readiness.
+
+#### Files affected
+
+- Python packaging and optional bridge: `llm-os/pyproject.toml`, the new `requirements-windows-py312.lock`, `Dockerfile`, `bridge/package.json` and the new `bridge/package-lock.json`.
+- API and runtime in `llm-os`: `server.py`, `auth.py`, agent context, loop, subagents and tool router, MCP/web/cloud tool loading, provider initialization, custom and Codex providers, session migration, CLI bridge setup and Feishu type imports.
+- Frontend in `os_frontend`: `package.json`, `package-lock.json`, `tsconfig.app.json`, `vite.config.ts`, `ChatBar.tsx`, `Taskbar.tsx`, `configStore.ts` and `index.css`.
+- Verification and documentation: the new `llm-os/tests/test_local_startup.py`, `llm-os/tests/test_matrix_channel.py`, `README.md` and this plan.
+
+#### Implementation tasks
+
+- [x] **P01.01** Correct ref/CSS asset typing, qualify a patched supported Vite/Node pair and prove the locked production build.
+- [x] **P01.02** Separate core/API/dev/optional installs, declare missing direct imports and document/test the Matrix platform constraint.
+- [x] **P01.03** Establish a restricted local test profile, mandatory verified TLS, explicit MCP opt-in and a boot/read-only smoke test.
+
+#### Dependencies
+
+P00.01–03. Coordinate the reference runtime/model profile with the owner.
+
+#### Testing strategy
+
+Clean temporary environment, locked npm build, core pytest, no-network boot and health probe.
+
+#### Edge cases
+
+Missing provider, unavailable connector, path with spaces, missing Matrix native wheel.
+
+#### Acceptance criteria
+
+Build exits 0. Core health and one read-only fixture run succeed on a fresh setup. Optional failures are named. TLS failure never falls back to an unverified request.
+
+#### Risks
+
+Dependency upgrades can alter APIs and existing optional adapters.
+
+#### Rollback plan
+
+Retain prior lock and import baseline. Revert one packaging change at a time. Keep unsafe profiles disabled.
+
+#### Interview learning
+
+Direct vs transitive dependency, readiness vs liveness, reproducible environments.
+
+#### Completion status
+
+[x] Completed and verified on Windows x64 on 26 December 2026. The owner accepted the independent verification and requested a private checkpoint on `main` based on `1c2beba`. The checkpoint commit is titled `feat: stabilize Windows runtime, dependencies and offline startup`.
+
+| Gate | Implementation and verification |
+|---|---|
+| Frontend | Corrected the React input ref and CSS import types. The desktop reports workspace availability separately from model readiness. Node 24.24.0 LTS with npm 11.21.3 installed the lock with `npm ci --ignore-scripts`. `npm run build` passed TypeScript checks and Vite 6.4.6 bundled 44 modules. npm reported zero known vulnerabilities for the resolved frontend tree. |
+| Installation | Split core, API, development and optional integration packages in `llm-os/pyproject.toml`. Declared direct runtime dependencies and removed unused embedding packages. uv 0.13.13 synchronized 91 hash-pinned dependencies in a fresh CPython 3.12.16 environment. Built the project wheel offline and checked all 92 installed packages with `uv pip check`. The installed wheel includes the server, templates and bridge inputs. |
+| Offline startup and file access | Default startup binds to IPv4 loopback, reads only the selected workspace, and stores runtime files in a separate temporary directory. Starting without a model or credentials returned HTTP 200 for health and file reads and 503 for execution. An in-process model fixture called the real file tool and returned the note contents through the normal HTTP and message-bus path. A separate socket test fetched the desktop HTML and repeated the health, file and unavailable-model checks through Vite against the installed API. |
+| Connector and transport regressions | MCP requires explicit configuration. Tests cover an empty mapping, a named unavailable connector and an inactive connector when credentials are missing. A simulated certificate failure produced one verified HTTPS attempt and an error. The optional WhatsApp bridge now pins its dependency tree and uses Baileys 7.3.1, replacing the deprecated release candidate. A clean bridge install, TypeScript build and import of the compiled server passed. npm reported zero known vulnerabilities for this lock. |
+| Initial regression suite | Before independent review, `python -m pytest -q -rs` completed with 119 passed and one optional module skipped in 10.59 s. The final results are recorded below. [Phase 1 tests](llm-os/tests/test_local_startup.py) |
+
+**Reproduction.** The [Windows setup](README.md#windows-development-setup) gives install, test, build, start and stop commands. To regenerate the Windows lock with uv 0.13.13, run this in `llm-os` and review the resulting dependency changes:
+
+```powershell
+uv pip compile pyproject.toml --extra api --extra dev --python-version 3.12.0 --python-platform windows --generate-hashes --only-binary :all: --no-annotate --no-header --default-index https://pypi.org/simple --system-certs --quiet --output-file requirements-windows-py312.lock
+```
+
+**Limits and remaining work.** A binary-only Windows resolution of `matrix-nio[e2e]` could not obtain `python-olm`. The skipped module contains 46 Matrix test definitions. Live inference and external services, including WhatsApp delivery, require separate acceptance tests. Docker was unavailable for an image build. The broader trusted-operator API remains opt-in, with its permission and configuration issues tracked in sections 18 and 28. P02 is next in sequence and awaits owner instruction.
+
+#### Independent Phase 1 review
+
+**Decision · 26 December 2026.** Ready to begin P02 on the qualified Windows development profile when authorized. The review covered the working-tree diff against `1c2beba`, the new lockfiles and tests, the wheel, both JavaScript builds and the normal source and installed entry points. P02 remains pending.
+
+| Phase 1 requirement | Evidence from the reviewed implementation |
+|---|---|
+| P01.01 · Frontend | A clean install with Node 24.24.0 and npm 11.21.3 reproduced both locks. TypeScript passed and Vite 6.4.6 built 44 modules. Headless Chrome loaded the production bundle through Vite preview, opened a nested workspace note, and navigated back via its parent breadcrumb. The page made 12 loopback HTTP requests, zero external page requests and produced zero browser runtime exceptions during that check. |
+| P01.02 · Packaging | Windows x64 CPython 3.12.16 with uv 0.13.13 synchronized all 91 hash-pinned dependencies and installed the wheel built offline. `uv pip check` passed for all 92 packages. A separate core-only wheel installation passed its 79-package consistency check and ran the CLI without FastAPI, pytest, MCP or Matrix. The installed CLI built the bundled WhatsApp bridge and reused the completed build. Both npm audits reported zero findings. PyPI release metadata reported no active advisories for the 91 pinned Python versions on the review date. |
+| P01.03 · Local runtime | With no model or credentials, the installed server returned 200 for health and reading a workspace note, 503 for chat and 404 for administration. Separately, the documented `python server.py` entry point connected to a local model-protocol fixture at port 11434, offered only the two read tools, made two model calls, and returned the file's exact contents. The workspace still contained only the original note. Verified TLS failed closed on the simulated certificate error. |
+| Optional connector behavior | Tested the real MCP 1.30.0 client separately. Unavailable SSE and streamable HTTP fixtures each appeared by name in configured health, and the API started and stopped successfully. An explicitly configured local stdio fixture returned a note through its registered tool. Shutdown removed the tool and closed the fixture. |
+
+**Issues found and fixed**
+
+- Browser file paths used Windows separators and broke nested breadcrumbs. Workspace routes now emit portable paths, handle missing and inaccessible entries, and run blocking file I/O outside the API event loop. Text previews previously read the whole file. The regression test observes a maximum read request of 1,048,577 characters, including the one character used to detect truncation. Scoped file listings also filter entries that resolve outside the workspace.
+- The desktop requested fonts from Google during startup. It now uses the existing local font fallbacks. An absent favicon reference was removed.
+- An older bridge executable could bypass its new dependency lock. The CLI now builds in a temporary directory and publishes a cache entry keyed by its manifests and sources only after the build succeeds. A failed build can be retried, and the Windows login command runs the compiled entry with Node. The review exercised the launcher without pairing a real account.
+- A real MCP transport failure cancelled configured API startup. Each connector now owns its task and resources, bounds its handshake with the configured timeout, reports its own failure and unregisters its tools on shutdown. Explicit stdio commands launch once.
+- The Matrix suite previously skipped even when an installed client had broken dependencies. Only absence of the Matrix client skips the module. A partial opt-in installation now surfaces its import error.
+
+**Final test record.** The initial suite was independently reproduced at 119 passed and one skipped. Four new regression checks failed before the file and bridge fixes. A separate real-client probe reproduced the connector startup failure. After the fixes, the full suite completed with **124 passed, one optional module skipped, zero failures in 10.34 s**. The final suite includes five new review regressions. Full-tree syntax and undefined-name checks passed. The server, connector and startup tests passed the configured Ruff rules. Full repository lint still reports 71 findings, down from 80 on the imported baseline. Git whitespace checks passed. [Local startup tests](llm-os/tests/test_local_startup.py) · [CLI tests](llm-os/tests/test_commands.py)
+
+**Unverified scope.** A fresh binary-only Matrix resolution confirmed that `python-olm` lacks a usable Windows wheel. The 46 definitions in the skipped module were not executed. Docker image startup, real provider quality and live external account delivery remain open. The configured settings reload issue I11, broader permission work and sustained performance measurements remain assigned to their roadmap phases. The [Windows setup](README.md#windows-development-setup) gives the manual reproduction steps.
+
+### P02 · Architecture and code refactoring
+
+#### Objective
+
+Make entry points share one testable service graph.
+
+#### Current problem
+
+Duplicated provider setup, module globals and mutable tool context complicate changes.
+
+#### Proposed solution
+
+Introduce a composition root and explicit run context, then extract handlers with compatibility tests.
+
+#### Why this approach
+
+Isolating construction makes later policy checks consistent across entry points.
+
+#### System design
+
+HTTP/CLI/gateway → runtime builder → provider, tool registry, run context and lifecycle owner.
+
+#### Files affected
+
+llm-os/server.py, nanobot/cli/commands.py, nanobot/agent/loop.py, agent/subagent.py and new focused runtime/API modules under llm-os.
+
+#### Implementation tasks
+
+- [ ] **P02.01** Unify provider/tool construction and represent entry-point-specific capabilities explicitly.
+- [ ] **P02.02** Inject run-local destination and workspace context into tools. Retain ordering until concurrency tests pass.
+- [ ] **P02.03** Extract typed routes and lifespan ownership. Exercise shutdown, failure to initialize and repeat initialization.
+
+#### Dependencies
+
+P01 passes. Preserve externally visible CLI/HTTP behavior except documented fixes.
+
+#### Testing strategy
+
+Snapshot capabilities per entry point, compare successful fixture output, run existing core regressions.
+
+#### Edge cases
+
+Provider selection by alias, absent optional connector, partial startup and a second shutdown.
+
+#### Acceptance criteria
+
+The same supported profile chooses the same provider and policy. Each owned task or connection has one cleanup owner.
+
+#### Risks
+
+Removing the global lock before isolating state can cross-wire recipients.
+
+#### Rollback plan
+
+Leave the old entry points as compatibility adapters while replacing construction incrementally.
+
+#### Interview learning
+
+Dependency inversion, composition root, resource lifetime and cohesion.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P03 · Security and permission management
+
+#### Objective
+
+Make the first useful workflow safe by deterministic design.
+
+#### Current problem
+
+HTTP identity, file/egress boundaries, secret handling and side-effect approvals are incomplete.
+
+#### Proposed solution
+
+Authenticate the local UI, implement common capabilities and require scoped approval for effects.
+
+#### Why this approach
+
+The host must enforce authority regardless of model text or tool descriptions.
+
+#### System design
+
+Entry authentication → scope → registry policy → approval → bounded executor and audit event.
+
+#### Files affected
+
+API/auth/settings routes, config/loader.py, agent/tools, subagent factory, provider adapters, frontend settings and approval control.
+
+#### Implementation tasks
+
+- [ ] **P03.01** Implement local session and origin checks, shared workspace resolution and bounded network/file policies.
+- [ ] **P03.02** Add capability metadata, preview/approval/deny flows and resource limits to direct, delegated and scheduled operations.
+- [ ] **P03.03** Replace secret-bearing settings responses and whole-object saves. Add redacted audit events and fail-closed transport tests.
+
+#### Dependencies
+
+P01 containment and P02 shared construction. Select the allowed workspace/write policy.
+
+#### Testing strategy
+
+Policy units, schema/secret round trips, disposable workspace tests and synthetic connector/transport failures.
+
+#### Edge cases
+
+Expired approval, changed target, path aliases, redirected destination, cancelled execution, untrusted document text.
+
+#### Acceptance criteria
+
+All registered paths invoke the policy. Read-only mode has zero writes/egress. Denied actions, secret outputs and unverified TLS requests all count zero.
+
+#### Risks
+
+Over-broad grants, cached credentials or a second entry point could invalidate the boundary.
+
+#### Rollback plan
+
+Disable affected capability and keep default read-only mode. Preserve prior data and credential references.
+
+#### Interview learning
+
+Authentication vs authorization, confinement, time-of-check/time-of-use.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 5–8 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P04 · Core AI and LLM engineering
+
+#### Objective
+
+Produce predictable, measurable tool-calling behavior.
+
+#### Current problem
+
+Routing is single-domain, budgets are coarse and provider failures can look like success.
+
+#### Proposed solution
+
+Normalize failures and usage, fix prompt growth, evaluate deterministic routing and one real model.
+
+#### Why this approach
+
+Small focused changes can be compared with the frozen baseline.
+
+#### System design
+
+Provider adapter → normalized result → policy-filtered registry → bounded loop → run result.
+
+#### Files affected
+
+nanobot/providers, agent/tool_router.py, agent/loop.py, tests and a small evaluation corpus.
+
+#### Implementation tasks
+
+- [ ] **P04.01** Normalize provider error, usage, tool-call and finish semantics. Add timeout and retry budgets.
+- [ ] **P04.02** Correct prompt duplication and implement policy-aware multi-domain selection. Compare with the current rules.
+- [ ] **P04.03** Build the labeled tool/answer suite and run one owner-approved reference profile. Record cost, variance and failures.
+
+#### Dependencies
+
+P02 shared runtime and P03 tool policy. Permission/budget for any paid evaluation.
+
+#### Testing strategy
+
+Offline contract cases plus opt-in held-out model tasks. Record repetitions, all failures and usage.
+
+#### Edge cases
+
+Malformed calls, absent tool, unsupported model, rate limit, context limit, mixed domains.
+
+#### Acceptance criteria
+
+Fixtures classify all planned errors, enforce budgets and never repeat side effects. Publish model-specific task counts and token totals for supported profiles.
+
+#### Risks
+
+Provider variation makes single-run quality claims unreliable.
+
+#### Rollback plan
+
+Revert routing/prompt changes independently. Keep deterministic limits and authorization.
+
+#### Interview learning
+
+Function calling, context economics, accuracy vs cost, model evaluation.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P05 · Memory, storage and retrieval
+
+#### Objective
+
+Keep follow-ups coherent and local state recoverable.
+
+#### Current problem
+
+Web conversation identity changes per request, and plaintext whole-file persistence has weak recovery.
+
+#### Proposed solution
+
+Separate session/run keys, introduce minimal transactional records and bounded scoped context.
+
+#### Why this approach
+
+Stable identity fixes a reproduced user-visible defect before any retrieval experiment.
+
+#### System design
+
+Conversation → messages/runs/events in SQLite. User files stay in the workspace. Markdown exports remain inspectable.
+
+#### Files affected
+
+server/API schemas, nanobot/session/manager.py, agent/context.py, agent/memory.py, migration and retention tests.
+
+#### Implementation tasks
+
+- [ ] **P05.01** Define stable conversation/run keys and add transactional persistence with idempotent legacy import.
+- [ ] **P05.02** Protect consolidation updates, bound context and implement explicit export, retention and deletion.
+- [ ] **P05.03** Implement scoped bounded text retrieval with verifiable references. Establish lexical quality before considering embeddings.
+
+#### Dependencies
+
+P02 service boundary, P03 ownership and P04 normalized results.
+
+#### Testing strategy
+
+Legacy JSONL fixtures, two-user scope tests, restart and interrupted migration, evidence retrieval cases.
+
+#### Edge cases
+
+Corrupt record, duplicate import, simultaneous consolidation, missing source, forgotten conversation.
+
+#### Acceptance criteria
+
+Two turns share context. Two conversations remain isolated. Repeated migration adds zero duplicate records. Export/delete and restore are verified on a copy.
+
+#### Risks
+
+Migration can lose history. Summaries may preserve incorrect or private facts.
+
+#### Rollback plan
+
+Keep a versioned backup and legacy read path until verified. Restore into a separate directory.
+
+#### Interview learning
+
+Transactions, identity, context windows, retention and provenance.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P06 · Core product workflows
+
+#### Objective
+
+Deliver one useful supervised workflow from prompt to verified result.
+
+#### Current problem
+
+The browser cannot reliably track, cancel or safely retry work.
+
+#### Proposed solution
+
+Implement read/summarize and preview/edit tasks with durable runs and safe cancellation.
+
+#### Why this approach
+
+A small feature set can be verified through normal user entry points.
+
+#### System design
+
+Run service admits work, persists transitions, invokes scoped tools and records final effect or uncertainty.
+
+#### Files affected
+
+API run endpoints, agent/loop.py, agent/tools/filesystem.py, session/run store, task tests.
+
+#### Implementation tasks
+
+- [ ] **P06.01** Implement authenticated run creation/status with request-key deduplication and bounded admission.
+- [ ] **P06.02** Expose read-and-cite and preview-edit flows, with truthful results and tested stale-file conflict behavior.
+- [ ] **P06.03** Propagate cancellation to owned tasks, record unknown outcomes and reconcile interrupted runs at startup.
+
+#### Dependencies
+
+P03 approvals, P04 model contract and P05 durable identity.
+
+#### Testing strategy
+
+Execute scoped file read and approved edit. Repeat a request, cancel queued/running work, restart and inspect terminal records.
+
+#### Edge cases
+
+Concurrent edits, file changed during approval, duplicate submit, caller disconnect, pending external outcome.
+
+#### Acceptance criteria
+
+An accepted request produces one run and at most one approved effect. Cancellation and reconnect return accurate status. Citations resolve to actual file lines.
+
+#### Risks
+
+Task cancellation cannot reverse an already completed external action.
+
+#### Rollback plan
+
+Disable new writes and retain view/export access to existing runs.
+
+#### Interview learning
+
+Idempotency, state machines and compensating actions.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P07 · UI and user experience
+
+#### Objective
+
+Make supervision and recovery understandable from the desktop.
+
+#### Current problem
+
+Streaming/status, settings, focus handling and conversation history are incomplete.
+
+#### Proposed solution
+
+Share a typed client, expose sanitized run events, show approvals and support a keyboard workflow.
+
+#### Why this approach
+
+Visible evidence and safe controls matter more than additional desktop widgets.
+
+#### System design
+
+React client → authenticated API → run events. One active view per run, resumable after reconnect.
+
+#### Files affected
+
+os_frontend/src/components, stores, styles, API event/approval adapters and browser tests.
+
+#### Implementation tasks
+
+- [ ] **P07.01** Build one typed API client, conversation history and observable run-event subscription with reconnect.
+- [ ] **P07.02** Add workspace/model onboarding, explicit permissions, write preview and understandable error states.
+- [ ] **P07.03** Repair keyboard/focus handling, narrow layouts and offline fonts. Verify the complete path in a browser.
+
+#### Dependencies
+
+P05 history and P06 run lifecycle. Agree target screen size and demo workflow.
+
+#### Testing strategy
+
+Keyboard-only walkthrough, narrow viewport, failed/slow response, first run and reconnect in real browser.
+
+#### Edge cases
+
+No workspace selected, provider offline, permission denied, expired approval and multiple tabs.
+
+#### Acceptance criteria
+
+New user can choose workspace, ask, verify, decline/approve and cancel without guessing status. No fabricated progress or provider reasoning is displayed.
+
+#### Risks
+
+Scope creep toward decoration and fragile event reconnection.
+
+#### Rollback plan
+
+Keep a simple accessible non-streaming status view while replacing UI sections.
+
+#### Interview learning
+
+Accessibility, optimistic UI boundaries, SSE replay and affordances.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P08 · Performance and reliability
+
+#### Objective
+
+Bound interactive latency, memory and recovery under the agreed laptop workload.
+
+#### Current problem
+
+Buffered I/O, a global queue bottleneck and incomplete instrumentation hide actual costs.
+
+#### Proposed solution
+
+Measure stage timings first, then address evidenced bottlenecks with bounds or offload.
+
+#### Why this approach
+
+One local process can meet the initial requirement if it remains responsive during slow work.
+
+#### System design
+
+Per-run stage timings, concurrency limits, paginated files, bounded tool I/O and orderly shutdown.
+
+#### Files affected
+
+agent loop/tools, bus, run service, workspace routes, benchmarks and shutdown tests.
+
+#### Implementation tasks
+
+- [ ] **P08.01** Add bounded metrics and replay the fixed fixture plus approved live workload.
+- [ ] **P08.02** Page/bound expensive reads and offload proven blocking calls. Verify limits under concurrent requests.
+- [ ] **P08.03** Test graceful shutdown and restart with in-flight work. Publish before/after results and remaining bottlenecks.
+
+#### Dependencies
+
+P06 workload and P07 observable UX. Section 15 baseline.
+
+#### Testing strategy
+
+Repeat warm/cold measurements, two-conversation traffic, slow fixture connector and cancellation/shutdown.
+
+#### Edge cases
+
+Noisy hardware, very large inputs, unavailable provider and blocked disk.
+
+#### Acceptance criteria
+
+Publish comparable p50/p95, RSS, CPU, calls and bytes. Meet or revise section 27 gates with evidence. No leaked work after the fixture sequence.
+
+#### Risks
+
+Optimizing a mock path may help little with real inference latency.
+
+#### Rollback plan
+
+Revert individual optimizations, retain instrumentation and resource caps.
+
+#### Interview learning
+
+Queueing, event-loop stalls, backpressure and measurement design.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 2–4 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P09 · Optional differentiator
+
+#### Objective
+
+Demonstrate one improvement with evidence of practical value.
+
+#### Current problem
+
+Reversibility or search quality may still limit the selected workflow.
+
+#### Proposed solution
+
+Prefer reversible scoped edits. Evaluate semantic retrieval only if search measurements justify it.
+
+#### Why this approach
+
+A single bounded experiment is feasible for a student and easy to explain.
+
+#### System design
+
+Optional component behind existing policy, storage and eval boundaries.
+
+#### Files affected
+
+Selected component only: file edit snapshots/recovery or optional retrieval adapter and evaluation.
+
+#### Implementation tasks
+
+- [ ] **P09.01** Select one hypothesis with a user task, baseline, success threshold and cost ceiling.
+- [ ] **P09.02** Run the smallest scoped experiment and record the keep/defer decision with an acceptance test.
+
+#### Dependencies
+
+P05, P06, P08 and an owner-selected hypothesis. May be deferred explicitly.
+
+#### Testing strategy
+
+Paired comparison against the existing workflow on identical inputs and hardware.
+
+#### Edge cases
+
+Changed file after edit, expired snapshot or stale retrieval index.
+
+#### Acceptance criteria
+
+Either a measured improvement passes the agreed budget and security gates, or the experiment is documented as deferred/rejected.
+
+#### Risks
+
+Extra model weights, sensitive snapshots or feature creep.
+
+#### Rollback plan
+
+Disable the feature and retire its generated data through the retention procedure.
+
+#### Interview learning
+
+Ablation, value of information and reversible changes.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 2–4 days if selected. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P10 · Release-candidate QA
+
+#### Objective
+
+Establish what the candidate actually supports.
+
+#### Current problem
+
+Passing units alone do not establish a working product across install, UI, model and permissions.
+
+#### Proposed solution
+
+Execute the release matrix, fix regressions and repeat failed gates.
+
+#### Why this approach
+
+Separate core and optional results so a skipped integration cannot appear verified.
+
+#### System design
+
+Fresh environment → normal entry points → functional, security, recovery and performance evidence.
+
+#### Files affected
+
+tests, frontend/browser tests, evaluation corpus and verification records.
+
+#### Implementation tasks
+
+- [ ] **P10.01** Run full core and declared optional test matrices and verify clean isolated startup on supported OS versions.
+- [ ] **P10.02** Repeat target workflows, failure recovery, permissions and model-quality evaluations. Triage and rerun regressions.
+- [ ] **P10.03** Record evidence and remaining limitations against the definition of done.
+
+#### Dependencies
+
+P01–P08. P09 complete or explicitly deferred.
+
+#### Testing strategy
+
+Unit, API, UI, offline, opt-in live, policy, recovery, performance and fresh-install tests.
+
+#### Edge cases
+
+No Internet, unsupported model, native package unavailable, permission denied and restart mid-task.
+
+#### Acceptance criteria
+
+No open P0 for the release surface. Mandatory tests/build pass. Every skipped optional capability has a visible reason.
+
+#### Risks
+
+External provider drift can invalidate earlier results.
+
+#### Rollback plan
+
+Block release, narrow the declared support profile and retest the revised candidate.
+
+#### Interview learning
+
+Test pyramid, contract verification and release gates.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P11 · Installation on the owner's Windows PC
+
+#### Objective
+
+Make start, stop and recovery reproducible for the owner.
+
+#### Current problem
+
+The current audit used a development interpreter with pre-existing packages.
+
+#### Proposed solution
+
+Provide a version-checked PowerShell workflow with safe defaults and test on the actual target machine.
+
+#### Why this approach
+
+Real hardware closes the gap between a harness and a usable application.
+
+#### System design
+
+Launcher selects a locked profile, private workspace, secrets reference and loopback service.
+
+#### Files affected
+
+Windows launcher/stop scripts, install guide and supported hardware table.
+
+#### Implementation tasks
+
+- [ ] **P11.01** Prepare exact PowerShell install/start/stop and troubleshooting instructions for the selected locked profile.
+- [ ] **P11.02** Validate from a fresh environment on the owner's PC, including real model behavior, restart and resource measurements.
+
+#### Dependencies
+
+P10 release candidate, available disk/RAM/model choice and owner participation for credentials.
+
+#### Testing strategy
+
+Use a clean environment, personally authorized workspace, real model and explicit shutdown/restart.
+
+#### Edge cases
+
+Spaces in paths, occupied port, missing GPU, offline cache, absent credentials and optional connector disabled.
+
+#### Acceptance criteria
+
+Owner can install, run both turns, stop safely and restart using only documented commands. Record tested versions and limitations.
+
+#### Risks
+
+Hardware or network may not support the selected local model.
+
+#### Rollback plan
+
+Stop the service, retain data and switch to the last verified profile. Uninstall only with owner approval.
+
+#### Interview learning
+
+Runtime compatibility and operational reproducibility.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 1–3 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P12 · Documentation and private GitHub preparation
+
+#### Objective
+
+Present the verified project honestly and preserve provenance.
+
+#### Current problem
+
+README paths and capability/impact claims exceed the verified evidence.
+
+#### Proposed solution
+
+Rebuild onboarding and reference docs from passing commands and tests. Add private CI and release checks.
+
+#### Why this approach
+
+Recruiters can follow one complete, reproducible demonstration.
+
+#### System design
+
+CI builds the supported profile and links evidence to README, diagrams and changelog.
+
+#### Files affected
+
+README.md, existing license/attribution references, CI config and selected docs/screenshots.
+
+#### Implementation tasks
+
+- [ ] **P12.01** Replace unsupported badges/claims and broken links. Add verified diagrams, screenshots, commands and limitations.
+- [ ] **P12.02** Configure core CI checks and prepare private release metadata, attribution review and publication approval gate.
+
+#### Dependencies
+
+P10 QA and P11 install evidence. Owner approval before remote publication.
+
+#### Testing strategy
+
+Resolve links, run documented commands, review screenshots for personal data, verify release checklist.
+
+#### Edge cases
+
+Unverified demo links, misleading badges, private accounts or secrets in screenshots.
+
+#### Acceptance criteria
+
+README covers setup, stack, architecture, security, tests, examples, limits and license. Claims link to actual results.
+
+#### Risks
+
+Documentation can expose data or imply unsupported guarantees.
+
+#### Rollback plan
+
+Keep repository private. Revert docs/CI separately from runtime changes.
+
+#### Interview learning
+
+Communicating scope, evidence and authorship.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 2–3 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P13 · Distribution decision
+
+#### Objective
+
+Choose the smallest distribution method matching the permission model.
+
+#### Current problem
+
+A hosted host-control endpoint is inappropriate for the intended laptop workload.
+
+#### Proposed solution
+
+Prefer local browser plus local backend. Evaluate packaging only with a measurable usability case.
+
+#### Why this approach
+
+Local delivery preserves workspace ownership and limits operations cost.
+
+#### System design
+
+Local artifact, optional static walkthrough, or a separately restricted demonstration with disposable data.
+
+#### Files affected
+
+Distribution notes, packaging definitions only if approved. No live link until verified.
+
+#### Implementation tasks
+
+- [ ] **P13.01** Compare local, packaged and demo options using section 30 and the owner's privacy/cost preferences.
+- [ ] **P13.02** Verify the chosen local artifact or separately approved restricted demo and record the distribution decision.
+
+#### Dependencies
+
+P10–P12 and explicit owner approval for any deployment or change of visibility.
+
+#### Testing strategy
+
+Install the selected artifact locally or verify that a static demo has no agent endpoint.
+
+#### Edge cases
+
+Public viewers, expired demo, untrusted sample input and unexpected billing.
+
+#### Acceptance criteria
+
+Record costs, boundaries, rollback and a verified distribution choice. A private local-only release is a complete decision.
+
+#### Risks
+
+Public operations can create privacy, maintenance and cost obligations.
+
+#### Rollback plan
+
+Withdraw optional artifact/demo and continue local-only. Review before any external action.
+
+#### Interview learning
+
+Trust boundaries, threat models and distribution trade-offs.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 1–3 days for decision and local package check. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+### P14 · Final review and interview preparation
+
+#### Objective
+
+Turn the verified implementation into an accurate demonstration and explanation.
+
+#### Current problem
+
+Claims need to be defensible under technical questioning.
+
+#### Proposed solution
+
+Review the final diff and gates, rehearse a short workflow and write evidence-based résumé material.
+
+#### Why this approach
+
+A reproducible trace and one measured trade-off communicate engineering depth.
+
+#### System design
+
+Map the live workflow to UI, API, provider, tool policy, store and observed outcomes.
+
+#### Files affected
+
+Final review notes, demonstration outline, interview answers, résumé bullets and progress tracker.
+
+#### Implementation tasks
+
+- [ ] **P14.01** Review all priority gates and compare the final evidence to the original baseline.
+- [ ] **P14.02** Prepare and rehearse timed explanations, system-design Q&A, trade-offs and résumé bullets based on verified results.
+
+#### Dependencies
+
+P10–P13, owner sign-off on completed scope.
+
+#### Testing strategy
+
+Rehearse from clean launch, show both a denied and successful operation, compare against the import, challenge each claim.
+
+#### Edge cases
+
+Live model unavailable, stale measurements, unknown answer or a deliberately unsupported feature.
+
+#### Acceptance criteria
+
+30-second, one-minute and three-minute explanations, technical Q&A, measured comparison and owner-led walkthrough all verified.
+
+#### Risks
+
+Overclaiming model autonomy or productivity undermines interview credibility.
+
+#### Rollback plan
+
+Use the recorded verified local workflow or prerecorded demonstration. Keep unverified claims out.
+
+#### Interview learning
+
+Explaining trade-offs, defending measurements and acknowledging limits.
+
+#### Completion status
+
+[ ] Not started. Estimated effort is 2–3 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+
+
+## 29. Local installation strategy
+
+**Primary target** · single-user Windows laptop. Phase 0 used Python 3.12.0 and Node 22.14.0. Phase 1 verified clean, isolated installs on Windows x64 with CPython 3.12.16 and Node 24.24.0. P11 covers installation and hardware-specific checks on the owner's PC.
+
+| Profile | Provisional minimum for a trial | Recommended starting point | Connectivity and cost |
+|---|---|---|---|
+| Cloud model, local tools | Modern 64-bit Windows, 2 CPU cores, 8 GiB RAM, ~5 GiB free for a **lean proposed profile**, no dedicated GPU | 4+ cores, 16 GiB RAM, 10 GiB free and SSD | Internet for installation and model calls. User-owned API account, explicit budget and approved data egress. Core storage requires no paid service. |
+| Small local tool-capable model | 4 CPU cores, 16 GiB RAM and 15+ GiB free as a trial envelope | 6+ cores, 24–32 GiB RAM, 30+ GiB free, SSD. Supported GPU optional for acceleration | Download the model once. CPU-only speed, usable context and tool accuracy must be measured. Electricity and disk replace per-token charges. |
+| Optional development integrations | Extra space and dependencies vary for Matrix, the Node bridge, Docker or model weights | Install only the profile being tested. Reserve extra headroom for containers or native builds. | OAuth/account access only for the selected connector. No credentials required for the offline test fixture. |
+
+These are hardware **estimates for validation**, not published minimum requirements. The current heavy all-in-one Python dependency set can exceed a lean-profile estimate. Actual model weights, quantization, context/KV cache, runtime, OS memory and installer caches determine capacity. Record peak RSS/VRAM, free disk after install and p95 response time on the actual machine. [Ollama Windows guidance](https://docs.ollama.com/windows)
+
+**Planned install contract.** Use an isolated Python environment and pinned core/API/test dependencies inside `llm-os`. Frontend dependency install and build run in `os_frontend`. Choose a workspace explicitly, create a local secret reference, keep MCP and cloud sync off until enabled, and use one loopback startup command. Provide stop, status and recovery commands alongside it. SQLite comes with Python. Track separate optional model and connector profiles. A fresh real installation and final launcher belong to P11.
+
+**Safe Phase 0 verification in PowerShell** from the repository root:
+
+```powershell
+git rev-parse --short HEAD
+git status --short
+Select-String -Path .\PROJECT_MASTER_PLAN.md -Pattern '^## [0-9]+\.'
+Select-String -Path .\llm-os\server.py -Pattern '^@app\.'
+Select-String -Path .\llm-os\nanobot\agent\tool_router.py -Pattern 'domain_matched'
+```
+
+The reference test procedure uses a disposable copy, a temporary profile/workspace, outbound network and child-process guards and no real secrets. Run `python -m pytest -q --continue-on-collection-errors` with the selected test dependencies in that copy, and `npm ci` followed by `npm run build` in its frontend folder. section 15 records the actual collection/build failures. Future installation docs must distinguish creating an editable developer environment from running a release artifact.
+
+## 30. Deployment strategy
+
+| Option | Benefit / technical requirements | Cost and security implications | Decision |
+|---|---|---|---|
+| Local CLI | Small footprint, native filesystem, terminal setup | Local resources plus chosen model fees. Same tool policy as UI required. | Keep for development and diagnostics. |
+| Web UI with local backend | Familiar browser, rich previews, one loopback service serving built assets | Low operating cost. Requires authenticated same-origin requests and workspace scoping. | **Preferred first distribution.** |
+| Desktop executable | Simple launch and OS integration | Build/sign/update/support effort. Packaging native deps and secrets requires testing. | Defer until local install friction is measured. |
+| Docker installation | Reproducible gateway environment when build inputs and profiles are fixed | Container runtime overhead, especially on Windows. Volume mounts and credentials set the real boundary. Current Compose is gateway/CLI only. | Optional verified gateway profile after P10. |
+| Cloud-hosted full app | Remote browser access | Recurring hosting, model/egress cost, identity, tenant separation and operations. It cannot safely assume access to a user's laptop. | Exclude unrestricted host-control service from public deployment. |
+| Restricted public demonstration | Recruiter can see behavior without installing | A recorded/static demo needs only hosting. An interactive demo needs disposable data, quotas, no personal access, and a separately reviewed authority model. | Prefer a real recorded demo. Explicit approval precedes publication. |
+| Local tools plus cloud inference | Stronger model may work on modest hardware | Documents included in prompts leave the machine. User controls provider, consent and spend. | Optional profile, compared with a fully local model. |
+
+No deployment occurred during Phase 0. The choice at P13 can be a verified private local release. Add a public URL to the README only if a separately approved deployment exists and passes its checks.
+
+## 31. GitHub publishing strategy
+
+The prior task created the independent private repository under `amitkumar908`. Baseline `main` is `1c2beba`. This audit creates a local planning document. For future authorized releases, verify authenticated owner, repository, visibility and branch, review staged files and dependency locks for secrets, preserve existing attribution and license, and obtain approval before pushing or making anything public. Keep genuine development history. Do not use the inherited automatic dated-commit script. [Attribution](ATTRIBUTION.md) · [original license](llm-os/LICENSE)
+
+## 32. Documentation strategy
+
+Maintain this file as the decision and evidence index. At each phase, record task IDs, objective, accepted scope, exact command/results, changed files, compatibility, rollback, remaining risks and owner decisions. Version the evidence whenever model or dependency revisions change. Link release claims to tests or a recorded demonstration.
+
+At P12, write the README for someone starting with an empty Windows environment. Include a one-line description, problem and audience, supported workflows/platforms, actual screenshots or GIF, stack and architecture, agent and permission flows, repository map, install/config/start/stop commands, usage and tests, measured benchmarks with conditions, limitations, roadmap, contributors and license. Include a deployment link only after verification. Remove or correct broken relative links (`LICENSE`, `SECURITY.md`, `docker-compose.yml`, `docs/demo.gif` at root), static passing badges, provider-count assumptions and unevaluated productivity estimates.
+
+## 33. Project completion checklist
+
+Each gate refers to tracked implementation tasks in section 28. These are acceptance gates, not extra features.
+
+- [ ] **Release scope** — All applicable P0s are closed, essential workflows work through normal entry points and intended compatibility changes are documented.
+- [ ] **Safety** — Deterministic permissions, secrets, verified transport, cancellation and denial cases pass tests. Approved operations have evidence and a recovery policy.
+- [ ] **Architecture and AI** — The owner can trace one run, explain storage and routing, show a real model evaluation and identify the limits of its answers.
+- [ ] **Quality** — Automated checks, production build, clean install, regression, failure recovery and performance measurements pass on the declared profiles.
+- [ ] **Personal PC** — Owner verifies the supported Windows installation, model choice, startup, shutdown, restart, memory budget and sample workflow.
+- [ ] **Documentation** — Verified instructions, honest README, screenshots, benchmarks, limitations, system design, attribution and license are present.
+- [ ] **Release and distribution** — Secret review is complete. Owner approves the release destination and visibility. Record local-only or verified approved deployment and link evidence.
+- [ ] **Demonstration** — Rehearsed demo, technical explanations and résumé claims use verified results. Unresolved optional capabilities remain identified.
+
+## 34. Interview preparation topics
+
+| Question | Answer grounded in this implementation | Demonstration or follow-up |
+|---|---|---|
+| How does a model read a file? | The provider returns a structured tool call. The application validates arguments, reads the file, attaches the observation to the call ID and calls the model again. | Walk through the section 15 fixture. Explain why arguments and output both need limits. |
+| Is this an OS? | It is a user-space assistant with a desktop metaphor. The underlying OS schedules processes and enforces filesystem identity. | Compare a React window, an asyncio task and an OS process using `Window` and `SubagentManager`. |
+| Why separate run and conversation IDs? | A conversation groups turns. A run owns a deadline, cancellation and exactly one user submission. The baseline conflates them. | Show the 30 session files produced by the same fixture identity and sketch the proposed two-key design. |
+| Why can async code still block? | Waiting on a provider yields control. Synchronous file/network work still occupies the event-loop thread. Mutable tool context also demands ordering. | Explain the global lock and why removing it before isolating context risks misrouting. |
+| Is memory RAG? | Current context uses recent turns and Markdown facts. Keyword tool routing decides which schemas to offer. Neither performs vector document retrieval. | Compare recency selection, lexical file lookup and a future semantic retrieval experiment with the same labeled corpus. |
+| Who authorizes an action? | The current implementation lacks a unified execution-time policy. In the proposal the policy checks a scoped action independently of the model and binds a human decision to a particular effect. | Demonstrate a declined write with unchanged file bytes when implemented. |
+| What survives a crash? | Session and job files may persist. Pending futures and queues do not. An external effect can outlive the HTTP request that initiated it. | Explain atomic writes, conditional state transitions, idempotency keys and uncertain outcomes. |
+| What did you measure? | A 30-request ASGI file-tool fixture, backend tests and a failed frontend build. Live model speed and business impact were not measured. | Give the denominator, test conditions and percentile. Explain what changing the provider would invalidate. |
+
+At P14, prepare the 30-second product introduction, one-minute request trace and three-minute architecture walkthrough. Include at least one failure, one trade-off and one verified comparison. Record an owner-led demo and derive résumé bullets from its measured achievements.
+
+## 35. Future scope
+
+If the essential read-and-edit workflow passes its gates, consider one reversible local edit, optional local inference, source-grounded document search or a single read-only external connector. Gate clipboard or application management on explicit permissions, a clear user task and platform tests. Consider semantic lookup only if lexical retrieval misses labeled examples. Defer remote control, broad multi-agent execution, automatic outbound messaging, a plugin marketplace and multi-tenant hosting until ownership, demand, cost and isolation requirements are established.
+
+## 36. Progress tracker
+
+Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed and verified** · **[!] Blocked**. GitHub Markdown renders the first and third as native checkboxes. The other two are explicit status markers.
+
+| Item | Status | Verification or trigger |
+|---|---|---|
+| P00.01 inventory and source trace | [x] Completed and verified | 147 tracked files in the baseline. Python/JSON checks, nine HTTP registrations, typed contracts and normal entry points reviewed. |
+| P00.02 tests and standards | [x] Completed and verified | section 15 records actual test/build/fixture results including failures. section 17 and section 37 link official guidance and the checked dependency advisory. |
+| P00.03 plan | [x] Completed and verified | 38 numbered sections, 15 phase checklists, eight current diagrams plus the proposed diagram, local reference and Git working-tree checks. |
+| P01.01 production frontend build | [x] Completed and verified | Clean locked install, TypeScript checks and production bundle passed on Node 24.24.0 and Vite 6.4.6. |
+| P01.02 developer environment | [x] Completed and verified | Windows x64 hash lock, offline wheel build, dependency checks and optional bridge build passed. |
+| Optional Matrix integration on Windows | [!] Blocked for this extra | The native encryption wheel is unavailable on the binary-only Windows profile. The default suite explicitly skips the optional module. |
+| P01.03 restricted local profile | [x] Completed and verified | Independent review passed the browser and model-fixture round trips, real local MCP success/failure checks and verified TLS failure. The final suite passed 124 tests and skipped the optional Matrix module. |
+| P02–P14 implementation | [ ] Not started | Await the owner's instruction for an individual phase. Each phase has its own tasks, acceptance criteria and rollback in section 28. |
+
+Phases 0 and 1 are complete for the audited baseline and the qualified Windows developer profile. **The project release checklist remains open.**
+
+## 37. Research references
+
+Official sources reviewed on 26 December 2026. Sources describe external behavior or guidance. Local support is established by the repository and test evidence.
+
+- MCP tools, schema metadata and user visibility. [Versioned MCP tool specification](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- MCP process and network transport contracts. [Versioned MCP transports](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
+- Human-facing tool selection and approval UX in an existing desktop agent. [VS Code agent tools](https://code.visualstudio.com/docs/agents/run/tools)
+- Incremental agent/workflow architecture and evaluation. [Anthropic engineering](https://www.anthropic.com/research/building-effective-agents)
+- Least privilege and limits on agent autonomy. [OWASP excessive agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)
+- Tool-capable local models and Windows runtime constraints. [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling) · [Ollama on Windows](https://docs.ollama.com/windows)
+- Process lifecycle and verified HTTPS clients. [FastAPI lifespan](https://fastapi.tiangolo.com/advanced/lifespan/) · [HTTPX SSL](https://www.python-httpx.org/advanced/ssl/)
+- Runtime qualification and development-server remediation. [Node release status](https://nodejs.org/en/about/previous-releases) · [Python release status](https://devguide.python.org/versions/) · [Vite vendor advisory](https://github.com/vitejs/vite/security/advisories/GHSA-p9ff-h696-f583)
+- Accessible keyboard operation and transactional local storage. [W3C keyboard criterion](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) · [SQLite transactions](https://www.sqlite.org/transactional.html)
+
+## 38. Known risks and unresolved decisions
+
+| Owner decision | Recommended starting assumption | When it blocks progress |
+|---|---|---|
+| Which workflow deserves the first demo? | Read and cite a workspace note, ask a follow-up, then preview and approve one local edit. | Before selecting P04 evaluation cases and P06 product scope. |
+| May document content leave the laptop? Is there a provider budget? | Default to offline fixtures for engineering. Use only public/sample documents for an explicitly authorized cloud evaluation. | Before live-model validation. No secret values are needed in project documentation. |
+| What hardware and Windows version must be supported? | One CPU-capable Windows profile, with local inference optional. Owner can supply approximate RAM, CPU/GPU class and free disk privately. | Before promising hardware minimums or P11 compatibility. |
+| Which connectors are essential? | Initially disable Google, cloud upload, Matrix, WhatsApp and other external channels. Qualify a specific adapter only for a selected use case. | Before declaring release scope and optional test matrix. |
+| Which writes, retention period and recovery policy are acceptable? | Workspace-scoped, previewed edits. Deny shell/public uploads by default. Choose an explicit history and snapshot lifetime. | Before P03/P05 acceptance. |
+| Is an interview video sufficient distribution? | Keep the repository private and prefer a verified local demo or recording. | Explicit approval is required before any publication, deployment or visibility change. |
+
+Remaining uncertainties include installations beyond the Phase 1 Windows profile, optional native packages, live provider tool accuracy and costs, availability of external OAuth tools, Windows path and process behavior across configurations, rendered UI accessibility, long-run resource use and the exact support matrix. Keep these visible until the corresponding acceptance test passes.

@@ -1,18 +1,24 @@
 import asyncio
+from importlib import import_module
+from importlib.util import find_spec
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
-import nanobot.channels.matrix as matrix_module
 from nanobot.bus.events import OutboundMessage
 from nanobot.bus.queue import MessageBus
-from nanobot.channels.matrix import (
-    MATRIX_HTML_FORMAT,
-    TYPING_NOTICE_TIMEOUT_MS,
-    MatrixChannel,
-)
 from nanobot.config.schema import MatrixConfig
+
+if find_spec("nio") is None:
+    pytest.skip("requires the optional matrix extra", allow_module_level=True)
+
+# Installing the Matrix client opts into these tests, including the E2E dependency.
+import_module("olm")
+matrix_module = import_module("nanobot.channels.matrix")
+MatrixChannel = matrix_module.MatrixChannel
+MATRIX_HTML_FORMAT = matrix_module.MATRIX_HTML_FORMAT
+TYPING_NOTICE_TIMEOUT_MS = matrix_module.TYPING_NOTICE_TIMEOUT_MS
 
 _ROOM_SEND_UNSET = object()
 

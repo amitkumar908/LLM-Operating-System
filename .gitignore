@@ -2,6 +2,12 @@
 .env
 .env.*
 !.env.example
+.envrc
+.aws/
+.ssh/
+.git-credentials
+.pypirc
+.npmrc
 credentials.json
 client_secret*.json
 token.json
@@ -13,6 +19,7 @@ tokens.json
 .nanobot/
 .workspace-mcp/
 whatsapp-auth/
+/workspace/
 
 # Python environments, packages, and test caches
 .venv/
@@ -24,7 +31,19 @@ __pycache__/
 .mypy_cache/
 .ruff_cache/
 .coverage
+.coverage.*
 htmlcov/
+
+# Disposable test runs and reports
+test_onboard_data/
+.pytest_tmp/
+pytest-of-*/
+llm-os-local-*/
+.tmp/
+/tmp/
+/llm-os/tmp/
+junit.xml
+junit-*.xml
 
 # Frontend and bridge dependencies, builds, and test output
 node_modules/

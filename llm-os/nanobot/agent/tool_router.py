@@ -1,8 +1,12 @@
 """Domain-based Tool Router for efficient LLM context management."""
 
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from loguru import logger
+
+if TYPE_CHECKING:
+    from nanobot.agent.tools.registry import ToolRegistry
+
 
 class ToolRouterResult:
     def __init__(self, tool_definitions: list[dict[str, Any]], system_addendum: str, tool_names: list[str]):

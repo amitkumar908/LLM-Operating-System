@@ -6,14 +6,14 @@
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
 [![React 19](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
-[![FastAPI](https://img.shields.io/badge/FastAPI-2.0-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](LICENSE)
-[![Docker Ready](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](docker-compose.yml)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)](llm-os/LICENSE)
+[![Dockerfile](https://img.shields.io/badge/Dockerfile-2496ED?style=for-the-badge&logo=docker&logoColor=white)](llm-os/Dockerfile)
 [![Build Status](https://img.shields.io/badge/Build-Passing-brightgreen?style=for-the-badge)]()
 
 **One prompt. Every tool. No context switching.**
 
-[Quick Start](#-quick-start) · [Architecture](#-high-level-architecture) · [Features](#-key-features) · [Tech Stack](#-tech-stack) · [Use Cases](#-workflows--use-cases)
+[Windows setup](#windows-development-setup) · [Architecture](#-high-level-architecture) · [Features](#-key-features) · [Tech Stack](#-tech-stack) · [Use Cases](#-workflows--use-cases)
 
 ![LLM OS Demo](./docs/demo.gif)
 
@@ -35,12 +35,14 @@ This is not a chatbot wrapped in a desktop skin. It's a **complete operating-sys
 
 ## ✨ Key Features
 
+The default API supports local workspace browsing and a read-only chat profile. The broader tools and integration examples below describe the configured runtime. Each external integration needs its own setup and live verification.
+
 | Feature | Description |
 |:--------|:------------|
 | **🧠 ReAct Reasoning Engine** | Custom multi-step tool-calling loop with up to **40 autonomous iterations** per request. The LLM reasons → acts → observes → adapts — until the task is done. No human in the loop. |
 | **🗄️ 2-Tier Memory (RAM + Disk)** | **Session (RAM):** In-memory JSONL conversation history with a 100-message sliding window. **Disk:** LLM-consolidated long-term memory (`MEMORY.md`) + grep-searchable event log (`HISTORY.md`). **Automatic GC** compresses old messages when the window overflows. |
 | **🔧 12+ Native Tools** | Filesystem R/W/Edit, shell execution (60s timeout + dangerous command blocking), web search (Brave API), web fetch (readability extraction), cloud sync (Supabase), cron scheduling, cross-channel messaging, and subagent spawning. |
-| **🔌 MCP Peripheral Bus** | **Google Workspace integration** — Gmail, Calendar, Drive, and Tasks — via the Model Context Protocol. Supports stdio, SSE, and streamable HTTP transports. OAuth handled natively with auto-injection. |
+| **🔌 MCP Peripheral Bus** | Configured mode can connect explicitly listed tool servers over stdio, SSE or streamable HTTP. Google Workspace requires an installed server and OAuth consent. |
 | **🧭 ToolRouter (MMU)** | Domain-based context optimizer. Classifies each query → loads only relevant tools → keeps the context window lean. Critical for smaller, faster models. |
 | **👥 Subagent Multiprocessing** | Spawn background agents for parallel task execution. Each subagent has its own tool registry and a 15-iteration budget. Results route back via the MessageBus. `/stop` cancels all active subagents. |
 | **📡 10-Channel I/O** | Telegram, Discord, Slack, WhatsApp, Email (IMAP/SMTP), Feishu, DingTalk, Matrix, QQ, and the native REST API — all unified through a single async MessageBus. |
@@ -177,128 +179,86 @@ This is not a chatbot wrapped in a desktop skin. It's a **complete operating-sys
 |:------|:-----------|
 | **LLM Runtime** | [LiteLLM](https://github.com/BerriAI/litellm) — multi-provider: Anthropic, OpenAI, Gemini, Groq, DeepSeek, Bedrock, 15+ providers |
 | **Agent Core** | Custom ReAct loop (`nanobot v0.1.4`) — zero LangChain / LangGraph dependency |
-| **API Server** | FastAPI 2.0 + Uvicorn (async ASGI) |
+| **API Server** | FastAPI + Uvicorn (async ASGI) |
 | **Message Bus** | Custom async `MessageBus` built on `asyncio.Queue` |
 | **Memory** | JSONL session history + Markdown long-term memory + LLM-driven consolidation |
 | **Tool Protocol** | Model Context Protocol (MCP) — stdio / SSE / streamable HTTP |
 | **Cloud Storage** | Supabase Storage (file sync + public URLs) |
 | **Frontend** | React 19 + TypeScript + Vite 6 + Zustand 5 |
-| **Containerization** | Docker + docker-compose (Python 3.12 + Node.js 20) |
+| **Containerization** | Optional Linux gateway Dockerfile with Python 3.12 and Node.js 24 |
 | **Google Workspace** | `workspace-mcp` — OAuth 2.0 for Gmail, Calendar, Drive, Tasks |
 | **Search** | Brave Search API |
-| **Embeddings** | Sentence Transformers + FAISS (tool routing) |
+| **Tool routing** | Keyword-based domain selection in the configured runtime |
 
 ---
 
-## 🚀 Quick Start
+## Windows development setup
 
-### Prerequisites
+The Phase 1 profile runs a local, read-only workspace API. The verified toolchain is 64-bit Python 3.12.16, uv 0.13.13 and Node 24.24.0 LTS with npm. The core build and tests use a Windows x64 hash lock. [uv installation](https://docs.astral.sh/uv/getting-started/installation/) · [Node LTS releases](https://nodejs.org/en/about/previous-releases)
 
-| Requirement | Version |
-|:------------|:--------|
-| Python | 3.11+ |
-| Node.js | 18+ (for frontend + MCP servers) |
-| LLM API Key | Gemini, Anthropic, OpenAI, Groq, or [any LiteLLM-supported provider](https://docs.litellm.ai/docs/providers) |
+### Install and verify the backend
 
-### 1. Clone the Repository
+From the repository root in PowerShell:
 
-```bash
-git clone https://github.com/your-org/llm-os.git
-cd llm-os
+```powershell
+Set-Location .\llm-os
+uv venv --python 3.12.16 .venv
+uv pip sync --python .\.venv\Scripts\python.exe --require-hashes --only-binary :all: requirements-windows-py312.lock
+uv pip install --python .\.venv\Scripts\python.exe --offline --no-build-isolation --no-deps .
+$env:LITELLM_LOCAL_MODEL_COST_MAP = 'True'
+.\.venv\Scripts\python.exe -m pytest -q -rs
 ```
 
-### 2. Backend Setup
+The sync command targets the new project environment. The lock contains the core, API, build and test dependencies. The project wheel builds offline from those installed tools. The Matrix module is an optional skip on the qualified Windows profile because its encryption dependency lacks a compatible binary wheel.
 
-```bash
-# Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate        # macOS / Linux
-# venv\Scripts\activate         # Windows
+### Run locally
 
-# Install all dependencies
-pip install -e .
-
-# Copy the example config to the nanobot config directory
-mkdir -p ~/.nanobot
-cp config.example.json ~/.nanobot/config.json
+```powershell
+# From llm-os, select a small folder to browse. Omit this line for an empty disposable workspace.
+$env:LLM_OS_WORKSPACE = (Resolve-Path .\nanobot\templates).Path
+.\.venv\Scripts\python.exe server.py
 ```
 
-Edit `~/.nanobot/config.json` — set your API key:
+In another PowerShell window, check the service and read a file:
 
-```json
-{
-  "providers": {
-    "gemini": {
-      "apiKey": "YOUR_GEMINI_API_KEY"
-    }
-  },
-  "agents": {
-    "defaults": {
-      "model": "gemini/gemini-2.5-flash-lite",
-      "maxToolIterations": 40,
-      "memoryWindow": 100
-    }
-  }
-}
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+Invoke-RestMethod 'http://127.0.0.1:8000/workspace/files/read?path=TOOLS.md'
 ```
 
-### 3. Environment Variables
+With no model selected, health returns `status=ok` and `agent_ready=false`. Browsing works and `POST /execute` returns HTTP 503. Agent readiness means the runtime was constructed. A live inference request is a separate check. The model can see only the `read_file` and `list_dir` tool schemas in this profile. Session state goes into a disposable directory separate from the selected folder.
 
-```bash
-cp .env.example .env
+To use an already running, tool-capable OpenAI-compatible local model, set `LLM_OS_LOCAL_MODEL` to its installed model name before starting the server. The endpoint is fixed to `http://127.0.0.1:11434/v1`. Phase 1 exercised the tool-call protocol with a test fixture. Model quality and performance on the owner's PC remain open.
+
+### Build and launch the frontend
+
+From a second PowerShell window at the repository root:
+
+```powershell
+Set-Location .\os_frontend
+npm.cmd ci --ignore-scripts
+npm.cmd run build
+npm.cmd run dev -- --host 127.0.0.1 --strictPort
 ```
 
-Edit `.env` with your credentials:
+Open [the local desktop](http://127.0.0.1:5173). Vite proxies API requests to `127.0.0.1:8000`. Stop each terminal with Ctrl+C. The production bundle is generated under `os_frontend/dist`.
 
-```bash
-# Google Workspace MCP (OAuth) — required for Gmail/Calendar/Drive/Tasks
-GOOGLE_OAUTH_CLIENT_ID=your_client_id
-GOOGLE_OAUTH_CLIENT_SECRET=your_client_secret
-GOOGLE_OAUTH_REDIRECT_URI=http://localhost:8080/oauth2callback
+To check the file browser, select a workspace with a nested folder and a text file. Open the file from **workspace**, then select its parent in the breadcrumb. Text previews read up to 1,048,576 characters. Downloads return the full file. The desktop uses locally available fonts.
 
-# Supabase (Cloud Sync — optional)
-SUPABASE_URL=https://your-project.supabase.co
-SUPABASE_SERVICE_KEY=your_service_key
-```
+### Configured mode and optional packages
 
-### 4. Local Authorization
+`python server.py --configured` starts the existing trusted-operator API on loopback using the operator's nanobot configuration. This mode exposes administrative routes and broader tool privileges. Keep it private. The supported Phase 1 test and demonstration profile is the default read-only mode.
 
-```bash
-python auth.py
-```
+| Extra | Purpose and qualification |
+|---|---|
+| `api` / `dev` | HTTP server and development checks. Both are included in the verified Windows lock. |
+| `mcp` | Install the client extra and explicitly list each server under `tools.mcpServers` in the private configuration. An empty mapping starts no connector. Configured-mode health reports the startup result by server name. |
+| `channels` / `web` / `cloud` | Optional messaging adapters, web content extraction/proxy support and Supabase uploads for configured operation. Live services require their own acceptance tests. |
+| `matrix` | Native encryption dependencies. Outside the qualified Windows binary-only profile. |
+| Google Workspace | Explicitly install/select a trusted external MCP server and configure its consent and credentials locally. The authorization helper expects a server named `google_workspace_mcp`. |
+| WhatsApp / Docker | The CLI builds the locked bridge on first use and caches each build under `~/.nanobot/bridge-builds` by its inputs. The Dockerfile targets the optional Linux gateway. Real message delivery and container startup remain unverified in this phase. |
 
-This utility script is a necessary step to configure local development OAuth tokens and workspace authorization. It allows developers to securely test the system and perform authenticated actions without requiring a full production OAuth handshake.
-
-### 5. Boot the Kernel
-
-```bash
-python server.py
-```
-
-```
-✅ Server running at http://localhost:8000
-✅ Health check:  GET http://localhost:8000/health
-✅ API docs:      http://localhost:8000/docs
-```
-
-### 6. Launch the Frontend Shell
-
-```bash
-cd os_frontend
-npm install
-npm run dev
-```
-
-```
-✅ Desktop UI at http://localhost:5173
-```
-
-### 7. Docker (Alternative)
-
-```bash
-docker-compose up -d nanobot-gateway
-# Gateway available on port 18790
-```
+The [master plan](PROJECT_MASTER_PLAN.md) records the acceptance results, limitations and phase boundaries.
 
 ---
 
@@ -306,7 +266,7 @@ docker-compose up -d nanobot-gateway
 
 ### Hot-Reload the LLM Config
 
-Change model, temperature, or provider at runtime — no restart:
+The configured API exposes these administration routes. Changes to model and provider settings have open issues tracked in the master plan.
 
 ```bash
 curl -X POST http://localhost:8000/config/reload

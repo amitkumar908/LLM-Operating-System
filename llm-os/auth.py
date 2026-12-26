@@ -31,6 +31,9 @@ async def main() -> None:
 
     async with AsyncExitStack() as stack:
         mcp_servers = config.tools.mcp_servers or {}
+        if "google_workspace_mcp" not in mcp_servers:
+            print("Configure google_workspace_mcp under tools.mcpServers before starting Google authorization.")
+            return
         print("\n[*] Booting MCP peripheral bus …")
         await connect_mcp_servers(mcp_servers, registry, stack)
         print(f"[✓] Bus online — {len(registry.tool_names)} tools registered.\n")

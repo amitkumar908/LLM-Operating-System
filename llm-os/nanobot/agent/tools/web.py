@@ -126,7 +126,10 @@ class WebFetchTool(Tool):
         self.proxy = proxy
 
     async def execute(self, url: str, extractMode: str = "markdown", maxChars: int | None = None, **kwargs: Any) -> str:
-        from readability import Document
+        try:
+            from readability import Document
+        except ImportError:
+            return "Error: web_fetch requires the web extra."
 
         max_chars = maxChars or self.max_chars
         is_valid, error_msg = _validate_url(url)

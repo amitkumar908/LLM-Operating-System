@@ -241,6 +241,10 @@ Stay focused on the assigned task. Your final response will be reported back to 
             await asyncio.gather(*tasks, return_exceptions=True)
         return len(tasks)
 
+    async def cancel_all(self) -> None:
+        for key in list(self._session_tasks):
+            await self.cancel_by_session(key)
+
     def get_running_count(self) -> int:
         """Return the number of currently running subagents."""
         return len(self._running_tasks)

@@ -66,6 +66,7 @@ class AgentLoop:
         session_manager: SessionManager | None = None,
         mcp_servers: dict | None = None,
         channels_config: ChannelsConfig | None = None,
+        read_only_root: Path | None = None,
     ):
         from nanobot.config.schema import ExecToolConfig
         self.bus = bus
@@ -84,7 +85,7 @@ class AgentLoop:
         self.cron_service = cron_service
         self.restrict_to_workspace = restrict_to_workspace
 
-        self.context = ContextBuilder(workspace)
+        self.context = ContextBuilder(workspace, read_only=read_only_root is not None)
         self.sessions = session_manager or SessionManager(workspace)
         self.tools = ToolRegistry()
         self.subagents = SubagentManager(
@@ -102,7 +103,7 @@ class AgentLoop:
         )
 
         self._running = False
-        self._mcp_servers = mcp_servers or {}
+        self._mcp_servers = {} if read_only_root is not None else (mcp_servers or {})
         self._mcp_stack: AsyncExitStack | None = None
         self._mcp_connected = False
         self._mcp_connecting = False
@@ -111,7 +112,11 @@ class AgentLoop:
         self._consolidation_locks: weakref.WeakValueDictionary[str, asyncio.Lock] = weakref.WeakValueDictionary()
         self._active_tasks: dict[str, list[asyncio.Task]] = {}  # session_key -> tasks
         self._processing_lock = asyncio.Lock()
-        self._register_default_tools()
+        if read_only_root is None:
+            self._register_default_tools()
+        else:
+            for cls in (ReadFileTool, ListDirTool):
+                self.tools.register(cls(workspace=read_only_root, allowed_dir=read_only_root))
 
     def _register_default_tools(self) -> None:
         """Register the default set of tools."""
@@ -362,6 +367,16 @@ class AgentLoop:
             except (RuntimeError, BaseExceptionGroup):
                 pass  # MCP SDK cancel scope cleanup is noisy but harmless
             self._mcp_stack = None
+
+    async def cancel_pending(self) -> None:
+        """Drain owned tasks before their provider and workspace are closed."""
+        tasks = {task for group in self._active_tasks.values() for task in group}
+        tasks.update(self._consolidation_tasks)
+        for task in tasks:
+            task.cancel()
+        if tasks:
+            await asyncio.gather(*tasks, return_exceptions=True)
+        await self.subagents.cancel_all()
 
     def stop(self) -> None:
         """Stop the agent loop."""

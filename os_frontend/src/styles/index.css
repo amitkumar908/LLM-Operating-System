@@ -4,7 +4,6 @@
    Fonts: Great Vibes (script), DM Sans, IBM Plex Sans, JetBrains Mono
    ═══════════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
 
 /* ── Reset ──────────────────────────────────────────────────── */
 *,
@@ -544,7 +543,8 @@ pre {
   }
 }
 
-.ww-health-dot--starting {
+.ww-health-dot--starting,
+.ww-health-dot--unconfigured {
   background: #f59e0b;
 }
 

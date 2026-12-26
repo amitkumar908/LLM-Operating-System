@@ -7,22 +7,25 @@ loop (tool calling, multi-step reasoning) runs natively.
 
 Usage:
     python server.py
-    # or: uvicorn server:app --host 0.0.0.0 --port 8000 --reload
+    # Local read-only profile. See README for the configured profile.
 """
 
 from __future__ import annotations
 
 import asyncio
 import mimetypes
+import os
 import re
-import sys
-from contextlib import AsyncExitStack, asynccontextmanager
+import stat
+from contextlib import AsyncExitStack, asynccontextmanager, contextmanager
 from datetime import datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from uuid import uuid4
 
+import httpx
 import uvicorn
-from fastapi import FastAPI, HTTPException
+from fastapi import APIRouter, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, PlainTextResponse
 from loguru import logger
 from pydantic import BaseModel, Field, ValidationError
@@ -31,12 +34,13 @@ from pydantic import BaseModel, Field, ValidationError
 # nanobot internals — exact imports matching v0.1.4 source
 # ---------------------------------------------------------------------------
 from nanobot.agent.loop import AgentLoop
+from nanobot.agent.tools.filesystem import _resolve_path
 from nanobot.agent.tools.mcp import connect_mcp_servers
 from nanobot.bus.events import InboundMessage, OutboundMessage
 from nanobot.bus.queue import MessageBus
 from nanobot.config.loader import get_config_path, load_config, save_config
 from nanobot.config.schema import Config
-from nanobot.providers.litellm_provider import LiteLLMProvider
+from nanobot.providers.base import LLMProvider
 from nanobot.providers.registry import find_by_name
 from nanobot.session.manager import SessionManager
 from nanobot.utils.helpers import sync_workspace_templates
@@ -45,7 +49,11 @@ from nanobot.utils.helpers import sync_workspace_templates
 # ---------------------------------------------------------------------------
 # Provider factory — mirrors nanobot.cli.commands._make_provider()
 # ---------------------------------------------------------------------------
-def _make_provider(config: Config) -> LiteLLMProvider:
+class ProviderNotConfiguredError(ValueError):
+    """No provider credentials were configured for this profile."""
+
+
+def _make_provider(config: Config) -> LLMProvider:
     """Create the LiteLLM provider from the loaded nanobot config."""
     model = config.agents.defaults.model
     provider_name = config.get_provider_name(model)
@@ -58,7 +66,9 @@ def _make_provider(config: Config) -> LiteLLMProvider:
         and not (spec and spec.is_oauth)
     ):
         logger.error("No API key configured for provider '{}'. Check ~/.nanobot/config.json", provider_name)
-        sys.exit(1)
+        raise ProviderNotConfiguredError("Provider credentials are missing")
+
+    from nanobot.providers.litellm_provider import LiteLLMProvider
 
     return LiteLLMProvider(
         api_key=p.api_key if p else None,
@@ -76,10 +86,9 @@ def _boot_agent(config: Config) -> AgentLoop:
     """Instantiate a fully-wired AgentLoop ready for bus-based routing."""
     from nanobot.cron.service import CronService
 
-    sync_workspace_templates(config.workspace_path)
-
-    bus = MessageBus()
     provider = _make_provider(config)
+    sync_workspace_templates(config.workspace_path)
+    bus = MessageBus()
     session_manager = SessionManager(config.workspace_path)
 
     cron_store = config.workspace_path / "cron" / "jobs.json"
@@ -114,17 +123,9 @@ def _boot_agent(config: Config) -> AgentLoop:
 
 
 # ---------------------------------------------------------------------------
-# Per-request correlation registry
-# ---------------------------------------------------------------------------
-# Maps session_key -> asyncio.Future that will be resolved with the
-# agent's final OutboundMessage content string.
-_pending: dict[str, asyncio.Future[str]] = {}
-
-
-# ---------------------------------------------------------------------------
 # Outbound dispatcher — routes bus responses to waiting HTTP requests
 # ---------------------------------------------------------------------------
-async def _outbound_dispatcher(bus: MessageBus) -> None:
+async def _outbound_dispatcher(bus: MessageBus, pending: dict[str, asyncio.Future[str]]) -> None:
     """Continuously consume outbound messages and resolve pending futures.
 
     This mirrors ChannelManager._dispatch_outbound() but instead of routing
@@ -154,7 +155,7 @@ async def _outbound_dispatcher(bus: MessageBus) -> None:
         # that we embedded.  Since we set chat_id = session_key, we can look
         # it up directly.
         session_key = msg.chat_id
-        future = _pending.get(session_key)
+        future = pending.get(session_key)
         if future and not future.done():
             future.set_result(msg.content or "")
             logger.debug("Resolved pending future for {}", session_key)
@@ -162,110 +163,87 @@ async def _outbound_dispatcher(bus: MessageBus) -> None:
             logger.debug("No pending future for {} (unsolicited outbound)", session_key)
 
 
-# ---------------------------------------------------------------------------
-# Singleton agent instance + background tasks
-# ---------------------------------------------------------------------------
-_agent: AgentLoop | None = None
-_agent_run_task: asyncio.Task | None = None
-_dispatcher_task: asyncio.Task | None = None
+# The local profile mounts only read operations and keeps agent state in scratch space.
+core = APIRouter()
+administration = APIRouter()
 
 
 @asynccontextmanager
-async def lifespan(_app: FastAPI):
-    """Startup / shutdown hooks for the FastAPI application."""
-    global _agent, _agent_run_task, _dispatcher_task
+async def lifespan(app: FastAPI):
+    state = app.state
+    state.pending = {}
+    state.connectors = {}
+    state.agent = None
+    async with AsyncExitStack() as stack:
+        if state.configured:
+            from dotenv import load_dotenv
 
-    logger.info("llm os server starting up…")
-    config = load_config()
-    _agent = _boot_agent(config)
+            load_dotenv()
+            config = load_config()
+            state.workspace = config.workspace_path.resolve()
+            try:
+                state.agent = _boot_agent(config)
+            except ProviderNotConfiguredError:
+                state.connectors = dict.fromkeys(config.tools.mcp_servers, "inactive: no model configured")
+            else:
+                state.connectors = await connect_mcp_servers(
+                    config.tools.mcp_servers, state.agent.tools, stack,
+                )
+                state.agent._mcp_connected = True
+                from nanobot.agent.tool_router import ToolRouter
 
-    # ── MCP Peripheral Bus ─────────────────────────────────────────
-    # Boot MCP servers *before* the agent loop starts.  We call
-    # connect_mcp_servers() directly so the dynamic injection in
-    # mcp.py (google_workspace_mcp) runs even when config is empty.
-    # The AsyncExitStack keeps stdio subprocesses (npx) alive for
-    # the entire server lifetime and is torn down after the yield.
-    # ───────────────────────────────────────────────────────────────
-    mcp_stack = AsyncExitStack()
-    await mcp_stack.__aenter__()
-    try:
-        await connect_mcp_servers(
-            config.tools.mcp_servers or {},
-            _agent.tools,
-            mcp_stack,
-        )
-        # Hand the stack to the agent so its close_mcp() path still works,
-        # and mark connected so the lazy _connect_mcp() guard is a no-op.
-        _agent._mcp_stack = mcp_stack
-        _agent._mcp_connected = True
-        logger.info("MCP peripheral bus mounted via server lifespan")
-        
-        # ── Dynamic Tool RAG ───────────────────────────────────────────
-        from nanobot.agent.tool_router import ToolRouter
-        _agent.router = ToolRouter(
-            registry=_agent.tools,
-            workspace_path=config.workspace_path,
-            top_k=15
-        )
-        await _agent.router.initialize()
-        
-    except Exception as e:
-        logger.error("MCP peripheral bus or ToolRouter failed to mount: {}", e)
-        await mcp_stack.aclose()
-        mcp_stack = None
+                state.agent.router = ToolRouter(state.agent.tools, state.workspace)
+                await state.agent.router.initialize()
+        else:
+            scratch = Path(stack.enter_context(TemporaryDirectory(prefix="llm-os-local-")))
+            selected = state.selected_workspace or os.environ.get("LLM_OS_WORKSPACE")
+            if selected:
+                selected_path = Path(selected)
+                if os.name == "nt" and selected_path.drive.startswith("\\"):
+                    raise ValueError("LLM_OS_WORKSPACE must be a local directory")
+                state.workspace = selected_path.resolve(strict=True)
+                if not state.workspace.is_dir():
+                    raise ValueError("LLM_OS_WORKSPACE must be an existing directory")
+            else:
+                state.workspace = scratch / "workspace"
+                state.workspace.mkdir()
 
-    # Start the agent's bus-consuming loop as a background task
-    _agent_run_task = asyncio.create_task(_agent.run(), name="agent-run")
+            provider = state.local_provider
+            model = os.environ.get("LLM_OS_LOCAL_MODEL")
+            if provider is None and model:
+                from nanobot.providers.custom_provider import CustomProvider
 
-    # Start the outbound dispatcher that resolves per-request futures
-    _dispatcher_task = asyncio.create_task(
-        _outbound_dispatcher(_agent.bus), name="outbound-dispatcher",
-    )
+                client = await stack.enter_async_context(httpx.AsyncClient(trust_env=False, follow_redirects=False))
+                provider = CustomProvider(api_base="http://127.0.0.1:11434/v1", default_model=model, http_client=client)
+            if provider is not None:
+                runtime = scratch / "runtime"
+                state.agent = AgentLoop(
+                    bus=MessageBus(), provider=provider, workspace=runtime,
+                    read_only_root=state.workspace, restrict_to_workspace=True,
+                    session_manager=SessionManager(runtime, migrate_legacy=False),
+                )
 
-    yield
-
-    # ── Teardown: cancel background tasks cleanly ──────────────────
-    logger.info("llm os server shutting down…")
-
-    if _dispatcher_task is not None:
-        _dispatcher_task.cancel()
+        agent = state.agent
+        tasks = []
+        if agent is not None:
+            tasks = [
+                asyncio.create_task(agent.run(), name="agent-run"),
+                asyncio.create_task(_outbound_dispatcher(agent.bus, state.pending), name="outbound-dispatcher"),
+            ]
         try:
-            await _dispatcher_task
-        except asyncio.CancelledError:
-            pass
-
-    if _agent is not None:
-        _agent.stop()  # sets _running = False so agent.run() exits its loop
-        await _agent.close_mcp()  # tears down the mcp_stack we injected
-
-    if _agent_run_task is not None:
-        _agent_run_task.cancel()
-        try:
-            await _agent_run_task
-        except asyncio.CancelledError:
-            pass
-
-    # Reject any still-pending futures so callers don't hang
-    for key, future in _pending.items():
-        if not future.done():
-            future.set_exception(
-                HTTPException(status_code=503, detail="Server shutting down")
-            )
-    _pending.clear()
-
-    logger.info("AgentLoop shut down cleanly.")
-    _agent = None
-
-
-# ---------------------------------------------------------------------------
-# FastAPI application
-# ---------------------------------------------------------------------------
-app = FastAPI(
-    title="llm os",
-    description="Headless API for the nanobot agent kernel — native MessageBus channel.",
-    version="2.0.0",
-    lifespan=lifespan,
-)
+            yield
+        finally:
+            if agent is not None:
+                agent.stop()
+                for task in tasks:
+                    task.cancel()
+                await asyncio.gather(*tasks, return_exceptions=True)
+                await agent.cancel_pending()
+            for future in state.pending.values():
+                if not future.done():
+                    future.set_exception(HTTPException(503, "Server shutting down"))
+            state.pending.clear()
+            state.agent = None
 
 
 # ---------------------------------------------------------------------------
@@ -292,16 +270,18 @@ class ExecuteResponse(BaseModel):
 REQUEST_TIMEOUT_SECONDS = 900.0  # 15 minutes max for multi-step pipelines
 
 
-@app.post("/execute", response_model=ExecuteResponse)
-async def execute(req: ExecuteRequest):
+@core.post("/execute", response_model=ExecuteResponse)
+async def execute(req: ExecuteRequest, request: Request):
     """Publish a prompt to the MessageBus and await the agent's response.
 
     The full ReAct loop (tool calling, multi-step reasoning) runs natively
     inside the AgentLoop.  This endpoint blocks until the final response is
     produced or the timeout is reached.
     """
-    if _agent is None:
-        raise HTTPException(status_code=503, detail="Agent not initialized. Server is still starting up.")
+    agent = request.app.state.agent
+    pending = request.app.state.pending
+    if agent is None:
+        raise HTTPException(503, "No model configured for this profile")
 
     # Build a unique session key so concurrent requests don't collide.
     # Format: "api:{user_id}:{short_uuid}"
@@ -311,12 +291,12 @@ async def execute(req: ExecuteRequest):
     # Create a future that the outbound dispatcher will resolve
     loop = asyncio.get_running_loop()
     future: asyncio.Future[str] = loop.create_future()
-    _pending[session_key] = future
+    pending[session_key] = future
 
     try:
         # Publish the user's prompt to the bus as a native InboundMessage.
         # The AgentLoop.run() background task will pick it up.
-        await _agent.bus.publish_inbound(
+        await agent.bus.publish_inbound(
             InboundMessage(
                 channel="api",
                 sender_id=req.user_id,
@@ -345,7 +325,7 @@ async def execute(req: ExecuteRequest):
             detail=f"Agent processing error: {exc}",
         ) from exc
     finally:
-        _pending.pop(session_key, None)
+        pending.pop(session_key, None)
 
     return ExecuteResponse(
         response=response_text,
@@ -357,13 +337,17 @@ async def execute(req: ExecuteRequest):
 # ---------------------------------------------------------------------------
 # Health-check endpoint
 # ---------------------------------------------------------------------------
-@app.get("/health")
-async def health():
+@core.get("/health")
+async def health(request: Request):
     """Basic health check."""
+    state = request.app.state
     return {
-        "status": "ok" if _agent is not None else "starting",
-        "model": _agent.model if _agent else None,
-        "bus_routing": True,
+        "status": "ok",
+        "profile": "configured" if state.configured else "local-read-only",
+        "agent_ready": state.agent is not None,
+        "model": state.agent.model if state.agent else None,
+        "bus_routing": state.agent is not None,
+        "connectors": state.connectors,
     }
 
 
@@ -405,7 +389,7 @@ def _deep_merge(base: dict, patch: dict) -> dict:
     return base
 
 
-@app.get("/config")
+@administration.get("/config")
 async def get_config():
     """Return the current config as JSON (API keys masked)."""
     config = load_config()
@@ -418,7 +402,7 @@ class ConfigUpdateRequest(BaseModel):
     patch: dict  # Partial config in camelCase
 
 
-@app.put("/config")
+@administration.put("/config")
 async def update_config(req: ConfigUpdateRequest):
     """Deep-merge the patch into the current config and persist."""
     config = load_config()
@@ -434,9 +418,10 @@ async def update_config(req: ConfigUpdateRequest):
     return {"status": "saved", "path": str(get_config_path())}
 
 
-@app.post("/config/reload")
-async def reload_config():
+@administration.post("/config/reload")
+async def reload_config(request: Request):
     """Re-read config.json and hot-patch the running AgentLoop."""
+    _agent = request.app.state.agent
     if _agent is None:
         raise HTTPException(503, "Agent not initialized")
 
@@ -478,9 +463,10 @@ class GoogleAuthRequest(BaseModel):
     service: str = "gmail"  # gmail | calendar | drive
 
 
-@app.post("/auth/google/start")
-async def start_google_auth(req: GoogleAuthRequest):
+@administration.post("/auth/google/start")
+async def start_google_auth(req: GoogleAuthRequest, request: Request):
     """Invoke the MCP auth tool directly and return the OAuth URL."""
+    _agent = request.app.state.agent
     if _agent is None:
         raise HTTPException(503, "Agent not initialized")
 
@@ -503,7 +489,7 @@ async def start_google_auth(req: GoogleAuthRequest):
     return {"auth_url": match.group(1)}
 
 
-@app.get("/auth/google/status")
+@administration.get("/auth/google/status")
 async def google_auth_status():
     """Check if OAuth tokens exist (the MCP server caches them locally)."""
     token_dir = Path.home() / ".workspace-mcp" / "tokens"
@@ -514,87 +500,103 @@ async def google_auth_status():
 # ---------------------------------------------------------------------------
 # Workspace file-browser endpoints
 # ---------------------------------------------------------------------------
-@app.get("/workspace/files")
-async def list_workspace_files(path: str = ""):
-    """List files/directories in the agent workspace."""
-    config = load_config()
-    root = config.workspace_path.resolve()
-    target = (root / path).resolve()
+@contextmanager
+def _workspace_target(request: Request, path: str):
+    root = request.app.state.workspace
+    try:
+        yield root, _resolve_path(str(root / path), workspace=root, allowed_dir=root)
+    except PermissionError as exc:
+        raise HTTPException(403, "Workspace access denied") from exc
+    except (FileNotFoundError, NotADirectoryError) as exc:
+        raise HTTPException(404, "Path not found") from exc
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(400, "Invalid workspace path") from exc
+    except OSError as exc:
+        raise HTTPException(503, "Workspace temporarily unavailable") from exc
 
-    if not str(target).startswith(str(root)):
-        raise HTTPException(403, "Access denied: path outside workspace")
-    if not target.exists():
-        raise HTTPException(404, "Path not found")
 
-    if target.is_file():
-        stat = target.stat()
-        return {
-            "type": "file",
-            "name": target.name,
-            "path": str(target.relative_to(root)),
-            "size": stat.st_size,
-            "modified": datetime.fromtimestamp(stat.st_mtime).isoformat(),
-            "mime": mimetypes.guess_type(target.name)[0] or "application/octet-stream",
-        }
+@core.get("/workspace/files")
+def list_workspace_files(request: Request, path: str = ""):
+    """Return browser paths with URL-style separators on every host."""
+    with _workspace_target(request, path) as (root, target):
+        info = target.stat()
+        relative = target.relative_to(root).as_posix()
+        if stat.S_ISREG(info.st_mode):
+            return {
+                "type": "file", "name": target.name, "path": relative, "size": info.st_size,
+                "modified": datetime.fromtimestamp(info.st_mtime).isoformat(),
+                "mime": mimetypes.guess_type(target.name)[0] or "application/octet-stream",
+            }
+        if not stat.S_ISDIR(info.st_mode):
+            raise HTTPException(404, "Directory not found")
 
-    entries = []
-    for child in sorted(target.iterdir()):
-        try:
-            stat = child.stat()
-        except OSError:
-            continue
-        entries.append({
-            "type": "directory" if child.is_dir() else "file",
-            "name": child.name,
-            "path": str(child.relative_to(root)),
-            "size": stat.st_size if child.is_file() else None,
-            "modified": datetime.fromtimestamp(stat.st_mtime).isoformat(),
-            "mime": mimetypes.guess_type(child.name)[0] if child.is_file() else None,
-            "children": len(list(child.iterdir())) if child.is_dir() else None,
-        })
-
-    return {
-        "type": "directory",
-        "path": str(target.relative_to(root)) or ".",
-        "entries": entries,
-    }
+        entries = []
+        for child in sorted(target.iterdir()):
+            try:
+                resolved = _resolve_path(str(child), workspace=root, allowed_dir=root)
+                info = resolved.stat()
+            except (OSError, RuntimeError, ValueError):
+                continue
+            directory = stat.S_ISDIR(info.st_mode)
+            children = None
+            if directory:
+                try:
+                    with os.scandir(resolved) as contents:
+                        children = sum(1 for _ in contents)
+                except OSError:
+                    pass  # The directory itself is visible, but its count is unknown.
+            entries.append({
+                "type": "directory" if directory else "file", "name": child.name,
+                "path": child.relative_to(root).as_posix(), "size": None if directory else info.st_size,
+                "modified": datetime.fromtimestamp(info.st_mtime).isoformat(),
+                "mime": None if directory else mimetypes.guess_type(child.name)[0], "children": children,
+            })
+        return {"type": "directory", "path": relative, "entries": entries}
 
 
 _TEXT_EXTENSIONS = {".md", ".json", ".txt", ".py", ".yaml", ".yml", ".toml", ".sh", ".log", ".html", ".css", ".js", ".ts", ".tsx"}
+_MAX_PREVIEW_CHARS = 1_048_576
 
 
-@app.get("/workspace/files/read")
-async def read_workspace_file(path: str, download: bool = False):
-    """Read a file from the workspace."""
-    config = load_config()
-    root = config.workspace_path.resolve()
-    target = (root / path).resolve()
-
-    if not str(target).startswith(str(root)):
-        raise HTTPException(403, "Access denied")
-    if not target.is_file():
-        raise HTTPException(404, "File not found")
-
-    if download:
-        return FileResponse(target, filename=target.name)
-
-    mime = mimetypes.guess_type(target.name)[0] or ""
-    if mime.startswith("text/") or target.suffix in _TEXT_EXTENSIONS:
-        content = target.read_text(encoding="utf-8", errors="replace")
-        if len(content) > 1_048_576:
-            content = content[:1_048_576] + "\n\n... (truncated at 1MB)"
+@core.get("/workspace/files/read")
+def read_workspace_file(request: Request, path: str, download: bool = False):
+    """Read a bounded text preview or stream a file download."""
+    with _workspace_target(request, path) as (_, target):
+        if not stat.S_ISREG(target.stat().st_mode):
+            raise HTTPException(404, "File not found")
+        mime = mimetypes.guess_type(target.name)[0] or ""
+        if download or not (mime.startswith("text/") or target.suffix.lower() in _TEXT_EXTENSIONS):
+            return FileResponse(target, filename=target.name)
+        with target.open(encoding="utf-8", errors="replace") as stream:
+            content = stream.read(_MAX_PREVIEW_CHARS + 1)
+        if len(content) > _MAX_PREVIEW_CHARS:
+            content = content[:_MAX_PREVIEW_CHARS] + "\n\n... (truncated at 1,048,576 characters)"
         return PlainTextResponse(content)
-
-    return FileResponse(target, filename=target.name)
 
 
 # ---------------------------------------------------------------------------
 # Entrypoint
 # ---------------------------------------------------------------------------
+def create_app(
+    *, configured: bool = False, workspace: Path | None = None,
+    local_provider: LLMProvider | None = None,
+) -> FastAPI:
+    application = FastAPI(title="llm os", version="2.0.0", lifespan=lifespan)
+    application.state.configured = configured
+    application.state.selected_workspace = workspace
+    application.state.local_provider = local_provider
+    application.include_router(core)
+    if configured:
+        application.include_router(administration)
+    return application
+
+
+app = create_app()
+
 if __name__ == "__main__":
-    uvicorn.run(
-        "server:app",
-        host="0.0.0.0",
-        port=8000,
-        log_level="info",
-    )
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Start the loopback LLM OS API")
+    parser.add_argument("--configured", action="store_true", help="Use your nanobot config and its enabled tools")
+    options = parser.parse_args()
+    uvicorn.run(create_app(configured=True) if options.configured else app, host="127.0.0.1", port=8000)

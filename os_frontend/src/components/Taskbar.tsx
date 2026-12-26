@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useWindowStore } from '../stores/windowStore';
 import ChatBar from './ChatBar';
 
-interface HealthStatus { status: 'ok' | 'starting' | 'error'; model: string | null; }
+interface HealthStatus { status: 'ok' | 'starting' | 'error' | 'unconfigured'; model: string | null; }
 
 function Clock() {
   const [now, setNow] = useState(() => new Date());
@@ -34,8 +34,8 @@ export default function Taskbar() {
       try {
         const res = await fetch('/health');
         if (!res.ok) throw new Error('not ok');
-        const data: HealthStatus = await res.json();
-        if (mounted) setHealth({ status: data.status === 'ok' ? 'ok' : 'starting', model: data.model });
+        const data: HealthStatus & { agent_ready?: boolean } = await res.json();
+        if (mounted) setHealth({ status: data.agent_ready === false ? 'unconfigured' : data.status, model: data.model });
       } catch { if (mounted) setHealth({ status: 'error', model: null }); }
     };
     poll();
@@ -84,7 +84,7 @@ export default function Taskbar() {
       <div className="ww-taskbar-right">
         <Clock />
         <div className={'ww-health-dot ww-health-dot--' + health.status}
-          title={health.model ? `Online · ${health.model}` : health.status} />
+          title={health.status === 'unconfigured' ? 'Workspace ready · no model configured' : (health.model ?? health.status)} />
         <button className="ww-settings-btn"
           onClick={() => open('settings-main', { title: '⚙️ Settings', component: 'Settings' })}
           title="Settings">

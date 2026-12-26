@@ -1,4 +1,5 @@
 import shutil
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -12,6 +13,49 @@ from nanobot.providers.openai_codex_provider import _strip_model_prefix
 from nanobot.providers.registry import find_by_model
 
 runner = CliRunner()
+
+
+def test_bridge_rebuilds_legacy_cache_and_retries_incomplete_build(tmp_path, monkeypatch):
+    from nanobot.cli.commands import _get_bridge_dir
+
+    monkeypatch.setattr(Path, "home", lambda: tmp_path)
+    legacy = tmp_path / ".nanobot" / "bridge" / "dist" / "index.js"
+    legacy.parent.mkdir(parents=True)
+    legacy.write_text("legacy", encoding="utf-8")
+    monkeypatch.setattr(shutil, "which", lambda _: "npm.cmd")
+    calls = []
+
+    def fake_build(command, cwd, **kwargs):
+        calls.append(command[1:])
+        if command[1:] == ["run", "build"]:
+            entry = Path(cwd) / "dist" / "index.js"
+            entry.parent.mkdir()
+            entry.touch()
+            if len(calls) == 2:
+                raise subprocess.CalledProcessError(1, command)
+
+    monkeypatch.setattr(subprocess, "run", fake_build)
+    import typer
+    with pytest.raises(typer.Exit):
+        _get_bridge_dir()
+    current = _get_bridge_dir()
+    assert (current / "dist" / "index.js").is_file()
+    assert current == _get_bridge_dir() and current != legacy.parent.parent
+    assert legacy.read_text() == "legacy"
+    assert calls == [["ci"], ["run", "build"], ["ci"], ["run", "build"]]
+
+
+def test_bridge_login_launches_compiled_entry_with_node(tmp_path, monkeypatch):
+    from nanobot.cli import commands
+
+    monkeypatch.setattr(commands, "_get_bridge_dir", lambda: tmp_path)
+    monkeypatch.setattr("nanobot.config.loader.load_config", Config)
+    with patch("subprocess.run") as launch:
+        commands.channels_login()
+    command = launch.call_args.args[0]
+    assert Path(command[0]).stem == "node"
+    assert Path(command[1]).as_posix().endswith("dist/index.js")
+    assert launch.call_args.kwargs["cwd"] == tmp_path
 
 
 @pytest.fixture

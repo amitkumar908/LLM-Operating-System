@@ -39,6 +39,7 @@ export const useConfigStore = create<ConfigStore>((set, get) => ({
     set({ loading: true, error: null });
     try {
       const res = await fetch('/config');
+      if (res.status === 404) throw new Error('Settings are unavailable in the local read-only profile.');
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const config: AnyRecord = await res.json();
       set({ config, loading: false, isDirty: false });

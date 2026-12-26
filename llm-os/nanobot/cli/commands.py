@@ -727,61 +727,56 @@ def channels_status():
 
 
 def _get_bridge_dir() -> Path:
-    """Get the bridge directory, setting it up if needed."""
+    """Build a locked bridge once for each distinct set of packaged inputs."""
+    import hashlib
     import shutil
     import subprocess
+    from tempfile import TemporaryDirectory
 
-    # User's bridge location
-    user_bridge = Path.home() / ".nanobot" / "bridge"
-
-    # Check if already built
-    if (user_bridge / "dist" / "index.js").exists():
-        return user_bridge
-
-    # Check for npm
-    if not shutil.which("npm"):
-        console.print("[red]npm not found. Please install Node.js >= 18.[/red]")
+    package_dir = Path(__file__).resolve().parents[1]
+    source = package_dir / "bridge"
+    if not (source / "package-lock.json").is_file():
+        source = package_dir.parent / "bridge"
+    if not (source / "package-lock.json").is_file():
+        console.print("[red]Bridge source or lock missing. Reinstall the project.[/red]")
         raise typer.Exit(1)
 
-    # Find source bridge: first check package data, then source dir
-    pkg_bridge = Path(__file__).parent.parent / "bridge"  # nanobot/bridge (installed)
-    src_bridge = Path(__file__).parent.parent.parent / "bridge"  # repo root/bridge (dev)
+    manifests = ["package.json", "package-lock.json", "tsconfig.json"]
+    digest = hashlib.sha256()
+    for item in sorted([source / name for name in manifests] + list((source / "src").rglob("*.ts"))):
+        digest.update(item.relative_to(source).as_posix().encode() + b"\0")
+        digest.update(hashlib.sha256(item.read_bytes()).digest())
+    cache = Path.home() / ".nanobot" / "bridge-builds"
+    destination = cache / digest.hexdigest()
+    entry = destination / "dist" / "index.js"
+    if entry.is_file():
+        return destination
 
-    source = None
-    if (pkg_bridge / "package.json").exists():
-        source = pkg_bridge
-    elif (src_bridge / "package.json").exists():
-        source = src_bridge
-
-    if not source:
-        console.print("[red]Bridge source not found.[/red]")
-        console.print("Try reinstalling: pip install --force-reinstall nanobot")
+    npm = shutil.which("npm")
+    if not npm:
+        console.print("[red]Install Node.js 24 LTS with npm to build the bridge.[/red]")
         raise typer.Exit(1)
-
-    console.print(f"{__logo__} Setting up bridge...")
-
-    # Copy to user directory
-    user_bridge.parent.mkdir(parents=True, exist_ok=True)
-    if user_bridge.exists():
-        shutil.rmtree(user_bridge)
-    shutil.copytree(source, user_bridge, ignore=shutil.ignore_patterns("node_modules", "dist"))
-
-    # Install and build
-    try:
-        console.print("  Installing dependencies...")
-        subprocess.run(["npm", "install"], cwd=user_bridge, check=True, capture_output=True)
-
-        console.print("  Building...")
-        subprocess.run(["npm", "run", "build"], cwd=user_bridge, check=True, capture_output=True)
-
-        console.print("[green]✓[/green] Bridge ready\n")
-    except subprocess.CalledProcessError as e:
-        console.print(f"[red]Build failed: {e}[/red]")
-        if e.stderr:
-            console.print(f"[dim]{e.stderr.decode()[:500]}[/dim]")
-        raise typer.Exit(1)
-
-    return user_bridge
+    cache.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=cache) as staging:
+        build = Path(staging) / "bridge"
+        shutil.copytree(source / "src", build / "src")
+        for name in manifests:
+            shutil.copy2(source / name, build / name)
+        try:
+            subprocess.run([npm, "ci"], cwd=build, check=True)
+            subprocess.run([npm, "run", "build"], cwd=build, check=True)
+        except subprocess.CalledProcessError as exc:
+            console.print(f"[red]Bridge build failed (exit {exc.returncode}).[/red]")
+            raise typer.Exit(1) from exc
+        if not (build / "dist" / "index.js").is_file():
+            console.print("[red]Bridge build did not produce dist/index.js.[/red]")
+            raise typer.Exit(1)
+        try:
+            build.rename(destination)
+        except OSError:
+            if not entry.is_file():  # Another builder may have published the same result.
+                raise
+    return destination
 
 
 @channels_app.command("login")
@@ -802,11 +797,13 @@ def channels_login():
         env["BRIDGE_TOKEN"] = config.channels.whatsapp.bridge_token
 
     try:
-        subprocess.run(["npm", "start"], cwd=bridge_dir, check=True, env=env)
+        subprocess.run(["node", "dist/index.js"], cwd=bridge_dir, check=True, env=env)
     except subprocess.CalledProcessError as e:
         console.print(f"[red]Bridge failed: {e}[/red]")
+        raise typer.Exit(1) from e
     except FileNotFoundError:
-        console.print("[red]npm not found. Please install Node.js.[/red]")
+        console.print("[red]Node.js not found. Install the supported Node.js 24 LTS runtime.[/red]")
+        raise typer.Exit(1)
 
 
 # ============================================================================

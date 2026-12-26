@@ -205,7 +205,7 @@ export default function FileViewer({ path, isDirectory }: FileViewerProps) {
                 <span className="dir-name">{entry.name}</span>
                 <span className="dir-meta">
                   {entry.type === 'directory'
-                    ? `${entry.children ?? 0} items`
+                    ? (entry.children === null ? 'Folder' : `${entry.children} items`)
                     : formatSize(entry.size)}
                 </span>
                 <span className="dir-modified">

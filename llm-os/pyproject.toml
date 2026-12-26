@@ -17,59 +17,52 @@ classifiers = [
 ]
 
 dependencies = [
-    "typer>=0.20.0,<1.0.0",
-    "litellm>=1.81.5,<2.0.0",
-    "pydantic>=2.12.0,<3.0.0",
-    "pydantic-settings>=2.12.0,<3.0.0",
-    "websockets>=16.0,<17.0",
-    "websocket-client>=1.9.0,<2.0.0",
-    "httpx>=0.28.0,<1.0.0",
-    "oauth-cli-kit>=0.1.3,<1.0.0",
-    "loguru>=0.7.3,<1.0.0",
-    "readability-lxml>=0.8.4,<1.0.0",
-    "rich>=14.0.0,<15.0.0",
-    "croniter>=6.0.0,<7.0.0",
-    "dingtalk-stream>=0.24.0,<1.0.0",
-    "python-telegram-bot[socks]>=22.6,<23.0",
-    "lark-oapi>=1.5.0,<2.0.0",
-    "socksio>=1.0.0,<2.0.0",
-    "python-socketio>=5.16.0,<6.0.0",
-    "msgpack>=1.1.0,<2.0.0",
-    "slack-sdk>=3.39.0,<4.0.0",
-    "slackify-markdown>=0.2.0,<1.0.0",
-    "qq-botpy>=1.2.0,<2.0.0",
-    "python-socks[asyncio]>=2.8.0,<3.0.0",
-    "prompt-toolkit>=3.0.50,<4.0.0",
-    "mcp>=1.26.0,<2.0.0",
-    "json-repair>=0.57.0,<1.0.0",
-    "chardet>=3.0.2,<6.0.0",
-    "openai>=2.8.0",
-    "supabase>=2.0.0",
-    "python-dotenv>=1.0.0",
-    "sentence-transformers>=2.2.0",
-    "faiss-cpu>=1.7.4",
+    "typer>=0.20,<1",
+    "pydantic>=2.12,<3",
+    "pydantic-settings>=2.12,<3",
+    "httpx>=0.28,<1",
+    "loguru>=0.7.3,<1",
+    "rich>=14,<15",
+    "croniter>=6,<7",
+    "tzdata>=2025.2; sys_platform == 'win32'",
+    "prompt-toolkit>=3.0.50,<4",
+    "json-repair>=0.57,<1",
+    "openai>=2.8,<3",
+    "python-dotenv>=1,<2",
+    "litellm>=1.81.5,<2,!=1.82.7,!=1.82.8",
+    "oauth-cli-kit>=0.1.3,<1",
 ]
 
 [project.optional-dependencies]
-matrix = [
-    "matrix-nio[e2e]>=0.25.2",
-    "mistune>=3.0.0,<4.0.0",
-    "nh3>=0.2.17,<1.0.0",
+api = ["fastapi>=0.115,<1", "uvicorn>=0.34,<1"]
+dev = ["pytest>=9,<10", "pytest-asyncio>=1.3,<2", "ruff>=0.15,<1", "hatchling>=1.27,<2"]
+mcp = ["mcp>=1.26,<2"]
+web = ["readability-lxml>=0.8.4,<1", "socksio>=1,<2"]
+cloud = ["supabase>=2,<3"]
+channels = [
+    "websockets>=16,<17",
+    "websocket-client>=1.9,<2",
+    "dingtalk-stream>=0.24,<1",
+    "python-telegram-bot[socks]>=22.6,<23",
+    "lark-oapi>=1.5,<2",
+    "python-socketio>=5.16,<6",
+    "msgpack>=1.1,<2",
+    "slack-sdk>=3.39,<4",
+    "slackify-markdown>=0.2,<1",
+    "qq-botpy>=1.2,<2",
+    "python-socks[asyncio]>=2.8,<3",
 ]
-dev = [
-    "pytest>=9.0.0,<10.0.0",
-    "pytest-asyncio>=1.3.0,<2.0.0",
-    "ruff>=0.1.0",
-    "matrix-nio[e2e]>=0.25.2",
-    "mistune>=3.0.0,<4.0.0",
-    "nh3>=0.2.17,<1.0.0",
+matrix = [
+    "matrix-nio[e2e]>=0.25.2,<0.26",
+    "mistune>=3,<4",
+    "nh3>=0.2.17,<1",
 ]
 
 [project.scripts]
 nanobot = "nanobot.cli.commands:app"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
@@ -91,12 +84,17 @@ include = [
 include = [
     "nanobot/",
     "bridge/",
-    "README.md",
+    "requirements-windows-py312.lock",
+    "server.py",
     "LICENSE",
 ]
 
 [tool.hatch.build.targets.wheel.force-include]
-"bridge" = "nanobot/bridge"
+"bridge/src" = "nanobot/bridge/src"
+"bridge/package.json" = "nanobot/bridge/package.json"
+"bridge/package-lock.json" = "nanobot/bridge/package-lock.json"
+"bridge/tsconfig.json" = "nanobot/bridge/tsconfig.json"
+"server.py" = "nanobot/server.py"
 
 [tool.ruff]
 line-length = 100
@@ -108,4 +106,5 @@ ignore = ["E501"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]

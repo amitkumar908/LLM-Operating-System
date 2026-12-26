@@ -6,8 +6,6 @@ from typing import Any
 
 from dotenv import load_dotenv
 
-load_dotenv()
-
 from nanobot.agent.tools.base import Tool
 from nanobot.agent.tools.filesystem import _resolve_path
 
@@ -50,6 +48,7 @@ class CloudSyncTool(Tool):
         # ------------------------------------------------------------------
         # 1. Validate environment credentials
         # ------------------------------------------------------------------
+        load_dotenv()
         supabase_url = os.getenv("SUPABASE_URL")
         supabase_key = os.getenv("SUPABASE_SERVICE_KEY")
         if not supabase_url or not supabase_key:

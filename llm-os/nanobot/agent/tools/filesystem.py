@@ -14,6 +14,10 @@ def _resolve_path(
     p = Path(path).expanduser()
     if not p.is_absolute() and workspace:
         p = workspace / p
+    if allowed_dir and p.anchor and p.anchor.casefold() != allowed_dir.absolute().anchor.casefold():
+        # A different drive or network share cannot belong to this workspace.
+        # Reject it before resolving the candidate on the filesystem.
+        raise PermissionError(f"Path {path} is outside allowed directory {allowed_dir}")
     resolved = p.resolve()
     if allowed_dir:
         try:
@@ -225,6 +229,11 @@ class ListDirTool(Tool):
 
             items = []
             for item in sorted(dir_path.iterdir()):
+                if self._allowed_dir:
+                    try:
+                        _resolve_path(str(item), self._workspace, self._allowed_dir)
+                    except (OSError, RuntimeError, ValueError):
+                        continue
                 prefix = "📁 " if item.is_dir() else "📄 "
                 items.append(f"{prefix}{item.name}")
 
