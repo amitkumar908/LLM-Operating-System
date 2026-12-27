@@ -1,5 +1,7 @@
 # Conversation memory and retrieval
 
+Grounded saved turns assess the current question’s requested facts against authorized, versioned passages. The run retains its factual assessment with its answer. Replaying the client identity reads the committed result, including multiple passage references for one file. Source invalidation also invalidates its current assessment. Conversation context still uses the existing bounded construction, expiry and revocation rules. [Phase 6.1 grounding and limits](PHASE61_GROUNDING.md)
+
 ## Before Phase 5
 
 ```mermaid

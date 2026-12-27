@@ -125,9 +125,30 @@ def required(row):
     return dict(row)
 
 
+def add_passage_receipts(db):
+    # The first citation stays on the existing source row for historical callers.
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        db.execute("""
+            CREATE TABLE source_passage(
+                run TEXT NOT NULL, path TEXT NOT NULL, citation TEXT NOT NULL,
+                PRIMARY KEY(run,path,citation),
+                FOREIGN KEY(run,path) REFERENCES source(run,path) ON DELETE CASCADE)
+        """)
+        db.execute("PRAGMA user_version=5")
+
+
 def upgrade(db):
     version = db.execute("PRAGMA user_version").fetchone()[0]
-    if version == 3:
+    from nanobot.session.run_store import migrate
+
+    if version >= 3:
+        if version == 3:
+            migrate(db)
+        elif version not in (4, 5):
+            raise ConflictError("Unsupported database version")
+        if version < 5:
+            add_passage_receipts(db)
         return
     if version not in (0, 1, 2):
         raise ConflictError("Unsupported database version")
@@ -155,10 +176,14 @@ def upgrade(db):
                     f"WHEN NEW.{key} IS NULL BEGIN SELECT RAISE(ABORT,'Missing record identity'); END"
                 )
         db.execute("PRAGMA user_version=3")
+    migrate(db)
+    add_passage_receipts(db)
 
 
 class History:
-    def __init__(self, boundary, directory):
+    def __init__(self, boundary, directory, *, allow_unselected=False):
+        self.allow_unselected = allow_unselected and boundary.identity is None
+        self.unselected_lease = False
         self.boundary = boundary
         self.directory = Path(directory).absolute()
         self.lock = threading.Lock()
@@ -168,16 +193,22 @@ class History:
         self.lease = self.path = self.identity = None
 
     def initialize(self):
-        self.boundary.pin()
+        try:
+            self.boundary.pin()
+        except FileNotFoundError:
+            if not self.allow_unselected or self.boundary.identity is not None:
+                raise
         with self.lock:
             if self.lease:
+                if self.unselected_lease and self.boundary.identity is not None:
+                    raise ConflictError("Workspace appeared. Restart to bind its history.")
                 return
             root = self.boundary.root
             if self.directory.is_relative_to(root) or root.is_relative_to(self.directory):
                 raise PermissionError("History needs separate application storage")
             identity = self.boundary.identity
             scope = hashlib.sha256(
-                f"{os.path.normcase(str(root))}|{identity.st_dev}|{identity.st_ino}".encode()
+                (os.path.normcase(str(root)) + (f"|{identity.st_dev}|{identity.st_ino}" if identity else "|unselected")).encode()
             ).hexdigest()
             for directory in (*reversed(self.directory.parents), self.directory):
                 try:
@@ -205,8 +236,11 @@ class History:
                 with closing(self.connect()) as db:
                     upgrade(db)
                     with db:
-                        db.execute("UPDATE run SET status='interrupted' WHERE status='running'")
+                        from nanobot.session.run_store import recover
+
+                        recover(db, self.boundary)
                 self.identity = checked_stat(self.path)
+                self.unselected_lease = identity is None
                 self.lease = lease
             except BaseException:
                 lease.close()
@@ -284,7 +318,7 @@ class History:
             return [
                 dict(r)
                 for r in db.execute(
-                    "SELECT * FROM conversation ORDER BY created,id LIMIT ? OFFSET ?",
+                    "SELECT * FROM conversation WHERE id NOT LIKE '@%' ORDER BY created,id LIMIT ? OFFSET ?",
                     (limit, after),
                 )
             ]
@@ -361,18 +395,21 @@ class History:
             references = {}
             for hit in citations:
                 indexed = db.execute(
-                    "SELECT 1 FROM document d JOIN chunk c ON c.document=d.id WHERE d.id=? AND d.version=? AND c.id=?",
-                    (hit["document"], hit["version"], hit["id"]),
+                    "SELECT 1 FROM document d JOIN chunk c ON c.document=d.id WHERE d.id=? AND d.version=? AND c.id=? AND c.start_line=? AND c.end_line=?",
+                    (hit["document"], hit["version"], hit["id"],hit["start_line"],hit["end_line"]),
                 ).fetchone()
                 if not indexed:
                     raise ConflictError("Selected evidence changed")
-                references[hit["path"]] = hit["citation"]
+                references.setdefault(hit["path"], []).append(hit["citation"])
             for path, version in (sources or {}).items():
                 if not SECRET.search(path):
+                    refs = list(dict.fromkeys(references.get(path, [])))
                     db.execute(
                         "INSERT INTO source VALUES(?,?,?,?,?)",
-                        (rid, path, version, references.get(path), path_key(path)),
+                        (rid, path, version, refs[0] if refs else None, path_key(path)),
                     )
+                    db.executemany("INSERT INTO source_passage VALUES(?,?,?)",
+                                   [(rid,path,ref) for ref in refs[1:]])
             db.execute(
                 "UPDATE run SET status=?,usage=?,error=?,memory_context=? WHERE id=?",
                 (status, json.dumps(usage or {}), error, int(memory_context), rid),
@@ -476,13 +513,16 @@ class History:
                 "runs": [
                     dict(r)
                     for r in db.execute(
-                        "SELECT * FROM run WHERE conversation=? ORDER BY seq", (cid,)
+                        "SELECT seq,id,conversation,client,status,created,error,usage,memory_context FROM run "
+                        "WHERE conversation=? ORDER BY seq", (cid,)
                     )
                 ],
                 "sources": [
                     dict(r)
                     for r in db.execute(
-                        "SELECT s.* FROM source s JOIN run r ON r.id=s.run WHERE r.conversation=?",
+                        "SELECT s.* FROM source s JOIN run r ON r.id=s.run WHERE r.conversation=?1 "
+                        "UNION ALL SELECT s.run,s.path,s.version,p.citation,s.path_key FROM source s "
+                        "JOIN source_passage p USING(run,path) JOIN run r ON r.id=s.run WHERE r.conversation=?1",
                         (cid,),
                     )
                     if access.get(r["run"])

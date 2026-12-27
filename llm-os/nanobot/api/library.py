@@ -14,7 +14,7 @@ from nanobot.api.workspace import workspace_errors
 from nanobot.permissions.policy import C, decide
 from nanobot.providers.errors import InferenceError
 from nanobot.session import retrieval
-from nanobot.session.continuity import consolidate, saved_turn
+from nanobot.session.continuity import consolidate
 from nanobot.session.storage import ConflictError
 
 router = APIRouter(prefix="/library")
@@ -216,17 +216,10 @@ def messages(
 
 @router.post("/conversations/{cid}/turns")
 async def turn(cid: str, body: Turn, request: Request) -> Answer:
-    with storage(request) as store, model(request) as agent:
-        return await saved_turn(
-            store,
-            agent,
-            cid,
-            body.prompt,
-            str(body.client_id) if body.client_id else None,
-            lambda: require_owner(request) is None,
-            body.search_query,
-            body.evidence_mode,
-        )
+    from nanobot.api.runs import saved_wait
+
+    with storage(request):
+        return await saved_wait(cid, body, request)
 
 
 @router.post("/conversations/{cid}/consolidate")

@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from nanobot.agent.tools.mcp import connect_mcp_servers
-from nanobot.api import actions, admin, execution, library, security
+from nanobot.api import actions, admin, execution, library, runs, security
 from nanobot.api import workspace as workspace_routes
 from nanobot.api.lifecycle import lifespan
 from nanobot.config.loader import load_config, save_config
@@ -27,6 +27,7 @@ def create_app(
     config_reader: Callable[[], Config] | None = None, config_writer: Callable[[Config], None] = save_config,
     provider_factory: Callable[[Config], LLMProvider] | None = None, connector=None, rehearsal: bool = False, trusted_origins=security.DEV_ORIGINS,
     cloud_transport: httpx.AsyncBaseTransport | None = None, history_directory: Path | None = None,
+    rehearsal_id: str | None = None,
 ) -> FastAPI:
     application = FastAPI(title="llm os", version="2.0.0", lifespan=lifespan)
     state = application.state
@@ -35,6 +36,9 @@ def create_app(
     if any(not security.HOST.fullmatch(origin.removeprefix("http://")) or not origin.startswith("http://")
            for origin in trusted_origins):
         raise ValueError("Trusted origins must be loopback HTTP origins")
+    if rehearsal_id and not rehearsal:
+        raise ValueError("Restartable rehearsal requires the rehearsal profile")
+    state.rehearsal_id = rehearsal_id
     state.rehearsal = rehearsal
     state.cloud_transport = cloud_transport
     application.add_middleware(security.LocalAdmission, origins=frozenset(trusted_origins))
@@ -49,6 +53,7 @@ def create_app(
     state.configured = configured
     state.history_directory = history_directory
     application.include_router(library.router)
+    application.include_router(runs.router)
     state.selected_workspace = workspace
     state.local_provider = local_provider
     state.config_reader = config_reader or read_config

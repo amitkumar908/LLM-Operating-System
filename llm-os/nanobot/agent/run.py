@@ -35,7 +35,7 @@ class RunContext:
         if channel == "system":
             channel, chat_id = chat_id.split(":", 1) if ":" in chat_id else ("cli", chat_id)
         session = key or msg.session_key_override or f"{channel}:{chat_id}"
-        return cls(msg.request_id or uuid4().hex, uuid4().hex, msg.conversation_id or session,
+        return cls(msg.request_id or uuid4().hex, msg.durable_id or uuid4().hex, msg.conversation_id or session,
                    session, workspace, channel, chat_id, msg.metadata.get("message_id"), deepcopy(msg.metadata))
 
 

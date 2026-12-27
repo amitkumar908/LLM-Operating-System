@@ -1,5 +1,9 @@
 # Phase 5 database design and recovery
 
+Phase 6.1 upgrades schema 4 to **schema 5** in one transaction under the existing workspace lease. The first versioned passage receipt remains on each source row. Additional spans live in `source_passage(run,path,citation)` with a cascading composite foreign key to the source row. Current reads validate every referenced span and each source’s current bytes. History export includes additional receipts. Removing a source or conversation removes the additional receipts. A v4 application rejects v5. Restore a pre-upgrade SQLite backup for use with older software. [Grounding evaluation](PHASE61_GROUNDING.md)
+
+For schema 4, current run reads and citation inspection share the indexed chunk lookup by document version and line span. Reindexing identical text with different chunk boundaries can retire an old span. Saved history remains historical. Deleting a saved conversation cascades its run identities, messages and events, ending duplicate protection for those identities. Temporary keyed executions have a separate 24-hour retirement policy. [Independent storage and recovery evidence](PHASE6_INDEPENDENT_REVIEW.md)
+
 The paired desktop stores saved conversations in SQLite. Selecting a document workspace establishes a storage namespace. A digest of the normalized absolute root and the pinned filesystem device and file identity names the database. The enclosing OS profile identifies its owner. Pairing grants temporary access to that profile. The database filename and conversation IDs carry no authority on their own.
 
 On Windows, selected workspaces use `%LOCALAPPDATA%\llm-os\memory\<scope>.sqlite3`. The application opens this file lazily. An unselected or rehearsal workspace uses a disposable sibling directory. Tests supply a private temporary directory. The application refuses overlapping document and history directories, reparse points and multiply linked database files. Windows account permissions protect the directory. SQLite data is plaintext. CLI and gateway retain their existing stores.
@@ -19,7 +23,22 @@ erDiagram
 
 A source receipt can describe a direct read of an unindexed file. Its path and content version survive a normal index refresh. A retrieved citation links logically to a workspace-specific document, its version and a line range. Resolution requires a matching chunk and fresh authorized bytes. There is deliberately no foreign key from historical receipts to the mutable index.
 
-## Schema version 3
+## Schema version 4 · Durable desktop work
+
+Version 4 keeps the Phase 5 conversation, run and message identities. On a dedicated connection under the exclusive runtime lease it replaces the run table to expand its status constraint. It copies existing IDs and sequence numbers, recreates the ordering and active-run indexes and checks foreign keys before committing. Foreign-key enforcement is suspended only on the private migration connection while the referenced table is replaced and is restored in a finally block. Old records have null Phase 6 metadata. Historical events and deadlines are never invented.
+
+| Addition | Scope and purpose |
+|---|---|
+| run.fingerprint, deadline, started, finished, provider, model | The fingerprint compares canonical inputs for the existing unique conversation/client key. The OS data directory and pinned workspace scope that identity. Deadline includes queuing. Start and finish record observed transitions. |
+| active_status, temporary_age | Bound admission queries and retirement of one-shot receipts. Saved identities survive for the lifetime of the conversation, including server restart. |
+| run_event | Ordered integer primary key, run foreign key, fixed event kind and Unix timestamp. An index on run/sequence supports cursor reads. State triggers insert events inside the status transaction. |
+| file_intent | Run primary/foreign key, rehearsal operation, relative target/destination, before/after byte hashes and source device/file identity. Approval credentials and replacement bodies stay out of the intent. |
+
+The historical final assistant message is the saved response reference. Source receipts continue to carry version and line references. Current status reads revalidate source bytes and respect memory expiry. Temporary turns persist metadata under reserved internal conversations hidden from the saved conversation picker. Their bodies stay transient. Message IDs advance on actual execution so ordering follows execution and committed history.
+
+**Rollback.** Stop the server and preserve a SQLite backup of the entire private workspace database before the first Phase 6 open. Preserve synthetic rehearsal bytes separately if the outcome needs review. To return to Phase 5, run checkpoint `36eff3ec1f347578285c142f8bef18752f73d4c0` in a separate checkout against a restored copy of the pre-upgrade database. Opening schema 4 with Phase 5 fails closed. Keep the v4 copy for recovery of work created after the backup. The database rollback cannot undo a filesystem publication. [State transitions and reconciliation](EXECUTION_ARCHITECTURE.md)
+
+## Historical schema version 3
 
 On first open the exclusive runtime lease protects the transactional upgrade. Version 2 copies existing message IDs into an AUTOINCREMENT table, recreates its ordering index, adds a persisted context cutoff and installs the terminal-state trigger. Previously invalidated v1 runs seed the cutoff. Earlier v1 deletions that left no trace cannot be reconstructed. Version 3 checks the four text primary keys inherited from SQLite rowid tables and rejects null identity on insert or update. A database that already contains an unidentified row is left intact for owner recovery. Foreign keys stay active throughout migration. The synthetic upgrade retained message ID 50 and allocated 51 on continuation. Back up the database before an upgrade. An older application rejects version 3. Use the pre-upgrade backup for rollback. [Independent review](PHASE5_INDEPENDENT_REVIEW.md)
 

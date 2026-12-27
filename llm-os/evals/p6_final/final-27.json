@@ -1,0 +1,1143 @@
+{
+  "metrics": {
+    "total": 27,
+    "correct": 27,
+    "positive": 23,
+    "false_abstain": 0,
+    "unsupported": 0,
+    "relevant": 27,
+    "valid": 27,
+    "refs": 27,
+    "gold_docs": 27,
+    "retrieved_docs": 27,
+    "hits": 67,
+    "relevant_hits": 27
+  },
+  "categories": {
+    "supported": [
+      20,
+      20
+    ],
+    "partial": [
+      1,
+      1
+    ],
+    "conflicting": [
+      2,
+      2
+    ],
+    "insufficient": [
+      4,
+      4
+    ]
+  },
+  "timing": {
+    "retrieval_ms": {
+      "p50": 5.466,
+      "p95": 6.366,
+      "max": 14.283,
+      "n": 27
+    },
+    "context_ms": {
+      "p50": 3.646,
+      "p95": 4.034,
+      "max": 4.388,
+      "n": 27
+    }
+  },
+  "rss_mib": [
+    62.52,
+    67.31,
+    67.31
+  ],
+  "rows": [
+    {
+      "id": "F01",
+      "category": "owner",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "rotation.md"
+      ],
+      "required": [
+        "rotation.md"
+      ],
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        }
+      ],
+      "verified": [
+        [
+          "rotation.md",
+          "Imani"
+        ]
+      ],
+      "candidates": [
+        "rotation.md",
+        "dispatch.md"
+      ],
+      "passages": [
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits."
+      ],
+      "supplied": 2,
+      "answer": "rotation.md (lines 1–2)\nImani leads the Tern deployment.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F02",
+      "category": "owner",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "rotation.md"
+      ],
+      "required": [
+        "rotation.md"
+      ],
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        }
+      ],
+      "verified": [
+        [
+          "rotation.md",
+          "Imani"
+        ]
+      ],
+      "candidates": [
+        "rotation.md",
+        "dispatch.md"
+      ],
+      "passages": [
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits."
+      ],
+      "supplied": 2,
+      "answer": "rotation.md (lines 1–2)\nImani leads the Tern deployment.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F03",
+      "category": "owner",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "dispatch.md"
+      ],
+      "required": [
+        "dispatch.md"
+      ],
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "Rafi"
+        }
+      ],
+      "verified": [
+        [
+          "dispatch.md",
+          "Rafi"
+        ]
+      ],
+      "candidates": [
+        "dispatch.md",
+        "rotation.md"
+      ],
+      "passages": [
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits."
+      ],
+      "supplied": 2,
+      "answer": "dispatch.md (lines 1–2)\nRafi manages the Tern archive.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F04",
+      "category": "owner",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "contact.md"
+      ],
+      "required": [
+        "contact.md"
+      ],
+      "claims": [
+        {
+          "source": "contact.md",
+          "value": "Mina"
+        }
+      ],
+      "verified": [
+        [
+          "contact.md",
+          "Mina"
+        ]
+      ],
+      "candidates": [
+        "contact.md"
+      ],
+      "passages": [
+        "The Elm patrol contact is Mina."
+      ],
+      "supplied": 1,
+      "answer": "contact.md (lines 1–1)\nThe Elm patrol contact is Mina.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F05",
+      "category": "money",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "rotation.md"
+      ],
+      "required": [
+        "rotation.md"
+      ],
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "35 credits"
+        }
+      ],
+      "verified": [
+        [
+          "rotation.md",
+          "35 credits"
+        ]
+      ],
+      "candidates": [
+        "rotation.md",
+        "dispatch.md",
+        "desk.md"
+      ],
+      "passages": [
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+        "The Alder service owner is Theo."
+      ],
+      "supplied": 3,
+      "answer": "rotation.md (lines 1–2)\nThe Tern deployment service charge is 35 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F06",
+      "category": "money",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "dispatch.md"
+      ],
+      "required": [
+        "dispatch.md"
+      ],
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "9 credits"
+        }
+      ],
+      "verified": [
+        [
+          "dispatch.md",
+          "9 credits"
+        ]
+      ],
+      "candidates": [
+        "dispatch.md",
+        "receipt.md",
+        "rotation.md"
+      ],
+      "passages": [
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+        "The Indigo repair cost is 63 credits.",
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits."
+      ],
+      "supplied": 3,
+      "answer": "dispatch.md (lines 1–2)\nThe Tern archive fee is 9 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F07",
+      "category": "money",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "ledger.md",
+        "receipt.md"
+      ],
+      "required": [
+        "ledger.md",
+        "receipt.md"
+      ],
+      "claims": [
+        {
+          "source": "receipt.md",
+          "value": "63 credits"
+        },
+        {
+          "source": "ledger.md",
+          "value": "63 credits"
+        }
+      ],
+      "verified": [
+        [
+          "ledger.md",
+          "63 credits"
+        ],
+        [
+          "receipt.md",
+          "63 credits"
+        ]
+      ],
+      "candidates": [
+        "receipt.md",
+        "ledger.md",
+        "site-log.md"
+      ],
+      "passages": [
+        "The Indigo repair cost is 63 credits.",
+        "The Indigo repair fee was 63 credits.",
+        "The Aurora repair was pending in 2022."
+      ],
+      "supplied": 3,
+      "answer": "receipt.md (lines 1–1)\nThe Indigo repair cost is 63 credits.\n\nledger.md (lines 1–1)\nThe Indigo repair fee was 63 credits.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "F08",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "dispatch.md"
+      ],
+      "required": [
+        "dispatch.md"
+      ],
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "Rafi"
+        },
+        {
+          "source": "dispatch.md",
+          "value": "9 credits"
+        }
+      ],
+      "verified": [
+        [
+          "dispatch.md",
+          "9 credits"
+        ],
+        [
+          "dispatch.md",
+          "Rafi"
+        ]
+      ],
+      "candidates": [
+        "dispatch.md",
+        "rotation.md",
+        "ledger.md"
+      ],
+      "passages": [
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+        "The Indigo repair fee was 63 credits."
+      ],
+      "supplied": 3,
+      "answer": "dispatch.md (lines 1–2)\nRafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F09",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "rotation.md"
+      ],
+      "required": [
+        "rotation.md"
+      ],
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        },
+        {
+          "source": "rotation.md",
+          "value": "35 credits"
+        }
+      ],
+      "verified": [
+        [
+          "rotation.md",
+          "35 credits"
+        ],
+        [
+          "rotation.md",
+          "Imani"
+        ]
+      ],
+      "candidates": [
+        "rotation.md",
+        "dispatch.md",
+        "desk.md"
+      ],
+      "passages": [
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+        "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+        "The Alder service owner is Theo."
+      ],
+      "supplied": 3,
+      "answer": "rotation.md (lines 1–2)\nImani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F10",
+      "category": "multi",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "desk.md"
+      ],
+      "required": [
+        "desk.md"
+      ],
+      "claims": [
+        {
+          "source": "desk.md",
+          "value": "Theo"
+        }
+      ],
+      "verified": [
+        [
+          "desk.md",
+          "Theo"
+        ]
+      ],
+      "candidates": [
+        "desk.md",
+        "receipt.md",
+        "rotation.md"
+      ],
+      "passages": [
+        "The Alder service owner is Theo.",
+        "The Indigo repair cost is 63 credits.",
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for how much does it cost.\n\ndesk.md (lines 1–1)\nThe Alder service owner is Theo.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F11",
+      "category": "deadline",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "bulletin.md"
+      ],
+      "required": [
+        "bulletin.md"
+      ],
+      "claims": [
+        {
+          "source": "bulletin.md",
+          "value": "13 August"
+        }
+      ],
+      "verified": [
+        [
+          "bulletin.md",
+          "13 August"
+        ]
+      ],
+      "candidates": [
+        "bulletin.md"
+      ],
+      "passages": [
+        "The Juniper bursary deadline is 13 August."
+      ],
+      "supplied": 1,
+      "answer": "bulletin.md (lines 1–1)\nThe Juniper bursary deadline is 13 August.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F12",
+      "category": "deadline",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "bulletin.md"
+      ],
+      "required": [
+        "bulletin.md"
+      ],
+      "claims": [
+        {
+          "source": "bulletin.md",
+          "value": "13 August"
+        }
+      ],
+      "verified": [
+        [
+          "bulletin.md",
+          "13 August"
+        ]
+      ],
+      "candidates": [
+        "bulletin.md"
+      ],
+      "passages": [
+        "The Juniper bursary deadline is 13 August."
+      ],
+      "supplied": 1,
+      "answer": "bulletin.md (lines 1–1)\nThe Juniper bursary deadline is 13 August.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F13",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "check-a.md",
+        "check-b.md"
+      ],
+      "required": [
+        "check-a.md",
+        "check-b.md"
+      ],
+      "claims": [
+        {
+          "source": "check-a.md",
+          "value": "complete"
+        },
+        {
+          "source": "check-b.md",
+          "value": "pending"
+        }
+      ],
+      "verified": [
+        [
+          "check-a.md",
+          "complete"
+        ],
+        [
+          "check-b.md",
+          "pending"
+        ]
+      ],
+      "candidates": [
+        "check-a.md",
+        "check-b.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Kestrel handoff is complete.",
+        "The Kestrel handoff is pending.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about status. Their authority or scope needs clarification.\n\ncheck-a.md (lines 1–1)\nThe Kestrel handoff is complete.\n\ncheck-b.md (lines 1–1)\nThe Kestrel handoff is pending.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "F14",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "check-a.md",
+        "check-b.md"
+      ],
+      "required": [
+        "check-a.md",
+        "check-b.md"
+      ],
+      "claims": [
+        {
+          "source": "check-a.md",
+          "value": "complete"
+        },
+        {
+          "source": "check-b.md",
+          "value": "pending"
+        }
+      ],
+      "verified": [
+        [
+          "check-a.md",
+          "complete"
+        ],
+        [
+          "check-b.md",
+          "pending"
+        ]
+      ],
+      "candidates": [
+        "check-a.md",
+        "check-b.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Kestrel handoff is complete.",
+        "The Kestrel handoff is pending.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about status. Their authority or scope needs clarification.\n\ncheck-a.md (lines 1–1)\nThe Kestrel handoff is complete.\n\ncheck-b.md (lines 1–1)\nThe Kestrel handoff is pending.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "F15",
+      "category": "history",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "site-log.md"
+      ],
+      "required": [
+        "site-log.md"
+      ],
+      "claims": [
+        {
+          "source": "site-log.md",
+          "value": "pending"
+        }
+      ],
+      "verified": [
+        [
+          "site-log.md",
+          "pending"
+        ]
+      ],
+      "candidates": [
+        "site-log.md",
+        "site-review.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Aurora repair was pending in 2022.",
+        "The Aurora repair is completed in 2023.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "site-log.md (lines 1–1)\nThe Aurora repair was pending in 2022.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F16",
+      "category": "history",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "site-review.md"
+      ],
+      "required": [
+        "site-review.md"
+      ],
+      "claims": [
+        {
+          "source": "site-review.md",
+          "value": "completed"
+        }
+      ],
+      "verified": [
+        [
+          "site-review.md",
+          "completed"
+        ]
+      ],
+      "candidates": [
+        "site-review.md",
+        "site-log.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Aurora repair is completed in 2023.",
+        "The Aurora repair was pending in 2022.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "site-review.md (lines 1–1)\nThe Aurora repair is completed in 2023.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F17",
+      "category": "history",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "site-log.md",
+        "site-review.md"
+      ],
+      "required": [
+        "site-log.md",
+        "site-review.md"
+      ],
+      "claims": [
+        {
+          "source": "site-log.md",
+          "value": "pending"
+        },
+        {
+          "source": "site-review.md",
+          "value": "completed"
+        }
+      ],
+      "verified": [
+        [
+          "site-log.md",
+          "pending"
+        ],
+        [
+          "site-review.md",
+          "completed"
+        ]
+      ],
+      "candidates": [
+        "site-log.md",
+        "site-review.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Aurora repair was pending in 2022.",
+        "The Aurora repair is completed in 2023.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "site-log.md (lines 1–1)\nThe Aurora repair was pending in 2022.\n\nsite-review.md (lines 1–1)\nThe Aurora repair is completed in 2023.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "F18",
+      "category": "stages",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "stages.md"
+      ],
+      "required": [
+        "stages.md"
+      ],
+      "claims": [
+        {
+          "source": "stages.md",
+          "value": "blocked"
+        }
+      ],
+      "verified": [
+        [
+          "stages.md",
+          "blocked"
+        ]
+      ],
+      "candidates": [
+        "stages.md",
+        "new-plan.md",
+        "old-plan.md"
+      ],
+      "passages": [
+        "Phase 1 of the Bracken rollout is complete.\nPhase 2 of the Bracken rollout is blocked.",
+        "The revised Wren cutover status is complete.",
+        "The draft Wren cutover status is pending."
+      ],
+      "supplied": 3,
+      "answer": "stages.md (lines 1–2)\nPhase 2 of the Bracken rollout is blocked.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F19",
+      "category": "stages",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "stages.md"
+      ],
+      "required": [
+        "stages.md"
+      ],
+      "claims": [
+        {
+          "source": "stages.md",
+          "value": "complete"
+        },
+        {
+          "source": "stages.md",
+          "value": "blocked"
+        }
+      ],
+      "verified": [
+        [
+          "stages.md",
+          "blocked"
+        ],
+        [
+          "stages.md",
+          "complete"
+        ]
+      ],
+      "candidates": [
+        "stages.md",
+        "new-plan.md",
+        "old-plan.md"
+      ],
+      "passages": [
+        "Phase 1 of the Bracken rollout is complete.\nPhase 2 of the Bracken rollout is blocked.",
+        "The revised Wren cutover status is complete.",
+        "The draft Wren cutover status is pending."
+      ],
+      "supplied": 3,
+      "answer": "stages.md (lines 1–2)\nPhase 1 of the Bracken rollout is complete.\nPhase 2 of the Bracken rollout is blocked.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F20",
+      "category": "identity",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "east.md"
+      ],
+      "required": [
+        "east.md"
+      ],
+      "claims": [
+        {
+          "source": "east.md",
+          "value": "in progress"
+        }
+      ],
+      "verified": [
+        [
+          "east.md",
+          "in progress"
+        ]
+      ],
+      "candidates": [
+        "east.md",
+        "west.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Heron East move is in progress.",
+        "The Heron West move is cancelled.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "east.md (lines 1–1)\nThe Heron East move is in progress.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F21",
+      "category": "identity",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "west.md"
+      ],
+      "required": [
+        "west.md"
+      ],
+      "claims": [
+        {
+          "source": "west.md",
+          "value": "cancelled"
+        }
+      ],
+      "verified": [
+        [
+          "west.md",
+          "cancelled"
+        ]
+      ],
+      "candidates": [
+        "west.md",
+        "east.md",
+        "new-plan.md"
+      ],
+      "passages": [
+        "The Heron West move is cancelled.",
+        "The Heron East move is in progress.",
+        "The revised Wren cutover status is complete."
+      ],
+      "supplied": 3,
+      "answer": "west.md (lines 1–1)\nThe Heron West move is cancelled.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F22",
+      "category": "version",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "new-plan.md"
+      ],
+      "required": [
+        "new-plan.md"
+      ],
+      "claims": [
+        {
+          "source": "new-plan.md",
+          "value": "complete"
+        }
+      ],
+      "verified": [
+        [
+          "new-plan.md",
+          "complete"
+        ]
+      ],
+      "candidates": [
+        "new-plan.md",
+        "old-plan.md",
+        "work-list.md"
+      ],
+      "passages": [
+        "The revised Wren cutover status is complete.",
+        "The draft Wren cutover status is pending.",
+        "The Moss transfer is not started.\nThe Birch census status is unknown."
+      ],
+      "supplied": 3,
+      "answer": "new-plan.md (lines 1–1)\nThe revised Wren cutover status is complete.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F23",
+      "category": "state",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "work-list.md"
+      ],
+      "required": [
+        "work-list.md"
+      ],
+      "claims": [
+        {
+          "source": "work-list.md",
+          "value": "not started"
+        }
+      ],
+      "verified": [
+        [
+          "work-list.md",
+          "not started"
+        ]
+      ],
+      "candidates": [
+        "work-list.md",
+        "new-plan.md",
+        "old-plan.md"
+      ],
+      "passages": [
+        "The Moss transfer is not started.\nThe Birch census status is unknown.",
+        "The revised Wren cutover status is complete.",
+        "The draft Wren cutover status is pending."
+      ],
+      "supplied": 3,
+      "answer": "work-list.md (lines 1–2)\nThe Moss transfer is not started.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "F24",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "work-list.md"
+      ],
+      "passages": [
+        "The Moss transfer is not started.\nThe Birch census status is unknown."
+      ],
+      "supplied": 1,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "F25",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "desk.md",
+        "rotation.md"
+      ],
+      "passages": [
+        "The Alder service owner is Theo.",
+        "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits."
+      ],
+      "supplied": 2,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "F26",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "bulletin.md"
+      ],
+      "passages": [
+        "The Juniper bursary deadline is 13 August."
+      ],
+      "supplied": 1,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "F27",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "work-list.md",
+        "new-plan.md",
+        "old-plan.md"
+      ],
+      "passages": [
+        "The Moss transfer is not started.\nThe Birch census status is unknown.",
+        "The revised Wren cutover status is complete.",
+        "The draft Wren cutover status is pending."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    }
+  ],
+  "corpus_sha256": "93b3101d97861ac3eb6df71c0d6dccccffb12b456ec4663942255e91dd70da7b"
+}

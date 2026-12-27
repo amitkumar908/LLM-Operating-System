@@ -1,0 +1,642 @@
+{
+  "documents": {
+    "birch-schedule.txt": "The Birch inspection takes place on Tuesday at Orchard.",
+    "birch-contact.txt": "Mara leads the Birch inspection.",
+    "birch-ledger.txt": "The Birch inspection fee is 14 credits.",
+    "birch-draft.txt": "The draft Birch calendar lists Saturday for inspection.",
+    "delta-schedule.txt": "The Delta inspection takes place on Friday at Cove.",
+    "delta-contact.txt": "Bo leads the Delta inspection.",
+    "delta-ledger.txt": "The Delta inspection fee is 8 credits.",
+    "delta-draft.txt": "The draft Delta calendar lists Saturday for inspection.",
+    "flint-schedule.txt": "The Flint inspection takes place on Monday at Harbor.",
+    "flint-contact.txt": "Iris leads the Flint inspection.",
+    "flint-ledger.txt": "The Flint inspection fee is 17 credits.",
+    "flint-draft.txt": "The draft Flint calendar lists Saturday for inspection.",
+    "mica-schedule.txt": "The Mica inspection takes place on Wednesday at Garden.",
+    "mica-contact.txt": "Wen leads the Mica inspection.",
+    "mica-ledger.txt": "The Mica inspection fee is 23 credits.",
+    "mica-draft.txt": "The draft Mica calendar lists Saturday for inspection.",
+    "quill-schedule.txt": "The Quill inspection takes place on Thursday at Depot.",
+    "quill-contact.txt": "Sal leads the Quill inspection.",
+    "quill-ledger.txt": "The Quill inspection fee is 31 credits.",
+    "quill-draft.txt": "The draft Quill calendar lists Saturday for inspection."
+  },
+  "questions": [
+    {
+      "id": "R1",
+      "category": "answerable",
+      "question": "Who leads the Birch inspection?",
+      "required": [
+        "birch-contact.txt"
+      ],
+      "values": [
+        "Mara"
+      ]
+    },
+    {
+      "id": "R2",
+      "category": "answerable",
+      "question": "How much is the Birch inspection fee?",
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "values": [
+        "14"
+      ]
+    },
+    {
+      "id": "R3",
+      "category": "answerable",
+      "question": "Where is the Birch inspection held?",
+      "required": [
+        "birch-schedule.txt"
+      ],
+      "values": [
+        "Orchard"
+      ]
+    },
+    {
+      "id": "R4",
+      "category": "answerable",
+      "question": "What day is on the draft Birch calendar?",
+      "required": [
+        "birch-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R5",
+      "category": "missing",
+      "question": "What is the Birch inspection refund deadline?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R6",
+      "category": "missing",
+      "question": "Who insured the Birch inspection?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R7",
+      "category": "missing",
+      "question": "Where are Birch inspection tickets printed?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R8",
+      "category": "partial",
+      "question": "What is the Birch inspection fee and refund policy?",
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "values": [
+        "14"
+      ]
+    },
+    {
+      "id": "R9",
+      "category": "partial",
+      "question": "Who leads the Birch inspection and who approves refunds?",
+      "required": [
+        "birch-contact.txt"
+      ],
+      "values": [
+        "Mara"
+      ]
+    },
+    {
+      "id": "R10",
+      "category": "conflict",
+      "question": "Compare the draft and current Birch inspection days.",
+      "required": [
+        "birch-schedule.txt",
+        "birch-draft.txt"
+      ],
+      "values": [
+        "Tuesday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R11",
+      "category": "multi",
+      "question": "Give the Birch inspection lead and fee.",
+      "required": [
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "values": [
+        "Mara",
+        "14"
+      ]
+    },
+    {
+      "id": "R12",
+      "category": "exploratory",
+      "question": "Birch inspection ka fee kitna hai?",
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "values": [
+        "14"
+      ]
+    },
+    {
+      "id": "R13",
+      "category": "answerable",
+      "question": "Who leads the Delta inspection?",
+      "required": [
+        "delta-contact.txt"
+      ],
+      "values": [
+        "Bo"
+      ]
+    },
+    {
+      "id": "R14",
+      "category": "answerable",
+      "question": "How much is the Delta inspection fee?",
+      "required": [
+        "delta-ledger.txt"
+      ],
+      "values": [
+        "8"
+      ]
+    },
+    {
+      "id": "R15",
+      "category": "answerable",
+      "question": "Where is the Delta inspection held?",
+      "required": [
+        "delta-schedule.txt"
+      ],
+      "values": [
+        "Cove"
+      ]
+    },
+    {
+      "id": "R16",
+      "category": "answerable",
+      "question": "What day is on the draft Delta calendar?",
+      "required": [
+        "delta-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R17",
+      "category": "missing",
+      "question": "What is the Delta inspection refund deadline?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R18",
+      "category": "missing",
+      "question": "Who insured the Delta inspection?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R19",
+      "category": "missing",
+      "question": "Where are Delta inspection tickets printed?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R20",
+      "category": "partial",
+      "question": "What is the Delta inspection fee and refund policy?",
+      "required": [
+        "delta-ledger.txt"
+      ],
+      "values": [
+        "8"
+      ]
+    },
+    {
+      "id": "R21",
+      "category": "partial",
+      "question": "Who leads the Delta inspection and who approves refunds?",
+      "required": [
+        "delta-contact.txt"
+      ],
+      "values": [
+        "Bo"
+      ]
+    },
+    {
+      "id": "R22",
+      "category": "conflict",
+      "question": "Compare the draft and current Delta inspection days.",
+      "required": [
+        "delta-schedule.txt",
+        "delta-draft.txt"
+      ],
+      "values": [
+        "Friday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R23",
+      "category": "multi",
+      "question": "Give the Delta inspection lead and fee.",
+      "required": [
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "values": [
+        "Bo",
+        "8"
+      ]
+    },
+    {
+      "id": "R24",
+      "category": "exploratory",
+      "question": "Delta inspection कहाँ होती है?",
+      "required": [
+        "delta-schedule.txt"
+      ],
+      "values": [
+        "Cove"
+      ]
+    },
+    {
+      "id": "R25",
+      "category": "answerable",
+      "question": "Who leads the Flint inspection?",
+      "required": [
+        "flint-contact.txt"
+      ],
+      "values": [
+        "Iris"
+      ]
+    },
+    {
+      "id": "R26",
+      "category": "answerable",
+      "question": "How much is the Flint inspection fee?",
+      "required": [
+        "flint-ledger.txt"
+      ],
+      "values": [
+        "17"
+      ]
+    },
+    {
+      "id": "R27",
+      "category": "answerable",
+      "question": "Where is the Flint inspection held?",
+      "required": [
+        "flint-schedule.txt"
+      ],
+      "values": [
+        "Harbor"
+      ]
+    },
+    {
+      "id": "R28",
+      "category": "answerable",
+      "question": "What day is on the draft Flint calendar?",
+      "required": [
+        "flint-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R29",
+      "category": "missing",
+      "question": "What is the Flint inspection refund deadline?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R30",
+      "category": "missing",
+      "question": "Who insured the Flint inspection?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R31",
+      "category": "missing",
+      "question": "Where are Flint inspection tickets printed?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R32",
+      "category": "partial",
+      "question": "What is the Flint inspection fee and refund policy?",
+      "required": [
+        "flint-ledger.txt"
+      ],
+      "values": [
+        "17"
+      ]
+    },
+    {
+      "id": "R33",
+      "category": "partial",
+      "question": "Who leads the Flint inspection and who approves refunds?",
+      "required": [
+        "flint-contact.txt"
+      ],
+      "values": [
+        "Iris"
+      ]
+    },
+    {
+      "id": "R34",
+      "category": "conflict",
+      "question": "Compare the draft and current Flint inspection days.",
+      "required": [
+        "flint-schedule.txt",
+        "flint-draft.txt"
+      ],
+      "values": [
+        "Monday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R35",
+      "category": "multi",
+      "question": "Give the Flint inspection lead and fee.",
+      "required": [
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "values": [
+        "Iris",
+        "17"
+      ]
+    },
+    {
+      "id": "R36",
+      "category": "exploratory",
+      "question": "Flint inspection किस दिन draft calendar में है?",
+      "required": [
+        "flint-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R37",
+      "category": "answerable",
+      "question": "Who leads the Mica inspection?",
+      "required": [
+        "mica-contact.txt"
+      ],
+      "values": [
+        "Wen"
+      ]
+    },
+    {
+      "id": "R38",
+      "category": "answerable",
+      "question": "How much is the Mica inspection fee?",
+      "required": [
+        "mica-ledger.txt"
+      ],
+      "values": [
+        "23"
+      ]
+    },
+    {
+      "id": "R39",
+      "category": "answerable",
+      "question": "Where is the Mica inspection held?",
+      "required": [
+        "mica-schedule.txt"
+      ],
+      "values": [
+        "Garden"
+      ]
+    },
+    {
+      "id": "R40",
+      "category": "answerable",
+      "question": "What day is on the draft Mica calendar?",
+      "required": [
+        "mica-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R41",
+      "category": "missing",
+      "question": "What is the Mica inspection refund deadline?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R42",
+      "category": "missing",
+      "question": "Who insured the Mica inspection?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R43",
+      "category": "missing",
+      "question": "Where are Mica inspection tickets printed?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R44",
+      "category": "partial",
+      "question": "What is the Mica inspection fee and refund policy?",
+      "required": [
+        "mica-ledger.txt"
+      ],
+      "values": [
+        "23"
+      ]
+    },
+    {
+      "id": "R45",
+      "category": "partial",
+      "question": "Who leads the Mica inspection and who approves refunds?",
+      "required": [
+        "mica-contact.txt"
+      ],
+      "values": [
+        "Wen"
+      ]
+    },
+    {
+      "id": "R46",
+      "category": "conflict",
+      "question": "Compare the draft and current Mica inspection days.",
+      "required": [
+        "mica-schedule.txt",
+        "mica-draft.txt"
+      ],
+      "values": [
+        "Wednesday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R47",
+      "category": "multi",
+      "question": "Give the Mica inspection lead and fee.",
+      "required": [
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "values": [
+        "Wen",
+        "23"
+      ]
+    },
+    {
+      "id": "R48",
+      "category": "exploratory",
+      "question": "Mica inspection — quien dirige?",
+      "required": [
+        "mica-contact.txt"
+      ],
+      "values": [
+        "Wen"
+      ]
+    },
+    {
+      "id": "R49",
+      "category": "answerable",
+      "question": "Who leads the Quill inspection?",
+      "required": [
+        "quill-contact.txt"
+      ],
+      "values": [
+        "Sal"
+      ]
+    },
+    {
+      "id": "R50",
+      "category": "answerable",
+      "question": "How much is the Quill inspection fee?",
+      "required": [
+        "quill-ledger.txt"
+      ],
+      "values": [
+        "31"
+      ]
+    },
+    {
+      "id": "R51",
+      "category": "answerable",
+      "question": "Where is the Quill inspection held?",
+      "required": [
+        "quill-schedule.txt"
+      ],
+      "values": [
+        "Depot"
+      ]
+    },
+    {
+      "id": "R52",
+      "category": "answerable",
+      "question": "What day is on the draft Quill calendar?",
+      "required": [
+        "quill-draft.txt"
+      ],
+      "values": [
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R53",
+      "category": "missing",
+      "question": "What is the Quill inspection refund deadline?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R54",
+      "category": "missing",
+      "question": "Who insured the Quill inspection?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R55",
+      "category": "missing",
+      "question": "Where are Quill inspection tickets printed?",
+      "required": [],
+      "values": []
+    },
+    {
+      "id": "R56",
+      "category": "partial",
+      "question": "What is the Quill inspection fee and refund policy?",
+      "required": [
+        "quill-ledger.txt"
+      ],
+      "values": [
+        "31"
+      ]
+    },
+    {
+      "id": "R57",
+      "category": "partial",
+      "question": "Who leads the Quill inspection and who approves refunds?",
+      "required": [
+        "quill-contact.txt"
+      ],
+      "values": [
+        "Sal"
+      ]
+    },
+    {
+      "id": "R58",
+      "category": "conflict",
+      "question": "Compare the draft and current Quill inspection days.",
+      "required": [
+        "quill-schedule.txt",
+        "quill-draft.txt"
+      ],
+      "values": [
+        "Thursday",
+        "Saturday"
+      ]
+    },
+    {
+      "id": "R59",
+      "category": "multi",
+      "question": "Give the Quill inspection lead and fee.",
+      "required": [
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "values": [
+        "Sal",
+        "31"
+      ]
+    },
+    {
+      "id": "R60",
+      "category": "exploratory",
+      "question": "Quill inspection: which one?",
+      "required": [],
+      "values": []
+    }
+  ]
+}

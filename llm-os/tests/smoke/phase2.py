@@ -417,3 +417,115 @@ def test_owner_migrates_legacy_settings_in_browser(tmp_path):
         assert config.providers.openai.api_key not in page.content()
     assert config.providers.openai.api_key.encode() not in path.read_bytes()
     assert load_config(path, strict=True).providers.openai.api_key == config.providers.openai.api_key
+
+
+def test_durable_terminal_refresh_cancel_and_source_inspection(tmp_path):
+    import asyncio
+
+    from nanobot.providers.base import LLMProvider, LLMResponse
+
+    class Controlled(LLMProvider):
+        calls = 0
+
+        def get_default_model(self):
+            return "synthetic"
+
+        async def chat(self, messages, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                await asyncio.Event().wait()
+            data = json.loads(messages[-1]["content"])
+            return LLMResponse(json.dumps({"quotes":[{"source":0,"quote":data["documents"][0]["text"]}]}))
+
+    provider = Controlled()
+    docs = tmp_path / "documents"
+    docs.mkdir()
+    (docs / "flight.txt").write_text("The survey flight leaves on Friday.")
+    app = create_app(workspace=docs, history_directory=tmp_path/"history", local_provider=provider)
+    with desktop(app) as page:
+        def terminal():
+            page.get_by_role("button", name="workspace", exact=True).click()
+            page.get_by_text("Terminal", exact=True).last.click()
+
+        terminal()
+        page.once("dialog", lambda dialog: dialog.accept("Flight"))
+        page.get_by_role("button",name="New saved conversation").click()
+        page.get_by_role("option",name="Flight").wait_for(state="attached")
+        entry = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        entry.fill("Slow request")
+        entry.press("Enter")
+        page.get_by_text("· running",exact=False).wait_for()
+        page.reload()
+        app.state.sessions.issue_code()
+        page.get_by_label("Pairing code").fill(app.state.sessions.code)
+        page.get_by_role("button",name="Open workspace").click()
+        terminal()
+        page.get_by_role("button",name="Cancel run").click()
+        page.get_by_text("· cancelled",exact=False).wait_for()
+        assert provider.calls == 1
+        page.get_by_text("Progress events").click()
+        page.get_by_text("cancelling",exact=True).wait_for()
+        page.get_by_label("Answer from indexed documents").check()
+        page.get_by_label("Document relative path").fill("flight.txt")
+        page.get_by_role("button",name="Index document").click()
+        page.get_by_text("Document indexed",exact=False).wait_for()
+        entry.fill("When does the survey flight leave?")
+        entry.press("Enter")
+        assert page.get_by_label("Answer assessment").inner_text() == "Supported by cited evidence"
+        page.get_by_role("button",name="Open source 1").click()
+        page.get_by_text("flight.txt\nThe survey flight leaves on Friday.",exact=True).wait_for()
+        assert provider.calls == 2
+
+
+def test_lost_saved_submission_then_intentional_identical_prompt(tmp_path):
+    from nanobot.providers.base import LLMProvider, LLMResponse
+
+    calls = []
+
+    class ReceiptProvider(LLMProvider):
+        def get_default_model(self):
+            return "offline"
+
+        async def chat(self, **kwargs):
+            calls.append(1)
+            return LLMResponse(f"Receipt number {len(calls)}")
+
+    provider = ReceiptProvider()
+    docs = tmp_path / "docs"
+    docs.mkdir()
+    app = create_app(workspace=docs, history_directory=tmp_path/"history", local_provider=provider)
+    with desktop(app) as page:
+        page.get_by_role("button", name="workspace", exact=True).click()
+        page.get_by_text("Terminal", exact=True).last.click()
+        page.once("dialog", lambda dialog: dialog.accept("Receipts"))
+        page.get_by_role("button", name="New saved conversation").click()
+        page.get_by_role("option", name="Receipts").wait_for(state="attached")
+        keys = []
+        run_ids = []
+        def intercept(route):
+            if route.request.method != "POST":
+                route.fallback()
+                return
+            keys.append(route.request.post_data_json["client_id"])
+            response = route.fetch()
+            assert response.ok
+            run_ids.append(response.json()["id"])
+            if len(keys) == 1:
+                route.abort()
+            else:
+                route.fulfill(response=response)
+        page.route("**/conversations/*/runs", intercept)
+        # Lose the first status poll as well. Refresh should only reconnect the reader.
+        def unavailable(route):
+            route.fulfill(status=503, json={"detail": "Temporary fixture outage"})
+        page.route("**/runs/*", unavailable, times=1)
+        entry = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        for i in (1, 2):
+            entry.fill("Repeat deliberate synthetic request")
+            entry.press("Enter")
+            if i == 1:
+                page.get_by_text("Temporary fixture outage", exact=False).wait_for()
+                page.get_by_role("button", name="Refresh status").click()
+            page.get_by_text(f"Receipt number {i}", exact=True).wait_for()
+            assert entry.input_value() == ""
+        assert len(set(keys)) == len(set(run_ids)) == len(calls) == 2

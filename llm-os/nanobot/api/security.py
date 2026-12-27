@@ -58,7 +58,11 @@ async def pair(body: Pair, request: Request):
         raise HTTPException(401, "Pairing code invalid or expired")
     sessions.issue_code()
     sessions.owner = secrets.token_hex(16)
-    request.app.state.approvals.clear()
+    from nanobot.api.file_runs import invalidate
+
+    state = request.app.state
+    for rid, item in list(state.approvals.items()):
+        invalidate(state, rid, item, error="session_replaced")
     sessions.token = secrets.token_urlsafe(32)
     sessions.until = monotonic() + 8 * 3600
     request.app.state.audit.record(C.PAIR, Decision.ALLOW, "session", "paired")

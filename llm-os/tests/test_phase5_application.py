@@ -199,22 +199,28 @@ async def test_bounded_quote_selection_and_rejection_of_fabricated_observation(t
         )
 
 
-async def test_concurrent_summary_versions_and_separate_content_rubric(tmp_path):
+async def test_concurrent_summary_versions_and_separate_content_rubric(tmp_path, monkeypatch):
+    from threading import Barrier
+
+    from nanobot.session import continuity
+
+    barrier = Barrier(2)
+    snapshot = continuity.summary_input
+
+    def simultaneous_snapshots(*args):
+        result = snapshot(*args)
+        barrier.wait(timeout=3)
+        return result
+
+    monkeypatch.setattr(continuity, "summary_input", simultaneous_snapshots)
     provider = FixtureProvider()
     _, app = setup(tmp_path, provider)
     async with client_for(app) as c:
         url = await new(c)
         await send(c, url, "Use pier A. Inspect the clamp before launch.")
         await send(c, url, "Correction: use pier B. Assignment is still pending.")
-        entered = 0
-        both = asyncio.Event()
 
         async def reply(**kwargs):
-            nonlocal entered
-            entered += 1
-            if entered == 2:
-                both.set()
-            await asyncio.wait_for(both.wait(), 3)
             return LLMResponse(
                 '{"summary":"Use pier B. Inspect the clamp. Assignment is pending."}'
             )

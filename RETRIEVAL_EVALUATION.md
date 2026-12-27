@@ -1,5 +1,9 @@
 # Phase 5 retrieval evaluation and engineering review
 
+The final Phase 6 correction preserved the original 57/60 score, improved the existing confirmation set from 40/44 to 43/44, and passed all 27 new cases. The remaining exact-source miss includes a passage that independently corroborates the requested location. [Final qualification and evaluator limitations](PHASE6_ACCEPTANCE.md)
+
+Phase 6.1 retains the ordinary lexical search API and adds passage reranking and extractive fact comparison for grounded runs. The following measurements remain the Phase 5 historical record. [Current grounding experiment and frozen confirmation](PHASE61_GROUNDING.md)
+
 **Independent review, 27 December 2026.** Phase 5 passed fixture-based engineering verification. The 65-document benchmark contains 48 development and 48 confirmation queries. At k=3 the reviewed implementation retained 42/43 confirmation documents and reduced returned passages from 144 to 97. Exactly 42 of the 97 included a labeled supporting line. All 97 references resolved. All 12 unsupported queries returned a candidate. [Independent metrics, denominators, scale measurements and decision](PHASE5_INDEPENDENT_REVIEW.md) · [Frozen labels and raw results](llm-os/evals/p5_review)
 
 ## Developer verification record

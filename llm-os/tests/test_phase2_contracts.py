@@ -27,6 +27,8 @@ def test_api_methods_and_paths(configured):
         "/library/documents/search": {"post"},
         "/library/documents/citation": {"get"},
         "/library/history": {"delete"},
+        "/conversations/{cid}/runs": {"post", "get"}, "/runs/{rid}": {"get"},
+        "/runs/{rid}/events": {"get"}, "/runs/{rid}/cancel": {"post"}, "/runs/{rid}/approval": {"get"},
     }
     if configured:
         expected.update({

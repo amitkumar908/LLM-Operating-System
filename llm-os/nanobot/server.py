@@ -15,8 +15,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Start the loopback LLM OS API")
     parser.add_argument("--configured", action="store_true", help="Use your nanobot config and its enabled tools")
     parser.add_argument("--rehearsal", action="store_true", help="Start a disposable file approval workspace")
+    parser.add_argument('--rehearsal-id', help='Resume an app-created temporary rehearsal by UUID')
     args = parser.parse_args()
-    uvicorn.run(create_app(configured=args.configured, rehearsal=args.rehearsal), host="127.0.0.1", port=8000, access_log=False, proxy_headers=False)
+    uvicorn.run(create_app(configured=args.configured, rehearsal=args.rehearsal, rehearsal_id=args.rehearsal_id),
+                host="127.0.0.1", port=8000, access_log=False, proxy_headers=False)
 
 
 if __name__ == "__main__":

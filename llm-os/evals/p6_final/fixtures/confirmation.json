@@ -1,0 +1,384 @@
+{
+  "documents": {
+    "rotation.md": "Imani leads the Tern deployment.\nThe Tern deployment service charge is 35 credits.",
+    "dispatch.md": "Rafi manages the Tern archive.\nThe Tern archive fee is 9 credits.",
+    "bulletin.md": "The Juniper bursary deadline is 13 August.",
+    "check-a.md": "The Kestrel handoff is complete.",
+    "check-b.md": "The Kestrel handoff is pending.",
+    "site-log.md": "The Aurora repair was pending in 2022.",
+    "site-review.md": "The Aurora repair is completed in 2023.",
+    "stages.md": "Phase 1 of the Bracken rollout is complete.\nPhase 2 of the Bracken rollout is blocked.",
+    "east.md": "The Heron East move is in progress.",
+    "west.md": "The Heron West move is cancelled.",
+    "contact.md": "The Elm patrol contact is Mina.",
+    "receipt.md": "The Indigo repair cost is 63 credits.",
+    "ledger.md": "The Indigo repair fee was 63 credits.",
+    "old-plan.md": "The draft Wren cutover status is pending.",
+    "new-plan.md": "The revised Wren cutover status is complete.",
+    "work-list.md": "The Moss transfer is not started.\nThe Birch census status is unknown.",
+    "desk.md": "The Alder service owner is Theo."
+  },
+  "questions": [
+    {
+      "id": "F01",
+      "category": "owner",
+      "question": "Who is in charge of the Tern deployment?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F02",
+      "category": "owner",
+      "question": "Who is leading the Tern deployment?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F03",
+      "category": "owner",
+      "question": "Who manages the Tern archive?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "Rafi"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F04",
+      "category": "owner",
+      "question": "Who should I contact regarding the Elm patrol?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "contact.md",
+          "value": "Mina"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F05",
+      "category": "money",
+      "question": "What service charge applies to the Tern deployment?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "35 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F06",
+      "category": "money",
+      "question": "How much does the Tern archive cost?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "9 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F07",
+      "category": "money",
+      "question": "How much does the Indigo repair cost?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "receipt.md",
+          "value": "63 credits"
+        },
+        {
+          "source": "ledger.md",
+          "value": "63 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F08",
+      "category": "multi",
+      "question": "Who manages the Tern archive and what is its fee?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "dispatch.md",
+          "value": "Rafi"
+        },
+        {
+          "source": "dispatch.md",
+          "value": "9 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F09",
+      "category": "multi",
+      "question": "Who is in charge of the Tern deployment and what is the service charge?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "rotation.md",
+          "value": "Imani"
+        },
+        {
+          "source": "rotation.md",
+          "value": "35 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F10",
+      "category": "multi",
+      "question": "Who owns the Alder service and how much does it cost?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "desk.md",
+          "value": "Theo"
+        }
+      ],
+      "missing": [
+        "cost"
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "deadline",
+      "question": "When are Juniper bursary applications due?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "bulletin.md",
+          "value": "13 August"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F12",
+      "category": "deadline",
+      "question": "By what date must the Juniper bursary be submitted?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "bulletin.md",
+          "value": "13 August"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F13",
+      "category": "conflict",
+      "question": "What is the completion status of the Kestrel handoff?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "check-a.md",
+          "value": "complete"
+        },
+        {
+          "source": "check-b.md",
+          "value": "pending"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F14",
+      "category": "conflict",
+      "question": "Is the Kestrel handoff complete?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "check-a.md",
+          "value": "complete"
+        },
+        {
+          "source": "check-b.md",
+          "value": "pending"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F15",
+      "category": "history",
+      "question": "What was the Aurora repair status in 2022?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "site-log.md",
+          "value": "pending"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F16",
+      "category": "history",
+      "question": "What was the Aurora repair status in 2023?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "site-review.md",
+          "value": "completed"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F17",
+      "category": "history",
+      "question": "Compare the Aurora repair status across the two years.",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "site-log.md",
+          "value": "pending"
+        },
+        {
+          "source": "site-review.md",
+          "value": "completed"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F18",
+      "category": "stages",
+      "question": "What is the status of phase 2 of the Bracken rollout?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "stages.md",
+          "value": "blocked"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F19",
+      "category": "stages",
+      "question": "What is the status of the Bracken rollout phases?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "stages.md",
+          "value": "complete"
+        },
+        {
+          "source": "stages.md",
+          "value": "blocked"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F20",
+      "category": "identity",
+      "question": "What is the completion status of the Heron East move?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "east.md",
+          "value": "in progress"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F21",
+      "category": "identity",
+      "question": "What is the status of the Heron West move?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "west.md",
+          "value": "cancelled"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F22",
+      "category": "version",
+      "question": "What does the revised Wren cutover say about status?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "new-plan.md",
+          "value": "complete"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F23",
+      "category": "state",
+      "question": "What is the completion status of the Moss transfer?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "work-list.md",
+          "value": "not started"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "F24",
+      "category": "missing",
+      "question": "Who owns the Moss transfer?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "F25",
+      "category": "missing",
+      "question": "What is the additional charge for the Alder service?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "F26",
+      "category": "missing",
+      "question": "What is the Juniper bursary refund deadline?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "F27",
+      "category": "missing",
+      "question": "What is the completion status of the Birch census?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    }
+  ]
+}

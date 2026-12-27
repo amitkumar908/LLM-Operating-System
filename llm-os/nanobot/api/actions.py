@@ -11,6 +11,7 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from nanobot.api import file_runs
 from nanobot.api.security import require_owner
 from nanobot.api.workspace import workspace_errors
 from nanobot.permissions import integrations
@@ -122,27 +123,80 @@ async def preview(action: Action, request: Request):
     decision = authority(s, action)
     run = audit_request.get() or uuid4().hex
     with workspace_errors(), s.audit.operation(OPS[action.operation], decision, "preview", run):
-        version, before, after = snapshot(s, action)
+        from nanobot.api.library import storage
+        from nanobot.api.runs import request_key
+        from nanobot.session import run_store as repo
+
         now = monotonic()
-        s.approvals = {k: v for k, v in s.approvals.items() if v.expires > now}
-        if len(s.approvals) >= 32:
-            raise HTTPException(429, "Too many pending approvals")
-        item = Pending(request.state.owner, s.boundary, action, version, secrets.token_urlsafe(24), now + TTL)
-        s.approvals[run] = item
-        cloud = asdict(integrations.CLOUD) if action.operation == "send" else None
-        consequence = CONSEQUENCES[action.operation]
-        if cloud:
-            consequence = f"Send the displayed text to {cloud['provider']} at {cloud['endpoint']} using {cloud['model']}."
-        return {"run": run, "approval": item.approval, "operation": action.operation, "target": action.target,
-                "destination": action.destination, "before": before, "after": after,
-                "before_bytes": len(before.encode()), "after_bytes": len(after.encode()), "expires_at": time() + TTL,
-                "change": changed_text(before, after), "consequence": consequence, "cloud": cloud}
+        for key, existing in list(s.approvals.items()):
+            if existing.expires <= now:
+                file_runs.invalidate(s, key, existing)
+        is_file = action.operation in file_runs.FILES
+        with storage(request):
+            if is_file:
+                if s.runs.stopping:
+                    raise HTTPException(503, "Server stopping")
+                run, fresh = file_runs.admit(s, request_key(request, None), action, TTL)
+                if not fresh:
+                    if previous := s.approvals.get(run):
+                        return show(run, previous, request)
+                    return {"run": run, "status": repo.view(s.history, run)["status"]}
+            try:
+                if len(s.approvals) >= 32:
+                    raise HTTPException(429, "Too many pending approvals")
+                version, _, _ = snapshot(s, action)
+                item = Pending(request.state.owner, s.boundary, action, version, secrets.token_urlsafe(24), now + TTL)
+                if is_file:
+                    repo.move(s.history, run, "awaiting_approval")
+                s.approvals[run] = item
+                return show(run, item, request)
+            except BaseException:
+                if is_file:
+                    repo.move(s.history, run, "failed", error="invalid_preview")
+                s.approvals.pop(run, None)
+                raise
+
+
+def show(run, item, request):
+    require_owner(request)
+    if item.owner != request.state.owner or item.expires <= monotonic():
+        raise HTTPException(410, "Approval expired")
+    action = item.action
+    if action.operation in file_runs.FILES:
+        state = request.app.state
+        with workspace_errors():
+            if item.workspace is not state.boundary or authority(state, action) != Decision.REQUIRE_APPROVAL:
+                raise HTTPException(409, "Approval unavailable")
+            current, before, after = snapshot(state, action)
+            if current != item.snapshot:
+                raise HTTPException(409, "Preview changed")
+    else:
+        _, before, after = snapshot(request.app.state, action)
+    cloud = asdict(integrations.CLOUD) if action.operation == "send" else None
+    consequence = CONSEQUENCES[action.operation]
+    if cloud:
+        consequence = f"Send the displayed text to {cloud['provider']} at {cloud['endpoint']} using {cloud['model']}."
+    return {"run": run, "approval": item.approval, "operation": action.operation, "target": action.target,
+            "destination": action.destination, "before": before, "after": after,
+            "before_bytes": len(before.encode()), "after_bytes": len(after.encode()),
+            "expires_at": time() + max(0, item.expires-monotonic()),
+            "change": changed_text(before, after), "consequence": consequence, "cloud": cloud}
+
+
+@router.get("/runs/{rid}/approval")
+def approval(rid: str, request: Request):
+    item = request.app.state.approvals.get(rid)
+    if not item or item.action.operation not in file_runs.FILES:
+        raise HTTPException(404, "Pending approval unavailable")
+    return show(rid, item, request)
 
 
 def apply_file(ws, action, text):
     path = ws.path(action.target, missing=action.operation == "create")
     if action.operation == "rename":
         dest = ws.path(action.destination, missing=True)
+        if validate := file_runs.before_publish.get():
+            validate()
         if os.name == "nt":
             path.rename(dest)  # Windows refuses replacement.
         else:
@@ -151,12 +205,17 @@ def apply_file(ws, action, text):
         return
     temp = None
     try:
-        with NamedTemporaryFile(dir=ws.root, prefix=".action-", delete=False) as file:
-            temp = ws.root / os.path.basename(file.name)
+        # Rehearsal roots are created by this application. Stage on the same volume,
+        # outside the document tree, so a process exit cannot expose a partial document.
+        ws.pin()
+        with NamedTemporaryFile(dir=ws.root.parent, prefix=".action-", delete=False) as file:
+            temp = ws.root.parent / os.path.basename(file.name)
             file.write(text.encode())
             file.flush()
             os.fsync(file.fileno())
         ws.pin()
+        if validate := file_runs.before_publish.get():
+            validate()
         if action.operation == "create":
             os.link(temp, path)  # No overwrite, including after a concurrent create.
         else:
@@ -177,7 +236,9 @@ async def resolve(run: str, choice: Literal["approve", "reject", "cancel"], rece
     del s.approvals[run]  # No await between lookup, comparison, removal and file effect.
     op = item.action.operation
     decision = authority(s, item.action)
-    with workspace_errors(), s.audit.operation(OPS[op], decision, choice, run, approved=choice == "approve"):
+    from nanobot.api.library import storage
+
+    with storage(request), file_runs.consume(s, run, item, choice), s.audit.operation(OPS[op], decision, choice, run, approved=choice == "approve"):
         if item.workspace is not s.boundary:
             raise HTTPException(409, "Workspace changed")
         if item.expires <= monotonic():
@@ -201,7 +262,12 @@ async def resolve(run: str, choice: Literal["approve", "reject", "cancel"], rece
         elif op == "send":
             return {"status": "sent", "response": await integrations.send_document(s, after, credential)}
         else:
-            apply_file(s.boundary, item.action, after)
+            def revalidate():
+                require_owner(request)
+                if item.expires <= monotonic() or snapshot(s, item.action)[0] != item.snapshot:
+                    raise HTTPException(409, "Preview changed or expired")
+
+            file_runs.apply(s, run, item, after, apply_file, revalidate)
         return {"status": "applied"}
 
 

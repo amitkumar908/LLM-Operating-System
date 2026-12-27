@@ -219,47 +219,63 @@ async def supported_quotes(agent, history, prompt, candidates, usage):
     return []
 
 
+async def owned_io(fn, *args, **kwargs):
+    """A cancelled waiter joins its bounded filesystem/SQLite operation before releasing its slot."""
+    task = asyncio.create_task(asyncio.to_thread(fn, *args, **kwargs))
+    try:
+        return await asyncio.shield(task)
+    except asyncio.CancelledError:
+        await asyncio.gather(task, return_exceptions=True)
+        raise
+
+
 async def saved_turn(
-    store, agent, cid, prompt, client, authorized, search_query=None, evidence_mode="excerpts"
+    store, agent, cid, prompt, authorized, search_query=None, evidence_mode="excerpts", *, rid
 ):
     if evidence_mode == "select_quotes" and not search_query:
         raise ValueError("A search query is required for quote selection")
-    submission = asyncio.create_task(asyncio.to_thread(store.begin, cid, prompt, client))
-    try:
-        rid = await asyncio.shield(submission)
-    except asyncio.CancelledError:
-        rid = await submission
-        await asyncio.to_thread(store.finish, rid, "cancelled", error="cancelled")
-        raise
+
     versions = {}
     token = saved_versions.set(versions)
     usage = Usage()
     try:
-        revision, history, current, ask, dependent, metrics = await asyncio.to_thread(
+        revision, history, current, ask, dependent, metrics = await owned_io(
             context, store, cid, prompt
         )
         if not authorized():
             raise PermissionError()
         evidence = []
+        factual_status = None
         if search_query:
             # The explicit search mode quotes retrieved lines. Ranking alone cannot establish
             # whether a proposed fact follows from an excerpt.
             with agent.tools.audit.operation(C.FILE_READ, decide(C.FILE_READ)):
-                evidence = await asyncio.to_thread(retrieval.search, store, search_query, 3)
+                if evidence_mode == "grounded":
+                    evidence = await owned_io(retrieval.search, store, search_query, 3, grounded=True)
+                else:
+                    evidence = await owned_io(retrieval.search, store, search_query, 3)
+            from nanobot.agent.progress import report
+
+            report("retrieval_completed")
             selections = (
                 await supported_quotes(agent, history, prompt, evidence, usage)
-                if evidence_mode == "select_quotes"
+                if evidence_mode in {"select_quotes", "grounded"}
                 else [(item, item["excerpt"]) for item in evidence]
             )
-            evidence = [item for item, _ in selections]
+            if evidence_mode == "grounded":
+                from nanobot.session.grounding import answer as grounded_answer
+
+                factual_status, answer, evidence = grounded_answer(prompt, selections)
+            else:
+                evidence = [item for item, _ in selections]
+                answer = "\n\n".join(
+                    f"{item['path']} (lines {item['start_line']}–{item['end_line']})\n{quote}"
+                    for item, quote in selections
+                )
+                if answer and evidence_mode == "excerpts":
+                    answer = "Matching passages:\n" + answer
+                answer = answer or "I found no current supporting excerpt in the selected documents."
             versions.update({item["path"]: item["version"] for item in evidence})
-            answer = "\n\n".join(
-                f"{item['path']} (lines {item['start_line']}–{item['end_line']})\n{quote}"
-                for item, quote in selections
-            )
-            if answer and evidence_mode == "excerpts":
-                answer = "Matching passages:\n" + answer
-            answer = answer or "I found no current supporting excerpt in the selected documents."
             fresh = [{"role": "assistant", "content": answer}]
         elif ask:
             answer = ask
@@ -287,7 +303,9 @@ async def saved_turn(
         if not authorized():
             raise PermissionError()
         stats = {**asdict(usage), **metrics, "selected_chunks": len(evidence)}
-        await asyncio.to_thread(
+        if factual_status:
+            stats["answer_status"] = factual_status
+        await owned_io(
             store.finish,
             rid,
             "completed",
@@ -306,20 +324,7 @@ async def saved_turn(
             "read_sources": list(versions),
             "evidence": evidence,
         }
-    except BaseException as exc:
-        code = (
-            exc.code.value
-            if isinstance(exc, InferenceError)
-            else "cancelled"
-            if isinstance(exc, asyncio.CancelledError)
-            else "failed"
-        )
-        status = code if code in {"cancelled", "uncertain"} else "failed"
-        try:
-            await asyncio.shield(asyncio.to_thread(store.finish, rid, status, error=code))
-        except KeyError:
-            pass  # Deletion is authoritative.
-        raise
+
     finally:
         saved_versions.reset(token)
 
@@ -381,14 +386,15 @@ async def consolidate(store, agent, cid, authorized):
             "content": json.dumps({"previous": prior, "messages": items}, ensure_ascii=False),
         },
     ]
-    reply = await virtual_decision(
-        agent.provider,
-        messages=messages,
-        tools=[],
-        model=agent.model,
-        limits=agent.limits,
-        audit=agent.tools.audit,
-    )
+    async with agent._processing_lock:
+        reply = await virtual_decision(
+            agent.provider,
+            messages=messages,
+            tools=[],
+            model=agent.model,
+            limits=agent.limits,
+            audit=agent.tools.audit,
+        )
     try:
         value = json.loads(visible_content(reply.content))
         if reply.tool_calls or not isinstance(value, dict) or value.keys() != {"summary"}:

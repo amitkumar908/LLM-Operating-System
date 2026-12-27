@@ -20,6 +20,7 @@ class InboundMessage:
 
     request_id: str | None = None
     conversation_id: str | None = None
+    durable_id: str | None = None
 
     @property
     def session_key(self) -> str:

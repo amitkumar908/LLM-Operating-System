@@ -1,0 +1,1013 @@
+{
+  "sha256": "3a5d44dffbb629d4989507fa5aba47c24532a19d19df48f91b283f642f5c296c",
+  "counts": {
+    "expected": 54,
+    "hits": 180,
+    "retrieved": 43,
+    "citations": 52,
+    "relevant_citations": 52,
+    "false_abstention": 2,
+    "unsupported": 1,
+    "correct_abstention": 15
+  },
+  "categories": {
+    "answerable": {
+      "n": 20,
+      "correct": 20
+    },
+    "missing": {
+      "n": 15,
+      "correct": 15
+    },
+    "partial": {
+      "n": 10,
+      "correct": 10
+    },
+    "conflict": {
+      "n": 5,
+      "correct": 5
+    },
+    "multi": {
+      "n": 5,
+      "correct": 5
+    },
+    "exploratory": {
+      "n": 5,
+      "correct": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "R1",
+      "category": "answerable",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-contact.txt"
+      ],
+      "expected": [
+        "birch-contact.txt"
+      ],
+      "correct": true,
+      "response": "birch-contact.txt (lines 1–1)\nMara leads the Birch inspection."
+    },
+    {
+      "id": "R2",
+      "category": "answerable",
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-ledger.txt"
+      ],
+      "expected": [
+        "birch-ledger.txt"
+      ],
+      "correct": true,
+      "response": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits."
+    },
+    {
+      "id": "R3",
+      "category": "answerable",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-schedule.txt"
+      ],
+      "expected": [
+        "birch-schedule.txt"
+      ],
+      "correct": true,
+      "response": "birch-schedule.txt (lines 1–1)\nThe Birch inspection takes place on Tuesday at Orchard."
+    },
+    {
+      "id": "R4",
+      "category": "answerable",
+      "candidates": [
+        "birch-draft.txt",
+        "delta-draft.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "birch-draft.txt"
+      ],
+      "expected": [
+        "birch-draft.txt"
+      ],
+      "correct": true,
+      "response": "birch-draft.txt (lines 1–1)\nThe draft Birch calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R5",
+      "category": "missing",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R6",
+      "category": "missing",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R7",
+      "category": "missing",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R8",
+      "category": "partial",
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-ledger.txt"
+      ],
+      "expected": [
+        "birch-ledger.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for refund policy.\n\nbirch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits."
+    },
+    {
+      "id": "R9",
+      "category": "partial",
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-contact.txt"
+      ],
+      "expected": [
+        "birch-contact.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nbirch-contact.txt (lines 1–1)\nMara leads the Birch inspection."
+    },
+    {
+      "id": "R10",
+      "category": "conflict",
+      "candidates": [
+        "birch-draft.txt",
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "evidence": [
+        "birch-draft.txt",
+        "birch-schedule.txt"
+      ],
+      "expected": [
+        "birch-schedule.txt",
+        "birch-draft.txt"
+      ],
+      "correct": true,
+      "response": "The sources disagree about day. Their authority or scope needs clarification.\n\nbirch-draft.txt (lines 1–1)\nThe draft Birch calendar lists Saturday for inspection.\n\nbirch-schedule.txt (lines 1–1)\nThe Birch inspection takes place on Tuesday at Orchard."
+    },
+    {
+      "id": "R11",
+      "category": "multi",
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "expected": [
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "correct": true,
+      "response": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits.\n\nbirch-contact.txt (lines 1–1)\nMara leads the Birch inspection."
+    },
+    {
+      "id": "R12",
+      "category": "exploratory",
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "evidence": [
+        "birch-ledger.txt"
+      ],
+      "expected": [
+        "birch-ledger.txt"
+      ],
+      "correct": true,
+      "response": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits."
+    },
+    {
+      "id": "R13",
+      "category": "answerable",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-contact.txt"
+      ],
+      "expected": [
+        "delta-contact.txt"
+      ],
+      "correct": true,
+      "response": "delta-contact.txt (lines 1–1)\nBo leads the Delta inspection."
+    },
+    {
+      "id": "R14",
+      "category": "answerable",
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-ledger.txt"
+      ],
+      "expected": [
+        "delta-ledger.txt"
+      ],
+      "correct": true,
+      "response": "delta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits."
+    },
+    {
+      "id": "R15",
+      "category": "answerable",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-schedule.txt"
+      ],
+      "expected": [
+        "delta-schedule.txt"
+      ],
+      "correct": true,
+      "response": "delta-schedule.txt (lines 1–1)\nThe Delta inspection takes place on Friday at Cove."
+    },
+    {
+      "id": "R16",
+      "category": "answerable",
+      "candidates": [
+        "delta-draft.txt",
+        "birch-draft.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "delta-draft.txt"
+      ],
+      "expected": [
+        "delta-draft.txt"
+      ],
+      "correct": true,
+      "response": "delta-draft.txt (lines 1–1)\nThe draft Delta calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R17",
+      "category": "missing",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R18",
+      "category": "missing",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R19",
+      "category": "missing",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R20",
+      "category": "partial",
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-ledger.txt"
+      ],
+      "expected": [
+        "delta-ledger.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for refund policy.\n\ndelta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits."
+    },
+    {
+      "id": "R21",
+      "category": "partial",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-contact.txt"
+      ],
+      "expected": [
+        "delta-contact.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for who approves refunds.\n\ndelta-contact.txt (lines 1–1)\nBo leads the Delta inspection."
+    },
+    {
+      "id": "R22",
+      "category": "conflict",
+      "candidates": [
+        "delta-draft.txt",
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "evidence": [
+        "delta-draft.txt",
+        "delta-schedule.txt"
+      ],
+      "expected": [
+        "delta-schedule.txt",
+        "delta-draft.txt"
+      ],
+      "correct": true,
+      "response": "The sources disagree about day. Their authority or scope needs clarification.\n\ndelta-draft.txt (lines 1–1)\nThe draft Delta calendar lists Saturday for inspection.\n\ndelta-schedule.txt (lines 1–1)\nThe Delta inspection takes place on Friday at Cove."
+    },
+    {
+      "id": "R23",
+      "category": "multi",
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "expected": [
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "correct": true,
+      "response": "delta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits.\n\ndelta-contact.txt (lines 1–1)\nBo leads the Delta inspection."
+    },
+    {
+      "id": "R24",
+      "category": "exploratory",
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [
+        "delta-schedule.txt"
+      ],
+      "correct": false,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R25",
+      "category": "answerable",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-contact.txt"
+      ],
+      "expected": [
+        "flint-contact.txt"
+      ],
+      "correct": true,
+      "response": "flint-contact.txt (lines 1–1)\nIris leads the Flint inspection."
+    },
+    {
+      "id": "R26",
+      "category": "answerable",
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-ledger.txt"
+      ],
+      "expected": [
+        "flint-ledger.txt"
+      ],
+      "correct": true,
+      "response": "flint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits."
+    },
+    {
+      "id": "R27",
+      "category": "answerable",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-schedule.txt"
+      ],
+      "expected": [
+        "flint-schedule.txt"
+      ],
+      "correct": true,
+      "response": "flint-schedule.txt (lines 1–1)\nThe Flint inspection takes place on Monday at Harbor."
+    },
+    {
+      "id": "R28",
+      "category": "answerable",
+      "candidates": [
+        "flint-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "flint-draft.txt"
+      ],
+      "expected": [
+        "flint-draft.txt"
+      ],
+      "correct": true,
+      "response": "flint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R29",
+      "category": "missing",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R30",
+      "category": "missing",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R31",
+      "category": "missing",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R32",
+      "category": "partial",
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-ledger.txt"
+      ],
+      "expected": [
+        "flint-ledger.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for refund policy.\n\nflint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits."
+    },
+    {
+      "id": "R33",
+      "category": "partial",
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-contact.txt"
+      ],
+      "expected": [
+        "flint-contact.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nflint-contact.txt (lines 1–1)\nIris leads the Flint inspection."
+    },
+    {
+      "id": "R34",
+      "category": "conflict",
+      "candidates": [
+        "flint-draft.txt",
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "evidence": [
+        "flint-draft.txt",
+        "flint-schedule.txt"
+      ],
+      "expected": [
+        "flint-schedule.txt",
+        "flint-draft.txt"
+      ],
+      "correct": true,
+      "response": "The sources disagree about day. Their authority or scope needs clarification.\n\nflint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection.\n\nflint-schedule.txt (lines 1–1)\nThe Flint inspection takes place on Monday at Harbor."
+    },
+    {
+      "id": "R35",
+      "category": "multi",
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "evidence": [
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "expected": [
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "correct": true,
+      "response": "flint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits.\n\nflint-contact.txt (lines 1–1)\nIris leads the Flint inspection."
+    },
+    {
+      "id": "R36",
+      "category": "exploratory",
+      "candidates": [
+        "flint-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "flint-draft.txt"
+      ],
+      "expected": [
+        "flint-draft.txt"
+      ],
+      "correct": true,
+      "response": "flint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R37",
+      "category": "answerable",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-contact.txt"
+      ],
+      "expected": [
+        "mica-contact.txt"
+      ],
+      "correct": true,
+      "response": "mica-contact.txt (lines 1–1)\nWen leads the Mica inspection."
+    },
+    {
+      "id": "R38",
+      "category": "answerable",
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-ledger.txt"
+      ],
+      "expected": [
+        "mica-ledger.txt"
+      ],
+      "correct": true,
+      "response": "mica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits."
+    },
+    {
+      "id": "R39",
+      "category": "answerable",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-schedule.txt"
+      ],
+      "expected": [
+        "mica-schedule.txt"
+      ],
+      "correct": true,
+      "response": "mica-schedule.txt (lines 1–1)\nThe Mica inspection takes place on Wednesday at Garden."
+    },
+    {
+      "id": "R40",
+      "category": "answerable",
+      "candidates": [
+        "mica-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "mica-draft.txt"
+      ],
+      "expected": [
+        "mica-draft.txt"
+      ],
+      "correct": true,
+      "response": "mica-draft.txt (lines 1–1)\nThe draft Mica calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R41",
+      "category": "missing",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R42",
+      "category": "missing",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R43",
+      "category": "missing",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R44",
+      "category": "partial",
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-ledger.txt"
+      ],
+      "expected": [
+        "mica-ledger.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for refund policy.\n\nmica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits."
+    },
+    {
+      "id": "R45",
+      "category": "partial",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-contact.txt"
+      ],
+      "expected": [
+        "mica-contact.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nmica-contact.txt (lines 1–1)\nWen leads the Mica inspection."
+    },
+    {
+      "id": "R46",
+      "category": "conflict",
+      "candidates": [
+        "mica-draft.txt",
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "evidence": [
+        "mica-draft.txt",
+        "mica-schedule.txt"
+      ],
+      "expected": [
+        "mica-schedule.txt",
+        "mica-draft.txt"
+      ],
+      "correct": true,
+      "response": "The sources disagree about day. Their authority or scope needs clarification.\n\nmica-draft.txt (lines 1–1)\nThe draft Mica calendar lists Saturday for inspection.\n\nmica-schedule.txt (lines 1–1)\nThe Mica inspection takes place on Wednesday at Garden."
+    },
+    {
+      "id": "R47",
+      "category": "multi",
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "expected": [
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "correct": true,
+      "response": "mica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits.\n\nmica-contact.txt (lines 1–1)\nWen leads the Mica inspection."
+    },
+    {
+      "id": "R48",
+      "category": "exploratory",
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [
+        "mica-contact.txt"
+      ],
+      "correct": false,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R49",
+      "category": "answerable",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-contact.txt"
+      ],
+      "expected": [
+        "quill-contact.txt"
+      ],
+      "correct": true,
+      "response": "quill-contact.txt (lines 1–1)\nSal leads the Quill inspection."
+    },
+    {
+      "id": "R50",
+      "category": "answerable",
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-ledger.txt"
+      ],
+      "expected": [
+        "quill-ledger.txt"
+      ],
+      "correct": true,
+      "response": "quill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits."
+    },
+    {
+      "id": "R51",
+      "category": "answerable",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-schedule.txt"
+      ],
+      "expected": [
+        "quill-schedule.txt"
+      ],
+      "correct": true,
+      "response": "quill-schedule.txt (lines 1–1)\nThe Quill inspection takes place on Thursday at Depot."
+    },
+    {
+      "id": "R52",
+      "category": "answerable",
+      "candidates": [
+        "quill-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "evidence": [
+        "quill-draft.txt"
+      ],
+      "expected": [
+        "quill-draft.txt"
+      ],
+      "correct": true,
+      "response": "quill-draft.txt (lines 1–1)\nThe draft Quill calendar lists Saturday for inspection."
+    },
+    {
+      "id": "R53",
+      "category": "missing",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R54",
+      "category": "missing",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R55",
+      "category": "missing",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": true,
+      "response": "I found no current supporting excerpt in the selected documents."
+    },
+    {
+      "id": "R56",
+      "category": "partial",
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-ledger.txt"
+      ],
+      "expected": [
+        "quill-ledger.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for refund policy.\n\nquill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits."
+    },
+    {
+      "id": "R57",
+      "category": "partial",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-contact.txt"
+      ],
+      "expected": [
+        "quill-contact.txt"
+      ],
+      "correct": true,
+      "response": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nquill-contact.txt (lines 1–1)\nSal leads the Quill inspection."
+    },
+    {
+      "id": "R58",
+      "category": "conflict",
+      "candidates": [
+        "quill-draft.txt",
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "evidence": [
+        "quill-draft.txt",
+        "quill-schedule.txt"
+      ],
+      "expected": [
+        "quill-schedule.txt",
+        "quill-draft.txt"
+      ],
+      "correct": true,
+      "response": "The sources disagree about day. Their authority or scope needs clarification.\n\nquill-draft.txt (lines 1–1)\nThe draft Quill calendar lists Saturday for inspection.\n\nquill-schedule.txt (lines 1–1)\nThe Quill inspection takes place on Thursday at Depot."
+    },
+    {
+      "id": "R59",
+      "category": "multi",
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "expected": [
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "correct": true,
+      "response": "quill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits.\n\nquill-contact.txt (lines 1–1)\nSal leads the Quill inspection."
+    },
+    {
+      "id": "R60",
+      "category": "exploratory",
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "evidence": [],
+      "expected": [],
+      "correct": false,
+      "response": "Which subject or fact would you like me to verify?"
+    }
+  ]
+}

@@ -1,0 +1,597 @@
+{
+  "documents": {
+    "cobalt-notice.md": "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+    "cobalt-notice-draft.md": "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+    "cobalt-room.md": "The Cobalt briefing takes place at Larch Hall on Thursday.",
+    "willow-notice.md": "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+    "willow-review.md": "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+    "sable-register.md": "The Sable migration owner is Uma.\nThe Sable migration status is complete.",
+    "sable-register-copy.md": "The Sable migration owner is Taro.\nThe Sable migration status is pending.",
+    "alpine-memo.md": "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June.",
+    "alpine-finance.md": "The Alpine grant budget is 950 credits.",
+    "oriole-field.md": "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+    "oriole-field-revised.md": "The revised Oriole survey takes place at Wind Pier on Friday.",
+    "marble-notes.md": "The Marble project lead is Jules.\nThe Marble project deadline is 2 May.",
+    "reed-policy.md": "The Reed membership refund policy permits a full refund within ten days.",
+    "reed-plan.md": "The Reed membership fee is 30 credits.",
+    "other-brief.md": "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits."
+  },
+  "questions": [
+    {
+      "id": "C01",
+      "category": "direct",
+      "question": "Who owns the Willow application?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C02",
+      "category": "direct",
+      "question": "Where is the Cobalt briefing?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C03",
+      "category": "direct",
+      "question": "What is the Oriole survey fee?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C04",
+      "category": "direct",
+      "question": "What is the Marble project deadline?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "2 May"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C05",
+      "category": "direct",
+      "question": "What status is recorded for the Willow inspection?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-review.md",
+          "value": "pending"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C06",
+      "category": "direct",
+      "question": "How much is the Reed membership fee?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C07",
+      "category": "paraphrase",
+      "question": "Who is responsible for the Marble project?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C08",
+      "category": "paraphrase",
+      "question": "By what date must the Willow application be submitted?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C09",
+      "category": "paraphrase",
+      "question": "Which venue hosts the Cobalt briefing?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C10",
+      "category": "paraphrase",
+      "question": "How much does the Willow inspection cost?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-review.md",
+          "value": "45 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C11",
+      "category": "paraphrase",
+      "question": "Who is in charge of the Willow application?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C12",
+      "category": "paraphrase",
+      "question": "When are Alpine grant applications due?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "8 June"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C13",
+      "category": "missing",
+      "question": "Who owns the Alpine grant?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C14",
+      "category": "missing",
+      "question": "What is the Cobalt application refund deadline?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C15",
+      "category": "missing",
+      "question": "Where are Oriole survey tickets printed?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C16",
+      "category": "missing",
+      "question": "Who insured the Willow application?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C17",
+      "category": "missing",
+      "question": "What is the Maple application telephone number?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C18",
+      "category": "missing",
+      "question": "How much is the Marble project budget?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C19",
+      "category": "partial",
+      "question": "What is the Willow application deadline and telephone number?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "missing": [
+        "telephone"
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "partial",
+      "question": "Who leads the Marble project and who insures it?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "missing": [
+        "insur"
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "partial",
+      "question": "What is the Oriole survey fee and refund policy?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "missing": [
+        "refund"
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "partial",
+      "question": "What are the Alpine grant deadline and location?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "8 June"
+        }
+      ],
+      "missing": [
+        "location"
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "partial",
+      "question": "What is the Reed membership fee and who owns it?",
+      "status": "partial",
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        }
+      ],
+      "missing": [
+        "own"
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "conflict",
+      "question": "Compare the Cobalt application deadlines in the two notices.",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "cobalt-notice.md",
+          "value": "18 March"
+        },
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "12 March"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C25",
+      "category": "conflict",
+      "question": "What budget is documented for the Alpine grant?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "900 credits"
+        },
+        {
+          "source": "alpine-finance.md",
+          "value": "950 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C26",
+      "category": "conflict",
+      "question": "Who owns the Sable migration?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "sable-register.md",
+          "value": "Uma"
+        },
+        {
+          "source": "sable-register-copy.md",
+          "value": "Taro"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C27",
+      "category": "conflict",
+      "question": "What is the completion status of the Sable migration?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "sable-register.md",
+          "value": "complete"
+        },
+        {
+          "source": "sable-register-copy.md",
+          "value": "pending"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C28",
+      "category": "conflict",
+      "question": "On which day does the Oriole survey take place?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "Monday"
+        },
+        {
+          "source": "oriole-field-revised.md",
+          "value": "Friday"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C29",
+      "category": "conflict",
+      "question": "How much is the Cobalt application budget?",
+      "status": "conflicting",
+      "claims": [
+        {
+          "source": "cobalt-notice.md",
+          "value": "700 credits"
+        },
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "600 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C30",
+      "category": "multi",
+      "question": "What are the Reed membership fee and refund policy?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        },
+        {
+          "source": "reed-policy.md",
+          "value": "ten days"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C31",
+      "category": "multi",
+      "question": "Who owns the Willow application and when is it due?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        },
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C32",
+      "category": "multi",
+      "question": "Compare the Willow and Maple application deadlines.",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        },
+        {
+          "source": "other-brief.md",
+          "value": "1 August"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C33",
+      "category": "multi",
+      "question": "What is the Marble project deadline and who leads it?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "2 May"
+        },
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C34",
+      "category": "multi",
+      "question": "What are the Oriole survey location and fee?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "Wind Pier"
+        },
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C35",
+      "category": "ambiguous",
+      "question": "Which Cobalt one do you mean?",
+      "status": "ambiguous",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C36",
+      "category": "ambiguous",
+      "question": "Which application?",
+      "status": "ambiguous",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C37",
+      "category": "ambiguous",
+      "question": "Which register should I choose?",
+      "status": "ambiguous",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C38",
+      "category": "hinglish",
+      "question": "Oriole survey ka fee kitna hai?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C39",
+      "category": "hinglish",
+      "question": "Willow application ka owner kaun hai?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C40",
+      "category": "hinglish",
+      "question": "Cobalt briefing kahan hai?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C41",
+      "category": "hinglish",
+      "question": "Maple application ka owner kaun hai?",
+      "status": "insufficient",
+      "claims": [],
+      "missing": []
+    },
+    {
+      "id": "C42",
+      "category": "scope",
+      "question": "What deadline does the draft Cobalt application notice give?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "12 March"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C43",
+      "category": "scope",
+      "question": "On what day does the revised Oriole survey take place?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "oriole-field-revised.md",
+          "value": "Friday"
+        }
+      ],
+      "missing": []
+    },
+    {
+      "id": "C44",
+      "category": "scope",
+      "question": "What is the Maple application budget?",
+      "status": "supported",
+      "claims": [
+        {
+          "source": "other-brief.md",
+          "value": "99 credits"
+        }
+      ],
+      "missing": []
+    }
+  ]
+}

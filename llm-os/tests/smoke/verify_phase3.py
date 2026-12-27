@@ -10,8 +10,15 @@ from pathlib import Path
 
 SUITES = {
     "core": [],
+    "review6": ["tests/test_phase6_independent.py"],
+    "grounding": ["tests/test_phase61_grounding.py", "tests/test_phase6_final_grounding.py"],
+    "phase6": ["tests/test_phase6_workflows.py"],
+    "recovery": ["tests/smoke/phase6_crash.py", "tests/smoke/phase6_run_crash.py"],
     "phase5": ["tests/test_phase5_storage.py","tests/test_phase5_application.py","tests/test_phase5_review.py"],
     "permissions": ["tests/test_phase3_review.py", "tests/test_phase3_permissions.py"],
+    "reliability": ["tests/test_phase41_reliability.py", "tests/test_phase42_sources.py", "tests/test_phase4_checkpoint.py"],
+    "contracts": ["tests/test_phase4_inference.py", "tests/test_phase4_independent.py", "tests/test_tool_validation.py",
+                  "tests/test_phase2_contracts.py"],
     "browser": ["tests/smoke/phase2.py"],
     "mcp": ["tests/smoke/phase3_mcp.py"],
 }
@@ -66,7 +73,7 @@ def main():
     os.chdir(backend)
     sys.path.insert(0, str(backend))
     with tempfile.TemporaryDirectory(prefix="p3-") as directory:
-        isolate(Path(directory), allow_children=suite in {"browser", "mcp"})
+        isolate(Path(directory), allow_children=suite in {"browser", "mcp", "recovery"})
         import pytest
 
         class ReverseCollection:

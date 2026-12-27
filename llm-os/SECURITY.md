@@ -1,5 +1,7 @@
 # Security Policy
 
+The independent Phase 6 review exercised paired run access, cross-workspace separation, deletion of run events with their conversation and single-use rehearsal approvals. Progress pages contain run ID, sequence, time and event kind. A second paired tab replaces the first tab’s session. Expiration returns the first tab to pairing and clears desktop state. [Verification scope and limitations](../PHASE6_INDEPENDENT_REVIEW.md)
+
 ## Windows local workspace
 
 Phase 3 targets one interactive Windows user, one server process and one explicitly selected local document directory. Start the default server for browsing. Use `--configured` for owner settings or `--rehearsal` for supervised writes in a new temporary directory. The review record includes the permission matrix, test evidence and remaining work. [Phase 3 review record](../PROJECT_MASTER_PLAN.md#phase-3-review-record)
@@ -7,6 +9,12 @@ Phase 3 targets one interactive Windows user, one server process and one explici
 ### Saved local data
 
 Saved conversations and selected document indexes are held in an OS-profile SQLite database outside the pinned document workspace. Access uses the same loopback pairing, owner and origin checks. Saved-turn inference uses the local profile. Selecting a document for indexing copies text into the database. Source access and versions are rechecked before returning current evidence. Transcripts are historical. The owner can inspect, export, forget, remove indexed documents or clear workspace history. Protect database backups and exports as local plaintext. [Memory controls](../MEMORY_ARCHITECTURE.md) · [Deletion and recovery](../DATABASE_DESIGN.md)
+
+### Desktop authority in Phase 6
+
+The run, event cursor, conversation ID, client UUID and file intent are identifiers. Every run endpoint still requires current loopback pairing and workspace scope. Re-pairing invalidates outstanding approval receipts. The server checks session authority before dispatch and at inference checkpoints. Events contain fixed progress labels and timestamps. The owner's private SQLite file can contain transcripts, source paths and local rehearsal metadata. Protect it with the same OS account and backup policy as Phase 5 history.
+
+File writes require explicit rehearsal mode. A restartable rehearsal uses an app-created temporary directory selected by UUID and pins its recorded directory identity. The feature accepts no caller-specified write root. Create, edit and rename require a preview, one decision and fresh validation. Permanent deletion remains disabled. The running application and OS account are trusted. A hostile local process writing at the precise filesystem publication boundary is outside this single-user rehearsal guarantee. Numeric status and source reads do not grant write access. [Approval and recovery contracts](../API_REFERENCE.md)
 
 ### Verify on Windows
 

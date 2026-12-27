@@ -1,6 +1,6 @@
 # LLM Operating System — project master plan
 
-**Current status · 27 December 2026.** Phase 5 passed independent fixture-based engineering review after corrections to persistence, retention, migration and document follow-ups. Backend verification passed 396 tests with one optional Matrix skip. Browser and protocol checks passed 11/11. At k=3, the new confirmation set yielded 42/43 relevant documents, 42/97 relevant returned passages and 97/97 valid citations. Search returned candidates on all 12 missing-information questions. Phase 6 is technically ready and awaits owner authorization. P04.03 remains mandatory at P10.02 under the original release thresholds. [Independent review](PHASE5_INDEPENDENT_REVIEW.md) · [Phase 4 live evidence](LIVE_MODEL_EVALUATION.md#phase-4-checkpoint-qualification)
+**Current status · 27 December 2026.** Phase 6 passed final offline qualification. P06.01–P06.03 are complete for the paired desktop and supervised rehearsal workspace. Phase 7 is ready for owner authorization. The checkpoint is ready to create. P04.03 remains mandatory at P10.02 under the original release thresholds. [Final acceptance](PHASE6_ACCEPTANCE.md) · [Original independent review](PHASE6_INDEPENDENT_REVIEW.md)
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
@@ -468,7 +468,7 @@ Keep secrets in a platform credential store behind opaque references. User-facin
 | `POST /auth/google/start`, `GET /auth/google/status` | Invokes a named MCP tool for a consent URL or checks local token files. |
 | `GET /workspace/files`, `GET /workspace/files/read` | List metadata, preview text or deliver files. All need the same workspace boundary as agent tools. |
 
-**Proposed contract.** Create a conversation, then `POST /conversations/{id}/runs` with a prompt and a client request ID. Respond `202` with a run ID. `GET /runs/{id}` returns state and sanitized error information. `GET /runs/{id}/events` streams observable events with sequence numbers. `POST /runs/{id}/cancel` is idempotent. A separate approval-decision endpoint accepts the decision for one pending action. Provide paginated conversation history, bounded workspace browsing and a minimal settings DTO with explicit changed fields. Maintain `/execute` as a compatibility adapter during transition.
+**Phase 6 contract.** Create a saved conversation and submit a client UUID and prompt. Status, ordered event pages and cancellation use the returned run identity. The paired client resumes by cursor or resolves the original client UUID. Approval decisions still consume the existing single-use receipt. [API contracts and retention](API_REFERENCE.md)
 
 Validate ownership and bounds before work. Use `401/403` for identity/authority, `409` for conflicting state, `413` for size, `422` for invalid input, `429` for capacity and `503` for unavailable required services. Mark an external effect's unknown completion explicitly. A UI reconnect reads the existing run instead of submitting the prompt again.
 
@@ -1329,7 +1329,7 @@ Transactions, identity, context windows, retention and provenance.
 
 #### Completion status
 
-Independent engineering review complete on synthetic fixtures. The local working tree contains the reviewed implementation. Owner acceptance and Phase 6 authorization remain pending. Semantic relevance, no-result behavior on hard negatives and live model fidelity remain documented limits. [Independent review and reproduction](PHASE5_INDEPENDENT_REVIEW.md) · [Database design](DATABASE_DESIGN.md) · [Memory architecture](MEMORY_ARCHITECTURE.md)
+Phase 5 passed independent verification and was accepted at checkpoint `36eff3ec1f347578285c142f8bef18752f73d4c0`. The owner subsequently authorized Phase 6. [Phase 5 review](PHASE5_INDEPENDENT_REVIEW.md) · [Phase 6 evidence](RELIABILITY_EVALUATION.md)
 
 ### P06 · Core product workflows
 
@@ -1359,9 +1359,9 @@ API run endpoints, agent/loop.py, agent/tools/filesystem.py, session/run store, 
 
 #### Implementation tasks
 
-- [ ] **P06.01** Implement authenticated run creation/status with request-key deduplication and bounded admission.
-- [ ] **P06.02** Expose read-and-cite and preview-edit flows, with truthful results and tested stale-file conflict behavior.
-- [ ] **P06.03** Propagate cancellation to owned tasks, record unknown outcomes and reconcile interrupted runs at startup.
+- [x] **P06.01** Implement authenticated run creation/status with request-key deduplication and bounded admission.
+- [x] **P06.02** Verify read-and-cite, source-bound partial and conflicting answers, and supervised rehearsal edits. The final ownership and completion-status regressions and the 27-case holdout passed. [Acceptance evidence](PHASE6_ACCEPTANCE.md)
+- [x] **P06.03** Propagate cancellation to owned tasks, record unknown outcomes and reconcile interrupted runs at startup.
 
 The Phase 2 slow-provider experiment reproduced a duplicate completion after a 504 and retry. Use that sequence as an acceptance case for P06.01 and P06.03, including a retry on the same request key and shutdown with a blocked provider. [Review evidence](#independent-phase-2-review)
 
@@ -1395,7 +1395,7 @@ Idempotency, state machines and compensating actions.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+**PHASE 6 VERIFIED — READY FOR PHASE 7.** The 25 original scenarios passed within the documented offline desktop scope. I10 is resolved for matching retained request identities. The final original and confirmation results were 57/60, 43/44 and 27/27. The release candidate must still meet P04.03 at P10.02. Phase 7 implementation and the private GitHub checkpoint await owner authorization. [Final results](PHASE6_ACCEPTANCE.md) · [Historical measurements](PHASE61_GROUNDING.md)
 
 ### P07 · UI and user experience
 
@@ -2013,7 +2013,8 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P04.02 prompt, context and routing | [x] Independently verified offline | Original held-out P/R 20/20 each. Independent routing P 33/33, R 33/38 across 54 probes, including exploratory Hindi-English. |
 | P04.03 evaluation and qualification | [ ] Open for release | Engineering and offline verification complete. Checkpoint pilot 6/6 and three 12/12 trials. Wider live quality and the Phase 10 integrated release check remain open. [Evidence](llm-os/evals/reports/checkpoint/assessment.json) |
 | P05 memory, storage and retrieval | [x] Independently verified on fixtures | 36/36 Phase 5 tests in both orders, 396 backend passes, 11 browser checks. [Results and limits](PHASE5_INDEPENDENT_REVIEW.md) |
-| P06–P14 implementation | [ ] Not started | Await individual phase authorization. |
+| P06 core workflows | Verified for the scoped desktop workflows | P06.01–P06.03 passed final acceptance. Phase 7 is ready for authorization. [Final verification](PHASE6_ACCEPTANCE.md) |
+| P07–P14 implementation | [ ] Not started | Await individual phase authorization. |
 
 Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
 

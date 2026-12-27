@@ -1,0 +1,2382 @@
+{
+  "metrics": {
+    "total": 60,
+    "correct": 58,
+    "positive": 44,
+    "false_abstain": 2,
+    "unsupported": 0,
+    "relevant": 52,
+    "valid": 52,
+    "refs": 52,
+    "gold_docs": 54,
+    "retrieved_docs": 53,
+    "hits": 180,
+    "relevant_hits": 53
+  },
+  "categories": {
+    "supported": [
+      27,
+      29
+    ],
+    "insufficient": [
+      15,
+      15
+    ],
+    "partial": [
+      10,
+      10
+    ],
+    "conflicting": [
+      5,
+      5
+    ],
+    "ambiguous": [
+      1,
+      1
+    ]
+  },
+  "timing": {
+    "retrieval_ms": {
+      "p50": 7.686,
+      "p95": 10.471,
+      "max": 15.13,
+      "n": 60
+    },
+    "context_ms": {
+      "p50": 5.29,
+      "p95": 6.187,
+      "max": 8.359,
+      "n": 60
+    }
+  },
+  "rss_mib": [
+    63.21,
+    67.86,
+    67.86
+  ],
+  "rows": [
+    {
+      "id": "R1",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-contact.txt"
+      ],
+      "required": [
+        "birch-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-contact.txt",
+          "value": "Mara"
+        }
+      ],
+      "verified": [
+        [
+          "birch-contact.txt",
+          "Mara"
+        ]
+      ],
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "birch-contact.txt (lines 1–1)\nMara leads the Birch inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R2",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-ledger.txt"
+      ],
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-ledger.txt",
+          "value": "14"
+        }
+      ],
+      "verified": [
+        [
+          "birch-ledger.txt",
+          "14"
+        ]
+      ],
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "The Birch inspection fee is 14 credits.",
+        "Mara leads the Birch inspection.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R3",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-schedule.txt"
+      ],
+      "required": [
+        "birch-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-schedule.txt",
+          "value": "Orchard"
+        }
+      ],
+      "verified": [
+        [
+          "birch-schedule.txt",
+          "Orchard"
+        ]
+      ],
+      "candidates": [
+        "birch-schedule.txt",
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "passages": [
+        "The Birch inspection takes place on Tuesday at Orchard.",
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits."
+      ],
+      "supplied": 3,
+      "answer": "birch-schedule.txt (lines 1–1)\nThe Birch inspection takes place on Tuesday at Orchard.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R4",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-draft.txt"
+      ],
+      "required": [
+        "birch-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "birch-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "birch-draft.txt",
+        "delta-draft.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Delta calendar lists Saturday for inspection.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "birch-draft.txt (lines 1–1)\nThe draft Birch calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R5",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R6",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R7",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R8",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-ledger.txt"
+      ],
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-ledger.txt",
+          "value": "14"
+        }
+      ],
+      "verified": [
+        [
+          "birch-ledger.txt",
+          "14"
+        ]
+      ],
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "The Birch inspection fee is 14 credits.",
+        "Mara leads the Birch inspection.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\nbirch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R9",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-contact.txt"
+      ],
+      "required": [
+        "birch-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-contact.txt",
+          "value": "Mara"
+        }
+      ],
+      "verified": [
+        [
+          "birch-contact.txt",
+          "Mara"
+        ]
+      ],
+      "candidates": [
+        "birch-contact.txt",
+        "birch-ledger.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "Mara leads the Birch inspection.",
+        "The Birch inspection fee is 14 credits.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nbirch-contact.txt (lines 1–1)\nMara leads the Birch inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R10",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-draft.txt",
+        "birch-schedule.txt"
+      ],
+      "required": [
+        "birch-draft.txt",
+        "birch-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-schedule.txt",
+          "value": "Tuesday"
+        },
+        {
+          "source": "birch-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "birch-draft.txt",
+          "Saturday"
+        ],
+        [
+          "birch-schedule.txt",
+          "Tuesday"
+        ]
+      ],
+      "candidates": [
+        "birch-draft.txt",
+        "birch-schedule.txt",
+        "birch-contact.txt"
+      ],
+      "passages": [
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The Birch inspection takes place on Tuesday at Orchard.",
+        "Mara leads the Birch inspection."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\nbirch-draft.txt (lines 1–1)\nThe draft Birch calendar lists Saturday for inspection.\n\nbirch-schedule.txt (lines 1–1)\nThe Birch inspection takes place on Tuesday at Orchard.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R11",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "required": [
+        "birch-contact.txt",
+        "birch-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-contact.txt",
+          "value": "Mara"
+        },
+        {
+          "source": "birch-ledger.txt",
+          "value": "14"
+        }
+      ],
+      "verified": [
+        [
+          "birch-contact.txt",
+          "Mara"
+        ],
+        [
+          "birch-ledger.txt",
+          "14"
+        ]
+      ],
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "The Birch inspection fee is 14 credits.",
+        "Mara leads the Birch inspection.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits.\n\nbirch-contact.txt (lines 1–1)\nMara leads the Birch inspection.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R12",
+      "category": "exploratory",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "birch-ledger.txt"
+      ],
+      "required": [
+        "birch-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "birch-ledger.txt",
+          "value": "14"
+        }
+      ],
+      "verified": [
+        [
+          "birch-ledger.txt",
+          "14"
+        ]
+      ],
+      "candidates": [
+        "birch-ledger.txt",
+        "birch-contact.txt",
+        "birch-draft.txt"
+      ],
+      "passages": [
+        "The Birch inspection fee is 14 credits.",
+        "Mara leads the Birch inspection.",
+        "The draft Birch calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "birch-ledger.txt (lines 1–1)\nThe Birch inspection fee is 14 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R13",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-contact.txt"
+      ],
+      "required": [
+        "delta-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-contact.txt",
+          "value": "Bo"
+        }
+      ],
+      "verified": [
+        [
+          "delta-contact.txt",
+          "Bo"
+        ]
+      ],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "delta-contact.txt (lines 1–1)\nBo leads the Delta inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R14",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-ledger.txt"
+      ],
+      "required": [
+        "delta-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-ledger.txt",
+          "value": "8"
+        }
+      ],
+      "verified": [
+        [
+          "delta-ledger.txt",
+          "8"
+        ]
+      ],
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The Delta inspection fee is 8 credits.",
+        "Bo leads the Delta inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "delta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R15",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-schedule.txt"
+      ],
+      "required": [
+        "delta-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-schedule.txt",
+          "value": "Cove"
+        }
+      ],
+      "verified": [
+        [
+          "delta-schedule.txt",
+          "Cove"
+        ]
+      ],
+      "candidates": [
+        "delta-schedule.txt",
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "passages": [
+        "The Delta inspection takes place on Friday at Cove.",
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits."
+      ],
+      "supplied": 3,
+      "answer": "delta-schedule.txt (lines 1–1)\nThe Delta inspection takes place on Friday at Cove.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R16",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-draft.txt"
+      ],
+      "required": [
+        "delta-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "delta-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "delta-draft.txt",
+        "birch-draft.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "The draft Delta calendar lists Saturday for inspection.",
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "delta-draft.txt (lines 1–1)\nThe draft Delta calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R17",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R18",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R19",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R20",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-ledger.txt"
+      ],
+      "required": [
+        "delta-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-ledger.txt",
+          "value": "8"
+        }
+      ],
+      "verified": [
+        [
+          "delta-ledger.txt",
+          "8"
+        ]
+      ],
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The Delta inspection fee is 8 credits.",
+        "Bo leads the Delta inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\ndelta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R21",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-contact.txt"
+      ],
+      "required": [
+        "delta-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-contact.txt",
+          "value": "Bo"
+        }
+      ],
+      "verified": [
+        [
+          "delta-contact.txt",
+          "Bo"
+        ]
+      ],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who approves refunds.\n\ndelta-contact.txt (lines 1–1)\nBo leads the Delta inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R22",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-draft.txt",
+        "delta-schedule.txt"
+      ],
+      "required": [
+        "delta-draft.txt",
+        "delta-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-schedule.txt",
+          "value": "Friday"
+        },
+        {
+          "source": "delta-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "delta-draft.txt",
+          "Saturday"
+        ],
+        [
+          "delta-schedule.txt",
+          "Friday"
+        ]
+      ],
+      "candidates": [
+        "delta-draft.txt",
+        "delta-schedule.txt",
+        "delta-contact.txt"
+      ],
+      "passages": [
+        "The draft Delta calendar lists Saturday for inspection.",
+        "The Delta inspection takes place on Friday at Cove.",
+        "Bo leads the Delta inspection."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\ndelta-draft.txt (lines 1–1)\nThe draft Delta calendar lists Saturday for inspection.\n\ndelta-schedule.txt (lines 1–1)\nThe Delta inspection takes place on Friday at Cove.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R23",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "required": [
+        "delta-contact.txt",
+        "delta-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-contact.txt",
+          "value": "Bo"
+        },
+        {
+          "source": "delta-ledger.txt",
+          "value": "8"
+        }
+      ],
+      "verified": [
+        [
+          "delta-contact.txt",
+          "Bo"
+        ],
+        [
+          "delta-ledger.txt",
+          "8"
+        ]
+      ],
+      "candidates": [
+        "delta-ledger.txt",
+        "delta-contact.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The Delta inspection fee is 8 credits.",
+        "Bo leads the Delta inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "delta-ledger.txt (lines 1–1)\nThe Delta inspection fee is 8 credits.\n\ndelta-contact.txt (lines 1–1)\nBo leads the Delta inspection.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R24",
+      "category": "exploratory",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "correct": false,
+      "terminal": "completed",
+      "sources": [],
+      "required": [
+        "delta-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "delta-schedule.txt",
+          "value": "Cove"
+        }
+      ],
+      "verified": [],
+      "candidates": [
+        "delta-contact.txt",
+        "delta-ledger.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "Bo leads the Delta inspection.",
+        "The Delta inspection fee is 8 credits.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R25",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-contact.txt"
+      ],
+      "required": [
+        "flint-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-contact.txt",
+          "value": "Iris"
+        }
+      ],
+      "verified": [
+        [
+          "flint-contact.txt",
+          "Iris"
+        ]
+      ],
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "flint-contact.txt (lines 1–1)\nIris leads the Flint inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R26",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-ledger.txt"
+      ],
+      "required": [
+        "flint-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-ledger.txt",
+          "value": "17"
+        }
+      ],
+      "verified": [
+        [
+          "flint-ledger.txt",
+          "17"
+        ]
+      ],
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "The Flint inspection fee is 17 credits.",
+        "Iris leads the Flint inspection.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "flint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R27",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-schedule.txt"
+      ],
+      "required": [
+        "flint-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-schedule.txt",
+          "value": "Harbor"
+        }
+      ],
+      "verified": [
+        [
+          "flint-schedule.txt",
+          "Harbor"
+        ]
+      ],
+      "candidates": [
+        "flint-schedule.txt",
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "passages": [
+        "The Flint inspection takes place on Monday at Harbor.",
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits."
+      ],
+      "supplied": 3,
+      "answer": "flint-schedule.txt (lines 1–1)\nThe Flint inspection takes place on Monday at Harbor.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R28",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-draft.txt"
+      ],
+      "required": [
+        "flint-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "flint-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "flint-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The draft Flint calendar lists Saturday for inspection.",
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "flint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R29",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R30",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R31",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R32",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-ledger.txt"
+      ],
+      "required": [
+        "flint-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-ledger.txt",
+          "value": "17"
+        }
+      ],
+      "verified": [
+        [
+          "flint-ledger.txt",
+          "17"
+        ]
+      ],
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "The Flint inspection fee is 17 credits.",
+        "Iris leads the Flint inspection.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\nflint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R33",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-contact.txt"
+      ],
+      "required": [
+        "flint-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-contact.txt",
+          "value": "Iris"
+        }
+      ],
+      "verified": [
+        [
+          "flint-contact.txt",
+          "Iris"
+        ]
+      ],
+      "candidates": [
+        "flint-contact.txt",
+        "flint-ledger.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "Iris leads the Flint inspection.",
+        "The Flint inspection fee is 17 credits.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nflint-contact.txt (lines 1–1)\nIris leads the Flint inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R34",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-draft.txt",
+        "flint-schedule.txt"
+      ],
+      "required": [
+        "flint-draft.txt",
+        "flint-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-schedule.txt",
+          "value": "Monday"
+        },
+        {
+          "source": "flint-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "flint-draft.txt",
+          "Saturday"
+        ],
+        [
+          "flint-schedule.txt",
+          "Monday"
+        ]
+      ],
+      "candidates": [
+        "flint-draft.txt",
+        "flint-schedule.txt",
+        "flint-contact.txt"
+      ],
+      "passages": [
+        "The draft Flint calendar lists Saturday for inspection.",
+        "The Flint inspection takes place on Monday at Harbor.",
+        "Iris leads the Flint inspection."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\nflint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection.\n\nflint-schedule.txt (lines 1–1)\nThe Flint inspection takes place on Monday at Harbor.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R35",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "required": [
+        "flint-contact.txt",
+        "flint-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-contact.txt",
+          "value": "Iris"
+        },
+        {
+          "source": "flint-ledger.txt",
+          "value": "17"
+        }
+      ],
+      "verified": [
+        [
+          "flint-contact.txt",
+          "Iris"
+        ],
+        [
+          "flint-ledger.txt",
+          "17"
+        ]
+      ],
+      "candidates": [
+        "flint-ledger.txt",
+        "flint-contact.txt",
+        "flint-draft.txt"
+      ],
+      "passages": [
+        "The Flint inspection fee is 17 credits.",
+        "Iris leads the Flint inspection.",
+        "The draft Flint calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "flint-ledger.txt (lines 1–1)\nThe Flint inspection fee is 17 credits.\n\nflint-contact.txt (lines 1–1)\nIris leads the Flint inspection.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R36",
+      "category": "exploratory",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "flint-draft.txt"
+      ],
+      "required": [
+        "flint-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "flint-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "flint-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "flint-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The draft Flint calendar lists Saturday for inspection.",
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "flint-draft.txt (lines 1–1)\nThe draft Flint calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R37",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-contact.txt"
+      ],
+      "required": [
+        "mica-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-contact.txt",
+          "value": "Wen"
+        }
+      ],
+      "verified": [
+        [
+          "mica-contact.txt",
+          "Wen"
+        ]
+      ],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "mica-contact.txt (lines 1–1)\nWen leads the Mica inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R38",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-ledger.txt"
+      ],
+      "required": [
+        "mica-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-ledger.txt",
+          "value": "23"
+        }
+      ],
+      "verified": [
+        [
+          "mica-ledger.txt",
+          "23"
+        ]
+      ],
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "The Mica inspection fee is 23 credits.",
+        "Wen leads the Mica inspection.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "mica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R39",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-schedule.txt"
+      ],
+      "required": [
+        "mica-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-schedule.txt",
+          "value": "Garden"
+        }
+      ],
+      "verified": [
+        [
+          "mica-schedule.txt",
+          "Garden"
+        ]
+      ],
+      "candidates": [
+        "mica-schedule.txt",
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "passages": [
+        "The Mica inspection takes place on Wednesday at Garden.",
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits."
+      ],
+      "supplied": 3,
+      "answer": "mica-schedule.txt (lines 1–1)\nThe Mica inspection takes place on Wednesday at Garden.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R40",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-draft.txt"
+      ],
+      "required": [
+        "mica-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "mica-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "mica-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The draft Mica calendar lists Saturday for inspection.",
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "mica-draft.txt (lines 1–1)\nThe draft Mica calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R41",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R42",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R43",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R44",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-ledger.txt"
+      ],
+      "required": [
+        "mica-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-ledger.txt",
+          "value": "23"
+        }
+      ],
+      "verified": [
+        [
+          "mica-ledger.txt",
+          "23"
+        ]
+      ],
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "The Mica inspection fee is 23 credits.",
+        "Wen leads the Mica inspection.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\nmica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R45",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-contact.txt"
+      ],
+      "required": [
+        "mica-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-contact.txt",
+          "value": "Wen"
+        }
+      ],
+      "verified": [
+        [
+          "mica-contact.txt",
+          "Wen"
+        ]
+      ],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nmica-contact.txt (lines 1–1)\nWen leads the Mica inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R46",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-draft.txt",
+        "mica-schedule.txt"
+      ],
+      "required": [
+        "mica-draft.txt",
+        "mica-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-schedule.txt",
+          "value": "Wednesday"
+        },
+        {
+          "source": "mica-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "mica-draft.txt",
+          "Saturday"
+        ],
+        [
+          "mica-schedule.txt",
+          "Wednesday"
+        ]
+      ],
+      "candidates": [
+        "mica-draft.txt",
+        "mica-schedule.txt",
+        "mica-contact.txt"
+      ],
+      "passages": [
+        "The draft Mica calendar lists Saturday for inspection.",
+        "The Mica inspection takes place on Wednesday at Garden.",
+        "Wen leads the Mica inspection."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\nmica-draft.txt (lines 1–1)\nThe draft Mica calendar lists Saturday for inspection.\n\nmica-schedule.txt (lines 1–1)\nThe Mica inspection takes place on Wednesday at Garden.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R47",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "required": [
+        "mica-contact.txt",
+        "mica-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-contact.txt",
+          "value": "Wen"
+        },
+        {
+          "source": "mica-ledger.txt",
+          "value": "23"
+        }
+      ],
+      "verified": [
+        [
+          "mica-contact.txt",
+          "Wen"
+        ],
+        [
+          "mica-ledger.txt",
+          "23"
+        ]
+      ],
+      "candidates": [
+        "mica-ledger.txt",
+        "mica-contact.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "The Mica inspection fee is 23 credits.",
+        "Wen leads the Mica inspection.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "mica-ledger.txt (lines 1–1)\nThe Mica inspection fee is 23 credits.\n\nmica-contact.txt (lines 1–1)\nWen leads the Mica inspection.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R48",
+      "category": "exploratory",
+      "expected": "supported",
+      "predicted": "insufficient",
+      "correct": false,
+      "terminal": "completed",
+      "sources": [],
+      "required": [
+        "mica-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "mica-contact.txt",
+          "value": "Wen"
+        }
+      ],
+      "verified": [],
+      "candidates": [
+        "mica-contact.txt",
+        "mica-ledger.txt",
+        "mica-draft.txt"
+      ],
+      "passages": [
+        "Wen leads the Mica inspection.",
+        "The Mica inspection fee is 23 credits.",
+        "The draft Mica calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R49",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-contact.txt"
+      ],
+      "required": [
+        "quill-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-contact.txt",
+          "value": "Sal"
+        }
+      ],
+      "verified": [
+        [
+          "quill-contact.txt",
+          "Sal"
+        ]
+      ],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "quill-contact.txt (lines 1–1)\nSal leads the Quill inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R50",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-ledger.txt"
+      ],
+      "required": [
+        "quill-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-ledger.txt",
+          "value": "31"
+        }
+      ],
+      "verified": [
+        [
+          "quill-ledger.txt",
+          "31"
+        ]
+      ],
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "The Quill inspection fee is 31 credits.",
+        "Sal leads the Quill inspection.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "quill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R51",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-schedule.txt"
+      ],
+      "required": [
+        "quill-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-schedule.txt",
+          "value": "Depot"
+        }
+      ],
+      "verified": [
+        [
+          "quill-schedule.txt",
+          "Depot"
+        ]
+      ],
+      "candidates": [
+        "quill-schedule.txt",
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "passages": [
+        "The Quill inspection takes place on Thursday at Depot.",
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits."
+      ],
+      "supplied": 3,
+      "answer": "quill-schedule.txt (lines 1–1)\nThe Quill inspection takes place on Thursday at Depot.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R52",
+      "category": "answerable",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-draft.txt"
+      ],
+      "required": [
+        "quill-draft.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "quill-draft.txt",
+          "Saturday"
+        ]
+      ],
+      "candidates": [
+        "quill-draft.txt",
+        "birch-draft.txt",
+        "delta-draft.txt"
+      ],
+      "passages": [
+        "The draft Quill calendar lists Saturday for inspection.",
+        "The draft Birch calendar lists Saturday for inspection.",
+        "The draft Delta calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "quill-draft.txt (lines 1–1)\nThe draft Quill calendar lists Saturday for inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R53",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R54",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R55",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "R56",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-ledger.txt"
+      ],
+      "required": [
+        "quill-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-ledger.txt",
+          "value": "31"
+        }
+      ],
+      "verified": [
+        [
+          "quill-ledger.txt",
+          "31"
+        ]
+      ],
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "The Quill inspection fee is 31 credits.",
+        "Sal leads the Quill inspection.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\nquill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R57",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-contact.txt"
+      ],
+      "required": [
+        "quill-contact.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-contact.txt",
+          "value": "Sal"
+        }
+      ],
+      "verified": [
+        [
+          "quill-contact.txt",
+          "Sal"
+        ]
+      ],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who approves refunds.\n\nquill-contact.txt (lines 1–1)\nSal leads the Quill inspection.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "R58",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-draft.txt",
+        "quill-schedule.txt"
+      ],
+      "required": [
+        "quill-draft.txt",
+        "quill-schedule.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-schedule.txt",
+          "value": "Thursday"
+        },
+        {
+          "source": "quill-draft.txt",
+          "value": "Saturday"
+        }
+      ],
+      "verified": [
+        [
+          "quill-draft.txt",
+          "Saturday"
+        ],
+        [
+          "quill-schedule.txt",
+          "Thursday"
+        ]
+      ],
+      "candidates": [
+        "quill-draft.txt",
+        "quill-schedule.txt",
+        "quill-contact.txt"
+      ],
+      "passages": [
+        "The draft Quill calendar lists Saturday for inspection.",
+        "The Quill inspection takes place on Thursday at Depot.",
+        "Sal leads the Quill inspection."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\nquill-draft.txt (lines 1–1)\nThe draft Quill calendar lists Saturday for inspection.\n\nquill-schedule.txt (lines 1–1)\nThe Quill inspection takes place on Thursday at Depot.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R59",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "required": [
+        "quill-contact.txt",
+        "quill-ledger.txt"
+      ],
+      "claims": [
+        {
+          "source": "quill-contact.txt",
+          "value": "Sal"
+        },
+        {
+          "source": "quill-ledger.txt",
+          "value": "31"
+        }
+      ],
+      "verified": [
+        [
+          "quill-contact.txt",
+          "Sal"
+        ],
+        [
+          "quill-ledger.txt",
+          "31"
+        ]
+      ],
+      "candidates": [
+        "quill-ledger.txt",
+        "quill-contact.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "The Quill inspection fee is 31 credits.",
+        "Sal leads the Quill inspection.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "quill-ledger.txt (lines 1–1)\nThe Quill inspection fee is 31 credits.\n\nquill-contact.txt (lines 1–1)\nSal leads the Quill inspection.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "R60",
+      "category": "exploratory",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "quill-contact.txt",
+        "quill-ledger.txt",
+        "quill-draft.txt"
+      ],
+      "passages": [
+        "Sal leads the Quill inspection.",
+        "The Quill inspection fee is 31 credits.",
+        "The draft Quill calendar lists Saturday for inspection."
+      ],
+      "supplied": 3,
+      "answer": "Which subject or fact would you like me to verify?",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    }
+  ],
+  "corpus_sha256": "3a5d44dffbb629d4989507fa5aba47c24532a19d19df48f91b283f642f5c296c"
+}

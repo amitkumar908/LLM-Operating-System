@@ -13,11 +13,12 @@ export async function apiFetch(path: string, options: RequestInit = {}) {
   const url = new URL(path, window.location.origin);
   if (url.origin !== window.location.origin) throw new Error('Local API required');
   const headers = new Headers(options.headers);
-  headers.set('Authorization', 'Bearer ' + session);
+  const submittedSession = session;
+  headers.set('Authorization', 'Bearer ' + submittedSession);
   const response = await fetch(url, { ...options, headers, redirect: 'error', cache: 'no-store' });
-  if (response.status === 401 && session) {
+  if (response.status === 401 && session && submittedSession === session) {
     session = '';
-    window.location.reload();
+    window.dispatchEvent(new Event('local-session-expired'));
   }
   return response;
 }
@@ -37,7 +38,7 @@ export async function executePrompt(prompt: string, userId: string): Promise<str
   try {
     response = await apiFetch('/execute', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, user_id: userId }), signal: AbortSignal.timeout(900_000),
+      body: JSON.stringify({ prompt, user_id: userId, client_id: crypto.randomUUID() }), signal: AbortSignal.timeout(900_000),
     });
   } catch {
     throw new Error('The response was interrupted. The turn may still be running.');

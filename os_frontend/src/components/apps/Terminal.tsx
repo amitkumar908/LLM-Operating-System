@@ -1,4 +1,5 @@
 import { apiFetch, executePrompt } from '../../api';
+import SavedRuns from './SavedRuns';
 import { useState, useRef, useEffect, useCallback, useId } from 'react';
 
 interface Message {
@@ -22,7 +23,11 @@ export default function Terminal(_props: Record<string, unknown>) {
   const [userId] = useState(() => `user-${Math.random().toString(36).slice(2, 8)}`);
   const [cid, setCid] = useState(() => sessionStorage.getItem('llmos.conversation') || '');
   const [choices, setChoices] = useState<{id: string; title: string}[]>([]);
-  const [loading, setLoading] = useState(false);
+
+  const unavailable = useCallback(() => {
+    setNotice('The selected conversation is unavailable in this workspace.');
+    setCid('');
+  }, []);
   const [notice, setNotice] = useState('');
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -50,29 +55,8 @@ export default function Terminal(_props: Record<string, unknown>) {
   }, []);
 
   useEffect(() => {
-    const controller = new AbortController();
     setMessages([WELCOME]);
     sessionStorage.setItem('llmos.conversation', cid);
-    if (!cid) { setLoading(false); return; }
-    setLoading(true);
-    async function restore() {
-      const res = await apiFetch('/library/conversations/' + encodeURIComponent(cid) + '/messages?latest=true&limit=100', {signal: controller.signal});
-      if (res.status === 404 && !controller.signal.aborted) {
-        setNotice('The selected conversation is unavailable in this workspace.');
-        setCid('');
-        return;
-      }
-      if (!res.ok) throw new Error('Saved history unavailable');
-      const page: {id: number; role: string; content: string; status: string}[] = await res.json();
-      if (!controller.signal.aborted) {
-        setMessages([WELCOME, ...page.filter(m => (m.role === 'assistant' || m.role === 'user') && m.content)
-          .map(m => ({id: String(m.id), role: m.role as Message['role'], content: m.content}))]);
-        setNotice(page.length ? 'Showing recent saved history' : '');
-      }
-    }
-    restore().catch(() => { if (!controller.signal.aborted) setNotice('Saved history unavailable'); })
-      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
-    return () => controller.abort();
   }, [cid]);
 
   async function createConversation() {
@@ -118,18 +102,7 @@ export default function Terminal(_props: Record<string, unknown>) {
       addMsg({ id: aId, role: 'assistant', content: '', streaming: true });
 
       try {
-        let content: string;
-        if (cid) {
-          const res = await apiFetch('/library/conversations/' + encodeURIComponent(cid) + '/turns', {
-            method: 'POST', headers: {'Content-Type':'application/json'},
-            body: JSON.stringify({prompt, client_id: crypto.randomUUID()})
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.detail || 'Saved turn failed');
-          content = data.response;
-        } else {
-          content = await executePrompt(prompt, userId);
-        }
+        const content = await executePrompt(prompt, userId);
         updateLastAssistant({ content, streaming: false });
       } catch (err) {
         updateLastAssistant({ role: 'error', content: err instanceof Error ? err.message : 'Request failed', streaming: false });
@@ -142,10 +115,10 @@ export default function Terminal(_props: Record<string, unknown>) {
 
   const handleSubmit = useCallback(() => {
     const prompt = input.trim();
-    if (!prompt || busy || loading) return;
+    if (!prompt || busy) return;
     setInput('');
     sendPrompt(prompt);
-  }, [input, busy, loading, sendPrompt]);
+  }, [input, busy, sendPrompt]);
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -160,16 +133,16 @@ export default function Terminal(_props: Record<string, unknown>) {
   return (
     <div className="terminal">
       <div className="terminal-input-row">
-        <select aria-label="Conversation" value={cid} disabled={busy || loading}
+        <select aria-label="Conversation" value={cid} disabled={busy}
           onChange={e => { setNotice(''); setCid(e.target.value); }}>
           <option value="">Temporary conversation</option>
           {choices.map(c => <option key={c.id} value={c.id}>{c.title}</option>)}
         </select>
-        <button disabled={busy || loading} onClick={createConversation}>New saved conversation</button>
+        <button disabled={busy} onClick={createConversation}>New saved conversation</button>
         {notice && <small role="status">{notice}</small>}
       </div>
       {/* ── Message list ───────────────────────────────────────── */}
-      <div className="terminal-output">
+      {cid ? <SavedRuns key={cid} cid={cid} unavailable={unavailable} /> : <><div className="terminal-output">
         {messages.map((msg) => (
           <TerminalMessage key={msg.id} msg={msg} />
         ))}
@@ -186,7 +159,7 @@ export default function Terminal(_props: Record<string, unknown>) {
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={busy ? 'Agent is thinking…' : 'Enter prompt (Shift+Enter for newline)'}
-          disabled={busy || loading}
+          disabled={busy}
           rows={1}
           spellCheck={false}
           autoFocus
@@ -199,7 +172,7 @@ export default function Terminal(_props: Record<string, unknown>) {
         >
           {busy ? '⏳' : '↵'}
         </button>
-      </div>
+      </div></>}
     </div>
   );
 }

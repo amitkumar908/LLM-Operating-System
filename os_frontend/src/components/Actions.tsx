@@ -15,7 +15,7 @@ export default function Actions() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   async function send(path: string, body: unknown) {
-    const res = await apiFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    const res = await apiFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
       body: JSON.stringify(body) });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Operation unavailable');
@@ -36,7 +36,21 @@ export default function Actions() {
     finally { setBusy(false); }
   }
   return <>
-    <button type="button" onClick={() => dialog.current?.showModal()}>Actions</button>
+    <button type="button" onClick={async () => {
+      dialog.current?.showModal();
+      const rid = sessionStorage.getItem('llmos.rehearsal');
+      if (!rid || item) return;
+      try {
+        const state = await apiFetch('/runs/' + rid);
+        if (!state.ok) { setMessage('Previous rehearsal run unavailable in this workspace.'); return; }
+        const run = await state.json();
+        setMessage('Previous rehearsal · ' + run.status);
+        if (run.status === 'awaiting_approval') {
+          const res = await apiFetch('/runs/' + rid + '/approval');
+          if (res.ok) setItem(await res.json());
+        }
+      } catch { setMessage('Rehearsal status unavailable'); }
+    }}>Actions</button>
     <dialog className="owner-actions" ref={dialog} onCancel={e => {
       if (busy) { e.preventDefault(); return; }
       if (item) void decide('cancel');
@@ -56,7 +70,11 @@ export default function Actions() {
         if (busy) return;
         const data = Object.fromEntries(new FormData(e.currentTarget));
         setBusy(true); setMessage('');
-        try { setItem(await send('/actions', data)); }
+        try {
+          const preview = await send('/actions', data);
+          if (['create', 'edit', 'rename'].includes(op)) sessionStorage.setItem('llmos.rehearsal', preview.run);
+          setItem(preview);
+        }
         catch (err) { setMessage((err as Error).message); }
         finally { setBusy(false); }
       }}>

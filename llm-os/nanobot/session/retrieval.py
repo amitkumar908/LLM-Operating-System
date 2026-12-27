@@ -151,10 +151,16 @@ def remove(store, path):
         forget_document(db, relative(path))
 
 
-def search(store, query, k=4):
+def search(store, query, k=4, *, grounded=False):
     terms = list(dict.fromkeys(term for term in words(query) if term not in STOPWORDS))[:16]
     if not 1 <= k <= 10 or len(query) > 512:
         raise ValueError("Query exceeds search limits")
+    if grounded:
+        from nanobot.session.grounding import interpret, passage_score
+
+        needs = interpret(query)
+        # Add subject forms to the existing lexical shortlist. FTS still bounds the reranker.
+        terms = list(dict.fromkeys([*terms, *(t for need in needs for t in sorted(need.anchors))]))[:24]
     if not terms:
         return []
     with store.tx() as db:
@@ -181,23 +187,27 @@ def search(store, query, k=4):
         # for longer queries so a second relevant source can use different wording.
         query_words = set(terms)
         for row in rows:
-            row["coverage"] = len(query_words.intersection(words(row.pop("text"))))
-        rows.sort(key=lambda row: (-row["coverage"], -row["score"], row["path"], row["start_line"]))
+            passage = row.pop("text")
+            row["coverage"] = len(query_words.intersection(words(passage)))
+            row["facts"] = passage_score(needs, passage) if grounded else 0
+        rows.sort(key=lambda row: (-row["facts"], -row["coverage"], -row["score"], row["path"], row["start_line"]))
         cutoff = None
         hits, seen, versions = [], set(), set()
         for row in rows:
             coverage = row.pop("coverage")
-            if cutoff is not None and coverage < cutoff:
+            row.pop("facts")
+            if not grounded and cutoff is not None and coverage < cutoff:
                 break
-            if row["document"] in seen:
+            if not grounded and row["document"] in seen:
                 continue
             seen.add(row["document"])
             evidence = validate(store, row)
-            if evidence and row["version"] not in versions:
+            identity = (row["version"], row["start_line"], row["end_line"]) if grounded else row["version"]
+            if evidence and identity not in versions:
                 if cutoff is None:
                     # Missing, stale or revoked rows cannot set the relevance threshold.
                     cutoff = coverage - (1 if coverage >= 3 else 0)
-                versions.add(row["version"])
+                versions.add(identity)
                 hits.append(evidence)
             if len(hits) == k:
                 break
@@ -223,17 +233,21 @@ def validate(store, row):
     }
 
 
-def lookup(store, citation):
+def citation_row(db, citation):
     match = re.fullmatch(r"([0-9a-f]{64}):([0-9a-f]{64}):(\d{1,7})-(\d{1,7})", citation)
     if not match:
         raise KeyError("Unknown citation")
     doc, version, start, end = match.groups()
+    return db.execute(
+        "SELECT c.id,c.document,c.start_line,c.end_line,d.path,d.version FROM chunk c JOIN document d ON c.document=d.id "
+        "WHERE d.id=? AND d.version=? AND c.start_line=? AND c.end_line=?",
+        (doc, version, int(start), int(end)),
+    ).fetchone()
+
+
+def lookup(store, citation):
     with store.tx() as db:
-        row = db.execute(
-            "SELECT c.id,c.document,c.start_line,c.end_line,d.path,d.version FROM chunk c JOIN document d ON c.document=d.id "
-            "WHERE d.id=? AND d.version=? AND c.start_line=? AND c.end_line=?",
-            (doc, version, int(start), int(end)),
-        ).fetchone()
+        row = citation_row(db, citation)
         if row and (hit := validate(store, dict(row))):
             return hit
     raise KeyError("Source version unavailable")

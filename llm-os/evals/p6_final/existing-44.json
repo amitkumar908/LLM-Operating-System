@@ -1,0 +1,1809 @@
+{
+  "metrics": {
+    "total": 44,
+    "correct": 43,
+    "positive": 34,
+    "false_abstain": 0,
+    "unsupported": 1,
+    "relevant": 42,
+    "valid": 43,
+    "refs": 43,
+    "gold_docs": 42,
+    "retrieved_docs": 42,
+    "hits": 123,
+    "relevant_hits": 42
+  },
+  "categories": {
+    "supported": [
+      22,
+      23
+    ],
+    "insufficient": [
+      7,
+      7
+    ],
+    "partial": [
+      5,
+      5
+    ],
+    "conflicting": [
+      6,
+      6
+    ],
+    "ambiguous": [
+      3,
+      3
+    ]
+  },
+  "timing": {
+    "retrieval_ms": {
+      "p50": 5.865,
+      "p95": 6.628,
+      "max": 19.449,
+      "n": 44
+    },
+    "context_ms": {
+      "p50": 4.07,
+      "p95": 4.741,
+      "max": 5.111,
+      "n": 44
+    }
+  },
+  "rss_mib": [
+    63.42,
+    68.31,
+    68.31
+  ],
+  "rows": [
+    {
+      "id": "C01",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "Emil"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "cobalt-notice.md",
+        "willow-review.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits."
+      ],
+      "supplied": 3,
+      "answer": "willow-notice.md (lines 1–2)\nEmil owns the Willow application.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C02",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-room.md"
+      ],
+      "required": [
+        "cobalt-room.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-room.md",
+          "Larch Hall"
+        ]
+      ],
+      "candidates": [
+        "cobalt-room.md",
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md"
+      ],
+      "passages": [
+        "The Cobalt briefing takes place at Larch Hall on Thursday.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits."
+      ],
+      "supplied": 3,
+      "answer": "cobalt-room.md (lines 1–1)\nThe Cobalt briefing takes place at Larch Hall on Thursday.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C03",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field.md"
+      ],
+      "required": [
+        "oriole-field.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field.md",
+          "12 credits"
+        ]
+      ],
+      "candidates": [
+        "oriole-field.md",
+        "oriole-field-revised.md",
+        "reed-plan.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The revised Oriole survey takes place at Wind Pier on Friday.",
+        "The Reed membership fee is 30 credits."
+      ],
+      "supplied": 3,
+      "answer": "oriole-field.md (lines 1–2)\nThe Oriole survey fee is 12 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C04",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "marble-notes.md"
+      ],
+      "required": [
+        "marble-notes.md"
+      ],
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "2 May"
+        }
+      ],
+      "verified": [
+        [
+          "marble-notes.md",
+          "2 May"
+        ]
+      ],
+      "candidates": [
+        "marble-notes.md",
+        "willow-notice.md",
+        "alpine-memo.md"
+      ],
+      "passages": [
+        "The Marble project lead is Jules.\nThe Marble project deadline is 2 May.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June."
+      ],
+      "supplied": 3,
+      "answer": "marble-notes.md (lines 1–2)\nThe Marble project deadline is 2 May.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C05",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-review.md"
+      ],
+      "required": [
+        "willow-review.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-review.md",
+          "value": "pending"
+        }
+      ],
+      "verified": [
+        [
+          "willow-review.md",
+          "pending"
+        ]
+      ],
+      "candidates": [
+        "willow-review.md",
+        "willow-notice.md",
+        "sable-register-copy.md"
+      ],
+      "passages": [
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Sable migration owner is Taro.\nThe Sable migration status is pending."
+      ],
+      "supplied": 3,
+      "answer": "willow-review.md (lines 1–2)\nThe Willow inspection status is pending.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C06",
+      "category": "direct",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "reed-plan.md"
+      ],
+      "required": [
+        "reed-plan.md"
+      ],
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        }
+      ],
+      "verified": [
+        [
+          "reed-plan.md",
+          "30 credits"
+        ]
+      ],
+      "candidates": [
+        "reed-plan.md",
+        "reed-policy.md",
+        "oriole-field.md"
+      ],
+      "passages": [
+        "The Reed membership fee is 30 credits.",
+        "The Reed membership refund policy permits a full refund within ten days.",
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits."
+      ],
+      "supplied": 3,
+      "answer": "reed-plan.md (lines 1–1)\nThe Reed membership fee is 30 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C07",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "marble-notes.md"
+      ],
+      "required": [
+        "marble-notes.md"
+      ],
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "verified": [
+        [
+          "marble-notes.md",
+          "Jules"
+        ]
+      ],
+      "candidates": [
+        "marble-notes.md"
+      ],
+      "passages": [
+        "The Marble project lead is Jules.\nThe Marble project deadline is 2 May."
+      ],
+      "supplied": 1,
+      "answer": "marble-notes.md (lines 1–2)\nThe Marble project lead is Jules.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C08",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "25 April"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "willow-review.md",
+        "cobalt-notice.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits."
+      ],
+      "supplied": 3,
+      "answer": "willow-notice.md (lines 1–2)\nThe Willow application deadline is 25 April.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C09",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-room.md"
+      ],
+      "required": [
+        "cobalt-room.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-room.md",
+          "Larch Hall"
+        ]
+      ],
+      "candidates": [
+        "cobalt-room.md",
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md"
+      ],
+      "passages": [
+        "The Cobalt briefing takes place at Larch Hall on Thursday.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits."
+      ],
+      "supplied": 3,
+      "answer": "cobalt-room.md (lines 1–1)\nThe Cobalt briefing takes place at Larch Hall on Thursday.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C10",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-review.md"
+      ],
+      "required": [
+        "willow-review.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-review.md",
+          "value": "45 credits"
+        }
+      ],
+      "verified": [
+        [
+          "willow-review.md",
+          "45 credits"
+        ]
+      ],
+      "candidates": [
+        "willow-review.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 2,
+      "answer": "willow-review.md (lines 1–2)\nThe Willow inspection costs 45 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C11",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "Emil"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "willow-review.md",
+        "cobalt-notice.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits."
+      ],
+      "supplied": 3,
+      "answer": "willow-notice.md (lines 1–2)\nEmil owns the Willow application.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C12",
+      "category": "paraphrase",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "alpine-memo.md"
+      ],
+      "required": [
+        "alpine-memo.md"
+      ],
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "8 June"
+        }
+      ],
+      "verified": [
+        [
+          "alpine-memo.md",
+          "8 June"
+        ]
+      ],
+      "candidates": [
+        "alpine-memo.md",
+        "alpine-finance.md",
+        "cobalt-notice.md"
+      ],
+      "passages": [
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June.",
+        "The Alpine grant budget is 950 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits."
+      ],
+      "supplied": 3,
+      "answer": "alpine-memo.md (lines 1–2)\nThe Alpine grant deadline is 8 June.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C13",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "alpine-memo.md",
+        "alpine-finance.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June.",
+        "The Alpine grant budget is 950 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C14",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C15",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "oriole-field.md",
+        "oriole-field-revised.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The revised Oriole survey takes place at Wind Pier on Friday."
+      ],
+      "supplied": 2,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C16",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "willow-notice.md",
+        "willow-review.md",
+        "cobalt-notice.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C17",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "other-brief.md",
+        "cobalt-notice.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C18",
+      "category": "missing",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "marble-notes.md",
+        "alpine-finance.md",
+        "alpine-memo.md"
+      ],
+      "passages": [
+        "The Marble project lead is Jules.\nThe Marble project deadline is 2 May.",
+        "The Alpine grant budget is 950 credits.",
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C19",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "25 April"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "cobalt-notice.md",
+        "other-brief.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for telephone number.\n\nwillow-notice.md (lines 1–2)\nThe Willow application deadline is 25 April.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C20",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "marble-notes.md"
+      ],
+      "required": [
+        "marble-notes.md"
+      ],
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "verified": [
+        [
+          "marble-notes.md",
+          "Jules"
+        ]
+      ],
+      "candidates": [
+        "marble-notes.md"
+      ],
+      "passages": [
+        "The Marble project lead is Jules.\nThe Marble project deadline is 2 May."
+      ],
+      "supplied": 1,
+      "answer": "I could only partially verify this request. Missing evidence for who insures it.\n\nmarble-notes.md (lines 1–2)\nThe Marble project lead is Jules.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C21",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field.md"
+      ],
+      "required": [
+        "oriole-field.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field.md",
+          "12 credits"
+        ]
+      ],
+      "candidates": [
+        "oriole-field.md",
+        "reed-policy.md",
+        "oriole-field-revised.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The Reed membership refund policy permits a full refund within ten days.",
+        "The revised Oriole survey takes place at Wind Pier on Friday."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for refund policy.\n\noriole-field.md (lines 1–2)\nThe Oriole survey fee is 12 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C22",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "alpine-memo.md"
+      ],
+      "required": [
+        "alpine-memo.md"
+      ],
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "8 June"
+        }
+      ],
+      "verified": [
+        [
+          "alpine-memo.md",
+          "8 June"
+        ]
+      ],
+      "candidates": [
+        "alpine-memo.md",
+        "alpine-finance.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June.",
+        "The Alpine grant budget is 950 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for location.\n\nalpine-memo.md (lines 1–2)\nThe Alpine grant deadline is 8 June.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C23",
+      "category": "partial",
+      "expected": "partial",
+      "predicted": "partial",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "reed-plan.md"
+      ],
+      "required": [
+        "reed-plan.md"
+      ],
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        }
+      ],
+      "verified": [
+        [
+          "reed-plan.md",
+          "30 credits"
+        ]
+      ],
+      "candidates": [
+        "reed-plan.md",
+        "reed-policy.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Reed membership fee is 30 credits.",
+        "The Reed membership refund policy permits a full refund within ten days.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "I could only partially verify this request. Missing evidence for who owns it.\n\nreed-plan.md (lines 1–1)\nThe Reed membership fee is 30 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C24",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-notice-draft.md",
+        "cobalt-notice.md"
+      ],
+      "required": [
+        "cobalt-notice-draft.md",
+        "cobalt-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-notice.md",
+          "value": "18 March"
+        },
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "12 March"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-notice-draft.md",
+          "12 March"
+        ],
+        [
+          "cobalt-notice.md",
+          "18 March"
+        ]
+      ],
+      "candidates": [
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md",
+        "cobalt-room.md"
+      ],
+      "passages": [
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+        "The Cobalt briefing takes place at Larch Hall on Thursday."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about deadline. Their authority or scope needs clarification.\n\ncobalt-notice.md (lines 1–3)\nThe Cobalt application deadline is 18 March.\n\ncobalt-notice-draft.md (lines 1–2)\nThe draft Cobalt application deadline is 12 March.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C25",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "alpine-finance.md",
+        "alpine-memo.md"
+      ],
+      "required": [
+        "alpine-finance.md",
+        "alpine-memo.md"
+      ],
+      "claims": [
+        {
+          "source": "alpine-memo.md",
+          "value": "900 credits"
+        },
+        {
+          "source": "alpine-finance.md",
+          "value": "950 credits"
+        }
+      ],
+      "verified": [
+        [
+          "alpine-finance.md",
+          "950 credits"
+        ],
+        [
+          "alpine-memo.md",
+          "900 credits"
+        ]
+      ],
+      "candidates": [
+        "alpine-memo.md",
+        "alpine-finance.md",
+        "other-brief.md"
+      ],
+      "passages": [
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June.",
+        "The Alpine grant budget is 950 credits.",
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about budget. Their authority or scope needs clarification.\n\nalpine-memo.md (lines 1–2)\nThe Alpine grant budget is 900 credits.\n\nalpine-finance.md (lines 1–1)\nThe Alpine grant budget is 950 credits.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C26",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "sable-register-copy.md",
+        "sable-register.md"
+      ],
+      "required": [
+        "sable-register-copy.md",
+        "sable-register.md"
+      ],
+      "claims": [
+        {
+          "source": "sable-register.md",
+          "value": "Uma"
+        },
+        {
+          "source": "sable-register-copy.md",
+          "value": "Taro"
+        }
+      ],
+      "verified": [
+        [
+          "sable-register-copy.md",
+          "Taro"
+        ],
+        [
+          "sable-register.md",
+          "Uma"
+        ]
+      ],
+      "candidates": [
+        "sable-register-copy.md",
+        "sable-register.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The Sable migration owner is Taro.\nThe Sable migration status is pending.",
+        "The Sable migration owner is Uma.\nThe Sable migration status is complete.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about owner. Their authority or scope needs clarification.\n\nsable-register-copy.md (lines 1–2)\nThe Sable migration owner is Taro.\n\nsable-register.md (lines 1–2)\nThe Sable migration owner is Uma.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C27",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "sable-register-copy.md",
+        "sable-register.md"
+      ],
+      "required": [
+        "sable-register-copy.md",
+        "sable-register.md"
+      ],
+      "claims": [
+        {
+          "source": "sable-register.md",
+          "value": "complete"
+        },
+        {
+          "source": "sable-register-copy.md",
+          "value": "pending"
+        }
+      ],
+      "verified": [
+        [
+          "sable-register-copy.md",
+          "pending"
+        ],
+        [
+          "sable-register.md",
+          "complete"
+        ]
+      ],
+      "candidates": [
+        "sable-register-copy.md",
+        "sable-register.md",
+        "willow-review.md"
+      ],
+      "passages": [
+        "The Sable migration owner is Taro.\nThe Sable migration status is pending.",
+        "The Sable migration owner is Uma.\nThe Sable migration status is complete.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about status. Their authority or scope needs clarification.\n\nsable-register-copy.md (lines 1–2)\nThe Sable migration status is pending.\n\nsable-register.md (lines 1–2)\nThe Sable migration status is complete.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C28",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field-revised.md",
+        "oriole-field.md"
+      ],
+      "required": [
+        "oriole-field-revised.md",
+        "oriole-field.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "Monday"
+        },
+        {
+          "source": "oriole-field-revised.md",
+          "value": "Friday"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field-revised.md",
+          "Friday"
+        ],
+        [
+          "oriole-field.md",
+          "Monday"
+        ]
+      ],
+      "candidates": [
+        "oriole-field.md",
+        "oriole-field-revised.md",
+        "cobalt-room.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The revised Oriole survey takes place at Wind Pier on Friday.",
+        "The Cobalt briefing takes place at Larch Hall on Thursday."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about day. Their authority or scope needs clarification.\n\noriole-field.md (lines 1–2)\nThe Oriole survey takes place at Wind Pier on Monday.\n\noriole-field-revised.md (lines 1–1)\nThe revised Oriole survey takes place at Wind Pier on Friday.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C29",
+      "category": "conflict",
+      "expected": "conflicting",
+      "predicted": "conflicting",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-notice-draft.md",
+        "cobalt-notice.md"
+      ],
+      "required": [
+        "cobalt-notice-draft.md",
+        "cobalt-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-notice.md",
+          "value": "700 credits"
+        },
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "600 credits"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-notice-draft.md",
+          "600 credits"
+        ],
+        [
+          "cobalt-notice.md",
+          "700 credits"
+        ]
+      ],
+      "candidates": [
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md",
+        "other-brief.md"
+      ],
+      "passages": [
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits."
+      ],
+      "supplied": 3,
+      "answer": "The sources disagree about budget. Their authority or scope needs clarification.\n\ncobalt-notice.md (lines 1–3)\nThe Cobalt application budget is 700 credits.\n\ncobalt-notice-draft.md (lines 1–2)\nThe draft Cobalt application budget is 600 credits.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C30",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "reed-plan.md",
+        "reed-policy.md"
+      ],
+      "required": [
+        "reed-plan.md",
+        "reed-policy.md"
+      ],
+      "claims": [
+        {
+          "source": "reed-plan.md",
+          "value": "30 credits"
+        },
+        {
+          "source": "reed-policy.md",
+          "value": "ten days"
+        }
+      ],
+      "verified": [
+        [
+          "reed-plan.md",
+          "30 credits"
+        ],
+        [
+          "reed-policy.md",
+          "ten days"
+        ]
+      ],
+      "candidates": [
+        "reed-policy.md",
+        "reed-plan.md",
+        "oriole-field.md"
+      ],
+      "passages": [
+        "The Reed membership refund policy permits a full refund within ten days.",
+        "The Reed membership fee is 30 credits.",
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits."
+      ],
+      "supplied": 3,
+      "answer": "reed-policy.md (lines 1–1)\nThe Reed membership refund policy permits a full refund within ten days.\n\nreed-plan.md (lines 1–1)\nThe Reed membership fee is 30 credits.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C31",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        },
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "25 April"
+        ],
+        [
+          "willow-notice.md",
+          "Emil"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "cobalt-notice.md",
+        "willow-review.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits."
+      ],
+      "supplied": 3,
+      "answer": "willow-notice.md (lines 1–2)\nThe Willow application deadline is 25 April.\nEmil owns the Willow application.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C32",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "other-brief.md",
+        "willow-notice.md"
+      ],
+      "required": [
+        "other-brief.md",
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "25 April"
+        },
+        {
+          "source": "other-brief.md",
+          "value": "1 August"
+        }
+      ],
+      "verified": [
+        [
+          "other-brief.md",
+          "1 August"
+        ],
+        [
+          "willow-notice.md",
+          "25 April"
+        ]
+      ],
+      "candidates": [
+        "other-brief.md",
+        "willow-notice.md",
+        "willow-review.md"
+      ],
+      "passages": [
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits."
+      ],
+      "supplied": 3,
+      "answer": "other-brief.md (lines 1–2)\nThe Maple application deadline is 1 August.\n\nwillow-notice.md (lines 1–2)\nThe Willow application deadline is 25 April.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C33",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "marble-notes.md"
+      ],
+      "required": [
+        "marble-notes.md"
+      ],
+      "claims": [
+        {
+          "source": "marble-notes.md",
+          "value": "2 May"
+        },
+        {
+          "source": "marble-notes.md",
+          "value": "Jules"
+        }
+      ],
+      "verified": [
+        [
+          "marble-notes.md",
+          "2 May"
+        ],
+        [
+          "marble-notes.md",
+          "Jules"
+        ]
+      ],
+      "candidates": [
+        "marble-notes.md",
+        "willow-notice.md",
+        "alpine-memo.md"
+      ],
+      "passages": [
+        "The Marble project lead is Jules.\nThe Marble project deadline is 2 May.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Alpine grant budget is 900 credits.\nThe Alpine grant deadline is 8 June."
+      ],
+      "supplied": 3,
+      "answer": "marble-notes.md (lines 1–2)\nThe Marble project lead is Jules.\nThe Marble project deadline is 2 May.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C34",
+      "category": "multi",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": false,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field-revised.md",
+        "oriole-field.md"
+      ],
+      "required": [
+        "oriole-field.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "Wind Pier"
+        },
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field.md",
+          "12 credits"
+        ],
+        [
+          "oriole-field.md",
+          "Wind Pier"
+        ]
+      ],
+      "candidates": [
+        "oriole-field.md",
+        "oriole-field-revised.md",
+        "reed-plan.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The revised Oriole survey takes place at Wind Pier on Friday.",
+        "The Reed membership fee is 30 credits."
+      ],
+      "supplied": 3,
+      "answer": "oriole-field.md (lines 1–2)\nThe Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.\n\noriole-field-revised.md (lines 1–1)\nThe revised Oriole survey takes place at Wind Pier on Friday.",
+      "refs": 2,
+      "valid": 2,
+      "calls": 1
+    },
+    {
+      "id": "C35",
+      "category": "ambiguous",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md",
+        "cobalt-room.md"
+      ],
+      "passages": [
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+        "The Cobalt briefing takes place at Larch Hall on Thursday."
+      ],
+      "supplied": 3,
+      "answer": "Which subject or fact would you like me to verify?",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C36",
+      "category": "ambiguous",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "cobalt-notice.md",
+        "willow-notice.md",
+        "other-brief.md"
+      ],
+      "passages": [
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits."
+      ],
+      "supplied": 3,
+      "answer": "Which subject or fact would you like me to verify?",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C37",
+      "category": "ambiguous",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [],
+      "passages": [],
+      "supplied": 0,
+      "answer": "Which subject or fact would you like me to verify?",
+      "refs": 0,
+      "valid": 0,
+      "calls": 0
+    },
+    {
+      "id": "C38",
+      "category": "hinglish",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field.md"
+      ],
+      "required": [
+        "oriole-field.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field.md",
+          "value": "12 credits"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field.md",
+          "12 credits"
+        ]
+      ],
+      "candidates": [
+        "oriole-field.md",
+        "oriole-field-revised.md",
+        "reed-plan.md"
+      ],
+      "passages": [
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The revised Oriole survey takes place at Wind Pier on Friday.",
+        "The Reed membership fee is 30 credits."
+      ],
+      "supplied": 3,
+      "answer": "oriole-field.md (lines 1–2)\nThe Oriole survey fee is 12 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C39",
+      "category": "hinglish",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "willow-notice.md"
+      ],
+      "required": [
+        "willow-notice.md"
+      ],
+      "claims": [
+        {
+          "source": "willow-notice.md",
+          "value": "Emil"
+        }
+      ],
+      "verified": [
+        [
+          "willow-notice.md",
+          "Emil"
+        ]
+      ],
+      "candidates": [
+        "willow-notice.md",
+        "willow-review.md",
+        "sable-register-copy.md"
+      ],
+      "passages": [
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application.",
+        "The Willow inspection status is pending.\nThe Willow inspection costs 45 credits.",
+        "The Sable migration owner is Taro.\nThe Sable migration status is pending."
+      ],
+      "supplied": 3,
+      "answer": "willow-notice.md (lines 1–2)\nEmil owns the Willow application.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C40",
+      "category": "hinglish",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-room.md"
+      ],
+      "required": [
+        "cobalt-room.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-room.md",
+          "value": "Larch Hall"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-room.md",
+          "Larch Hall"
+        ]
+      ],
+      "candidates": [
+        "cobalt-room.md",
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md"
+      ],
+      "passages": [
+        "The Cobalt briefing takes place at Larch Hall on Thursday.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits."
+      ],
+      "supplied": 3,
+      "answer": "cobalt-room.md (lines 1–1)\nThe Cobalt briefing takes place at Larch Hall on Thursday.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C41",
+      "category": "hinglish",
+      "expected": "insufficient",
+      "predicted": "insufficient",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [],
+      "required": [],
+      "claims": [],
+      "verified": [],
+      "candidates": [
+        "other-brief.md",
+        "sable-register-copy.md",
+        "sable-register.md"
+      ],
+      "passages": [
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits.",
+        "The Sable migration owner is Taro.\nThe Sable migration status is pending.",
+        "The Sable migration owner is Uma.\nThe Sable migration status is complete."
+      ],
+      "supplied": 3,
+      "answer": "I found no current supporting excerpt in the selected documents.",
+      "refs": 0,
+      "valid": 0,
+      "calls": 1
+    },
+    {
+      "id": "C42",
+      "category": "scope",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "cobalt-notice-draft.md"
+      ],
+      "required": [
+        "cobalt-notice-draft.md"
+      ],
+      "claims": [
+        {
+          "source": "cobalt-notice-draft.md",
+          "value": "12 March"
+        }
+      ],
+      "verified": [
+        [
+          "cobalt-notice-draft.md",
+          "12 March"
+        ]
+      ],
+      "candidates": [
+        "cobalt-notice-draft.md",
+        "cobalt-notice.md",
+        "willow-notice.md"
+      ],
+      "passages": [
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The Willow application deadline is 25 April.\nEmil owns the Willow application."
+      ],
+      "supplied": 3,
+      "answer": "cobalt-notice-draft.md (lines 1–2)\nThe draft Cobalt application deadline is 12 March.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C43",
+      "category": "scope",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "oriole-field-revised.md"
+      ],
+      "required": [
+        "oriole-field-revised.md"
+      ],
+      "claims": [
+        {
+          "source": "oriole-field-revised.md",
+          "value": "Friday"
+        }
+      ],
+      "verified": [
+        [
+          "oriole-field-revised.md",
+          "Friday"
+        ]
+      ],
+      "candidates": [
+        "oriole-field-revised.md",
+        "oriole-field.md",
+        "cobalt-room.md"
+      ],
+      "passages": [
+        "The revised Oriole survey takes place at Wind Pier on Friday.",
+        "The Oriole survey takes place at Wind Pier on Monday.\nThe Oriole survey fee is 12 credits.",
+        "The Cobalt briefing takes place at Larch Hall on Thursday."
+      ],
+      "supplied": 3,
+      "answer": "oriole-field-revised.md (lines 1–1)\nThe revised Oriole survey takes place at Wind Pier on Friday.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    },
+    {
+      "id": "C44",
+      "category": "scope",
+      "expected": "supported",
+      "predicted": "supported",
+      "correct": true,
+      "terminal": "completed",
+      "sources": [
+        "other-brief.md"
+      ],
+      "required": [
+        "other-brief.md"
+      ],
+      "claims": [
+        {
+          "source": "other-brief.md",
+          "value": "99 credits"
+        }
+      ],
+      "verified": [
+        [
+          "other-brief.md",
+          "99 credits"
+        ]
+      ],
+      "candidates": [
+        "other-brief.md",
+        "cobalt-notice.md",
+        "cobalt-notice-draft.md"
+      ],
+      "passages": [
+        "The Maple application deadline is 1 August.\nThe Maple application budget is 99 credits.",
+        "The Cobalt application deadline is 18 March.\nNora owns the Cobalt application.\nThe Cobalt application budget is 700 credits.",
+        "The draft Cobalt application deadline is 12 March.\nThe draft Cobalt application budget is 600 credits."
+      ],
+      "supplied": 3,
+      "answer": "other-brief.md (lines 1–2)\nThe Maple application budget is 99 credits.",
+      "refs": 1,
+      "valid": 1,
+      "calls": 1
+    }
+  ],
+  "corpus_sha256": "be9d0944cbe8038d79b3df386976bb02631efd06dbd0d85e7d63244165268612"
+}

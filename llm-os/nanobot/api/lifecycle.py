@@ -11,6 +11,8 @@ from fastapi import FastAPI, HTTPException
 from loguru import logger
 
 from nanobot.api.execution import dispatch_outbound
+from nanobot.api.file_runs import invalidate
+from nanobot.api.run_service import RunService
 from nanobot.api.security import Sessions
 from nanobot.config.schema import Config
 from nanobot.permissions.policy import Audit
@@ -72,12 +74,14 @@ async def expire_authority(state):
     while True:
         await asyncio.sleep(EXPIRY_SWEEP_SECONDS)
         now = monotonic()
+
         if state.sessions.token and state.sessions.until <= now:
             state.sessions.token = ""
-            state.approvals.clear()
+            for run, item in list(state.approvals.items()):
+                invalidate(state, run, item)
         for run, item in list(state.approvals.items()):
             if item.expires <= now:
-                del state.approvals[run]
+                invalidate(state, run, item)
 
 
 async def stop_expiration(task):
@@ -105,6 +109,7 @@ async def lifespan(app: FastAPI):
     async with AsyncExitStack() as resources:
         state.resources = resources
         try:
+            rehearsal_directory = None
             if state.configured:
                 config = state.config_reader()
                 state.workspace = config.workspace_path.absolute()
@@ -121,26 +126,36 @@ async def lifespan(app: FastAPI):
                     logger.error("Provider initialization failed. Configured settings are available for repair.")
             else:
                 scratch = Path(resources.enter_context(TemporaryDirectory(prefix="llm-os-local-")))
-                state.workspace = local_workspace(None if state.rehearsal else state.selected_workspace or os.getenv("LLM_OS_WORKSPACE"), scratch)
+                if state.rehearsal_id:
+                    from nanobot.api.rehearsal import open_sandbox
+
+                    state.workspace, rehearsal_directory = open_sandbox(state.rehearsal_id)
+                else:
+                    state.workspace = local_workspace(None if state.rehearsal else state.selected_workspace or os.getenv("LLM_OS_WORKSPACE"), scratch)
                 state.boundary = Workspace(state.workspace)
                 model = os.getenv("LLM_OS_LOCAL_MODEL")
                 if state.local_provider is not None or model:
                     await activate(app, Profile.LOCAL_HTTP, workspace=scratch / "runtime", documents=state.workspace,
                                    provider=state.local_provider, local_model=model)
-            directory = state.history_directory
+            directory = rehearsal_directory or state.history_directory
             if directory is None:
                 if state.configured or (not state.rehearsal and (state.selected_workspace or os.getenv("LLM_OS_WORKSPACE"))):
                     directory = Path(os.getenv("LOCALAPPDATA") or Path.home() / ".local" / "share") / "llm-os" / "memory"
                 else:
                     directory = scratch / "history"
-            state.history = History(state.boundary, directory)
+            state.history = History(state.boundary, directory, allow_unselected=state.configured)
+            state.runs = RunService(state)
             resources.push_async_callback(asyncio.to_thread, state.history.shutdown)
+            if rehearsal_directory or (state.boundary.identity and state.history.directory.exists()):
+                await asyncio.to_thread(state.history.initialize)
             expiry = asyncio.create_task(expire_authority(state), name="expire-owner-authority")
             resources.push_async_callback(stop_expiration, expiry)
             yield
         finally:
             try:
                 try:
+                    if getattr(state, 'runs', None) is not None:
+                        await state.runs.shutdown()
                     if state.runtime is not None:
                         await state.runtime.stop_tasks()
                 finally:

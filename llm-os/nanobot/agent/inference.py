@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from time import monotonic
 
 from nanobot.agent.evidence import TurnEvidence
+from nanobot.agent.progress import report
 from nanobot.agent.tool_router import ToolRouter
 from nanobot.agent.tools.base import ToolDenied, ToolFailure
 from nanobot.agent.tools.filesystem import ObservedReads, observed_reads
@@ -106,12 +107,14 @@ async def request_model(provider, request, audit, limits, usage, reserve, deadli
             raise InferenceError(Failure.TIMEOUT)
         if usage.calls >= limits.model_calls or usage.reserved_tokens + reserve > limits.task_tokens:
             raise InferenceError(Failure.BUDGET)
+        report("generation_started")
         usage.calls += 1
         usage.reserved_tokens += reserve
         try:
             with audit.operation(C.LOCAL_MODEL, decide(C.LOCAL_MODEL), "model"):
                 async with asyncio.timeout(min(limits.request_seconds, max(0, deadline - monotonic()))):
                     reply = await complete(provider, request, on_usage=lambda counts: usage.record(counts, reserve))
+            report("generation_returned")
             if usage.reserved_tokens > limits.task_tokens:
                 raise InferenceError(Failure.BUDGET)
             output_tokens = reply.usage.get("completion_tokens")
@@ -137,6 +140,7 @@ async def request_model(provider, request, audit, limits, usage, reserve, deadli
                 or usage.reserved_tokens + reserve > limits.task_tokens or monotonic() + delay >= deadline):
             raise failure
         usage.retries += 1
+        report("retry_scheduled")
         await sleep(delay)
 
 
@@ -304,10 +308,12 @@ async def run_turn(provider, registry, messages, *, model, max_tokens, temperatu
                     used.append(call.name)
                     usage.tools += 1
                     prior_reuses = reads.reused
+                    report("tool_started")
                     result = await registry.execute(call.name, call.arguments)
                     if isinstance(result, ToolFailure):
                         usage.failed_operation = call.name
                         raise InferenceError(Failure.DENIED if isinstance(result, ToolDenied) else Failure.TOOL)
+                    report("tool_completed")
                     usage.completed_tools += 1
                     evidence.observe(call, result, len(result) <= limits.observation_chars, reads.reused > prior_reuses)
                     if len(result) > limits.observation_chars:
