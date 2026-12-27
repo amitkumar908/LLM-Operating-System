@@ -1,0 +1,295 @@
+Phase 7 working tree, 28 December 2026
+Relative to main at 544295d75f39cc3ae890466218ef4d22ae94bfe5
+291 status entries, including this inventory. Status columns follow git status --short.
+
+ M API_REFERENCE.md
+ M DATABASE_DESIGN.md
+ M EXECUTION_ARCHITECTURE.md
+ M MEMORY_ARCHITECTURE.md
+ M PROJECT_MASTER_PLAN.md
+ M README.md
+ M llm-os/SECURITY.md
+ M llm-os/nanobot/api/actions.py
+ M llm-os/nanobot/api/admin.py
+ M llm-os/nanobot/api/application.py
+ M llm-os/nanobot/api/execution.py
+ M llm-os/nanobot/api/file_runs.py
+ M llm-os/nanobot/api/library.py
+ M llm-os/nanobot/api/lifecycle.py
+ M llm-os/nanobot/api/run_service.py
+ M llm-os/nanobot/api/runs.py
+ M llm-os/nanobot/api/security.py
+ M llm-os/nanobot/api/workspace.py
+ M llm-os/nanobot/permissions/workspace.py
+ M llm-os/nanobot/session/continuity.py
+ M llm-os/nanobot/session/grounding.py
+ M llm-os/nanobot/session/retrieval.py
+ M llm-os/nanobot/session/run_store.py
+ M llm-os/nanobot/session/storage.py
+ M llm-os/tests/smoke/phase2.py
+ M llm-os/tests/smoke/verify_phase3.py
+ M llm-os/tests/test_local_startup.py
+ M llm-os/tests/test_phase2_contracts.py
+ M llm-os/tests/test_phase5_review.py
+ M llm-os/tests/test_phase61_grounding.py
+ M os_frontend/index.html
+ M os_frontend/package-lock.json
+ M os_frontend/package.json
+ D os_frontend/public/mountain-bg.jpg
+ M os_frontend/src/App.tsx
+ M os_frontend/src/api.ts
+ M os_frontend/src/components/Actions.tsx
+ M os_frontend/src/components/ChatBar.tsx
+ M os_frontend/src/components/Desktop.tsx
+ M os_frontend/src/components/Pairing.tsx
+ M os_frontend/src/components/Taskbar.tsx
+ M os_frontend/src/components/Window.tsx
+ M os_frontend/src/components/WindowManager.tsx
+ M os_frontend/src/components/apps/FileViewer.tsx
+ M os_frontend/src/components/apps/SavedRuns.tsx
+ M os_frontend/src/components/apps/Settings.tsx
+ M os_frontend/src/components/apps/Terminal.tsx
+ M os_frontend/src/stores/configStore.ts
+ M os_frontend/src/stores/windowStore.ts
+ M os_frontend/src/styles/index.css
+ M os_frontend/tsconfig.app.json
+ M os_frontend/vite.config.ts
+?? ACCESSIBILITY.md
+?? DESIGN_SYSTEM.md
+?? PHASE7_COMPLETION_REPORT.md
+?? PHASE7_DESKTOP_SHELL.md
+?? PHASE7_UI_UX_MASTER_PLAN.md
+?? SYSTEM_ARCHITECTURE.md
+?? UI_POLISH_BACKLOG.md
+?? docs/ui-audit/before/01-startup-pairing.png
+?? docs/ui-audit/before/02-desktop.png
+?? docs/ui-audit/before/03-launcher.png
+?? docs/ui-audit/before/04-file-explorer.png
+?? docs/ui-audit/before/05-file-preview.png
+?? docs/ui-audit/before/06-empty-folder.png
+?? docs/ui-audit/before/07-quick-chat-loading.png
+?? docs/ui-audit/before/08-quick-chat.png
+?? docs/ui-audit/before/09-terminal-temporary.png
+?? docs/ui-audit/before/10-saved-empty.png
+?? docs/ui-audit/before/11-run-progress.png
+?? docs/ui-audit/before/12-cancelled.png
+?? docs/ui-audit/before/13-grounded-answer.png
+?? docs/ui-audit/before/14-source.png
+?? docs/ui-audit/before/15-restored-history.png
+?? docs/ui-audit/before/16-read-only-settings-error.png
+?? docs/ui-audit/before/17-multiple-windows.png
+?? docs/ui-audit/before/18-actions.png
+?? docs/ui-audit/before/19-approval-preview.png
+?? docs/ui-audit/before/20-approved.png
+?? docs/ui-audit/before/21-edit-before-after.png
+?? docs/ui-audit/before/22-rejected.png
+?? docs/ui-audit/before/23-model-settings.png
+?? docs/ui-audit/before/24-saved-settings.png
+?? docs/ui-audit/before/25-provider.png
+?? docs/ui-audit/before/26-tools.png
+?? docs/ui-audit/before/27-connectors.png
+?? docs/ui-audit/before/28-cold-mobile-terminal.png
+?? docs/ui-audit/before/contact-sheet.png
+?? docs/ui-audit/before/index.md
+?? docs/ui-audit/before/interactions.json
+?? docs/ui-audit/before/layout-1024x768.png
+?? docs/ui-audit/before/layout-1280x720.png
+?? docs/ui-audit/before/layout-1366x768.png
+?? docs/ui-audit/before/layout-1536x864.png
+?? docs/ui-audit/before/layout-1920x1080.png
+?? docs/ui-audit/before/layout-390x844.png
+?? docs/ui-audit/before/layout-768x1024.png
+?? docs/ui-audit/before/observations.json
+?? docs/ui-audit/capture.py
+?? docs/ui-audit/concepts/a.html
+?? docs/ui-audit/concepts/a.png
+?? docs/ui-audit/concepts/b.html
+?? docs/ui-audit/concepts/b.png
+?? docs/ui-audit/concepts/c.html
+?? docs/ui-audit/concepts/c.png
+?? docs/ui-audit/concepts/comparison.png
+?? docs/ui-audit/concepts/concepts.css
+?? docs/ui-audit/inspect_layout.py
+?? docs/ui-audit/phase-7.02/application-laptop.png
+?? docs/ui-audit/phase-7.02/citation-after-dark.png
+?? docs/ui-audit/phase-7.02/citation-after-light.png
+?? docs/ui-audit/phase-7.02/citation-before.png
+?? docs/ui-audit/phase-7.02/comparison.png
+?? docs/ui-audit/phase-7.02/components-1366x768.png
+?? docs/ui-audit/phase-7.02/components-390x844.png
+?? docs/ui-audit/phase-7.02/desktop.png
+?? docs/ui-audit/phase-7.02/dialog.png
+?? docs/ui-audit/phase-7.02/keyboard-focus.png
+?? docs/ui-audit/phase-7.02/measurements.json
+?? docs/ui-audit/phase-7.02/showcase-dark.png
+?? docs/ui-audit/phase-7.02/showcase-light.png
+?? docs/ui-audit/phase-7.02/verify.py
+?? docs/ui-audit/phase-7.03.1/01-desktop-light.png
+?? docs/ui-audit/phase-7.03.1/02-desktop-dark.png
+?? docs/ui-audit/phase-7.03.1/03-assistant-empty.png
+?? docs/ui-audit/phase-7.03.1/04-assistant-conversation.png
+?? docs/ui-audit/phase-7.03.1/05-new-chat.png
+?? docs/ui-audit/phase-7.03.1/06-composer.png
+?? docs/ui-audit/phase-7.03.1/07-document-picker.png
+?? docs/ui-audit/phase-7.03.1/08-document-mode.png
+?? docs/ui-audit/phase-7.03.1/09-source-evidence.png
+?? docs/ui-audit/phase-7.03.1/10-conversation-history.png
+?? docs/ui-audit/phase-7.03.1/11-active-task.png
+?? docs/ui-audit/phase-7.03.1/12-collapsed-sidebar.png
+?? docs/ui-audit/phase-7.03.1/13-model-unavailable.png
+?? docs/ui-audit/phase-7.03.1/14-laptop-1366.png
+?? docs/ui-audit/phase-7.03.1/15-tablet.png
+?? docs/ui-audit/phase-7.03.1/16-mobile.png
+?? docs/ui-audit/phase-7.03.1/17-mobile-360.png
+?? docs/ui-audit/phase-7.03.1/18-keyboard-focus.png
+?? docs/ui-audit/phase-7.03.1/19-native-zoom.png
+?? docs/ui-audit/phase-7.03.1/20-execution-details.png
+?? docs/ui-audit/phase-7.03.1/README.md
+?? docs/ui-audit/phase-7.03.1/before-live.png
+?? docs/ui-audit/phase-7.03.1/compare-desktop.png
+?? docs/ui-audit/phase-7.03.1/compare-mobile.png
+?? docs/ui-audit/phase-7.03.1/compare-source.png
+?? docs/ui-audit/phase-7.03.1/connection-interrupted.png
+?? docs/ui-audit/phase-7.03.1/contact-sheet.png
+?? docs/ui-audit/phase-7.03.1/file-preview.png
+?? docs/ui-audit/phase-7.03.1/files.png
+?? docs/ui-audit/phase-7.03.1/measurements.json
+?? docs/ui-audit/phase-7.03.1/native-zoom.json
+?? docs/ui-audit/phase-7.03.1/verify.py
+?? docs/ui-audit/phase-7.03.1/zoom.py
+?? docs/ui-audit/phase-7.03/01-desktop-light.png
+?? docs/ui-audit/phase-7.03/02-desktop-dark.png
+?? docs/ui-audit/phase-7.03/03-assistant-empty.png
+?? docs/ui-audit/phase-7.03/04-assistant-conversation.png
+?? docs/ui-audit/phase-7.03/05-navigation-expanded.png
+?? docs/ui-audit/phase-7.03/06-navigation-collapsed.png
+?? docs/ui-audit/phase-7.03/07-source-context-panel.png
+?? docs/ui-audit/phase-7.03/08-file-workspace.png
+?? docs/ui-audit/phase-7.03/09-model-unavailable.png
+?? docs/ui-audit/phase-7.03/10-task-in-progress.png
+?? docs/ui-audit/phase-7.03/11-laptop-1366.png
+?? docs/ui-audit/phase-7.03/12-tablet-layout.png
+?? docs/ui-audit/phase-7.03/13-mobile-layout.png
+?? docs/ui-audit/phase-7.03/14-keyboard-focus.png
+?? docs/ui-audit/phase-7.03/15-before-after-comparison.png
+?? docs/ui-audit/phase-7.03/baseline-desktop.png
+?? docs/ui-audit/phase-7.03/baseline-terminal.png
+?? docs/ui-audit/phase-7.03/before.py
+?? docs/ui-audit/phase-7.03/connection-interrupted.png
+?? docs/ui-audit/phase-7.03/contact-sheet.png
+?? docs/ui-audit/phase-7.03/measurements.json
+?? docs/ui-audit/phase-7.03/native-zoom.json
+?? docs/ui-audit/phase-7.03/verify.py
+?? docs/ui-audit/phase-7.03/zoom.py
+?? docs/ui-audit/phase-7.04/README.md
+?? docs/ui-audit/phase-7.04/compact-window.png
+?? docs/ui-audit/phase-7.04/launcher.png
+?? docs/ui-audit/phase-7.04/results.json
+?? docs/ui-audit/phase-7.04/snapped-windows.png
+?? docs/ui-audit/phase-7.04/verify.py
+?? docs/ui-audit/phase-7.05/README.md
+?? docs/ui-audit/phase-7.06/README.md
+?? docs/ui-audit/phase-7.06/measure.py
+?? docs/ui-audit/phase-7.06/performance.json
+?? docs/ui-audit/phase-7.07/README.md
+?? docs/ui-audit/phase-7.07/measure.py
+?? docs/ui-audit/phase-7.07/performance.json
+?? docs/ui-audit/phase-7.08/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.08/README.md
+?? docs/ui-audit/phase-7.09/README.md
+?? docs/ui-audit/phase-7.10/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.10/README.md
+?? docs/ui-audit/phase-7.11/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.11/README.md
+?? docs/ui-audit/phase-7.12/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.12/README.md
+?? docs/ui-audit/phase-7.13/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.13/README.md
+?? docs/ui-audit/phase-7.13/after-drawer-390.png
+?? docs/ui-audit/phase-7.13/after-files-320.png
+?? docs/ui-audit/phase-7.13/after-memory-320.png
+?? docs/ui-audit/phase-7.13/after-memory-editor-focus.png
+?? docs/ui-audit/phase-7.13/after.json
+?? docs/ui-audit/phase-7.13/before-drawer-390.png
+?? docs/ui-audit/phase-7.13/before-files-320.png
+?? docs/ui-audit/phase-7.13/before-memory-320.png
+?? docs/ui-audit/phase-7.13/before.json
+?? docs/ui-audit/phase-7.13/verify.py
+?? docs/ui-audit/phase-7.14/ACCEPTANCE.md
+?? docs/ui-audit/phase-7.14/README.md
+?? docs/ui-audit/phase-7.14/backend-workload.json
+?? docs/ui-audit/phase-7.14/cold-timing.json
+?? docs/ui-audit/phase-7.14/cold_timing.py
+?? docs/ui-audit/phase-7.14/development-journeys.json
+?? docs/ui-audit/phase-7.14/journeys.py
+?? docs/ui-audit/phase-7.14/layout.py
+?? docs/ui-audit/phase-7.14/layout/after-drawer-390.png
+?? docs/ui-audit/phase-7.14/layout/after-files-320.png
+?? docs/ui-audit/phase-7.14/layout/after-memory-320.png
+?? docs/ui-audit/phase-7.14/layout/after-memory-editor-focus.png
+?? docs/ui-audit/phase-7.14/layout/after.json
+?? docs/ui-audit/phase-7.14/production-journeys.json
+?? docs/ui-audit/phase-7.14/readiness.py
+?? docs/ui-audit/phase-7.14/regression-results.json
+?? docs/ui-audit/phase-7.14/routing.json
+?? docs/ui-audit/phase-7.14/routing.py
+?? docs/ui-audit/phase-7.14/stability.json
+?? docs/ui-audit/phase-7.14/stability.py
+?? docs/ui-audit/phase-7.14/working-tree-inventory.txt
+?? docs/ui-audit/render.py
+?? llm-os/nanobot/api/desktop_notices.py
+?? llm-os/nanobot/api/model_discovery.py
+?? llm-os/nanobot/api/owner_history.py
+?? llm-os/nanobot/api/palette.py
+?? llm-os/nanobot/session/memory_manager.py
+?? llm-os/tests/smoke/phase705.py
+?? llm-os/tests/smoke/phase706.py
+?? llm-os/tests/smoke/phase707.py
+?? llm-os/tests/smoke/phase708.py
+?? llm-os/tests/smoke/phase708_checklist.py
+?? llm-os/tests/smoke/phase709.py
+?? llm-os/tests/smoke/phase710.py
+?? llm-os/tests/smoke/phase711.py
+?? llm-os/tests/smoke/phase712.py
+?? llm-os/tests/smoke/phase713.py
+?? llm-os/tests/test_phase705_assistant.py
+?? llm-os/tests/test_phase706_files.py
+?? llm-os/tests/test_phase707_memory.py
+?? llm-os/tests/test_phase708_tasks.py
+?? llm-os/tests/test_phase709_approvals.py
+?? llm-os/tests/test_phase710_settings.py
+?? llm-os/tests/test_phase711_palette.py
+?? llm-os/tests/test_phase712_notices.py
+?? os_frontend/dev/showcase.css
+?? os_frontend/dev/showcase.html
+?? os_frontend/dev/showcase.tsx
+?? os_frontend/src/assets/mountain-bg.jpg
+?? os_frontend/src/components/AppShell.tsx
+?? os_frontend/src/components/ApplicationLauncher.tsx
+?? os_frontend/src/components/Citations.tsx
+?? os_frontend/src/components/ConversationManager.tsx
+?? os_frontend/src/components/DesktopTools.tsx
+?? os_frontend/src/components/EvidencePanel.tsx
+?? os_frontend/src/components/MessageBody.tsx
+?? os_frontend/src/components/NotificationCenter.tsx
+?? os_frontend/src/components/OwnerHistory.tsx
+?? os_frontend/src/components/WorkspaceGuide.tsx
+?? os_frontend/src/components/apps/FilePreview.tsx
+?? os_frontend/src/components/apps/MemoryManager.tsx
+?? os_frontend/src/components/apps/TaskManager.tsx
+?? os_frontend/src/components/assistantApi.ts
+?? os_frontend/src/components/commands.ts
+?? os_frontend/src/components/conversations.ts
+?? os_frontend/src/components/indexDocument.ts
+?? os_frontend/src/components/notices.ts
+?? os_frontend/src/components/paletteContext.ts
+?? os_frontend/src/components/shell.css
+?? os_frontend/src/components/useModelInventory.ts
+?? os_frontend/src/components/useSavedRun.ts
+?? os_frontend/src/components/workspaceFiles.ts
+?? os_frontend/src/styles/controls.css
+?? os_frontend/src/styles/tokens.css
+?? os_frontend/src/ui/Appearance.tsx
+?? os_frontend/src/ui/controls.tsx
+?? os_frontend/tests/commands.test.mjs
+?? os_frontend/tests/windows.test.mjs

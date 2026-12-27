@@ -138,17 +138,39 @@ def add_passage_receipts(db):
         db.execute("PRAGMA user_version=5")
 
 
+def approval_metadata(db):
+    with db:
+        db.executescript("""
+            BEGIN IMMEDIATE;
+            CREATE TABLE IF NOT EXISTS approval_record(
+                run TEXT PRIMARY KEY REFERENCES run(id) ON DELETE CASCADE,
+                operation TEXT NOT NULL, target TEXT NOT NULL, destination TEXT,
+                origin TEXT REFERENCES conversation(id) ON DELETE CASCADE);
+            CREATE INDEX IF NOT EXISTS approval_origin ON approval_record(origin);
+            CREATE TRIGGER IF NOT EXISTS erase_linked_approvals BEFORE DELETE ON conversation
+            BEGIN
+                DELETE FROM run WHERE id IN (SELECT run FROM approval_record WHERE origin=OLD.id);
+            END;
+            PRAGMA user_version=7;
+        """)
+
+
 def upgrade(db):
     version = db.execute("PRAGMA user_version").fetchone()[0]
+    from nanobot.session import memory_manager
     from nanobot.session.run_store import migrate
 
     if version >= 3:
         if version == 3:
             migrate(db)
-        elif version not in (4, 5):
+        elif version not in (4, 5, 6, 7):
             raise ConflictError("Unsupported database version")
         if version < 5:
             add_passage_receipts(db)
+        if version < 6:
+            memory_manager.migrate(db)
+        if version < 7:
+            approval_metadata(db)
         return
     if version not in (0, 1, 2):
         raise ConflictError("Unsupported database version")
@@ -178,6 +200,8 @@ def upgrade(db):
         db.execute("PRAGMA user_version=3")
     migrate(db)
     add_passage_receipts(db)
+    memory_manager.migrate(db)
+    approval_metadata(db)
 
 
 class History:
@@ -297,17 +321,23 @@ class History:
                 self.lease = None
 
     @staticmethod
-    def new(db, title):
-        cid = uuid4().hex
+    def new(db, title, cid=None):
+        cid = cid or uuid4().hex
         db.execute(
             "INSERT INTO conversation(id,title,created) VALUES(?,?,?)",
             (cid, safe_text(title, 120), time.time()),
         )
         return cid
 
-    def create(self, title):
+    def create(self, title, cid=None):
         with self.tx(True) as db:
-            return self.new(db, title)
+            if cid:
+                row = db.execute("SELECT title FROM conversation WHERE id=?", (cid,)).fetchone()
+                if row:
+                    if row[0] != title:
+                        raise ConflictError("Conversation identity already used")
+                    return cid
+            return self.new(db, title, cid)
 
     def get(self, cid):
         with self.tx() as db:
@@ -327,6 +357,8 @@ class History:
         with self.tx(True) as db:
             required(db.execute("SELECT id FROM conversation WHERE id=?", (cid,)).fetchone())
             if title is None:
+                for row in db.execute("SELECT DISTINCT l.conversation FROM memory_link l JOIN memory m ON m.id=l.memory WHERE m.conversation=?", (cid,)).fetchall():
+                    self.invalidate_memory(db,row[0])
                 db.execute("DELETE FROM conversation WHERE id=?", (cid,))
             else:
                 db.execute(
@@ -367,6 +399,8 @@ class History:
         memory_context=False,
         citations=(),
     ):
+        from nanobot.session.memory_manager import EXPIRED
+
         with self.tx(True) as db:
             run = required(
                 db.execute("SELECT * FROM run WHERE id=? AND status='running'", (rid,)).fetchone()
@@ -380,7 +414,7 @@ class History:
             if (
                 memory_context
                 and db.execute(
-                    "SELECT 1 FROM memory WHERE conversation=? AND expires<=?",
+                    EXPIRED,
                     (run["conversation"], time.time()),
                 ).fetchone()
             ):
@@ -418,19 +452,24 @@ class History:
                 "UPDATE conversation SET revision=revision+1 WHERE id=?", (run["conversation"],)
             )
 
-    def page(self, cid, after=0, limit=50, latest=False):
+    def page(self, cid, after=0, limit=50, latest=False, *, before=None, run_id=None):
         with self.snapshot(cid) as db:
             direction = "DESC" if latest else "ASC"
             upper = 2**63 - 1
             after = min(upper, max(0, after))
             low_seq = 0
             high_seq = upper
+            if before is not None:
+                upper = min(upper, before - 1)
             if after:
                 start = db.execute(
                     "SELECT r.seq FROM message m JOIN run r ON r.id=m.run WHERE m.id=? AND r.conversation=?",
                     (after, cid),
                 ).fetchone()
                 low_seq = start[0] if start else 0
+            if run_id is not None:
+                scoped = required(db.execute("SELECT seq FROM run WHERE conversation=? AND id=?", (cid, run_id)).fetchone())
+                low_seq = high_seq = scoped["seq"]
             visible = []
             # The partial unique active-run index serializes turns within this conversation.
             # Run order followed by within-run event order can seek through both B-trees.
@@ -439,7 +478,8 @@ class History:
                     db.execute(
                         "SELECT m.*,r.status,r.seq FROM run r JOIN message m ON m.run=r.id "
                         "WHERE r.conversation=? AND r.seq BETWEEN ? AND ? AND m.id>? AND m.id<=? "
-                        f"ORDER BY r.seq {direction},m.id {direction} LIMIT ?",
+                        + ("AND m.role IN ('user','assistant') " if run_id is not None else "")
+                        + f"ORDER BY r.seq {direction},m.id {direction} LIMIT ?",
                         (cid, low_seq, high_seq, after, upper, limit),
                     )
                 )
@@ -448,13 +488,16 @@ class History:
                 access = self.history_access(db, {r["run"] for r in rows if r["role"] != "user"})
                 for r in rows:
                     if r["role"] == "user" or access[r["run"]]:
+                        message = json.loads(r["body"])
+                        if run_id is not None and (message.get("tool_calls") or not message.get("content")):
+                            continue
                         visible.append(
                             dict(
                                 id=r["id"],
                                 run=r["run"],
                                 status=r["status"],
                                 historical=True,
-                                **json.loads(r["body"]),
+                                **message,
                             )
                         )
                         if len(visible) == limit:
@@ -490,7 +533,7 @@ class History:
                 access[rid] &= decisions[path]
         return access
 
-    def export(self, cid):
+    def export(self, cid, *, transcript_only=False):
         with self.snapshot(cid) as db:
             conversation = required(
                 db.execute("SELECT * FROM conversation WHERE id=?", (cid,)).fetchone()
@@ -506,10 +549,20 @@ class History:
                     raise ValueError("Export exceeds limit; use message pages")
                 messages.append(dict(id=r["id"], run=r["run"], **json.loads(r["body"])))
             access = self.history_access(db, {m["run"] for m in messages})
+            visible = [m for m in messages if m["role"] == "user" or access[m["run"]]]
+            if transcript_only:
+                return {
+                    "title": conversation["title"],
+                    "historical": True,
+                    "messages": [
+                        {"role": m["role"], "content": m["content"]} for m in visible
+                        if m["role"] in {"user", "assistant"} and m["content"] and not m.get("tool_calls")
+                    ],
+                }
             return {
                 "conversation": conversation,
                 "historical": True,
-                "messages": [m for m in messages if m["role"] == "user" or access[m["run"]]],
+                "messages": visible,
                 "runs": [
                     dict(r)
                     for r in db.execute(
@@ -532,10 +585,12 @@ class History:
 
     @staticmethod
     def memories(db, cid):
+        from nanobot.session.memory_manager import VISIBLE
+
         return [
             dict(r)
             for r in db.execute(
-                "SELECT * FROM memory WHERE conversation=? AND (expires IS NULL OR expires>?) ORDER BY updated DESC",
+                "SELECT * FROM memory WHERE " + VISIBLE + " AND (expires IS NULL OR expires>?2) ORDER BY updated DESC,id",
                 (cid, time.time()),
             )
         ]
@@ -563,40 +618,51 @@ class History:
 
     @contextmanager
     def snapshot(self, cid):
+        from nanobot.session.memory_manager import EXPIRED, purge_expired
+
         # Fast path takes only a shared read transaction. If an expiry is visible,
         # purge on a writer and serve the result from that same consistent snapshot.
         with self.tx() as db:
             required(db.execute("SELECT id FROM conversation WHERE id=?", (cid,)).fetchone())
             if not db.execute(
-                "SELECT 1 FROM memory WHERE conversation=? AND expires<=? LIMIT 1",
+                EXPIRED + " LIMIT 1",
                 (cid, time.time()),
             ).fetchone():
                 yield db
                 return
         with self.tx(True) as db:
             required(db.execute("SELECT id FROM conversation WHERE id=?", (cid,)).fetchone())
-            if db.execute(
-                "DELETE FROM memory WHERE conversation=? AND expires<=?", (cid, time.time())
-            ).rowcount:
-                self.invalidate_memory(db, cid)
+            purge_expired(self,db,cid)
             yield db
 
     def list_memory(self, cid):
         with self.snapshot(cid) as db:
             return self.memories(db, cid)
 
-    def remember(self, cid, body, category, expires=None, mid=None, revision=None):
-        safe_text(body, 2000)
+    def remember(self, cid, body, category, expires=None, mid=None, revision=None, *, subject=None, source_message=None):
+        from math import isfinite
+
+        from nanobot.session import memory_manager as manager
+
+        body = safe_text(body.strip(), 2000)
+        subject = safe_text(subject.strip(), 120) if subject else None
+        if expires is not None and not isfinite(expires):
+            raise ValueError("Invalid expiry")
         if category not in {"project", "fact"} or expires is not None and expires <= time.time():
             raise ValueError("Invalid memory")
         now = time.time()
         with self.tx(True) as db:
-            required(db.execute("SELECT id FROM conversation WHERE id=?", (cid,)).fetchone())
+            manager.public_chat(db, cid)
+            manager.purge_expired(self,db,cid)
+            manager.check_distinct(db, cid, body, subject, mid)
             if mid:
+                for scope in manager.targets(db,mid):
+                    manager.check_distinct(db,scope,body,subject,mid)
+                    self.invalidate_memory(db,scope)
                 changed = db.execute(
-                    "UPDATE memory SET body=?,category=?,reviewed=1,provenance='owner',updated=?,expires=?,revision=revision+1 "
-                    "WHERE id=? AND conversation=? AND revision=? AND category!='summary'",
-                    (body, category, now, expires, mid, cid, revision),
+                    "UPDATE memory SET body=?,category=?,reviewed=1,provenance=CASE WHEN reviewed=1 THEN provenance ELSE 'owner reviewed import' END,updated=?,expires=?,subject=?,revision=revision+1 "
+                    "WHERE id=? AND conversation=? AND revision=? AND category!='summary' AND (expires IS NULL OR expires>?)",
+                    (body, category, now, expires, subject, mid, cid, revision, now),
                 ).rowcount
                 if not changed:
                     raise ConflictError("Memory changed or unavailable")
@@ -604,22 +670,30 @@ class History:
             else:
                 if (
                     db.execute(
-                        "SELECT count(*) FROM memory WHERE conversation=?", (cid,)
+                        "SELECT count(*) FROM memory WHERE "+manager.VISIBLE, (cid,)
                     ).fetchone()[0]
                     >= 128
                 ):
                     raise ValueError("Conversation memory limit reached")
+                if source_message is not None:
+                    manager.origin_message(db,cid,source_message)
                 mid = uuid4().hex
                 db.execute(
-                    "INSERT INTO memory(id,conversation,category,body,provenance,reviewed,created,updated,expires) "
-                    "VALUES(?,?,?,?,'owner',1,?,?,?)",
-                    (mid, cid, category, body, now, now, expires),
+                    "INSERT INTO memory(id,conversation,category,body,provenance,reviewed,created,updated,expires,subject,source_message) "
+                    "VALUES(?,?,?,?,?,1,?,?,?,?,?)",
+                    (mid, cid, category, body, "owner reviewed user message" if source_message else "owner", now, now, expires, subject, source_message),
                 )
             db.execute("UPDATE conversation SET revision=revision+1 WHERE id=?", (cid,))
         return mid
 
-    def forget(self, cid, mid):
+    def forget(self, cid, mid, revision=None):
+        from nanobot.session.memory_manager import targets
+
         with self.tx(True) as db:
+            if revision is not None and not db.execute('SELECT 1 FROM memory WHERE conversation=? AND id=? AND revision=?',(cid,mid,revision)).fetchone():
+                raise ConflictError('Memory changed or unavailable')
+            for scope in targets(db,mid):
+                self.invalidate_memory(db,scope)
             if not db.execute(
                 "DELETE FROM memory WHERE id=? AND conversation=?", (mid, cid)
             ).rowcount:

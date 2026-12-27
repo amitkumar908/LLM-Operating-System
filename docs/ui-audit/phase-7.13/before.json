@@ -1,0 +1,1607 @@
+{
+  "axe": {
+    "pairing": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 23
+    },
+    "light-Assistant": {
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr"
+      ],
+      "passes": 47
+    },
+    "light-Files": {
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "passes": 38
+    },
+    "light-Memory": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 39
+    },
+    "light-Tasks": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 40
+    },
+    "light-Approvals": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    "light-Settings": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 37
+    },
+    "light-Desktop": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 34
+    },
+    "dark-Assistant": {
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr"
+      ],
+      "passes": 48
+    },
+    "dark-Files": {
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "passes": 39
+    },
+    "dark-Memory": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 39
+    },
+    "dark-Tasks": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    "dark-Approvals": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 41
+    },
+    "dark-Settings": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 37
+    },
+    "dark-Desktop": {
+      "violations": [],
+      "incomplete": [
+        "aria-prohibited-attr",
+        "color-contrast"
+      ],
+      "passes": 38
+    },
+    "Manage conversations": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                ".chat-results > button"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.87 (foreground color: #758392, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[aria-label=\"Selected conversation\"] > button:nth-child(2)"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.87 (foreground color: #758392, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[aria-label=\"Selected conversation\"] > button:nth-child(3)"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.87 (foreground color: #758392, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "section[aria-label=\"Selected conversation\"] > button:nth-child(4)"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.87 (foreground color: #758392, background color: #ffffff, font size: 10.5pt (14px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "nodes": [
+            {
+              "target": [
+                ".conversation-manager > header"
+              ],
+              "why": "Fix any of the following:\n  The banner landmark is contained in another landmark."
+            }
+          ]
+        }
+      ],
+      "incomplete": [],
+      "passes": 22
+    },
+    "Application launcher": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 30
+    },
+    "Getting started": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 22
+    },
+    "notifications": {
+      "violations": [],
+      "incomplete": [],
+      "passes": 18
+    },
+    "drawer": {
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": [
+            {
+              "target": [
+                "div[title=\"docs\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.53 (foreground color: #758392, background color: #f2f5f7, font size: 9.2pt (12.32px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .nav-label"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.53 (foreground color: #758392, background color: #f2f5f7, font size: 8.3pt (11.04px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .dest-assistant[title=\"Assistant\"][aria-current=\"page\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.69 (foreground color: #507d9e, background color: #e1edf5, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .dest-files[title=\"Files\"][aria-label=\"Files\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .dest-memory[title=\"Memory\"][aria-label=\"Memory\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .dest-tasks[title=\"Tasks\"][aria-label=\"Tasks\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .dest-approvals[title=\"Approvals\"][aria-label=\"Approvals\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .recent-list[aria-label=\"Recent conversations\"] > .nav-label"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 3.53 (foreground color: #758392, background color: #f2f5f7, font size: 8.3pt (11.04px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .rail-utilities > button[title=\"Getting started\"][aria-label=\"Getting started\"][aria-haspopup=\"dialog\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            },
+            {
+              "target": [
+                "nav[aria-label=\"Mobile applications\"] > .rail-utilities > button[title=\"Application launcher\"][aria-label=\"Application launcher\"][aria-haspopup=\"dialog\"] > span"
+              ],
+              "why": "Fix any of the following:\n  Element has insufficient color contrast of 4.26 (foreground color: #667685, background color: #f2f5f7, font size: 10.8pt (14.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "passes": 20
+    }
+  },
+  "matrix": {
+    "Assistant": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Files": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": [
+          "Names in current folderNames",
+          "Search filenames",
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": [
+          "Names in current folderNames",
+          "Search filenames",
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": [
+          "Search filenames",
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": [
+          "Search filenames",
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": [
+          "Search filenames",
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": [
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": [
+          "All files and foldersFolders",
+          "NameTypeSizeModified",
+          "Sort direction"
+        ]
+      }
+    ],
+    "Memory": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Tasks": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Approvals": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Settings": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Desktop": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ]
+  },
+  "accessibility_tree": {
+    "pairing": [
+      [
+        "main",
+        ""
+      ],
+      [
+        "heading",
+        "Open local workspace"
+      ]
+    ],
+    "light-Assistant": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Assistant"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Field report"
+      ],
+      [
+        "status",
+        ""
+      ]
+    ],
+    "light-Files": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Files"
+      ],
+      [
+        "heading",
+        "Files"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace files"
+      ],
+      [
+        "navigation",
+        "Folder path"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Memory": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Memory"
+      ],
+      [
+        "heading",
+        "Memory"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Memory Manager"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Tasks": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Tasks"
+      ],
+      [
+        "heading",
+        "Tasks"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Task history"
+      ]
+    ],
+    "light-Approvals": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Approvals"
+      ],
+      [
+        "heading",
+        "Approvals"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace approvals"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Approval history"
+      ]
+    ],
+    "light-Settings": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Settings"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "navigation",
+        "Settings sections"
+      ],
+      [
+        "heading",
+        "Appearance"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Desktop": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Desktop"
+      ],
+      [
+        "heading",
+        "Desktop"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Assistant": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Assistant"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Field report"
+      ]
+    ],
+    "dark-Files": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Files"
+      ],
+      [
+        "heading",
+        "Files"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace files"
+      ],
+      [
+        "navigation",
+        "Folder path"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Memory": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Memory"
+      ],
+      [
+        "heading",
+        "Memory"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Memory Manager"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Tasks": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Tasks"
+      ],
+      [
+        "heading",
+        "Tasks"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Task history"
+      ]
+    ],
+    "dark-Approvals": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Approvals"
+      ],
+      [
+        "heading",
+        "Approvals"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace approvals"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Approval history"
+      ],
+      [
+        "status",
+        ""
+      ]
+    ],
+    "dark-Settings": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Settings"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "navigation",
+        "Settings sections"
+      ],
+      [
+        "heading",
+        "Appearance"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Desktop": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Desktop"
+      ],
+      [
+        "heading",
+        "Desktop"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Desktop tools"
+      ]
+    ],
+    "Manage conversations": [
+      [
+        "dialog",
+        "Manage conversations"
+      ],
+      [
+        "banner",
+        ""
+      ],
+      [
+        "heading",
+        "Conversations"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ]
+    ],
+    "Application launcher": [
+      [
+        "dialog",
+        "Application launcher"
+      ],
+      [
+        "banner",
+        ""
+      ],
+      [
+        "heading",
+        "Command palette"
+      ],
+      [
+        "heading",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Current chat"
+      ],
+      [
+        "heading",
+        "Files"
+      ]
+    ],
+    "Getting started": [
+      [
+        "dialog",
+        "Getting started"
+      ],
+      [
+        "heading",
+        "Getting started"
+      ],
+      [
+        "heading",
+        "Step 1 of 3 · Your workspace"
+      ]
+    ],
+    "notifications": [
+      [
+        "dialog",
+        "Notification Center"
+      ],
+      [
+        "heading",
+        "Notification Center"
+      ]
+    ],
+    "drawer": [
+      [
+        "dialog",
+        "Workspace navigation"
+      ],
+      [
+        "banner",
+        ""
+      ],
+      [
+        "navigation",
+        "Mobile applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ]
+  },
+  "metrics": {
+    "idle_heap": 3266764,
+    "fcp_ms": 460,
+    "idle_task_ms_16s": 3.01,
+    "idle_requests_16s": 1,
+    "resize_count": 28,
+    "resize_wall_ms": 474.5,
+    "layout_count": 56,
+    "layout_ms": 13.99,
+    "window_listeners": [
+      22,
+      22
+    ]
+  },
+  "errors": [],
+  "bundles": {
+    ".js": 241104,
+    ".css": 34549
+  }
+}

@@ -17,7 +17,7 @@
 
 [Saved conversations and memory controls](MEMORY_ARCHITECTURE.md) · [Local retrieval evaluation](RETRIEVAL_EVALUATION.md) · [Desktop run API](API_REFERENCE.md) · [Phase 6 reliability results](RELIABILITY_EVALUATION.md)
 
-![LLM OS Demo](./docs/demo.gif)
+![Phase 7 desktop](docs/ui-audit/phase-7.03.1/01-desktop-light.png)
 
 ---
 
@@ -244,7 +244,7 @@ To check the file browser, select a workspace with a nested folder and a text fi
 
 ### Repeat the local integration smoke tests
 
-Build the production frontend first. From `llm-os`, run the following with the documented Windows environment and Google Chrome installed. The opt-in tests use disposable settings, workspaces and browser profiles. The development proxy and model fixtures use loopback ports 5173, 8000 and 11434. Use the verified Node 24 toolchain.
+Build the production frontend first. From `llm-os`, run the following with the documented Windows environment and Google Chrome installed. The opt-in tests use disposable settings, workspaces and browser profiles. The development fixture allocates its own loopback frontend and backend ports. The synthetic model protocol fixture requires loopback port 11434. Use the verified Node 24 toolchain.
 
 ```powershell
 uv pip install --python .\.venv\Scripts\python.exe playwright==1.57.0
@@ -254,6 +254,8 @@ uv pip install --python .\.venv\Scripts\python.exe playwright==1.57.0
 The browser opens a nested note, navigates back and checks a configured Settings save and reload. A separate fixture serves an OpenAI-compatible response over TCP and checks the agent's file-tool observation.
 
 ### Configured mode and approvals
+
+For installed Ollama models, open **Settings → AI models → Check local connection**, select the model, choose **Use selected local model**, then **Save → Hot Reload**. Inventory checks read metadata only. [Windows walkthrough and configuration precedence](docs/ui-audit/phase-7.10/README.md)
 
 Use `python server.py --configured` for owner settings and write-only provider credentials. Settings applies validated field patches. A selected workspace change takes effect on restart. The ordinary agent uses the fixed local model endpoint. Cloud document processing requires an approved integration and a separate approval for the displayed document.
 
@@ -346,7 +348,7 @@ LLM OS ships with defense-in-depth security controls:
 - **⏱️ Execution Timeouts** — Shell commands (60s), HTTP requests (30s), full pipeline (15min)
 - **📁 Workspace Sandboxing** — Optional `restrictToWorkspace: true` for strict isolation
 
-See [SECURITY.md](SECURITY.md) for the full policy, production deployment checklist, and incident response playbook.
+See [SECURITY.md](llm-os/SECURITY.md) for the full policy, production deployment checklist, and incident response playbook.
 
 ---
 
@@ -355,7 +357,7 @@ See [SECURITY.md](SECURITY.md) for the full policy, production deployment checkl
 
 ## 📄 License
 
-[MIT](LICENSE) — see the LICENSE file for details.
+[MIT](llm-os/LICENSE) — see the LICENSE file for details.
 
 ---
 

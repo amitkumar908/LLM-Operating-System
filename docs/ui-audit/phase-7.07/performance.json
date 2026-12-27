@@ -1,0 +1,62 @@
+[
+  {
+    "records": 10,
+    "conversations": 1,
+    "database_bytes": 163840,
+    "median_ms": {
+      "list": 3.26,
+      "page": 2.52,
+      "search": 2.32,
+      "filter": 2.09,
+      "create": 5.92,
+      "update": 6.98,
+      "context": 2.44,
+      "forget": 5.69
+    }
+  },
+  {
+    "records": 100,
+    "conversations": 1,
+    "database_bytes": 184320,
+    "median_ms": {
+      "list": 4.41,
+      "page": 2.94,
+      "search": 2.1,
+      "filter": 2.35,
+      "create": 5.84,
+      "update": 7.42,
+      "context": 2.79,
+      "forget": 5.44
+    }
+  },
+  {
+    "records": 1000,
+    "conversations": 10,
+    "database_bytes": 372736,
+    "median_ms": {
+      "list": 3.53,
+      "page": 2.47,
+      "search": 2.02,
+      "filter": 2.75,
+      "create": 6.06,
+      "update": 6.8,
+      "context": 3.26,
+      "forget": 6.13
+    }
+  },
+  {
+    "records": 10000,
+    "conversations": 100,
+    "database_bytes": 2224128,
+    "median_ms": {
+      "list": 3.89,
+      "page": 2.75,
+      "search": 2.11,
+      "filter": 2.38,
+      "create": 6.24,
+      "update": 7.14,
+      "context": 2.85,
+      "forget": 5.79
+    }
+  }
+]

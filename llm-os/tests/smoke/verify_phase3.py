@@ -19,7 +19,20 @@ SUITES = {
     "reliability": ["tests/test_phase41_reliability.py", "tests/test_phase42_sources.py", "tests/test_phase4_checkpoint.py"],
     "contracts": ["tests/test_phase4_inference.py", "tests/test_phase4_independent.py", "tests/test_tool_validation.py",
                   "tests/test_phase2_contracts.py"],
+    "accessibility": ["tests/smoke/phase713.py"],
+    "onboarding": ["tests/smoke/phase712.py"],
+    "palette": ["tests/smoke/phase711.py"],
+    "settings": ["tests/smoke/phase710.py"],
     "browser": ["tests/smoke/phase2.py"],
+    "assistant": ["tests/smoke/phase705.py"],
+    "approvals": ["tests/smoke/phase709.py"],
+    "task-checklist": ["tests/smoke/phase708_checklist.py",
+                       "tests/smoke/phase708.py::test_lost_submission_recovers_original_receipt_after_newer_admission",
+                       "tests/smoke/phase709.py::test_linked_edit_close_monitor_lost_ack_and_explorer",
+                       "tests/test_phase709_approvals.py::test_large_workspace_history_pagination_filters_and_isolation"],
+    "tasks": ["tests/smoke/phase708.py"],
+    "memory": ["tests/smoke/phase707.py"],
+    "files": ["tests/smoke/phase706.py"],
     "mcp": ["tests/smoke/phase3_mcp.py"],
 }
 
@@ -73,7 +86,7 @@ def main():
     os.chdir(backend)
     sys.path.insert(0, str(backend))
     with tempfile.TemporaryDirectory(prefix="p3-") as directory:
-        isolate(Path(directory), allow_children=suite in {"browser", "mcp", "recovery"})
+        isolate(Path(directory), allow_children=suite in {"accessibility", "onboarding", "palette", "settings", "browser", "assistant", "files", "memory", "tasks", "task-checklist", "approvals", "mcp", "recovery"})
         import pytest
 
         class ReverseCollection:

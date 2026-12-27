@@ -7,17 +7,22 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
+from nanobot.api import owner_history
 from nanobot.api.library import Turn, storage
 from nanobot.providers.errors import PUBLIC, Failure
 from nanobot.session import run_store as repo
 
 router = APIRouter()
+router.include_router(owner_history.router)
 
 
 class Submit(BaseModel):
     client_id: UUID
     prompt: str = Field(min_length=1, max_length=16000)
     search_query: str | None = Field(default=None, min_length=1, max_length=512)
+    document: str | None = Field(default=None, min_length=1, max_length=1024)
+    compare_with: str | None = Field(default=None, min_length=1, max_length=1024)
+    document_action: Literal["overview"] | None = None
 
 
 class Status(BaseModel):
@@ -59,6 +64,7 @@ class Event(BaseModel):
 
 
 class Summary(BaseModel):
+    created: float
     seq: int
     id: str
     status: str
@@ -90,11 +96,24 @@ def terminal_error(row, headers=None):
 @router.post("/conversations/{cid}/runs", status_code=202)
 async def submit(cid: str, body: Submit, request: Request, response: Response) -> Status:
     with storage(request) as store:
+        if (body.compare_with or body.document_action) and not body.document:
+            raise HTTPException(422, "An explicit document is required")
+        if body.document:
+            from nanobot.session.retrieval import relative
+
+            if not body.search_query:
+                raise HTTPException(422, "Document selection requires a search query")
+            primary = relative(body.document)
+            if body.compare_with:
+                from nanobot.session.storage import path_key
+
+                if body.document_action or path_key(primary) == path_key(relative(body.compare_with)):
+                    raise HTTPException(422, "Select two distinct documents for comparison")
         rid, _ = request.app.state.runs.submit(
             request,
             cid,
             request_key(request, body.client_id),
-            body.model_dump(exclude={"client_id"}),
+            body.model_dump(exclude={"client_id"}, exclude_none=True),
         )
         row = repo.view(store, rid)
         if row["status"] in repo.TERMINAL:
@@ -104,9 +123,9 @@ async def submit(cid: str, body: Submit, request: Request, response: Response) -
 
 
 @router.get("/runs/{rid}")
-def status(rid: str, request: Request) -> Status:
+def status(rid: str, request: Request, conversation: str | None = Query(None, min_length=1, max_length=128)) -> Status:
     with storage(request) as store:
-        return repo.view(store, rid)
+        return repo.view(store, rid, conversation)
 
 
 @router.get("/runs/{rid}/events")
@@ -125,11 +144,13 @@ def listing(
     cid: str,
     request: Request,
     client_id: UUID | None = None,
+    latest: bool = False,
+    before: int | None = Query(None, ge=1, le=2**63 - 1),
     after: int = Query(0, ge=0, le=2**63 - 1),
     limit: int = Query(50, ge=1, le=100),
 ) -> list[Summary]:
     with storage(request) as store:
-        return repo.listing(store, cid, after, limit, str(client_id) if client_id else None)
+        return repo.listing(store, cid, after, limit, str(client_id) if client_id else None, latest=latest, before=before)
 
 
 @router.post("/runs/{rid}/cancel")

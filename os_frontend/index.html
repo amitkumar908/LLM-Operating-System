@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Apply only the local appearance preference before styles and the first paint.
+      try {
+        const theme = localStorage.getItem('llmos.appearance');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch { /* System appearance also works when storage is unavailable. */ }
+    </script>
     <title>LLM OS</title>
   </head>
   <body>

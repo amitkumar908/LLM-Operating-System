@@ -2,6 +2,7 @@
 import hashlib
 import os
 import secrets
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from tempfile import NamedTemporaryFile
 from time import monotonic, time
@@ -27,6 +28,7 @@ OPS = {"create": C.FILE_CREATE, "edit": C.FILE_EDIT, "rename": C.FILE_RENAME,
 
 class Action(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
+    origin: str | None = Field(default=None, min_length=1, max_length=128)
     operation: Literal["create", "edit", "rename", "enable", "send"]
     target: str = Field(min_length=1, max_length=255)
     content: str | None = Field(default=None, max_length=ACTION_LIMIT)
@@ -34,6 +36,8 @@ class Action(BaseModel):
 
     @model_validator(mode="after")
     def arguments(self):
+        if self.origin and self.operation not in file_runs.FILES:
+            raise ValueError("Only a rehearsal file task can link a conversation")
         if (self.content is not None) != (self.operation in {"create", "edit"}):
             raise ValueError("Invalid content")
         if (self.destination is not None) != (self.operation == "rename"):
@@ -136,6 +140,10 @@ async def preview(action: Action, request: Request):
             if is_file:
                 if s.runs.stopping:
                     raise HTTPException(503, "Server stopping")
+                if action.origin:
+                    if action.origin.startswith("@"):
+                        raise HTTPException(422, "Select a saved conversation")
+                    s.history.get(action.origin)
                 run, fresh = file_runs.admit(s, request_key(request, None), action, TTL)
                 if not fresh:
                     if previous := s.approvals.get(run):
@@ -147,9 +155,15 @@ async def preview(action: Action, request: Request):
                 version, _, _ = snapshot(s, action)
                 item = Pending(request.state.owner, s.boundary, action, version, secrets.token_urlsafe(24), now + TTL)
                 if is_file:
-                    repo.move(s.history, run, "awaiting_approval")
+                    with s.history.tx(True) as db:
+                        db.execute("INSERT INTO approval_record VALUES(?,?,?,?,?)",
+                                   (run, action.operation, action.target, action.destination, action.origin))
+                        db.execute("UPDATE run SET status='awaiting_approval' WHERE id=?", (run,))
                 s.approvals[run] = item
-                return show(run, item, request)
+                preview = show(run, item, request)
+                if not is_file:
+                    s.sessions.notices.record(run, "pending")
+                return preview
             except BaseException:
                 if is_file:
                     repo.move(s.history, run, "failed", error="invalid_preview")
@@ -162,16 +176,17 @@ def show(run, item, request):
     if item.owner != request.state.owner or item.expires <= monotonic():
         raise HTTPException(410, "Approval expired")
     action = item.action
+    state = request.app.state
+    if item.workspace is not state.boundary or authority(state, action) != Decision.REQUIRE_APPROVAL:
+        raise HTTPException(409, "Approval unavailable in this workspace or profile")
     if action.operation in file_runs.FILES:
-        state = request.app.state
-        with workspace_errors():
-            if item.workspace is not state.boundary or authority(state, action) != Decision.REQUIRE_APPROVAL:
-                raise HTTPException(409, "Approval unavailable")
-            current, before, after = snapshot(state, action)
-            if current != item.snapshot:
-                raise HTTPException(409, "Preview changed")
-    else:
-        _, before, after = snapshot(request.app.state, action)
+        with request.app.state.history.tx() as db:
+            if not db.execute("SELECT 1 FROM run WHERE id=? AND status='awaiting_approval'", (run,)).fetchone():
+                raise HTTPException(410, "Approval unavailable")
+    with workspace_errors():
+        current, before, after = snapshot(state, action)
+        if current != item.snapshot:
+            raise HTTPException(409, "Preview changed")
     cloud = asdict(integrations.CLOUD) if action.operation == "send" else None
     consequence = CONSEQUENCES[action.operation]
     if cloud:
@@ -179,14 +194,16 @@ def show(run, item, request):
     return {"run": run, "approval": item.approval, "operation": action.operation, "target": action.target,
             "destination": action.destination, "before": before, "after": after,
             "before_bytes": len(before.encode()), "after_bytes": len(after.encode()),
+            "requested_at": time() + item.expires-monotonic()-TTL,
             "expires_at": time() + max(0, item.expires-monotonic()),
+            "source_version": hashlib.sha256(before.encode()).hexdigest() if action.operation in {"edit","rename","send"} else None,
             "change": changed_text(before, after), "consequence": consequence, "cloud": cloud}
 
 
 @router.get("/runs/{rid}/approval")
 def approval(rid: str, request: Request):
     item = request.app.state.approvals.get(rid)
-    if not item or item.action.operation not in file_runs.FILES:
+    if not item:
         raise HTTPException(404, "Pending approval unavailable")
     return show(rid, item, request)
 
@@ -225,6 +242,25 @@ def apply_file(ws, action, text):
             temp.unlink(missing_ok=True)
 
 
+@contextmanager
+def external_decision(state, run, item, choice):
+    if item.action.operation in file_runs.FILES:
+        yield
+        return
+    session = state.sessions.notices
+    try:
+        yield
+    except Exception as exc:
+        if isinstance(exc, HTTPException) and exc.status_code == 410:
+            session.record(run, "expired")
+        elif choice == "approve":
+            session.record(run, "operation_unconfirmed")
+        raise
+    else:
+        session.record(run, {"approve": "operation_completed", "reject": "rejected",
+                             "cancel": "cancelled"}[choice])
+
+
 @router.post("/actions/{run}/{choice}")
 async def resolve(run: str, choice: Literal["approve", "reject", "cancel"], receipt: Receipt, request: Request):
     s = request.app.state
@@ -238,11 +274,13 @@ async def resolve(run: str, choice: Literal["approve", "reject", "cancel"], rece
     decision = authority(s, item.action)
     from nanobot.api.library import storage
 
-    with storage(request), file_runs.consume(s, run, item, choice), s.audit.operation(OPS[op], decision, choice, run, approved=choice == "approve"):
+    with external_decision(s, run, item, choice), storage(request), file_runs.consume(s, run, item, choice), s.audit.operation(OPS[op], decision, choice, run, approved=choice == "approve"):
         if item.workspace is not s.boundary:
             raise HTTPException(409, "Workspace changed")
         if item.expires <= monotonic():
             raise HTTPException(410, "Approval expired")
+        if op in file_runs.FILES and item.action.origin:
+            s.history.get(item.action.origin)
         if choice != "approve":
             return {"status": choice}
         if decision != Decision.REQUIRE_APPROVAL:

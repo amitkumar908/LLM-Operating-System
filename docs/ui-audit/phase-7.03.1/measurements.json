@@ -1,0 +1,223 @@
+{
+  "layouts": [
+    [
+      1920,
+      1080,
+      {
+        "width": 1920,
+        "outside": [],
+        "composer": 1002.21875
+      }
+    ],
+    [
+      1536,
+      864,
+      {
+        "width": 1536,
+        "outside": [],
+        "composer": 787.625
+      }
+    ],
+    [
+      1366,
+      768,
+      {
+        "width": 1366,
+        "outside": [],
+        "composer": 694.3125
+      }
+    ],
+    [
+      1280,
+      720,
+      {
+        "width": 1280,
+        "outside": [],
+        "composer": 647.65625
+      }
+    ],
+    [
+      1024,
+      768,
+      {
+        "width": 1024,
+        "outside": [],
+        "composer": 694.3125
+      }
+    ],
+    [
+      768,
+      1024,
+      {
+        "width": 768,
+        "outside": [],
+        "composer": 946.21875
+      }
+    ],
+    [
+      390,
+      844,
+      {
+        "width": 390,
+        "outside": [],
+        "composer": 783.8125
+      }
+    ],
+    [
+      360,
+      800,
+      {
+        "width": 360,
+        "outside": [],
+        "composer": 739.8125
+      }
+    ]
+  ],
+  "samples": [
+    {
+      "fcp_ms": 132,
+      "heap_mib": 3.5541114807128906,
+      "idle_percent": 0.014749218381227223
+    },
+    {
+      "fcp_ms": 100,
+      "heap_mib": 3.5452308654785156,
+      "idle_percent": 0.012231827654620346
+    },
+    {
+      "fcp_ms": 92,
+      "heap_mib": 3.5690269470214844,
+      "idle_percent": 0.012276916940796325
+    },
+    {
+      "fcp_ms": 96,
+      "heap_mib": 3.5173416137695312,
+      "idle_percent": 0.018858017468222736
+    },
+    {
+      "fcp_ms": 84,
+      "heap_mib": 3.548675537109375,
+      "idle_percent": 0.015849304415056626
+    }
+  ],
+  "contrast": {
+    "light excerpt": {
+      "foreground": "rgb(26, 37, 51)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 15.482696975001078
+    },
+    "light active navigation": {
+      "foreground": "rgb(36, 93, 134)",
+      "background": "rgb(218, 232, 242)",
+      "ratio": 5.63011434889229
+    },
+    "dark excerpt": {
+      "foreground": "rgb(240, 245, 248)",
+      "background": "rgb(23, 37, 50)",
+      "ratio": 14.194374126147405
+    },
+    "dark active navigation": {
+      "foreground": "rgb(168, 203, 237)",
+      "background": "rgb(42, 68, 89)",
+      "ratio": 6.006243385072841
+    }
+  },
+  "sessions": [
+    {
+      "name": "shell workflows",
+      "requests": 85,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "deleted chat",
+      "requests": 13,
+      "external": 0,
+      "errors": 0,
+      "console": [
+        "Failed to load resource"
+      ],
+      "failures": [
+        [
+          "/library/conversations/b3b2262584824759a726c1fcecff11da/messages",
+          "net::ERR_ABORTED"
+        ]
+      ],
+      "http": [
+        404
+      ]
+    },
+    {
+      "name": "cold 1",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 2",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 3",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 4",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 5",
+      "requests": 12,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "disconnection",
+      "requests": 11,
+      "external": 0,
+      "errors": 0,
+      "console": [
+        "Failed to load resource"
+      ],
+      "failures": [
+        [
+          "/health",
+          "net::ERR_CONNECTION_REFUSED"
+        ]
+      ],
+      "http": []
+    }
+  ],
+  "initial_js_gzip": 69346,
+  "paired_js_gzip": 75394,
+  "css_gzip": 6920,
+  "long_idle": {
+    "seconds": 61.01515900000231,
+    "renderer_percent": 0.01997044701628908,
+    "health_requests": 4
+  }
+}

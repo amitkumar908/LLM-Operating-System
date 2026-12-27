@@ -278,7 +278,7 @@ def test_schema_v1_upgrade_preserves_ids_and_initializes_forgetting_floor(store)
     store.finish(rid, "completed")
     assert store.page("old", after=50)[0]["id"] == 51
     with store.tx() as db:
-        assert db.execute("PRAGMA user_version").fetchone()[0] == 5
+        assert db.execute("PRAGMA user_version").fetchone()[0] == 7
         assert not db.execute("PRAGMA foreign_key_check").fetchall()
     with pytest.raises(sqlite3.IntegrityError), store.tx(True) as db:
         db.execute("INSERT INTO source VALUES('missing','x','v',NULL,'x')")

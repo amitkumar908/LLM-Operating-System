@@ -147,6 +147,9 @@ class RunService:
                         if payload.get("search_query")
                         else "excerpts",
                         rid=rid,
+                        document=payload.get("document"),
+                        compare_with=payload.get("compare_with"),
+                        document_action=payload.get("document_action"),
                     )
         except asyncio.CancelledError:
             self.terminate(rid, "cancelled", "cancelled")

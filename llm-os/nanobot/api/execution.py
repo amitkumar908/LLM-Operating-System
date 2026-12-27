@@ -2,9 +2,11 @@
 
 import asyncio
 import json
+import sqlite3
+from typing import Annotated
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, HTTPException, Query, Request, Response
 from loguru import logger
 from pydantic import BaseModel, Field
 
@@ -148,7 +150,8 @@ async def execute(req: ExecuteRequest, request: Request, response: Response):
 # Health-check endpoint
 # ---------------------------------------------------------------------------
 @router.get("/health")
-async def health(request: Request):
+async def health(request: Request, workspace: bool = False,
+                 notices_after: Annotated[int | None, Query(ge=0, le=2**53 - 1)] = None):
     """Basic health check."""
     state = request.app.state
     with state.audit.operation(C.HEALTH_READ, decide(C.HEALTH_READ, operator=True), "runtime"):
@@ -158,7 +161,26 @@ async def health(request: Request):
             connectors["local_status"] = state.connectors["local_status"]
         if any(name != "local_status" for name in state.connectors):
             connectors["legacy"] = "disabled"
+        identity = {}
+        if workspace:
+            try:
+                name = state.boundary.path("").name
+            except (OSError, ValueError):
+                name = None
+            identity["rehearsal"] = bool(state.rehearsal)
+            identity["workspace"] = {"available": name is not None, "name": name}
+        if workspace and name is not None and notices_after is not None:
+            from nanobot.api.desktop_notices import page
+
+            try:
+                identity["notices"] = await asyncio.to_thread(page, request, notices_after)
+            except (sqlite3.Error, OSError, ValueError, HTTPException) as exc:
+                if isinstance(exc, HTTPException) and exc.status_code == 401:
+                    raise
+                identity["notices"] = None
+            require_owner(request)
         return {
+            **identity,
             "status": "error" if state.provider_failed or (state.runtime is not None and not ready) else "ok",
             "profile": "configured" if state.configured else "local-read-only",
             "agent_ready": ready,

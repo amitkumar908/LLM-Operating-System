@@ -1,0 +1,196 @@
+{
+  "layouts": [
+    [
+      1920,
+      1080,
+      {
+        "width": 1920,
+        "outside": [],
+        "composer": 1031
+      }
+    ],
+    [
+      1536,
+      864,
+      {
+        "width": 1536,
+        "outside": [],
+        "composer": 820.28125
+      }
+    ],
+    [
+      1366,
+      768,
+      {
+        "width": 1366,
+        "outside": [],
+        "composer": 727.6875
+      }
+    ],
+    [
+      1280,
+      720,
+      {
+        "width": 1280,
+        "outside": [],
+        "composer": 681.40625
+      }
+    ],
+    [
+      1024,
+      768,
+      {
+        "width": 1024,
+        "outside": [],
+        "composer": 734.53125
+      }
+    ],
+    [
+      768,
+      1024,
+      {
+        "width": 768,
+        "outside": [],
+        "composer": 995.640625
+      }
+    ],
+    [
+      390,
+      844,
+      {
+        "width": 390,
+        "outside": [],
+        "composer": 827
+      }
+    ]
+  ],
+  "samples": [
+    {
+      "fcp_ms": 84,
+      "heap_mib": 3.543811798095703,
+      "idle_percent": 0.013848693360959554
+    },
+    {
+      "fcp_ms": 76,
+      "heap_mib": 3.5448532104492188,
+      "idle_percent": 0.011360377276228515
+    },
+    {
+      "fcp_ms": 88,
+      "heap_mib": 3.5509796142578125,
+      "idle_percent": 0.011101055277920078
+    },
+    {
+      "fcp_ms": 76,
+      "heap_mib": 3.5553855895996094,
+      "idle_percent": 0.012761088800739033
+    },
+    {
+      "fcp_ms": 76,
+      "heap_mib": 3.562236785888672,
+      "idle_percent": 0.011470529914615167
+    }
+  ],
+  "contrast": {
+    "light excerpt": {
+      "foreground": "rgb(26, 37, 51)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 15.482696975001078
+    },
+    "light active navigation": {
+      "foreground": "rgb(36, 93, 134)",
+      "background": "rgb(218, 232, 242)",
+      "ratio": 5.63011434889229
+    },
+    "dark excerpt": {
+      "foreground": "rgb(240, 245, 248)",
+      "background": "rgb(23, 37, 50)",
+      "ratio": 14.194374126147405
+    },
+    "dark active navigation": {
+      "foreground": "rgb(168, 203, 237)",
+      "background": "rgb(42, 68, 89)",
+      "ratio": 6.006243385072841
+    }
+  },
+  "sessions": [
+    {
+      "name": "shell workflows",
+      "requests": 60,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [
+        [
+          "/library/conversations/e36d8db8a9c84324ade732d8d16e0e17/messages",
+          "net::ERR_ABORTED"
+        ]
+      ],
+      "http": []
+    },
+    {
+      "name": "cold 1",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 2",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 3",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 4",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "cold 5",
+      "requests": 8,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    },
+    {
+      "name": "disconnection",
+      "requests": 9,
+      "external": 0,
+      "errors": 0,
+      "console": [
+        "Failed to load resource"
+      ],
+      "failures": [
+        [
+          "/health",
+          "net::ERR_CONNECTION_REFUSED"
+        ]
+      ],
+      "http": []
+    }
+  ],
+  "initial_js_gzip": 67968,
+  "paired_js_gzip": 72666,
+  "css_gzip": 5532
+}

@@ -92,6 +92,18 @@ def interpret(question):
     return interpret_parts(text)
 
 
+def followup_question(question, previous):
+    """Carry a single earlier subject only for a reference with no new subject."""
+    direct = re.sub(r"\b(?:does|did)\s+it\s+(?:mention|give|specify|list|contain)\b", " ", question, flags=re.I)
+    needs = interpret(direct)
+    if not needs or any(n.anchors or n.field == "unknown" for n in needs):
+        return question
+    subjects = {n.anchors for n in interpret(previous)}
+    if len(subjects) != 1 or not next(iter(subjects)):
+        return question
+    return direct.strip(" ?.\t") + " for " + " ".join(sorted(subjects.pop())) + "?"
+
+
 def interpret_parts(text):
     qualifiers = set(q.casefold() for q in QUALIFIER.findall(text))
     comparison = len(qualifiers) > 1 and bool(

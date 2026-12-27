@@ -23,6 +23,9 @@ HOST = re.compile(r"(?:localhost|127\.0\.0\.1|\[::1\])(?::[1-9][0-9]{0,4})?")
 
 class Sessions:
     def __init__(self):
+        from nanobot.api.desktop_notices import SessionNotices
+
+        self.notices = SessionNotices()
         self.token = ""
         self.until = 0.0
         self.owner = secrets.token_hex(16)
@@ -57,12 +60,15 @@ async def pair(body: Pair, request: Request):
         request.app.state.audit.record(C.PAIR, Decision.DENY, "session", "denied")
         raise HTTPException(401, "Pairing code invalid or expired")
     sessions.issue_code()
+    from nanobot.api.desktop_notices import SessionNotices
+
     sessions.owner = secrets.token_hex(16)
     from nanobot.api.file_runs import invalidate
 
     state = request.app.state
     for rid, item in list(state.approvals.items()):
         invalidate(state, rid, item, error="session_replaced")
+    sessions.notices = SessionNotices(state.history)
     sessions.token = secrets.token_urlsafe(32)
     sessions.until = monotonic() + 8 * 3600
     request.app.state.audit.record(C.PAIR, Decision.ALLOW, "session", "paired")

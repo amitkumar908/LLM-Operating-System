@@ -1,99 +1,42 @@
-import Actions from './Actions';
-import { apiFetch } from '../api';
-import { useEffect, useState, useCallback } from 'react';
-import { useWindowStore } from '../stores/windowStore';
+import { memo, type KeyboardEvent } from 'react';
+import { useShallow } from 'zustand/react/shallow';
+import { IconButton } from '../ui/controls';
+import { activeWindow, useWindowStore } from '../stores/windowStore';
 import ChatBar from './ChatBar';
 
-interface HealthStatus { status: 'ok' | 'starting' | 'error' | 'unconfigured'; model: string | null; }
-
-function Clock() {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => {
-    const id = setInterval(() => setNow(new Date()), 1000);
-    return () => clearInterval(id);
-  }, []);
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return (
-    <div className="ww-clock">
-      <span className="ww-clock-time">
-        {now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
-      </span>
-      <span className="ww-clock-date">
-        {days[now.getDay()]} · {months[now.getMonth()]} {now.getDate()}
-      </span>
-    </div>
-  );
+const Task = memo(function Task({id}: {id:string}) {
+  const title=useWindowStore(s=>s.windows[id]?.title);
+  const minimized=useWindowStore(s=>s.windows[id]?.minimized);
+  const active=useWindowStore(s=>activeWindow(s)===id);
+  return <button className={'ww-task-pill'+(active?' ww-task-pill--active':'')}
+    title={title} aria-label={title+(minimized?' (minimized)':'')} aria-pressed={active}
+    onClick={()=>{const store=useWindowStore.getState(); if(active) store.minimize(id); else store.activate(id);}}>
+    {title}</button>;
+});
+function switchTask(e:KeyboardEvent<HTMLDivElement>) {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  const buttons=Array.from(e.currentTarget.querySelectorAll('button'));
+  const index=buttons.indexOf(e.target as HTMLButtonElement);
+  if (index<0) return;
+  let next=index;
+  if(e.key==='ArrowRight') next=(index+1)%buttons.length;
+  else if(e.key==='ArrowLeft') next=(index+buttons.length-1)%buttons.length;
+  else if(e.key==='Home') next=0;
+  else if(e.key==='End') next=buttons.length-1;
+  else return;
+  e.preventDefault(); buttons[next].focus();
 }
-
-export default function Taskbar() {
-  const { windows, open, restore, minimize, focus } = useWindowStore();
-  const [health, setHealth] = useState<HealthStatus>({ status: 'starting', model: null });
-
-  useEffect(() => {
-    let mounted = true;
-    const poll = async () => {
-      try {
-        const res = await apiFetch('/health');
-        if (!res.ok) throw new Error('not ok');
-        const data: HealthStatus & { agent_ready?: boolean } = await res.json();
-        if (mounted) setHealth({ status: data.status === 'ok' && data.agent_ready === false ? 'unconfigured' : data.status, model: data.model });
-      } catch { if (mounted) setHealth({ status: 'error', model: null }); }
-    };
-    poll();
-    const id = setInterval(poll, 15_000);
-    return () => { mounted = false; clearInterval(id); };
-  }, []);
-
-  const handleTask = useCallback((id: string) => {
-    const win = windows[id];
-    if (!win) return;
-    if (win.minimized) { restore(id); return; }
-    const maxZ = Math.max(...Object.values(windows).map(w => w.zIndex));
-    if (win.zIndex === maxZ) minimize(id); else focus(id);
-  }, [windows, restore, minimize, focus]);
-
-  const openWindows = Object.values(windows);
-
-  return (
-    <div className="ww-taskbar">
-      {/* ── Left: avatars + open window pills ─────────────── */}
-      <div className="ww-taskbar-left">
-        <div className="ww-avatars">
-          <div className="ww-avatar ww-avatar--1">🧑</div>
-          <div className="ww-avatar ww-avatar--2">👩</div>
-        </div>
-        {openWindows.map(win => {
-          const maxZ = Math.max(...openWindows.map(w => w.zIndex));
-          const active = win.zIndex === maxZ && !win.minimized;
-          return (
-            <button key={win.id}
-              className={'ww-task-pill' + (active ? ' ww-task-pill--active' : '') + (win.minimized ? ' ww-task-pill--min' : '')}
-              onClick={() => handleTask(win.id)}
-              title={win.title}>
-              {win.title}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* ── Center: chat input ─────────────────────────────── */}
-      <div className="ww-taskbar-center">
-        <ChatBar />
-      </div>
-
-      {/* ── Right: health + clock + settings ──────────────── */}
-      <div className="ww-taskbar-right">
-        <Actions />
-        <Clock />
-        <div className={'ww-health-dot ww-health-dot--' + health.status}
-          title={health.status === 'unconfigured' ? 'Workspace ready · no model configured' : (health.status === 'error' ? 'Runtime unavailable' : health.model ?? health.status)} />
-        <button className="ww-settings-btn"
-          onClick={() => open('settings-main', { title: '⚙️ Settings', component: 'Settings' })}
-          title="Settings">
-          ⚙️
-        </button>
-      </div>
+export default function Taskbar({visible,onLauncher,onAssistant,minimized,restoreTasks,restoreMemory}: {restoreTasks?:()=>void;restoreMemory?:()=>void;minimized:boolean;visible:boolean;onLauncher:()=>void;onAssistant:()=>void}) {
+  const ids=useWindowStore(useShallow(s=>Object.keys(s.windows)));
+  return <div className="ww-taskbar">
+    <IconButton icon="desktop" className="task-launcher" label="Open launcher" title="Open launcher (L on desktop)" aria-keyshortcuts="L" aria-haspopup="dialog" onClick={onLauncher}/>
+    <div className="ww-taskbar-left" role="group" aria-label="Switch windows" onKeyDown={switchTask}>
+      <button className="ww-task-pill" onClick={onAssistant}>{minimized?'Restore Assistant':'Show Assistant'}</button>
+      {restoreTasks && <button className="ww-task-pill" onClick={restoreTasks}>Restore Tasks</button>}
+      {restoreMemory && <button className="ww-task-pill" onClick={restoreMemory}>Restore Memory</button>}
+      {ids.map(id=><Task key={id} id={id}/>)}
     </div>
-  );
+    <div className="ww-taskbar-center"><ChatBar visible={visible}/></div>
+    <IconButton icon="settings" label="Open Settings window" onClick={()=>useWindowStore.getState().open('settings-main',{component:'Settings',title:'Settings'})}/>
+  </div>;
 }

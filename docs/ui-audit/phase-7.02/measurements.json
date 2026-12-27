@@ -1,0 +1,355 @@
+{
+  "performance": [
+    {
+      "fcp_ms": 144,
+      "heap_mib": 3.424724578857422,
+      "idle_main_thread_percent": 0.16107597636056356
+    },
+    {
+      "fcp_ms": 84,
+      "heap_mib": 3.4212608337402344,
+      "idle_main_thread_percent": 0.1579834299942645
+    },
+    {
+      "fcp_ms": 92,
+      "heap_mib": 3.4302749633789062,
+      "idle_main_thread_percent": 0.16075902065003034
+    },
+    {
+      "fcp_ms": 88,
+      "heap_mib": 3.442058563232422,
+      "idle_main_thread_percent": 0.16367728431707523
+    },
+    {
+      "fcp_ms": 92,
+      "heap_mib": 3.4469833374023438,
+      "idle_main_thread_percent": 0.16710710632105638
+    }
+  ],
+  "contrast": {
+    "light": {
+      "primary": {
+        "foreground": "rgb(26, 37, 51)",
+        "background": "rgb(231, 237, 240)",
+        "ratio": 13.101099619915136
+      },
+      "secondary": {
+        "foreground": "rgb(64, 84, 103)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 7.830030846977848
+      },
+      "muted": {
+        "foreground": "rgb(82, 100, 119)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.090455224353106
+      },
+      "quote": {
+        "foreground": "rgb(26, 37, 51)",
+        "background": "rgb(243, 246, 248)",
+        "ratio": 14.265245587953782
+      },
+      "citation": {
+        "foreground": "rgb(36, 93, 134)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 7.035175884010925
+      },
+      "code": {
+        "foreground": "rgb(26, 37, 51)",
+        "background": "rgb(238, 243, 246)",
+        "ratio": 13.850695083453575
+      },
+      "field": {
+        "foreground": "rgb(26, 37, 51)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 15.482696975001078
+      },
+      "primary button": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(36, 93, 134)",
+        "ratio": 7.035175884010925
+      },
+      "disabled": {
+        "foreground": "rgb(71, 89, 103)",
+        "background": "rgb(224, 230, 234)",
+        "ratio": 5.764906710873379
+      },
+      "success": {
+        "foreground": "rgb(35, 99, 69)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 7.137673181924121
+      },
+      "warning": {
+        "foreground": "rgb(128, 83, 0)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.655803011206323
+      },
+      "error": {
+        "foreground": "rgb(165, 45, 57)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.920865601697027
+      },
+      "info": {
+        "foreground": "rgb(36, 93, 134)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 7.035175884010925
+      },
+      "error message": {
+        "foreground": "rgb(165, 45, 57)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.920865601697027
+      },
+      "selected": {
+        "foreground": "rgb(36, 93, 134)",
+        "background": "rgb(218, 232, 242)",
+        "ratio": 5.63011434889229
+      },
+      "focus": {
+        "foreground": "rgb(21, 92, 159)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 6.855161840441355
+      },
+      "hover button": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(25, 77, 114)",
+        "ratio": 8.951916015815643
+      },
+      "active button": {
+        "foreground": "rgb(255, 255, 255)",
+        "background": "rgb(18, 61, 92)",
+        "ratio": 11.365122232358354
+      }
+    },
+    "dark": {
+      "primary": {
+        "foreground": "rgb(240, 245, 248)",
+        "background": "rgb(16, 26, 35)",
+        "ratio": 16.013841125300278
+      },
+      "secondary": {
+        "foreground": "rgb(196, 210, 220)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 10.095080374063471
+      },
+      "muted": {
+        "foreground": "rgb(174, 193, 207)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 8.409604528220145
+      },
+      "quote": {
+        "foreground": "rgb(240, 245, 248)",
+        "background": "rgb(28, 45, 59)",
+        "ratio": 12.85146559460936
+      },
+      "citation": {
+        "foreground": "rgb(168, 203, 237)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 9.227281934198537
+      },
+      "code": {
+        "foreground": "rgb(240, 245, 248)",
+        "background": "rgb(17, 32, 44)",
+        "ratio": 15.094211509354931
+      },
+      "field": {
+        "foreground": "rgb(240, 245, 248)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 14.194374126147405
+      },
+      "primary button": {
+        "foreground": "rgb(21, 38, 51)",
+        "background": "rgb(168, 203, 237)",
+        "ratio": 9.160520190475573
+      },
+      "disabled": {
+        "foreground": "rgb(189, 206, 218)",
+        "background": "rgb(43, 60, 73)",
+        "ratio": 7.047575782680436
+      },
+      "success": {
+        "foreground": "rgb(145, 216, 174)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 9.381142522402675
+      },
+      "warning": {
+        "foreground": "rgb(241, 198, 111)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 9.685372726819677
+      },
+      "error": {
+        "foreground": "rgb(255, 173, 181)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 8.831207662936817
+      },
+      "info": {
+        "foreground": "rgb(168, 203, 237)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 9.227281934198537
+      },
+      "error message": {
+        "foreground": "rgb(255, 173, 181)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 8.831207662936817
+      },
+      "selected": {
+        "foreground": "rgb(168, 203, 237)",
+        "background": "rgb(42, 68, 89)",
+        "ratio": 6.006243385072841
+      },
+      "focus": {
+        "foreground": "rgb(157, 212, 255)",
+        "background": "rgb(23, 37, 50)",
+        "ratio": 9.869236399714861
+      },
+      "hover button": {
+        "foreground": "rgb(21, 38, 51)",
+        "background": "rgb(192, 221, 249)",
+        "ratio": 11.018796542560924
+      },
+      "active button": {
+        "foreground": "rgb(21, 38, 51)",
+        "background": "rgb(148, 187, 223)",
+        "ratio": 7.688545349560572
+      }
+    },
+    "production_light": {
+      "foreground": "rgb(26, 37, 51)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 15.482696975001078
+    },
+    "production_dark": {
+      "foreground": "rgb(240, 245, 248)",
+      "background": "rgb(23, 37, 50)",
+      "ratio": 14.194374126147405
+    }
+  },
+  "component_layouts": [
+    [
+      1920,
+      1080,
+      {
+        "scroll": 1920,
+        "width": 1920,
+        "outside": 0
+      }
+    ],
+    [
+      1536,
+      864,
+      {
+        "scroll": 1536,
+        "width": 1536,
+        "outside": 0
+      }
+    ],
+    [
+      1366,
+      768,
+      {
+        "scroll": 1366,
+        "width": 1366,
+        "outside": 0
+      }
+    ],
+    [
+      1280,
+      720,
+      {
+        "scroll": 1280,
+        "width": 1280,
+        "outside": 0
+      }
+    ],
+    [
+      1024,
+      768,
+      {
+        "scroll": 1024,
+        "width": 1024,
+        "outside": 0
+      }
+    ],
+    [
+      768,
+      1024,
+      {
+        "scroll": 768,
+        "width": 768,
+        "outside": 0
+      }
+    ],
+    [
+      390,
+      844,
+      {
+        "scroll": 390,
+        "width": 390,
+        "outside": 0
+      }
+    ]
+  ],
+  "browsers": [
+    {
+      "label": "component showcase",
+      "requests": 42,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "production cold 1",
+      "requests": 7,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "production cold 2",
+      "requests": 7,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "production cold 3",
+      "requests": 7,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "production cold 4",
+      "requests": 7,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "production cold 5",
+      "requests": 7,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    },
+    {
+      "label": "paired workflow",
+      "requests": 48,
+      "off_origin": 0,
+      "console_errors": 0,
+      "page_errors": 0,
+      "failed_http": []
+    }
+  ],
+  "bundle_gzip": {
+    "FileViewer-DyY8cZZU.js": 1453,
+    "index-BP29gop4.js": 69423,
+    "index-BuuTB5-Z.css": 3914,
+    "Settings-B5b_uaVe.js": 2050,
+    "Terminal-C1dUAkxI.js": 3559
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "launcher_still_visible_after_escape": true,
+  "file_row": [
+    "DIV",
+    -1,
+    null
+  ],
+  "synthetic_download_bytes": 16,
+  "drag_resize": [
+    {
+      "x": 444,
+      "y": 117.328125,
+      "width": 560,
+      "height": 440
+    },
+    {
+      "x": 504,
+      "y": 147.328125,
+      "width": 650,
+      "height": 480
+    }
+  ],
+  "dialog_sizes": [
+    [
+      1920,
+      1080,
+      {
+        "x": 722,
+        "y": 382.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      1536,
+      864,
+      {
+        "x": 530,
+        "y": 274.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      1366,
+      768,
+      {
+        "x": 445,
+        "y": 226.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      1280,
+      720,
+      {
+        "x": 402,
+        "y": 202.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      1024,
+      768,
+      {
+        "x": 274,
+        "y": 226.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      768,
+      1024,
+      {
+        "x": 146,
+        "y": 354.65625,
+        "width": 476,
+        "height": 314.6875
+      }
+    ],
+    [
+      390,
+      844,
+      {
+        "x": 19.5,
+        "y": 264.65625,
+        "width": 351,
+        "height": 314.6875
+      }
+    ]
+  ],
+  "dialog_focus_inside": true,
+  "dialog_closed_and_focus_returned": [
+    true,
+    true
+  ],
+  "fresh_mobile_bounds": {
+    "x": 32,
+    "y": 84,
+    "width": 720,
+    "height": 520
+  },
+  "unsuccessful_responses": [
+    [
+      "image",
+      401,
+      "mountain-bg.jpg"
+    ]
+  ],
+  "maximized_settings": [
+    [
+      1920,
+      1080,
+      {
+        "sidebar_width": 136,
+        "pane_width": 1782,
+        "pane_scroll_width": 1782,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      1536,
+      864,
+      {
+        "sidebar_width": 136,
+        "pane_width": 1398,
+        "pane_scroll_width": 1398,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      1366,
+      768,
+      {
+        "sidebar_width": 136,
+        "pane_width": 1228,
+        "pane_scroll_width": 1228,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      1280,
+      720,
+      {
+        "sidebar_width": 136,
+        "pane_width": 1142,
+        "pane_scroll_width": 1142,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      1024,
+      768,
+      {
+        "sidebar_width": 136,
+        "pane_width": 886,
+        "pane_scroll_width": 886,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      768,
+      1024,
+      {
+        "sidebar_width": 136,
+        "pane_width": 630,
+        "pane_scroll_width": 630,
+        "save_right": 256.46875,
+        "save_bottom": 508.25
+      }
+    ],
+    [
+      390,
+      844,
+      {
+        "sidebar_width": 136,
+        "pane_width": 252,
+        "pane_scroll_width": 252,
+        "save_right": 256.46875,
+        "save_bottom": 539.5
+      }
+    ]
+  ],
+  "rehearsal_rename": "Escape preserved original; separate approved preview renamed synthetic file."
+}

@@ -165,6 +165,9 @@ async def test_upgrade_preserves_v4_run_and_key(tmp_path):
         path = app.state.history.path
     # Construct the preceding schema from this synthetic receipt database.
     with closing(sqlite3.connect(path)) as db, db:
+        db.execute("DROP TABLE memory_link")
+        db.execute("ALTER TABLE memory DROP COLUMN source_message")
+        db.execute("ALTER TABLE memory DROP COLUMN subject")
         db.execute("DROP TABLE source_passage")
         db.execute("PRAGMA user_version=4")
     _, reopened = setup(tmp_path)
@@ -173,5 +176,5 @@ async def test_upgrade_preserves_v4_run_and_key(tmp_path):
         current = await done(c, rid)
         assert current["response"] == old["response"] and current["answer_status"] is None
         with reopened.state.history.tx() as db:
-            assert db.execute("PRAGMA user_version").fetchone()[0] == 5
+            assert db.execute("PRAGMA user_version").fetchone()[0] == 7
             assert not db.execute("PRAGMA foreign_key_check").fetchall()

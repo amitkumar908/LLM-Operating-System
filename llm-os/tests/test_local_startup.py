@@ -45,6 +45,9 @@ async def test_offline_default_needs_no_model_or_credentials(offline):
         root = app.state.workspace
         async with paired_client(app) as client:
             health = await client.get("/health")
+            scoped = await client.get("/health?workspace=true")
+            assert scoped.json()["workspace"] == {"available": True, "name": root.name}
+            assert str(root) not in str(scoped.json()["workspace"])
             assert health.json() == {
                 "status": "ok", "profile": "local-read-only", "agent_ready": False,
                 "model": None, "bus_routing": False, "connectors": {},
@@ -55,6 +58,17 @@ async def test_offline_default_needs_no_model_or_credentials(offline):
             assert (await client.post("/config/reload")).status_code == 404
             assert (await client.get("/auth/google/status")).status_code == 404
     assert not root.exists()
+
+
+async def test_readiness_masks_unavailable_workspace_name(tmp_path, offline):
+    folder = tmp_path / "Harbor survey"
+    folder.mkdir()
+    app = server.create_app(workspace=folder)
+    async with app.router.lifespan_context(app):
+        async with paired_client(app) as client:
+            folder.rename(tmp_path / "moved")
+            info = (await client.get("/health?workspace=true")).json()
+            assert info["workspace"] == {"available": False, "name": None}
 
 
 async def test_local_read_round_trip_through_provider_protocol(tmp_path, offline):

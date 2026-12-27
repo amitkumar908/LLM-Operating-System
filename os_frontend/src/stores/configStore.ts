@@ -1,96 +1,80 @@
-import { apiFetch } from '../api';
-import { create } from 'zustand';
+import {create} from 'zustand';
+import {apiFetch} from '../api';
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyRecord = Record<string, any>;
-
-interface ConfigStore {
-  config: AnyRecord | null;
-  patch: AnyRecord;
-  isDirty: boolean;
-  loading: boolean;
-  error: string | null;
-
-  fetch: () => Promise<void>;
-  /** Deep-update a value at a key-path, e.g. ['agents','defaults','model'] */
-  update: (path: string[], value: unknown) => void;
-  save: () => Promise<{ ok: boolean; message: string }>;
-  reload: () => Promise<{ status: string; changes: string[] }>;
+export type Defaults={model:string;provider:string;temperature:number;maxTokens:number;maxToolIterations:number;memoryWindow:number;reasoningEffort:string|null;execution:Record<string,number>};
+type PublicConfig={migrationRequired:boolean;agents:{defaults:Defaults};providers:Record<string,{configured:boolean}>};
+type State={
+  base:PublicConfig|null; edits:Record<string,string|number>; revision:string; busy:boolean; error:string;
+  pendingRead:AbortController|null;
+  fetch:()=>Promise<void>; edit:(key:string,value:string|number)=>void; discard:()=>void;
+  save:(credential?:string)=>Promise<string>; reload:()=>Promise<string[]>;
+};
+export function original(defaults:Defaults,key:string){
+  if(key.startsWith('execution.'))return defaults.execution[key.slice(10)];
+  if(key==='workspace')return '';
+  return defaults[key as keyof Defaults];
 }
-
-function deepSet(obj: AnyRecord, path: string[], value: unknown): AnyRecord {
-  const clone = structuredClone(obj);
-  let cur: AnyRecord = clone;
-  for (let i = 0; i < path.length - 1; i++) {
-    if (cur[path[i]] == null || typeof cur[path[i]] !== 'object') {
-      cur[path[i]] = {};
-    }
-    cur = cur[path[i]] as AnyRecord;
+export class SettingsResponseError extends Error {}
+async function checked(path:string,options?:RequestInit){
+  let res:Response;
+  try{res=await apiFetch(path,options);}catch{throw new Error('Backend disconnected. Reconnect and refresh settings.');}
+  if(!res.ok){
+    const data=await res.json().catch(()=>({}));
+    throw new SettingsResponseError(res.status===401?'Pair again to open settings.':typeof data.detail==='string'?data.detail:'Settings request failed.');
   }
-  cur[path[path.length - 1]] = value;
-  return clone;
+  return res;
 }
-
-export const useConfigStore = create<ConfigStore>((set, get) => ({
-  config: null,
-  patch: {},
-  isDirty: false,
-  loading: false,
-  error: null,
-
-  fetch: async () => {
-    set({ loading: true, error: null });
-    try {
-      const res = await apiFetch('/config');
-      if (res.status === 404) throw new Error('Settings are unavailable in the local read-only profile.');
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const config: AnyRecord = await res.json();
-      set({ config, patch: {}, loading: false, isDirty: false });
-    } catch (err) {
-      set({ loading: false, error: (err as Error).message });
+export const useConfigStore=create<State>((set,get)=>({
+  base:null,edits:{},revision:'',busy:false,error:'',pendingRead:null,
+  fetch:async()=>{
+    if(get().pendingRead || get().busy)return;
+    const c=new AbortController();set({pendingRead:c,error:''});
+    try{
+      const res=await checked('/config',{signal:c.signal});
+      const base:PublicConfig=await res.json();
+      if(get().pendingRead===c)set({base,revision:res.headers.get('etag')||'',edits:{},pendingRead:null});
+    }catch(e){if(get().pendingRead===c)set({pendingRead:null,error:(e as Error).message});}
+  },
+  edit:(key,value)=>{
+    const {base,edits,busy,pendingRead}=get();if(!base || busy || pendingRead)return;
+    const next={...edits,[key]:value};
+    if(original(base.agents.defaults,key)===value)delete next[key];
+    set({edits:next,error:''});
+  },
+  discard:()=>{if(!get().busy)set({edits:{},error:''});},
+  save:async(credential)=>{
+    const {base,edits,revision,busy,pendingRead}=get();
+    if(!base || !revision || busy || pendingRead)throw new Error('Refresh settings and try again.');
+    if(credential!==undefined && Object.keys(edits).length)throw new Error('Save or discard other edits first.');
+    const defaults:Record<string,unknown>={},execution:Record<string,number>={};
+    for(const [key,val] of Object.entries(edits)){
+      if(key.startsWith('execution.'))execution[key.slice(10)]=Number(val);else defaults[key]=val;
     }
-  },
-
-  update: (path, value) => {
-    const { config } = get();
-    if (!config) return;
-    set({ config: deepSet(config, path, value), patch: deepSet(get().patch, path, value), isDirty: true });
-  },
-
-  save: async () => {
-    const { config, patch } = get();
-    if (!config) return { ok: false, message: 'No config loaded' };
-    try {
-      const res = await apiFetch('/config', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ patch }),
-      });
-      if (res.ok) {
-        set(state => ({
-          config: state.config && { ...state.config, migrationRequired: false },
-          ...(state.patch === patch ? { patch: {}, isDirty: false } : {}),
-        }));
-        return { ok: true, message: 'Configuration saved.' };
-      } else {
-        const data = await res.json().catch(() => ({}));
-        return { ok: false, message: JSON.stringify(data?.detail ?? 'Save failed') };
+    if(Object.keys(execution).length)defaults.execution=execution;
+    const patch=credential!==undefined?{providers:{openai:{apiKey:credential}}}:Object.keys(defaults).length?{agents:{defaults}}:{};
+    set({busy:true,error:''});
+    try{
+      const res=await checked('/config',{method:'PUT',headers:{'Content-Type':'application/json','If-Match':revision},body:JSON.stringify({patch})});
+      if(get().base!==base)return '';
+      const next=structuredClone(base);
+      for(const [key,value] of Object.entries(edits)){
+        if(key.startsWith('execution.'))next.agents.defaults.execution[key.slice(10)]=Number(value);
+        else if(key!=='workspace')Object.assign(next.agents.defaults,{[key]:value});
       }
-    } catch (err) {
-      return { ok: false, message: (err as Error).message };
-    }
+      if(credential!==undefined)next.providers.openai={configured:!!credential};
+      next.migrationRequired=false;
+      set({base:next,revision:res.headers.get('etag')||'',edits:{},busy:false});
+      return credential!==undefined?'Credential status updated.':'Configuration saved.';
+    }finally{if(get().base===base)set({busy:false});}
   },
-
-  reload: async () => {
-    try {
-      const res = await apiFetch('/config/reload', { method: 'POST' });
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.detail ?? String(res.status));
-      }
-      return res.json() as Promise<{ status: string; changes: string[] }>;
-    } catch (err) {
-      return { status: 'error', changes: [`Error: ${(err as Error).message}`] };
-    }
-  },
+  reload:async()=>{
+    const {base,revision,busy,pendingRead}=get();
+    if(!base || !revision || busy || pendingRead || Object.keys(get().edits).length)throw new Error('Finish current edits before applying saved settings.');
+    set({busy:true});
+    try{
+      const res=await checked('/config/reload',{method:'POST',headers:{'If-Match':revision}});
+      const data=await res.json();
+      return [data.status==='reloaded'?'Saved settings applied.':'Restart required.',...data.changes];
+    }finally{if(get().base===base)set({busy:false});}
+  }
 }));

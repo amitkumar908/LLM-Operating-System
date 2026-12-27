@@ -1,0 +1,117 @@
+{
+  "cold_fcp_ms": {
+    "n": 20,
+    "median": 436.0,
+    "p95": 524,
+    "max": 532
+  },
+  "cold_fcp_samples": [
+    412,
+    436,
+    424,
+    476,
+    448,
+    416,
+    476,
+    468,
+    436,
+    508,
+    480,
+    532,
+    424,
+    420,
+    420,
+    456,
+    420,
+    420,
+    424,
+    524
+  ],
+  "cold_load_ms": {
+    "n": 20,
+    "median": 65.75,
+    "p95": 121.5,
+    "max": 143.9
+  },
+  "navigation_cycles": 50,
+  "window_cycles": 50,
+  "samples": {
+    "1": {
+      "heap_bytes": 4337256,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85114880,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "10": {
+      "heap_bytes": 4724424,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85303296,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "25": {
+      "heap_bytes": 4858760,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85467136,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "50": {
+      "heap_bytes": 4944484,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85917696,
+      "jobs": 0,
+      "transactions": 0
+    }
+  },
+  "select_to_paint_ms": {
+    "n": 50,
+    "median": 23.85,
+    "p95": 25.6,
+    "max": 35.8
+  },
+  "warm_app_ready_ms": {
+    "n": 50,
+    "median": 26.34,
+    "p95": 28.14,
+    "max": 38.79
+  },
+  "idle_renderer_cpu_s": 0.024,
+  "idle_runner_cpu_s": 0.109,
+  "idle_seconds": 60,
+  "idle_requests": [
+    "/library/conversations/0d76c8d5cb634d6bbb8eb49d45cfd4fa/messages",
+    "/health",
+    "/health",
+    "/health",
+    "/health"
+  ],
+  "after_idle": {
+    "heap_bytes": 5452488,
+    "documents": 2,
+    "nodes": 790,
+    "jsEventListeners": 273,
+    "runner_rss_bytes": 88346624,
+    "jobs": 0,
+    "transactions": 0
+  },
+  "document_memory_notice_cycles": 5,
+  "after_shutdown": {
+    "history_lease": false,
+    "pending": 0,
+    "jobs": 0
+  },
+  "entry_gzip_bytes": {
+    "/assets/index-DlJGbyA0.js": 76710,
+    "/assets/index-jCKEtxo8.css": 8439
+  }
+}

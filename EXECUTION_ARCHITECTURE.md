@@ -166,4 +166,20 @@ sequenceDiagram
 | What makes shutdown graceful? | Admission closes, the application cancels and joins managed tasks, then releases providers and the history lease. A crash takes the first-open recovery path. |
 | How is fault tolerance tested? | A fixture process publishes a real file and exits before its outcome commit. Reopening twice resolves the intent and a retry returns its existing run. |
 
+## Approval Center
+
+The desktop reads approval decisions and execution outcomes separately. A file publication intent proves the resolver accepted the approval before dispatch. The durable run supplies the outcome, including an uncertain outcome after publication or restart. A consumed receipt that failed pre-dispatch validation has its own label. The owner can inspect the current target and request a new preview. Operation bodies and decision credentials remain ephemeral.
+
+The Task Manager workspace view and Approval Center query the same leased SQLite database. Run sequence cursors page metadata without reading prompts. Assistant can link a new rehearsal action to the originating saved chat. Files can supply a relative target. Opening details, dismissing a dialog and switching applications only read or navigate. A lost decision acknowledgement leads to a receipt lookup. A browser reload requires pairing again, which invalidates outstanding session authority. [Acceptance evidence](docs/ui-audit/phase-7.09/README.md).
+
+## Desktop execution monitoring
+
+Assistant and Tasks share a watcher for the selected saved run in the current desktop. The watcher reads the durable receipt and advances an event sequence cursor. It suspends reads when the view is hidden, catches up on return, and stops once the terminal receipt and the final event page have been read. The desktop retains the latest 200 events in memory and shows how many earlier events it omitted. SQLite retains the run history under its existing retention policy.
+
+Task history uses a conversation-scoped sequence cursor. A client request UUID identifies an accepted submission even if the acknowledgement was lost. Cancellation sends one explicit request and reads the stored outcome after reconnect. Reopening the workspace displays the outcome recorded by backend recovery. [Desktop verification](docs/ui-audit/phase-7.08/README.md).
+
 See the [API contracts](API_REFERENCE.md), [database and rollback](DATABASE_DESIGN.md) and [verification evidence](RELIABILITY_EVALUATION.md).
+
+## Desktop notification delivery
+
+Execution continues to use the durable run state machine. The foreground paired health poll reads a bounded projection of the SQLite transition sequence. Approval acceptance, the file operation's outcome and answer evidence remain separate. A transient connector decision uses a bounded, pair-local sequence because it has no durable file intent. A notification has no capability to issue commands. The existing resource view performs any subsequent decision or cancellation after deliberate user input. [Projection, lifecycle and verification](docs/ui-audit/phase-7.12/README.md)

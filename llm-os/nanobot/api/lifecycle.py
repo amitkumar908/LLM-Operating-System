@@ -199,7 +199,7 @@ async def reload_runtime(app: FastAPI, config: Config) -> dict:
             raise HTTPException(422, "Cannot initialize selected provider") from exc
         state.snapshot = config.model_copy(deep=True)
         return {"status": "reloaded", "changes": ["model initialized"]}
-    if state.pending or state.inflight or runtime.agent.busy:
+    if state.pending or state.inflight or state.runs.jobs or runtime.agent.busy:
         raise HTTPException(409, "Runtime is busy. Retry reload after active work completes.")
     try:
         changes = await runtime.replace_settings(config, state.provider_factory)

@@ -1,0 +1,210 @@
+{
+  "suites": {
+    "core": {
+      "exit": 0,
+      "summary": "509 passed, 1 skipped in 40.35s"
+    },
+    "permissions": {
+      "exit": 0,
+      "summary": "54 passed in 7.07s"
+    },
+    "reliability": {
+      "exit": 0,
+      "summary": "55 passed in 2.56s"
+    },
+    "contracts": {
+      "exit": 0,
+      "summary": "100 passed in 13.09s"
+    },
+    "phase5": {
+      "exit": 0,
+      "summary": "36 passed in 7.43s"
+    },
+    "phase6": {
+      "exit": 0,
+      "summary": "21 passed in 6.41s"
+    },
+    "recovery": {
+      "exit": 0,
+      "summary": "5 passed in 11.66s"
+    },
+    "grounding": {
+      "exit": 0,
+      "summary": "45 passed in 1.35s"
+    },
+    "review6": {
+      "exit": 0,
+      "summary": "12 passed in 3.75s"
+    },
+    "wheel": {
+      "exit": 0,
+      "summary": "Installed wheel startup, local pairing and synthetic read passed"
+    },
+    "mcp": {
+      "exit": 0,
+      "summary": "1 passed in 9.44s"
+    },
+    "accessibility": {
+      "exit": 0,
+      "summary": "6 passed in 26.85s"
+    },
+    "onboarding": {
+      "exit": 0,
+      "summary": "10 passed in 88.62s"
+    },
+    "palette": {
+      "exit": 0,
+      "summary": "5 passed in 25.84s"
+    },
+    "settings": {
+      "exit": 0,
+      "summary": "4 passed in 15.19s"
+    },
+    "approvals": {
+      "exit": 0,
+      "summary": "4 passed in 18.14s"
+    },
+    "tasks": {
+      "exit": 0,
+      "summary": "6 passed in 25.95s"
+    },
+    "task-checklist": {
+      "exit": 0,
+      "summary": "6 passed in 23.91s"
+    },
+    "memory": {
+      "exit": 0,
+      "summary": "4 passed in 18.13s"
+    },
+    "files": {
+      "exit": 0,
+      "summary": "4 passed in 26.34s"
+    },
+    "assistant": {
+      "exit": 0,
+      "summary": "6 passed in 24.15s"
+    },
+    "browser": {
+      "exit": 0,
+      "summary": "13 passed in 48.95s"
+    },
+    "layout": {
+      "exit": 0,
+      "summary": "See browser and shell measurements"
+    },
+    "shell": {
+      "exit": 0,
+      "summary": "See browser and shell measurements"
+    },
+    "windows": {
+      "exit": 0,
+      "summary": "See browser and shell measurements"
+    },
+    "noticefinal": {
+      "exit": 0,
+      "summary": "10 passed in 83.59s"
+    },
+    "approvalfinal": {
+      "exit": 0,
+      "summary": "4 passed in 18.12s"
+    }
+  },
+  "offline": {
+    "v1": {
+      "total": 60,
+      "passed": 60,
+      "failed_ids": []
+    },
+    "discovery": {
+      "total": 38,
+      "passed": 38,
+      "failed_ids": []
+    },
+    "confirmation": {
+      "total": 24,
+      "passed": 24,
+      "failed_ids": []
+    },
+    "original": {
+      "total": 60,
+      "passed": 57,
+      "failed_ids": [
+        "R24",
+        "R48",
+        "R60"
+      ],
+      "metrics": {
+        "expected": 54,
+        "hits": 180,
+        "retrieved": 43,
+        "citations": 52,
+        "relevant_citations": 52,
+        "false_abstention": 2,
+        "unsupported": 1,
+        "correct_abstention": 15
+      }
+    },
+    "g60": {
+      "total": 60,
+      "passed": 58,
+      "failed_ids": [
+        "R24",
+        "R48"
+      ],
+      "metrics": {
+        "total": 60,
+        "correct": 58,
+        "positive": 44,
+        "false_abstain": 2,
+        "unsupported": 0,
+        "relevant": 52,
+        "valid": 52,
+        "refs": 52,
+        "gold_docs": 54,
+        "retrieved_docs": 53,
+        "hits": 180,
+        "relevant_hits": 53
+      }
+    },
+    "g44": {
+      "total": 44,
+      "passed": 43,
+      "failed_ids": [
+        "C34"
+      ],
+      "metrics": {
+        "total": 44,
+        "correct": 43,
+        "positive": 34,
+        "false_abstain": 0,
+        "unsupported": 1,
+        "relevant": 42,
+        "valid": 43,
+        "refs": 43,
+        "gold_docs": 42,
+        "retrieved_docs": 42,
+        "hits": 123,
+        "relevant_hits": 42
+      }
+    },
+    "g27": {
+      "total": 27,
+      "passed": 27,
+      "failed_ids": [],
+      "metrics": {
+        "total": 27,
+        "correct": 27,
+        "positive": 23,
+        "false_abstain": 0,
+        "unsupported": 0,
+        "relevant": 27,
+        "valid": 27,
+        "refs": 27,
+        "gold_docs": 27,
+        "retrieved_docs": 27,
+        "hits": 67,
+        "relevant_hits": 27
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 
 from collections.abc import Callable
 from pathlib import Path
+from secrets import token_bytes
 
 import httpx
 from fastapi import FastAPI, Request
@@ -9,11 +10,12 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from nanobot.agent.tools.mcp import connect_mcp_servers
-from nanobot.api import actions, admin, execution, library, runs, security
+from nanobot.api import actions, admin, execution, library, model_discovery, palette, runs, security
 from nanobot.api import workspace as workspace_routes
 from nanobot.api.lifecycle import lifespan
 from nanobot.config.loader import load_config, save_config
 from nanobot.config.schema import Config
+from nanobot.permissions.network import local_client
 from nanobot.providers.base import LLMProvider
 from nanobot.runtime import make_provider
 
@@ -40,6 +42,8 @@ def create_app(
         raise ValueError("Restartable rehearsal requires the rehearsal profile")
     state.rehearsal_id = rehearsal_id
     state.rehearsal = rehearsal
+    state.inventory_client = local_client
+    state.settings_key = token_bytes(32)
     state.cloud_transport = cloud_transport
     application.add_middleware(security.LocalAdmission, origins=frozenset(trusted_origins))
 
@@ -48,11 +52,14 @@ def create_app(
         return JSONResponse({"detail": "Invalid request fields"}, status_code=422,
                             headers={"X-Agent-Error": "invalid_request"})
 
+    application.include_router(model_discovery.router)
+    application.include_router(admin.status_router)
     application.include_router(security.router)
     application.include_router(actions.router)
     state.configured = configured
     state.history_directory = history_directory
     application.include_router(library.router)
+    application.include_router(palette.router)
     application.include_router(runs.router)
     state.selected_workspace = workspace
     state.local_provider = local_provider

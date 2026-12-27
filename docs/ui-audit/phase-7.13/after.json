@@ -1,0 +1,2323 @@
+{
+  "axe": {
+    "pairing": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 23
+    },
+    "light-Assistant": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 47
+    },
+    "light-Files": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manualReview": [
+        {
+          "id": "color-contrast",
+          "target": [
+            ".explorer-row > button:nth-child(2)"
+          ],
+          "why": "Fix any of the following:\n  Element content contains only non-text characters",
+          "fg": "rgb(26, 37, 51)",
+          "bg": "rgb(255, 255, 255)",
+          "textured": false
+        }
+      ],
+      "passes": 38
+    },
+    "light-Memory": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 39
+    },
+    "light-Tasks": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 41
+    },
+    "light-Approvals": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 41
+    },
+    "light-Settings": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 37
+    },
+    "light-Desktop": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 34
+    },
+    "dark-Assistant": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 48
+    },
+    "dark-Files": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manualReview": [
+        {
+          "id": "color-contrast",
+          "target": [
+            ".explorer-row > button:nth-child(2)"
+          ],
+          "why": "Fix any of the following:\n  Element content contains only non-text characters",
+          "fg": "rgb(240, 245, 248)",
+          "bg": "rgb(23, 37, 50)",
+          "textured": false
+        }
+      ],
+      "passes": 39
+    },
+    "dark-Memory": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 40
+    },
+    "dark-Tasks": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 41
+    },
+    "dark-Approvals": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 41
+    },
+    "dark-Settings": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 37
+    },
+    "dark-Desktop": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manualReview": [
+        {
+          "id": "color-contrast",
+          "target": [
+            ".hero-title"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "fg": "rgb(240, 246, 250)",
+          "bg": "rgb(18, 32, 43)",
+          "textured": false
+        },
+        {
+          "id": "color-contrast",
+          "target": [
+            ".hero-sub"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "fg": "rgb(240, 246, 250)",
+          "bg": "rgb(18, 32, 43)",
+          "textured": false
+        },
+        {
+          "id": "color-contrast",
+          "target": [
+            ".hero-btn"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "fg": "rgb(240, 245, 248)",
+          "bg": "rgb(23, 37, 50)",
+          "textured": false
+        }
+      ],
+      "passes": 38
+    },
+    "Manage conversations": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 21
+    },
+    "Application launcher": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 30
+    },
+    "Getting started": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 22
+    },
+    "notifications": {
+      "violations": [],
+      "incomplete": [],
+      "manualReview": [],
+      "passes": 18
+    },
+    "drawer": {
+      "violations": [],
+      "incomplete": [
+        "color-contrast"
+      ],
+      "manualReview": [
+        {
+          "id": "color-contrast",
+          "target": [
+            "nav[aria-label=\"Mobile applications\"] > .rail-utilities > .dest-settings[title=\"Settings\"][aria-label=\"Settings\"] > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "fg": "rgb(64, 84, 103)",
+          "bg": "rgb(239, 243, 245)",
+          "textured": false
+        },
+        {
+          "id": "color-contrast",
+          "target": [
+            "nav[aria-label=\"Mobile applications\"] > .rail-utilities > .dest-desktop[title=\"Desktop\"][aria-label=\"Desktop\"] > span"
+          ],
+          "why": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element",
+          "fg": "rgb(64, 84, 103)",
+          "bg": "rgb(239, 243, 245)",
+          "textured": false
+        }
+      ],
+      "passes": 20
+    }
+  },
+  "matrix": {
+    "Assistant": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Files": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Memory": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Tasks": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Approvals": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Settings": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ],
+    "Desktop": [
+      {
+        "width": 320,
+        "height": 568,
+        "overflow": 0,
+        "mainHeight": 507,
+        "clipped": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "overflow": 0,
+        "mainHeight": 739,
+        "clipped": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "overflow": 0,
+        "mainHeight": 790,
+        "clipped": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "overflow": 0,
+        "mainHeight": 861,
+        "clipped": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "overflow": 0,
+        "mainHeight": 953,
+        "clipped": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "overflow": 0,
+        "mainHeight": 649,
+        "clipped": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "overflow": 0,
+        "mainHeight": 697,
+        "clipped": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "overflow": 0,
+        "mainHeight": 829,
+        "clipped": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "overflow": 0,
+        "mainHeight": 793,
+        "clipped": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "overflow": 0,
+        "mainHeight": 1009,
+        "clipped": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "overflow": 0,
+        "mainHeight": 1369,
+        "clipped": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "overflow": 0,
+        "mainHeight": 350,
+        "clipped": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "overflow": 0,
+        "mainHeight": 280,
+        "clipped": []
+      }
+    ]
+  },
+  "accessibility_tree": {
+    "pairing": [
+      [
+        "main",
+        ""
+      ],
+      [
+        "heading",
+        "Open local workspace"
+      ]
+    ],
+    "light-Assistant": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Assistant"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Field report"
+      ],
+      [
+        "status",
+        ""
+      ]
+    ],
+    "light-Files": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Files"
+      ],
+      [
+        "heading",
+        "Files"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace files"
+      ],
+      [
+        "navigation",
+        "Folder path"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Memory": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Memory"
+      ],
+      [
+        "heading",
+        "Memory"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Memory Manager"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Tasks": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Tasks"
+      ],
+      [
+        "heading",
+        "Tasks"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Task history"
+      ]
+    ],
+    "light-Approvals": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Approvals"
+      ],
+      [
+        "heading",
+        "Approvals"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace approvals"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Approval history"
+      ]
+    ],
+    "light-Settings": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Settings"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "navigation",
+        "Settings sections"
+      ],
+      [
+        "heading",
+        "Appearance"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "light-Desktop": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Desktop"
+      ],
+      [
+        "heading",
+        "Desktop"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Assistant": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Assistant"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Field report"
+      ]
+    ],
+    "dark-Files": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Files"
+      ],
+      [
+        "heading",
+        "Files"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace files"
+      ],
+      [
+        "navigation",
+        "Folder path"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Memory": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Memory"
+      ],
+      [
+        "heading",
+        "Memory"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Memory Manager"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Tasks": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Tasks"
+      ],
+      [
+        "heading",
+        "Tasks"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "status",
+        ""
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Task history"
+      ]
+    ],
+    "dark-Approvals": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Approvals"
+      ],
+      [
+        "heading",
+        "Approvals"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Workspace approvals"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Approval history"
+      ]
+    ],
+    "dark-Settings": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Settings"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Settings"
+      ],
+      [
+        "navigation",
+        "Settings sections"
+      ],
+      [
+        "heading",
+        "Appearance"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ],
+    "dark-Desktop": [
+      [
+        "banner",
+        ""
+      ],
+      [
+        "complementary",
+        ""
+      ],
+      [
+        "main",
+        "Desktop"
+      ],
+      [
+        "heading",
+        "Desktop"
+      ],
+      [
+        "status",
+        "Workspace available"
+      ],
+      [
+        "navigation",
+        "Applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ],
+      [
+        "heading",
+        "Desktop tools"
+      ]
+    ],
+    "Manage conversations": [
+      [
+        "dialog",
+        "Manage conversations"
+      ],
+      [
+        "heading",
+        "Conversations"
+      ],
+      [
+        "heading",
+        "नोट्स LongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitleLongTitle"
+      ]
+    ],
+    "Application launcher": [
+      [
+        "dialog",
+        "Application launcher"
+      ],
+      [
+        "banner",
+        ""
+      ],
+      [
+        "heading",
+        "Command palette"
+      ],
+      [
+        "heading",
+        "Applications"
+      ],
+      [
+        "heading",
+        "Current chat"
+      ],
+      [
+        "heading",
+        "Files"
+      ]
+    ],
+    "Getting started": [
+      [
+        "dialog",
+        "Getting started"
+      ],
+      [
+        "heading",
+        "Getting started"
+      ],
+      [
+        "heading",
+        "Step 1 of 3 · Your workspace"
+      ]
+    ],
+    "notifications": [
+      [
+        "dialog",
+        "Notification Center"
+      ],
+      [
+        "heading",
+        "Notification Center"
+      ]
+    ],
+    "drawer": [
+      [
+        "dialog",
+        "Workspace navigation"
+      ],
+      [
+        "banner",
+        ""
+      ],
+      [
+        "navigation",
+        "Mobile applications"
+      ],
+      [
+        "heading",
+        "RECENT CHATS"
+      ]
+    ]
+  },
+  "metrics": {
+    "idle_heap": 3273436,
+    "fcp_ms": 400,
+    "idle_task_ms_16s": 2.73,
+    "idle_requests_16s": 1,
+    "resize_count": 28,
+    "resize_wall_ms": 475.4,
+    "layout_count": 56,
+    "layout_ms": 14.29,
+    "window_listeners": [
+      22,
+      22
+    ]
+  },
+  "errors": [],
+  "contrast": {
+    "light": [
+      {
+        "fg": "ink",
+        "bg": "surface",
+        "ratio": 15.482696975001078,
+        "minimum": 4.5
+      },
+      {
+        "fg": "secondary",
+        "bg": "surface",
+        "ratio": 7.830030846977848,
+        "minimum": 4.5
+      },
+      {
+        "fg": "muted",
+        "bg": "rail-bg",
+        "ratio": 5.45498749610318,
+        "minimum": 4.5
+      },
+      {
+        "fg": "action",
+        "bg": "selected",
+        "ratio": 5.63011434889229,
+        "minimum": 4.5
+      },
+      {
+        "fg": "surface",
+        "bg": "identity",
+        "ratio": 7.541908536279802,
+        "minimum": 4.5
+      },
+      {
+        "fg": "citation",
+        "bg": "surface",
+        "ratio": 7.035175884010925,
+        "minimum": 4.5
+      },
+      {
+        "fg": "error",
+        "bg": "surface",
+        "ratio": 6.920865601697027,
+        "minimum": 4.5
+      },
+      {
+        "fg": "success",
+        "bg": "surface",
+        "ratio": 7.137673181924121,
+        "minimum": 4.5
+      },
+      {
+        "fg": "warning",
+        "bg": "surface",
+        "ratio": 6.655803011206323,
+        "minimum": 4.5
+      },
+      {
+        "fg": "disabled-text",
+        "bg": "disabled",
+        "ratio": 5.764906710873379,
+        "minimum": 4.5
+      },
+      {
+        "fg": "border",
+        "bg": "surface",
+        "ratio": 4.177442580218507,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 6.855161840441355,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "surface-secondary",
+        "ratio": 6.316119688770073,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "rail-bg",
+        "ratio": 6.139905925889655,
+        "minimum": 3
+      }
+    ],
+    "dark": [
+      {
+        "fg": "ink",
+        "bg": "surface",
+        "ratio": 14.194374126147405,
+        "minimum": 4.5
+      },
+      {
+        "fg": "secondary",
+        "bg": "surface",
+        "ratio": 10.095080374063471,
+        "minimum": 4.5
+      },
+      {
+        "fg": "muted",
+        "bg": "rail-bg",
+        "ratio": 8.810649868337007,
+        "minimum": 4.5
+      },
+      {
+        "fg": "action",
+        "bg": "selected",
+        "ratio": 6.006243385072841,
+        "minimum": 4.5
+      },
+      {
+        "fg": "surface",
+        "bg": "identity",
+        "ratio": 9.903900357803439,
+        "minimum": 4.5
+      },
+      {
+        "fg": "citation",
+        "bg": "surface",
+        "ratio": 9.227281934198537,
+        "minimum": 4.5
+      },
+      {
+        "fg": "error",
+        "bg": "surface",
+        "ratio": 8.831207662936817,
+        "minimum": 4.5
+      },
+      {
+        "fg": "success",
+        "bg": "surface",
+        "ratio": 9.381142522402675,
+        "minimum": 4.5
+      },
+      {
+        "fg": "warning",
+        "bg": "surface",
+        "ratio": 9.685372726819677,
+        "minimum": 4.5
+      },
+      {
+        "fg": "disabled-text",
+        "bg": "disabled",
+        "ratio": 7.047575782680436,
+        "minimum": 4.5
+      },
+      {
+        "fg": "border",
+        "bg": "surface",
+        "ratio": 5.358228543634883,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "surface",
+        "ratio": 9.869236399714861,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "surface-secondary",
+        "ratio": 8.935522687285038,
+        "minimum": 3
+      },
+      {
+        "fg": "focus",
+        "bg": "rail-bg",
+        "ratio": 10.339890073777113,
+        "minimum": 3
+      }
+    ]
+  },
+  "control_access": {
+    "Assistant": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 7,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 7,
+        "misses": []
+      }
+    ],
+    "Files": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 9,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 9,
+        "misses": []
+      }
+    ],
+    "Memory": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 10,
+        "misses": []
+      }
+    ],
+    "Tasks": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 8,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 8,
+        "misses": []
+      }
+    ],
+    "Approvals": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 11,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 11,
+        "misses": []
+      }
+    ],
+    "Settings": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 10,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 10,
+        "misses": []
+      }
+    ],
+    "Desktop": [
+      {
+        "width": 320,
+        "height": 568,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 360,
+        "height": 800,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 412,
+        "height": 915,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1024,
+        "height": 768,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1280,
+        "height": 720,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1366,
+        "height": 768,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1536,
+        "height": 864,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 2560,
+        "height": 1440,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "checked": 5,
+        "misses": []
+      },
+      {
+        "width": 568,
+        "height": 320,
+        "checked": 5,
+        "misses": []
+      }
+    ]
+  },
+  "entry_assets": [
+    "/assets/index-B8-Aj8Ed.js",
+    "/assets/index-jCKEtxo8.css"
+  ],
+  "bundles": {
+    ".js": 241462,
+    ".css": 34790
+  }
+}

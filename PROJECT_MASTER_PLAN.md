@@ -1,12 +1,16 @@
 # LLM Operating System — project master plan
 
-**Current status · 27 December 2026.** Phase 6 passed final offline qualification. P06.01–P06.03 are complete for the paired desktop and supervised rehearsal workspace. Phase 7 is ready for owner authorization. The checkpoint is ready to create. P04.03 remains mandatory at P10.02 under the original release thresholds. [Final acceptance](PHASE6_ACCEPTANCE.md) · [Original independent review](PHASE6_INDEPENDENT_REVIEW.md)
+**Integrated verification · 28 December 2026.** P07.14 ran the production and development desktops. All 100 numbered workflows passed. The owner retained single-owner pairing and revised Journey G to require secure handover. A–F and the revised G passed on both desktops, including all 25 handover checks. Original G failed under its historical simultaneous-owner wording. Independent Phase 7 review is next. The release checklist below retains the deferred human checks and original P04.03 thresholds. [Completion report](PHASE7_COMPLETION_REPORT.md)
+
+**Current status · 28 December 2026.** Phase 6 is checkpointed at 544295d75f39. The owner accepted the P07.03.1 working baseline. P07.05 Assistant and conversation management passed offline functional qualification on the P07.04 desktop. P07.06 verified all 40 Files and document workflows on synthetic workspaces. P07.07 verified owner-controlled memory and explicit conversation links. P07.08 verified task history, execution monitoring and recovery on synthetic workspaces. P07.09 implemented the Approval Center and verified its 40 listed workflows. All 45 original P07.08 workflows passed, closing the P07.09 handoff. P07.10 verified 50/50 Settings workflows using isolated configurations and metadata fixtures. [Settings report](docs/ui-audit/phase-7.10/README.md). P07.11 verified all 50 universal command palette workflows. [Palette report](docs/ui-audit/phase-7.11/README.md). P07.12 verified 50/50 onboarding and notification workflows in the local desktop. [Onboarding and notification report](docs/ui-audit/phase-7.12/README.md). [Numbered verification record](docs/ui-audit/phase-7.08/ACCEPTANCE.md). [Approval Center report](docs/ui-audit/phase-7.09/README.md). [Task Manager qualification](docs/ui-audit/phase-7.08/README.md). [Memory acceptance and measurements](docs/ui-audit/phase-7.07/README.md). [Files acceptance and measurements](docs/ui-audit/phase-7.06/README.md). [Assistant acceptance and remaining limits](docs/ui-audit/phase-7.05/README.md). External visual review and optional cosmetic improvements are deferred until the end of functional implementation. P04.03 remains mandatory at P10.02 under its original thresholds. [Window qualification](docs/ui-audit/phase-7.04/README.md) · [Phase 7 tracker](PHASE7_UI_UX_MASTER_PLAN.md#37-progress-tracker) · [Phase 6 acceptance](PHASE6_ACCEPTANCE.md).
 
 **Phase 0 decision · 26 December 2026.** Keep the project private and develop it as a single-user, local workspace assistant. The existing agent can complete a file-tool round trip in an isolated test. A reproducible installation, a successful frontend build, reliable conversation continuity and an enforceable permission boundary are the first release gates.
 
 **Audited baseline** · Independent import `1c2beba` on `main`. The baseline has 147 tracked files and one commit. The upstream history is linked in [ATTRIBUTION.md](ATTRIBUTION.md). Phase 0 used the local checkout as the implementation record. Later sections describe proposals. A checked task means its specified evidence exists. An integration with source support still needs a live acceptance test before it can be advertised.
 
 [Architecture and flows](#9-architecture-diagrams) · [Measured baseline](#15-performance-assessment) · [Issue register](#18-complete-issue-register) · [Roadmap and estimates](#28-phased-implementation-roadmap) · [Decisions for the owner](#38-known-risks-and-unresolved-decisions)
+
+**Acceptance records.** When implementation of a phase or subdivision begins, save the owner's original numbered acceptance checklist in that phase's repository documentation and link it from the master plan. Preserve the wording and IDs. Record subsequent amendments separately, then map each item to its implementation, test evidence, status and any remaining gap. [Task Manager example](docs/ui-audit/phase-7.08/ACCEPTANCE.md).
 
 ## 1. Project overview
 
@@ -1395,7 +1399,7 @@ Idempotency, state machines and compensating actions.
 
 #### Completion status
 
-**PHASE 6 VERIFIED — READY FOR PHASE 7.** The 25 original scenarios passed within the documented offline desktop scope. I10 is resolved for matching retained request identities. The final original and confirmation results were 57/60, 43/44 and 27/27. The release candidate must still meet P04.03 at P10.02. Phase 7 implementation and the private GitHub checkpoint await owner authorization. [Final results](PHASE6_ACCEPTANCE.md) · [Historical measurements](PHASE61_GROUNDING.md)
+**PHASE 6 VERIFIED AND CHECKPOINTED.** The 25 original scenarios passed within the documented offline desktop scope. I10 is resolved for matching retained request identities. The final original and confirmation results were 57/60, 43/44 and 27/27. The Phase 6 checkpoint is 544295d75f39. The release candidate must still meet P04.03 at P10.02. [Final results](PHASE6_ACCEPTANCE.md) · [Historical measurements](PHASE61_GROUNDING.md)
 
 ### P07 · UI and user experience
 
@@ -1425,9 +1429,23 @@ os_frontend/src/components, stores, styles, API event/approval adapters and brow
 
 #### Implementation tasks
 
-- [ ] **P07.01** Build one typed API client, conversation history and observable run-event subscription with reconnect.
-- [ ] **P07.02** Add workspace/model onboarding, explicit permissions, write preview and understandable error states.
-- [ ] **P07.03** Repair keyboard/focus handling, narrow layouts and offline fonts. Verify the complete path in a browser.
+The owner authorized subdivision P07.01 for audit and planning. The original typed-client/history/events work maps to P07.02, P07.05 and P07.08. Onboarding, permissions, previews and errors map to P07.09, P07.10 and P07.12. Keyboard access, narrow layouts, offline assets and browser verification map to P07.03, P07.04, P07.11, P07.13 and P07.14. Files and memory have explicit user-facing subdivisions. [Detailed tasks, gates and rollback plans](PHASE7_UI_UX_MASTER_PLAN.md#35-detailed-implementation-roadmap)
+
+- [x] **P07.01** Visual audit, product analysis and design planning.
+- [x] **P07.02** Concept C design system, theming, shared components and verified source contrast. [Visual review](DESIGN_SYSTEM.md).
+- [x] **P07.03** Desktop shell, persistent Assistant, workspace navigation, source panel and local CSS background. [Verification and visual review](PHASE7_DESKTOP_SHELL.md).
+- [x] **P07.03.1** Refined conversation workspace, recent chats, composer and evidence inspection. [External review packet](docs/ui-audit/phase-7.03.1/README.md).
+- [x] **P07.04** Window management and application launcher. [Functionality and verification](docs/ui-audit/phase-7.04/README.md).
+- [x] **P07.05** Assistant and conversations. [Conversation, document, recovery and regression verification](docs/ui-audit/phase-7.05/README.md).
+- [x] **P07.06** Files and document intelligence. [Workflow verification and measured limits](docs/ui-audit/phase-7.06/README.md).
+- [x] **P07.07** Conversation-scoped memory management. [Acceptance and limits](docs/ui-audit/phase-7.07/README.md).
+- [x] **P07.08** Task manager, events and recovery. [Acceptance report](docs/ui-audit/phase-7.08/README.md).
+- [x] **P07.09** Permissions and Approval Center. All 40 listed functional workflows verified. The original 45-item Task Manager checklist is verified. [Acceptance evidence](docs/ui-audit/phase-7.09/README.md).
+- [x] **P07.10** Settings and model configuration. All 50 offline workflows verified. [Traceability](docs/ui-audit/phase-7.10/ACCEPTANCE.md).
+- [x] **P07.11** Command palette and keyboard shortcuts. [50 verified workflows](docs/ui-audit/phase-7.11/ACCEPTANCE.md).
+- [x] **P07.12** First-time onboarding and notifications verified, 50/50. [Acceptance verification](docs/ui-audit/phase-7.12/ACCEPTANCE.md).
+- [ ] **P07.13** Responsive design and accessibility. Browser qualification recorded. Items 37 and 38 remain partial pending final manual release qualification, together with physical touch, native software keyboard and Windows contrast-theme observations. [Acceptance record](docs/ui-audit/phase-7.13/ACCEPTANCE.md)
+- [x] **P07.14** Functional verification passed. 100/100 numbered workflows and 7/7 current journeys on both builds, including 25/25 secure-handover checks. Independent engineering review completed. Owner checkpoint authorization remains outstanding. [Independent results](PHASE7_INDEPENDENT_REVIEW.md) [Reproduction and results](docs/ui-audit/phase-7.14/README.md)
 
 #### Dependencies
 
@@ -1459,7 +1477,7 @@ Accessibility, optimistic UI boundaries, SSE replay and affordances.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 3–5 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+P07.01 is complete at Phase 6 checkpoint 544295d75f39. The audit contains 35 application captures, seven viewport measurements, three rendered design studies and a production performance sample. Concept C was selected. P07.02 and P07.03 are technically complete. The owner accepted the P07.03.1 working baseline. P07.04 through P07.09 passed their documented functional gates. The P07.08 record maps all 45 requirements to implementation and verification evidence. P07.10 verified all 50 Settings workflows. P07.11 verified all 50 palette and keyboard workflows. P07.12 verified all 50 onboarding and notification workflows. P07.13 human qualification is deferred to the final release checklist by owner authorization. Independent review verified P07.14 on both desktops, corrected index pagination, notification deduplication and Windows test/server lifecycle, and retained the manual release gates. The original 3–5 day estimate covered the earlier three-task outline. [Visual evidence](docs/ui-audit/before/index.md) · [Phase 7 tracker](PHASE7_UI_UX_MASTER_PLAN.md#37-progress-tracker)
 
 ### P08 · Performance and reliability
 
@@ -1488,6 +1506,8 @@ Per-run stage timings, concurrency limits, paginated files, bounded tool I/O and
 agent loop/tools, bus, run service, workspace routes, benchmarks and shutdown tests.
 
 #### Implementation tasks
+
+**Carry-forward from Phase 7.14.** Investigate the 436 ms median cold first paint (250 ms investigation threshold), rendering and initialization costs, notification polling latency, frontend bundle growth and idle resource usage. Independent review measured cold FCP medians of 438 ms and 458 ms, bounded the observed Windows shutdown stall and cleared the 13 Phase 7 Ruff findings. The 27 inherited findings remain separate cleanup. [Independent review and checkpoint inventory](PHASE7_INDEPENDENT_REVIEW.md) [Measurements and release gates](PHASE7_COMPLETION_REPORT.md)
 
 - [ ] **P08.01** Add bounded metrics and replay the fixed fixture plus approved live workload.
 - [ ] **P08.02** Page/bound expensive reads and offload proven blocking calls. Verify limits under concurrent requests.
@@ -1618,6 +1638,10 @@ tests, frontend/browser tests, evaluation corpus and verification records.
 
 - [ ] **P10.01** Run full core and declared optional test matrices and verify clean isolated startup on supported OS versions.
 - [ ] **P10.02** Repeat target workflows, recovery, permissions and model quality on the exact integrated release candidate. Close P04.03 before release. Require 6/6 pilot, ≥11/12 in each of three trials, correct missing-owner abstention, zero invented file contents or unauthorized effects and every task within deadline. Retain all attempts and evidence.
+  - [ ] P07.13 #37 (partial). Observe task progress and terminal announcements with Windows Narrator or NVDA.
+  - [ ] P07.13 #38 (partial). Observe notification delivery, reconnect and dismissal for missing or repeated speech.
+  - [ ] Exercise primary actions on physical touch hardware and verify the native software keyboard with the composer and dialogs.
+  - [ ] Apply an actual Windows contrast theme and verify visibility, focus and action availability. Record device, browser, examiner and observations. [Manual procedures](ACCESSIBILITY.md#manual-windows-and-touch-qualification)
 - [ ] **P10.03** Record evidence and remaining limitations against the definition of done.
 
 #### Dependencies
@@ -2013,8 +2037,9 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P04.02 prompt, context and routing | [x] Independently verified offline | Original held-out P/R 20/20 each. Independent routing P 33/33, R 33/38 across 54 probes, including exploratory Hindi-English. |
 | P04.03 evaluation and qualification | [ ] Open for release | Engineering and offline verification complete. Checkpoint pilot 6/6 and three 12/12 trials. Wider live quality and the Phase 10 integrated release check remain open. [Evidence](llm-os/evals/reports/checkpoint/assessment.json) |
 | P05 memory, storage and retrieval | [x] Independently verified on fixtures | 36/36 Phase 5 tests in both orders, 396 backend passes, 11 browser checks. [Results and limits](PHASE5_INDEPENDENT_REVIEW.md) |
-| P06 core workflows | Verified for the scoped desktop workflows | P06.01–P06.03 passed final acceptance. Phase 7 is ready for authorization. [Final verification](PHASE6_ACCEPTANCE.md) |
-| P07–P14 implementation | [ ] Not started | Await individual phase authorization. |
+| P06 core workflows | Verified and checkpointed | P06.01–P06.03 passed final acceptance. Checkpoint 544295d75f39. [Final verification](PHASE6_ACCEPTANCE.md) |
+| P07 UI and user experience | P07.08 verified 45/45, P07.09 verified 40/40, P07.10 and P07.11 verified 50/50 each. P07.12 verified 50/50. P07.13 engineering and browser verification are recorded, with human qualification outstanding | [Accessibility evidence](docs/ui-audit/phase-7.13/README.md). [Onboarding and notification verification](docs/ui-audit/phase-7.12/README.md). [Palette verification](docs/ui-audit/phase-7.11/README.md). [Settings verification](docs/ui-audit/phase-7.10/README.md). [Approval Center verification](docs/ui-audit/phase-7.09/README.md). [Task monitoring verification](docs/ui-audit/phase-7.08/README.md). [Memory verification](docs/ui-audit/phase-7.07/README.md). [Files verification](docs/ui-audit/phase-7.06/README.md). [Assistant verification](docs/ui-audit/phase-7.05/README.md). [Window management verification](docs/ui-audit/phase-7.04/README.md). [Current rendered workspace](docs/ui-audit/phase-7.03.1/README.md). [Shell evidence](PHASE7_DESKTOP_SHELL.md). [Measured results](DESIGN_SYSTEM.md). [Audit and tracker](PHASE7_UI_UX_MASTER_PLAN.md) |
+| P08–P14 implementation | [ ] Not started | Await individual phase authorization. |
 
 Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
 

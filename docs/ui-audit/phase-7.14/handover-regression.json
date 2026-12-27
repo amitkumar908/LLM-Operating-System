@@ -1,0 +1,101 @@
+{
+  "baseline": "509 passed, 1 optional Matrix skip",
+  "groups": {
+    "core": {
+      "exit_code": 0,
+      "observed": "509 passed, 1 skipped in 43.96s"
+    },
+    "permissions": {
+      "exit_code": 0,
+      "observed": "54 passed in 5.80s"
+    },
+    "phase5": {
+      "exit_code": 0,
+      "observed": "36 passed in 6.85s"
+    },
+    "phase6": {
+      "exit_code": 0,
+      "observed": "21 passed in 5.52s"
+    },
+    "recovery": {
+      "exit_code": 0,
+      "observed": "5 passed in 11.50s"
+    },
+    "reliability": {
+      "exit_code": 0,
+      "observed": "55 passed in 2.41s"
+    },
+    "contracts": {
+      "exit_code": 0,
+      "observed": "100 passed in 14.09s"
+    },
+    "assistant": {
+      "exit_code": 0,
+      "observed": "6 passed in 26.37s"
+    },
+    "tasks": {
+      "exit_code": 0,
+      "observed": "6 passed in 26.31s"
+    },
+    "task-checklist": {
+      "exit_code": 0,
+      "observed": "6 passed in 24.06s"
+    },
+    "approvals": {
+      "exit_code": 0,
+      "observed": "4 passed in 20.29s"
+    },
+    "settings": {
+      "exit_code": 0,
+      "observed": "4 passed in 17.29s"
+    },
+    "memory": {
+      "exit_code": 0,
+      "observed": "4 passed in 21.36s"
+    },
+    "files": {
+      "exit_code": 0,
+      "observed": "4 passed in 27.45s"
+    },
+    "palette": {
+      "exit_code": 0,
+      "observed": "5 passed in 27.88s"
+    },
+    "onboarding": {
+      "exit_code": 0,
+      "observed": "10 passed in 86.32s"
+    },
+    "browser": {
+      "exit_code": 1,
+      "observed": "1 failed, 12 passed in 45.99s"
+    },
+    "browserfinal": {
+      "exit_code": 0,
+      "observed": "13 passed in 49.40s"
+    }
+  },
+  "browser_initial_failure": "Development fixture port 8000 already in use by the independent development journey. One fixture start failed, 12 tests passed. Repeated complete group after port release.",
+  "frontend_build": {
+    "command": "npm.cmd run build",
+    "typecheck": "tsc -b",
+    "exit_code": 0
+  },
+  "integrated": {
+    "production": {
+      "journeys_A_through_F": 6,
+      "revised_G": 25
+    },
+    "development": {
+      "journeys_A_through_F": 6,
+      "revised_G": 25
+    }
+  },
+  "static_checks": {
+    "new_python_verifier_ruff": "passed",
+    "new_python_verifier_format": "passed",
+    "new_python_verifier_compilation": "passed",
+    "tracked_and_staged_git_whitespace": "passed",
+    "new_evidence_whitespace_and_links": "passed",
+    "repository_ruff_findings": 40
+  }
+}

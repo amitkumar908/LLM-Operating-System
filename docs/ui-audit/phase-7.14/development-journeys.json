@@ -1,0 +1,31 @@
+{
+  "A": {
+    "assertions_passed": true,
+    "observation": "Guide, Files, saved/reloaded synthetic model selection, explicit local profile restart, saved response and restored receipt"
+  },
+  "B": {
+    "assertions_passed": true,
+    "observation": "Indexed file, grounded reply, cited lines, original preview and stale-version refusal after a real byte change"
+  },
+  "C": {
+    "assertions_passed": true,
+    "observation": "Unlinked, linked, corrected and forgotten context captured at the provider; restarted database excluded the forgotten value"
+  },
+  "D": {
+    "assertions_passed": true,
+    "observation": "Two distinct edit previews, rejected bytes unchanged, approved bytes exact, one completed receipt, history and notification"
+  },
+  "E": {
+    "assertions_passed": true,
+    "observation": "Minimized running Assistant, Files, Tasks, refresh, re-pair, cancellation notice and one unreplayed durable run after restart"
+  },
+  "F": {
+    "assertions_passed": true,
+    "observation": "Live backend stopped during a run, disconnection shown, re-paired same origin, SQLite checks clean, one cancelled receipt"
+  },
+  "G": {
+    "assertions_passed": true,
+    "observation": "Second pairing revoked first tab; current owner sent concurrent matching requests, one receipt; expiry removed protected views",
+    "simultaneously_authorized_tabs": false
+  }
+}

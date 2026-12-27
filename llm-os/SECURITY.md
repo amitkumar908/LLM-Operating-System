@@ -1,5 +1,7 @@
 # Security Policy
 
+The paired Approval Center reads workspace-scoped metadata. Its history excludes one-shot API conversations, transcript content, credentials and proposed file bodies. The pending preview is bound to the current session, workspace and exact operation. Inspecting an approval history row never restores authority. Permanent file changes remain confined to the app-owned rehearsal workspace. Deleting a linked saved conversation also removes its rehearsal records. Connector and cloud decisions use the existing bounded, process-local audit log. [Approval Center verification](../docs/ui-audit/phase-7.09/README.md).
+
 The independent Phase 6 review exercised paired run access, cross-workspace separation, deletion of run events with their conversation and single-use rehearsal approvals. Progress pages contain run ID, sequence, time and event kind. A second paired tab replaces the first tab’s session. Expiration returns the first tab to pairing and clears desktop state. [Verification scope and limitations](../PHASE6_INDEPENDENT_REVIEW.md)
 
 ## Windows local workspace
@@ -140,6 +142,14 @@ $sampleSettings = @{agents=@{defaults=@{workspace=$sampleDocs}}; providers=@{ope
 ```
 
 Independent results were 217 backend passes with one optional Matrix skip, 54 focused passes, seven browser/proxy/loopback passes and one real local MCP smoke pass. Both production builds and the offline installed-wheel check passed. Backend-wide Ruff still reports 34 findings. Changed Python files and critical rules passed. [Findings, scope and measured timings](../PROJECT_MASTER_PLAN.md#independent-phase-3-report)
+
+## Paired Settings and model inventory
+
+The operator can inspect Ollama through a fixed backend destination at `http://127.0.0.1:11434`. Inventory uses only tags, process-list and model-description requests. The bounded transport disables redirects and environment proxies. A metadata check has a five-second deadline. Merely opening Settings reads application status. It does not contact a model service. Ordinary desktop inference remains limited to the loopback provider.
+
+The Settings editor submits the revision it read. A conflict requires a fresh read and a deliberate edit. Credentials are write-only. Removing the OpenAI document credential requires confirmation in the UI. Credential status, protected migration, atomic replacement and independent single-document authorization continue to use the Phase 3 mechanisms. The clipboard diagnostic contains a fixed list of version, profile and readiness fields.
+
+A document-directory change requires an existing permitted local directory, backend restart and fresh pairing. The app leaves source documents in place. Workspace-specific database access and approval authority are re-established on startup. [Phase 7.10 verification](../docs/ui-audit/phase-7.10/ACCEPTANCE.md)
 
 ## Reporting a Vulnerability
 
@@ -407,3 +417,9 @@ For the latest security updates and announcements, check:
 See LICENSE file for details.
 
 </details>
+
+## Single-owner handover
+
+The project owner retained one independently paired local owner. Each successful pairing replaces the backend bearer and owner identifier, invalidates outstanding approval previews and starts a fresh notice history. Tabs share an origin but hold credentials in separate JavaScript memory. The application offers neither shared-token tab access nor separate user accounts. A stale tab can display previously delivered information until it observes a protected 401. A restart also requires fresh pairing. Bearers, terminal codes and approval receipts are unsuitable for inclusion in diagnostics.
+
+A saved conversation and its runs belong to the authorized workspace. Reading a retained receipt requires current authority. An accepted run keeps the original owner's execution checks. A provider call already in flight may take time to return. Its result must pass authorization before it can become a saved answer. Queued work checks the owner before starting the provider. Under a replacement pairing, the former owner's requests receive 401 and the current owner's attempt to reuse an invalidated approval receives 409. [Run-level and on-disk verification](../docs/ui-audit/phase-7.14/JOURNEY_G_REVIEW.md)

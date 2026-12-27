@@ -1,0 +1,12 @@
+{
+  "development": {
+    "total": 14,
+    "passed": 14,
+    "missed": []
+  },
+  "confirmation": {
+    "total": 16,
+    "passed": 16,
+    "missed": []
+  }
+}

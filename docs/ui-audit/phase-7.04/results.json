@@ -1,0 +1,71 @@
+{
+  "viewports": [
+    [
+      1920,
+      1080,
+      2
+    ],
+    [
+      1536,
+      864,
+      2
+    ],
+    [
+      1366,
+      768,
+      2
+    ],
+    [
+      1280,
+      720,
+      2
+    ],
+    [
+      1024,
+      768,
+      2
+    ],
+    [
+      768,
+      1024,
+      1
+    ],
+    [
+      390,
+      844,
+      1
+    ],
+    [
+      360,
+      800,
+      1
+    ]
+  ],
+  "ten_windows": {
+    "drag_steps": 12,
+    "renderer_task_ms": 36.74,
+    "workspace_requests_during_drag": 0
+  },
+  "native_zoom": {
+    "width": 674,
+    "height": 336,
+    "dpr": 2
+  },
+  "session_edges": [
+    "pending approval retained keyboard focus and rejection preserved disk",
+    "local minimize and restore during backend outage",
+    "expired bearer unmounted windows",
+    "same-origin replacement cleared prior files and selection"
+  ],
+  "browser_sessions": [
+    {
+      "name": "window workflows",
+      "requests": 93,
+      "external": 0,
+      "errors": 0,
+      "console": [],
+      "failures": [],
+      "http": []
+    }
+  ]
+}

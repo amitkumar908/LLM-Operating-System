@@ -1,0 +1,322 @@
+[
+  {
+    "file": "auto_commit.py",
+    "line": 55,
+    "rule": "PLW1510",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`subprocess.run` without explicit `check` argument"
+  },
+  {
+    "file": "auto_commit.py",
+    "line": 67,
+    "rule": "PLW1510",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`subprocess.run` without explicit `check` argument"
+  },
+  {
+    "file": "docs/ui-audit/capture.py",
+    "line": 5,
+    "rule": "F401",
+    "classification": "maintainability",
+    "origin": "Phase 7",
+    "message": "`os` imported but unused"
+  },
+  {
+    "file": "docs/ui-audit/capture.py",
+    "line": 86,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/inspect_layout.py",
+    "line": 13,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/inspect_layout.py",
+    "line": 76,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.02/verify.py",
+    "line": 166,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.02/verify.py",
+    "line": 190,
+    "rule": "B023",
+    "classification": "maintainability",
+    "origin": "Phase 7",
+    "message": "Function definition does not bind loop variable `cdp`"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03.1/verify.py",
+    "line": 272,
+    "rule": "B023",
+    "classification": "maintainability",
+    "origin": "Phase 7",
+    "message": "Function definition does not bind loop variable `cdp`"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03.1/verify.py",
+    "line": 298,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03/before.py",
+    "line": 2,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03/before.py",
+    "line": 15,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03/verify.py",
+    "line": 222,
+    "rule": "B023",
+    "classification": "maintainability",
+    "origin": "Phase 7",
+    "message": "Function definition does not bind loop variable `cdp`"
+  },
+  {
+    "file": "docs/ui-audit/phase-7.03/verify.py",
+    "line": 238,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "docs/ui-audit/render.py",
+    "line": 2,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "Phase 7",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/nanobot/channels/dingtalk.py",
+    "line": 207,
+    "rule": "E701",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Multiple statements on one line (colon)"
+  },
+  {
+    "file": "llm-os/nanobot/channels/dingtalk.py",
+    "line": 208,
+    "rule": "E701",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Multiple statements on one line (colon)"
+  },
+  {
+    "file": "llm-os/nanobot/channels/dingtalk.py",
+    "line": 209,
+    "rule": "E701",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Multiple statements on one line (colon)"
+  },
+  {
+    "file": "llm-os/nanobot/channels/dingtalk.py",
+    "line": 319,
+    "rule": "E701",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Multiple statements on one line (colon)"
+  },
+  {
+    "file": "llm-os/nanobot/channels/dingtalk.py",
+    "line": 320,
+    "rule": "E701",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Multiple statements on one line (colon)"
+  },
+  {
+    "file": "llm-os/nanobot/channels/feishu.py",
+    "line": 3,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/nanobot/channels/feishu.py",
+    "line": 302,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/nanobot/channels/feishu.py",
+    "line": 342,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/nanobot/channels/manager.py",
+    "line": 10,
+    "rule": "F401",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`nanobot.bus.events.OutboundMessage` imported but unused"
+  },
+  {
+    "file": "llm-os/nanobot/channels/matrix.py",
+    "line": 17,
+    "rule": "F401",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`nio.ContentRepositoryConfigError` imported but unused; consider using `importlib.util.find_spec` to test for availability"
+  },
+  {
+    "file": "llm-os/nanobot/channels/qq.py",
+    "line": 72,
+    "rule": "N806",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Variable `BotClass` in function should be lowercase"
+  },
+  {
+    "file": "llm-os/nanobot/channels/slack.py",
+    "line": 5,
+    "rule": "F401",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`typing.Any` imported but unused"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 1,
+    "rule": "F401",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "`asyncio` imported but unused"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 26,
+    "rule": "W293",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Blank line contains whitespace"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 46,
+    "rule": "W293",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Blank line contains whitespace"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 47,
+    "rule": "N806",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Variable `MockSession` in function should be lowercase"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 48,
+    "rule": "N806",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Variable `MockHistory` in function should be lowercase"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 48,
+    "rule": "F841",
+    "classification": "maintainability",
+    "origin": "unchanged Phase 6 file",
+    "message": "Local variable `MockHistory` is assigned to but never used"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 50,
+    "rule": "W293",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Blank line contains whitespace"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 52,
+    "rule": "W293",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Blank line contains whitespace"
+  },
+  {
+    "file": "llm-os/tests/test_cli_input.py",
+    "line": 54,
+    "rule": "W293",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Blank line contains whitespace"
+  },
+  {
+    "file": "llm-os/tests/test_consolidate_offset.py",
+    "line": 3,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/tests/test_context_prompt_cache.py",
+    "line": 3,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/tests/test_email_channel.py",
+    "line": 1,
+    "rule": "I001",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Import block is un-sorted or un-formatted"
+  },
+  {
+    "file": "llm-os/tests/test_task_cancel.py",
+    "line": 24,
+    "rule": "N806",
+    "classification": "stylistic",
+    "origin": "unchanged Phase 6 file",
+    "message": "Variable `MockSubMgr` in function should be lowercase"
+  }
+]

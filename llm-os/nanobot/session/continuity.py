@@ -69,9 +69,17 @@ def recent(store, cid, limit=16):
     return conv, runs, memories
 
 
-def context(store, cid, prompt):
+def context(store, cid, prompt, *, include_target=False, message_limit=None):
     start = time.perf_counter()
     conv, runs, memories = recent(store, cid)
+    if message_limit is not None:
+        # Keep whole turns so a retained tool result always has its original call.
+        remaining = message_limit
+        for index, (_, messages, _) in enumerate(runs):
+            remaining -= len(messages)
+            if remaining < 0:
+                runs = runs[:index]
+                break
     eligible = [(ms, v) for run, ms, v in runs[:6] if v and time.time() - run["created"] < 86400]
     prior, paths = eligible[0] if eligible else ([], {})
     query_terms = set(re.findall(r"\w{4,}", prompt.casefold())) - FUNCTION_WORDS
@@ -87,6 +95,7 @@ def context(store, cid, prompt):
         )
     )
     clarification = None
+    target = None
     current = prompt
     if follow:
         if len(paths) != 1:
@@ -152,7 +161,12 @@ def context(store, cid, prompt):
         "omitted_memory": len(memories) - min(4, len(matching)),
         "context_ms": round(1000 * (time.perf_counter() - start), 3),
     }
-    return conv["revision"], history, current, clarification, bool(matching) or inherited, metrics
+    result = conv["revision"], history, current, clarification, bool(matching) or inherited, metrics
+    if include_target:
+        previous_prompt = next((m["content"] for m in prior if m["role"] == "user"
+                                and any(m is included for included in history)), "")
+        return (*result, target, previous_prompt)
+    return result
 
 
 async def supported_quotes(agent, history, prompt, candidates, usage):
@@ -229,8 +243,38 @@ async def owned_io(fn, *args, **kwargs):
         raise
 
 
+def compare_passages(question, selections, paths):
+    from nanobot.session.grounding import answer as assess
+    from nanobot.session.grounding import interpret
+    from nanobot.session.storage import path_key
+
+    needs = interpret(question)
+    named_fact = any(need.anchors and need.field != "unknown" for need in needs)
+    evidence, parts = [], []
+    for path in paths:
+        scoped = [(hit, quote) for hit, quote in selections if path_key(hit["path"]) == path_key(path)]
+        if named_fact:
+            _, text, hits = assess(question, scoped)
+        else:
+            hits = [hit for hit, _ in scoped]
+            text = "\n".join(quote for _, quote in scoped)
+        evidence.extend(hits)
+        parts.append((text if named_fact else path + "\n" + text) if hits else path + "\nNo current supporting passage.")
+    status = None
+    if not evidence:
+        status = "insufficient"
+    elif len({hit["path"] for hit in evidence}) < 2:
+        status = "partial"
+    elif named_fact:
+        status, assessment, _ = assess(question, selections)
+        if status in {"conflicting", "partial"}:
+            parts.append(assessment.split("\n", 1)[0])
+    return status, "Selected passages for comparison\n\n" + "\n\n".join(parts), evidence
+
+
 async def saved_turn(
-    store, agent, cid, prompt, authorized, search_query=None, evidence_mode="excerpts", *, rid
+    store, agent, cid, prompt, authorized, search_query=None, evidence_mode="excerpts", *, rid, document=None,
+    compare_with=None, document_action=None,
 ):
     if evidence_mode == "select_quotes" and not search_query:
         raise ValueError("A search query is required for quote selection")
@@ -239,33 +283,59 @@ async def saved_turn(
     token = saved_versions.set(versions)
     usage = Usage()
     try:
-        revision, history, current, ask, dependent, metrics = await owned_io(
-            context, store, cid, prompt
+        revision, history, current, ask, dependent, metrics, prior_target, prior_prompt = await owned_io(
+            context, store, cid, prompt, include_target=True, message_limit=agent.memory_window if agent else None
         )
         if not authorized():
             raise PermissionError()
         evidence = []
         factual_status = None
-        if search_query:
+        if search_query and ask and not document:
+            factual_status, answer = "insufficient" if prior_target else "ambiguous", ask
+            fresh = [{"role": "assistant", "content": answer}]
+        elif search_query:
             # The explicit search mode quotes retrieved lines. Ranking alone cannot establish
             # whether a proposed fact follows from an excerpt.
+            question = prompt
+            if evidence_mode == "grounded" and prior_target and (not document or document == prior_target):
+                from nanobot.session.grounding import followup_question
+
+                question = followup_question(prompt, prior_prompt)
             with agent.tools.audit.operation(C.FILE_READ, decide(C.FILE_READ)):
-                if evidence_mode == "grounded":
-                    evidence = await owned_io(retrieval.search, store, search_query, 3, grounded=True)
+                if document_action == "overview":
+                    evidence = await owned_io(retrieval.overview, store, document)
+                elif compare_with:
+                    evidence = []
+                    for selected in (document, compare_with):
+                        evidence.extend(await owned_io(retrieval.search, store, search_query, 1,
+                                                       grounded=True, document=selected))
+                elif evidence_mode == "grounded":
+                    scope = document or prior_target
+                    options = {"document": scope} if scope else {}
+                    query = question if question != prompt and len(question) <= 512 else search_query
+                    evidence = await owned_io(retrieval.search, store, query, 3, grounded=True, **options)
                 else:
                     evidence = await owned_io(retrieval.search, store, search_query, 3)
             from nanobot.agent.progress import report
 
             report("retrieval_completed")
             selections = (
-                await supported_quotes(agent, history, prompt, evidence, usage)
+                await supported_quotes(agent, history, question, evidence, usage)
                 if evidence_mode in {"select_quotes", "grounded"}
                 else [(item, item["excerpt"]) for item in evidence]
             )
-            if evidence_mode == "grounded":
+            if compare_with:
+                factual_status, answer, evidence = compare_passages(question, selections, (document, compare_with))
+            elif document_action == "overview":
+                evidence = [item for item, _ in selections]
+                passages = "\n".join(quote for _, quote in selections)
+                answer = f"Extractive summary\n\n{document}\n" + (passages or "No current supporting passage.")
+                if not selections:
+                    factual_status = "insufficient"
+            elif evidence_mode == "grounded":
                 from nanobot.session.grounding import answer as grounded_answer
 
-                factual_status, answer, evidence = grounded_answer(prompt, selections)
+                factual_status, answer, evidence = grounded_answer(question, selections)
             else:
                 evidence = [item for item, _ in selections]
                 answer = "\n\n".join(

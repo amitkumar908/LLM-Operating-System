@@ -99,6 +99,7 @@ def refresh(store, paths, *, rebuild=False, lines=8, overlap=1):
         raise ValueError("Index selection or chunk options exceed limits")
     names = {path_key(relative(p)): relative(p) for p in paths}
     changed = 0
+    indexed_paths = []
     with store.tx(True) as db:
         fts = ensure_fts(db)
         if rebuild:
@@ -112,7 +113,7 @@ def refresh(store, paths, *, rebuild=False, lines=8, overlap=1):
                 forget_document(db, name)
                 continue
             text = data.decode("utf-8-sig")
-            if SECRET.search(text):
+            if "\x00" in text or SECRET.search(text):
                 forget_document(db, name)
                 continue
             version = hashlib.sha256(data).hexdigest()
@@ -120,6 +121,7 @@ def refresh(store, paths, *, rebuild=False, lines=8, overlap=1):
             prior = db.execute(
                 "SELECT version,lines,overlap FROM document WHERE id=?", (did,)
             ).fetchone()
+            indexed_paths.append(name)
             if prior and tuple(prior) == (version, lines, overlap) and not rebuild:
                 continue
             pieces = list(chunks(text, lines, overlap))
@@ -142,8 +144,43 @@ def refresh(store, paths, *, rebuild=False, lines=8, overlap=1):
     return {
         "documents": count,
         "changed": changed,
+        "indexed_paths": indexed_paths,
         "engine": "fts5-bm25" if fts else "bounded-lexical",
     }
+
+
+def index_page(store, offset, limit, selected=None):
+    store.boundary.path("")
+    with store.tx() as db:
+        count = db.execute("SELECT count(*) FROM document").fetchone()[0]
+        if selected is not None:
+            rows = db.execute("SELECT path,version FROM document WHERE path_key=?",
+                              (path_key(relative(selected)),)).fetchall()
+        else:
+            rows = db.execute("SELECT path,version FROM document ORDER BY path_key LIMIT ? OFFSET ?",
+                              (limit, offset)).fetchall()
+    items = []
+    for path, version in rows:
+        try:
+            data = store.boundary.read(path, PROCESS)
+            status = "indexed" if hashlib.sha256(data).hexdigest() == version else "outdated"
+        except (OSError, ValueError):
+            status = "unavailable"
+        items.append({"path": path, "status": status})
+    return {"documents": count, "items": items}
+
+
+def overview(store, document):
+    with store.tx() as db:
+        rows = db.execute(
+            "SELECT c.id,c.document,c.start_line,c.end_line,d.path,d.version FROM chunk c "
+            "JOIN document d ON c.document=d.id WHERE d.path_key=? ORDER BY c.start_line LIMIT ?",
+            (path_key(relative(document)), MAX_CHUNKS),
+        ).fetchall()
+        if not rows:
+            return []
+        picks = sorted({0, len(rows) // 2, len(rows) - 1})
+        return [hit for i in picks if (hit := validate(store, dict(rows[i])))]
 
 
 def remove(store, path):
@@ -151,7 +188,7 @@ def remove(store, path):
         forget_document(db, relative(path))
 
 
-def search(store, query, k=4, *, grounded=False):
+def search(store, query, k=4, *, grounded=False, document=None):
     terms = list(dict.fromkeys(term for term in words(query) if term not in STOPWORDS))[:16]
     if not 1 <= k <= 10 or len(query) > 512:
         raise ValueError("Query exceeds search limits")
@@ -165,15 +202,18 @@ def search(store, query, k=4, *, grounded=False):
         return []
     with store.tx() as db:
         fields = "c.id,c.start_line,c.end_line,c.text,d.id AS document,d.path,d.version"
+        selection = (path_key(relative(document)),) if document else ()
         if db.execute("SELECT 1 FROM sqlite_master WHERE name='terms'").fetchone():
-            sql = f"SELECT {fields}, -bm25(terms) AS score FROM terms JOIN chunk c ON c.id=terms.rowid JOIN document d ON d.id=c.document WHERE terms MATCH ? ORDER BY bm25(terms),d.path,c.start_line LIMIT ?"
+            scope = " AND d.path_key=?" if selection else ""
+            sql = f"SELECT {fields}, -bm25(terms) AS score FROM terms JOIN chunk c ON c.id=terms.rowid JOIN document d ON d.id=c.document WHERE terms MATCH ?{scope} ORDER BY bm25(terms),d.path,c.start_line LIMIT ?"
             rows = [
                 dict(r)
-                for r in db.execute(sql, (" OR ".join('"' + t + '"' for t in terms), k * 16))
+                for r in db.execute(sql, (" OR ".join('"' + t + '"' for t in terms), *selection, k * 16))
             ]
         else:
             rows = []
-            for r in db.execute(f"SELECT {fields} FROM chunk c JOIN document d ON d.id=c.document"):
+            scope = " WHERE d.path_key=?" if selection else ""
+            for r in db.execute(f"SELECT {fields} FROM chunk c JOIN document d ON d.id=c.document{scope}", selection):
                 freq = Counter(words(r["text"]))
                 score = sum(math.log1p(freq[t]) for t in terms)
                 if score:

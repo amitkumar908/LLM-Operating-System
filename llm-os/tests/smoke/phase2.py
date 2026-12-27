@@ -30,14 +30,17 @@ def isolated_environment(tmp_path, monkeypatch):
 
 
 @contextmanager
-def serve(app, port=0):
-    with socket.socket() as listener:
-        if os.name == "nt":
-            listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
-        listener.bind(("127.0.0.1", port))
+def serve(app, port=0, listener=None):
+    prebound = listener is not None
+    with listener or socket.socket() as listener:
+        if not prebound:
+            if os.name == "nt":
+                listener.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            listener.bind(("127.0.0.1", port))
         listener.listen()
         address = f"http://127.0.0.1:{listener.getsockname()[1]}"
-        server = uvicorn.Server(uvicorn.Config(app, log_level="warning"))
+        # Leave time inside the fixture's ten-second deadline for lifespan and lease cleanup.
+        server = uvicorn.Server(uvicorn.Config(app, log_level="warning", timeout_graceful_shutdown=5))
         worker = threading.Thread(target=server.run, kwargs={"sockets": [listener]}, daemon=True)
         worker.start()
         try:
@@ -50,7 +53,11 @@ def serve(app, port=0):
         finally:
             server.should_exit = True
             worker.join(timeout=10)
-            assert not worker.is_alive(), "Loopback fixture did not shut down"
+            if worker.is_alive():
+                state = server.server_state
+                pytest.fail(f"Loopback fixture did not shut down: {len(state.connections)} connections, "
+                            f"{len(state.tasks)} requests, lifespan shutdown received="
+                            f"{server.lifespan.shutdown_event.is_set()}")
 
 
 @contextmanager
@@ -76,7 +83,7 @@ def desktop(app):
             page.goto(origin)
             page.get_by_label("Pairing code").fill(app.state.sessions.code)
             page.get_by_role("button", name="Open workspace").click()
-            page.get_by_role("button", name="workspace", exact=True).wait_for()
+            page.get_by_role("button", name="Assistant", exact=True).wait_for()
             yield page
             assert not external and not errors, (external, errors)
 
@@ -88,6 +95,13 @@ def local_browser(playwright):
     ])
 
 
+def new_chat(page, title):
+    page.get_by_role("button", name="New chat", exact=True).click()
+    page.get_by_label("Conversation title").fill(title)
+    page.get_by_role("button", name="Create chat", exact=True).click()
+    page.get_by_role("option", name=title, exact=True).wait_for(state="attached")
+
+
 def test_read_only_desktop(tmp_path):
     folder = tmp_path / "ReviewFolder"
     folder.mkdir()
@@ -95,6 +109,7 @@ def test_read_only_desktop(tmp_path):
     note.write_text("Phase two browser fixture.", encoding="utf-8")
     app = create_app(workspace=tmp_path)
     with desktop(app) as page:
+        page.get_by_role("button", name="Desktop", exact=True).click()
         page.get_by_role("button", name="workspace", exact=True).click()
         page.get_by_role("button", name="ReviewFolder").click()
         page.locator(".dir-name").filter(has_text="note.txt").click()
@@ -121,12 +136,10 @@ def test_saved_terminal_restores_selected_conversation_after_pairing(tmp_path):
     app = create_app(workspace=docs, history_directory=tmp_path/"app", local_provider=Echo())
     with desktop(app) as page:
         def open_terminal():
-            page.get_by_role("button", name="workspace", exact=True).click()
-            page.get_by_text("Terminal", exact=True).last.click()
+            page.get_by_role("button", name="Assistant", exact=True).click()
         open_terminal()
-        page.once("dialog", lambda dialog: dialog.accept("Notebook"))
-        page.get_by_role("button", name="New saved conversation").click()
-        prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        new_chat(page, "Notebook")
+        prompt = page.get_by_label("Message",exact=True)
         page.get_by_role("option",name="Notebook").wait_for(state="attached")
         prompt.fill("Save this synthetic turn")
         prompt.press("Enter")
@@ -164,17 +177,15 @@ def test_saved_tabs_and_server_restart_on_same_origin(tmp_path):
         app.state.sessions.issue_code()
         page.get_by_label("Pairing code").fill(app.state.sessions.code)
         page.get_by_role("button",name="Open workspace").click()
-        page.get_by_role("button",name="workspace",exact=True).click()
-        page.get_by_text("Terminal",exact=True).last.click()
+        page.get_by_role("button", name="Assistant", exact=True).click()
 
     def create(page,title):
-        page.once("dialog",lambda dialog:dialog.accept(title))
-        page.get_by_role("button",name="New saved conversation").click()
+        new_chat(page, title)
         page.get_by_role("option",name=title).wait_for(state="attached")
         return page.get_by_label("Conversation",exact=True).input_value()
 
     def submit(page,prompt):
-        entry=page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        entry=page.get_by_label("Message",exact=True)
         entry.fill(prompt)
         entry.press("Enter")
         page.get_by_text("Fixture reply for "+prompt,exact=True).wait_for()
@@ -210,18 +221,20 @@ def test_saved_tabs_and_server_restart_on_same_origin(tmp_path):
             assert first.get_by_label("Conversation",exact=True).input_value()==one
             submit(first,"continued after restart")
             assert len(restarted.state.history.export(one)["runs"])==3
+        first.evaluate("id=>sessionStorage.setItem('llmos.selected-task.'+id, 'old-fixture-task')", one)
         switched=application(other)
         with serve(switched,port) as origin:
             open_paired(first,origin,switched)
             first.get_by_text("The selected conversation is unavailable in this workspace.").wait_for()
             assert first.get_by_label("Conversation",exact=True).input_value()==""
             assert switched.state.history.conversations()==[]
+            assert first.evaluate("id=>sessionStorage.getItem('llmos.selected-task.'+id)", one) is None
 
 
 def test_terminal_displays_model_failure_as_error(tmp_path):
     with desktop(create_app(workspace=tmp_path)) as page:
-        page.get_by_role("button", name="workspace", exact=True).click()
-        page.get_by_text("Terminal", exact=True).last.click()
+        page.get_by_role("button", name="Assistant", exact=True).click()
+        page.get_by_label("Conversation",exact=True).select_option("temporary")
         prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
         prompt.fill("Say hello")
         prompt.press("Enter")
@@ -243,9 +256,9 @@ def test_terminal_preserves_provider_error_codes(tmp_path):
             raise InferenceError(next(pending))
 
     with desktop(create_app(workspace=tmp_path, local_provider=Faults())) as page:
-        page.get_by_role("button", name="workspace", exact=True).click()
-        page.get_by_text("Terminal", exact=True).last.click()
-        prompt = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        page.get_by_role("button", name="Assistant", exact=True).click()
+        page.get_by_label("Conversation",exact=True).select_option("temporary")
+        prompt = page.get_by_label("Message",exact=True)
         for code in failures:
             prompt.fill("A short synthetic question")
             prompt.press("Enter")
@@ -262,7 +275,7 @@ def test_configured_settings(tmp_path):
     app = create_app(configured=True, config_reader=lambda: load_config(path, strict=True),
                      config_writer=lambda value: save_config(value, path))
     with desktop(app) as page:
-        page.locator(".ww-settings-btn").click()
+        page.get_by_role("button", name="Settings", exact=True).click()
         page.get_by_label("Max Tokens").fill("2048")
         with page.expect_request(lambda req: req.method == "PUT" and urlsplit(req.url).path == "/config") as sent:
             page.get_by_role("button", name="Save").click()
@@ -317,6 +330,7 @@ def test_approval_dialog_verifies_disk_effect_and_rejection():
     app = create_app(rehearsal=True)
     with desktop(app) as page:
         root = app.state.workspace
+        page.get_by_role("button", name="Approvals", exact=True).click()
         page.get_by_role("button", name="Actions", exact=True).click()
         page.get_by_label("Workspace file").fill("browser.txt")
         page.get_by_label("Proposed text").fill("synthetic browser approval")
@@ -337,51 +351,35 @@ def test_approval_dialog_verifies_disk_effect_and_rejection():
 
 
 def test_vite_development_proxy(tmp_path):
-    import shutil
-    import subprocess
-
+    from dev_desktop import development_desktop
     from playwright.sync_api import sync_playwright
 
-    frontend = Path(__file__).resolve().parents[3] / "os_frontend"
     app = create_app(workspace=tmp_path)
     (tmp_path / "development-note.txt").write_text("offline dev fixture")
-    dev = "http://127.0.0.1:5173"
-    with serve(app, port=8000), sync_playwright() as playwright:
-        with socket.socket() as check:
-            check.bind(("127.0.0.1", 5173))
-        node = subprocess.check_output([shutil.which("node"), "-p", "process.execPath"], text=True).strip()
-        process = subprocess.Popen([node, str(frontend / "node_modules/vite/bin/vite.js")],
-                                   cwd=frontend, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        try:
-            deadline = time.monotonic() + 10
-            with httpx.Client(trust_env=False) as probe:
-                while time.monotonic() < deadline and process.poll() is None:
-                    try:
-                        if probe.get(dev).is_success:
-                            break
-                    except httpx.ConnectError:
-                        time.sleep(.05)
-                else:
-                    pytest.fail("Development frontend did not start")
-            with local_browser(playwright) as browser:
-                page = browser.new_page()
-                page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc ==
-                           "127.0.0.1:5173" else route.abort())
-                page.goto(dev)
-                page.get_by_label("Pairing code").fill(app.state.sessions.code)
-                page.get_by_role("button", name="Open workspace").click()
-                page.get_by_role("button", name="workspace", exact=True).click()
-                page.get_by_role("button", name="development-note.txt").click()
-                page.get_by_text("offline dev fixture", exact=True).wait_for()
-        finally:
-            process.terminate()
-            process.wait(timeout=10)
+    with development_desktop() as fixture, fixture.serve(app) as dev, sync_playwright() as playwright:
+        with local_browser(playwright) as browser:
+            page = browser.new_page()
+            page.route("**/*", lambda route: route.continue_() if urlsplit(route.request.url).netloc ==
+                       urlsplit(dev).netloc else route.abort())
+            page.goto(dev)
+            page.get_by_label("Pairing code").fill(app.state.sessions.code)
+            page.get_by_role("button", name="Open workspace").click()
+            page.get_by_role("button", name="Files", exact=True).click()
+            page.get_by_text("development-note.txt", exact=True).click()
+            page.get_by_text("offline dev fixture", exact=True).wait_for()
+            page.get_by_role("button", name="Settings", exact=True).click()
+            page.get_by_role("button", name="Diagnostics", exact=True).click()
+            page.get_by_text("Paired backend connected", exact=False).wait_for()
+            page.get_by_role("button", name="Integrations", exact=True).click()
+            page.get_by_text("Execute shell commands", exact=True).wait_for()
+            page.get_by_role("button", name="Open Approval Center").click()
+            page.get_by_text("No matching records.", exact=True).wait_for()
 
 
 def test_second_tab_replaces_session_and_refresh_requires_pairing():
     app = create_app(rehearsal=True)
     with desktop(app) as first:
+        first.get_by_role("button", name="Approvals", exact=True).click()
         first.get_by_role("button", name="Actions", exact=True).click()
         first.get_by_label("Workspace file").fill("tab.txt")
         first.get_by_label("Proposed text").fill("temporary")
@@ -391,7 +389,7 @@ def test_second_tab_replaces_session_and_refresh_requires_pairing():
         second.goto(first.url)
         second.get_by_label("Pairing code").fill(app.state.sessions.code)
         second.get_by_role("button", name="Open workspace").click()
-        second.get_by_role("button", name="Actions", exact=True).wait_for()
+        second.get_by_role("button", name="Approvals", exact=True).wait_for()
         first.get_by_role("button", name="Approve", exact=True).click()
         first.get_by_label("Pairing code").wait_for()
         assert list(app.state.workspace.iterdir()) == [] and not app.state.approvals
@@ -408,7 +406,7 @@ def test_owner_migrates_legacy_settings_in_browser(tmp_path):
     app = create_app(configured=True, config_reader=lambda: load_config(path, strict=True),
                      config_writer=lambda value: save_config(value, path))
     with desktop(app) as page:
-        page.locator(".ww-settings-btn").click()
+        page.get_by_role("button", name="Settings", exact=True).click()
         migrate = page.get_by_role("button", name="Protect saved settings")
         with page.expect_request(lambda req: req.method == "PUT" and urlsplit(req.url).path == "/config") as sent:
             migrate.click()
@@ -444,14 +442,12 @@ def test_durable_terminal_refresh_cancel_and_source_inspection(tmp_path):
     app = create_app(workspace=docs, history_directory=tmp_path/"history", local_provider=provider)
     with desktop(app) as page:
         def terminal():
-            page.get_by_role("button", name="workspace", exact=True).click()
-            page.get_by_text("Terminal", exact=True).last.click()
+            page.get_by_role("button", name="Assistant", exact=True).click()
 
         terminal()
-        page.once("dialog", lambda dialog: dialog.accept("Flight"))
-        page.get_by_role("button",name="New saved conversation").click()
+        new_chat(page, "Flight")
         page.get_by_role("option",name="Flight").wait_for(state="attached")
-        entry = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        entry = page.get_by_label("Message",exact=True)
         entry.fill("Slow request")
         entry.press("Enter")
         page.get_by_text("· running",exact=False).wait_for()
@@ -463,17 +459,20 @@ def test_durable_terminal_refresh_cancel_and_source_inspection(tmp_path):
         page.get_by_role("button",name="Cancel run").click()
         page.get_by_text("· cancelled",exact=False).wait_for()
         assert provider.calls == 1
-        page.get_by_text("Progress events").click()
+        page.get_by_text("Execution details",exact=True).click()
         page.get_by_text("cancelling",exact=True).wait_for()
-        page.get_by_label("Answer from indexed documents").check()
+        page.get_by_role("button",name="Documents",exact=True).click()
+        page.get_by_role("button",name="Index a document").click()
         page.get_by_label("Document relative path").fill("flight.txt")
         page.get_by_role("button",name="Index document").click()
         page.get_by_text("Document indexed",exact=False).wait_for()
         entry.fill("When does the survey flight leave?")
         entry.press("Enter")
         assert page.get_by_label("Answer assessment").inner_text() == "Supported by cited evidence"
-        page.get_by_role("button",name="Open source 1").click()
-        page.get_by_text("flight.txt\nThe survey flight leaves on Friday.",exact=True).wait_for()
+        page.get_by_role("button",name="flight.txt · Line 1").click()
+        panel = page.get_by_role("complementary", name="Source evidence")
+        panel.get_by_role("heading", name="flight.txt").wait_for()
+        assert panel.locator("blockquote").inner_text() == "The survey flight leaves on Friday."
         assert provider.calls == 2
 
 
@@ -495,10 +494,8 @@ def test_lost_saved_submission_then_intentional_identical_prompt(tmp_path):
     docs.mkdir()
     app = create_app(workspace=docs, history_directory=tmp_path/"history", local_provider=provider)
     with desktop(app) as page:
-        page.get_by_role("button", name="workspace", exact=True).click()
-        page.get_by_text("Terminal", exact=True).last.click()
-        page.once("dialog", lambda dialog: dialog.accept("Receipts"))
-        page.get_by_role("button", name="New saved conversation").click()
+        page.get_by_role("button", name="Assistant", exact=True).click()
+        new_chat(page, "Receipts")
         page.get_by_role("option", name="Receipts").wait_for(state="attached")
         keys = []
         run_ids = []
@@ -519,12 +516,13 @@ def test_lost_saved_submission_then_intentional_identical_prompt(tmp_path):
         def unavailable(route):
             route.fulfill(status=503, json={"detail": "Temporary fixture outage"})
         page.route("**/runs/*", unavailable, times=1)
-        entry = page.get_by_placeholder("Enter prompt (Shift+Enter for newline)")
+        entry = page.get_by_label("Message",exact=True)
         for i in (1, 2):
             entry.fill("Repeat deliberate synthetic request")
             entry.press("Enter")
             if i == 1:
-                page.get_by_text("Temporary fixture outage", exact=False).wait_for()
+                page.get_by_text("Service unavailable. Check the connection and refresh status.", exact=False).wait_for()
+                assert not page.get_by_text("Temporary fixture outage").count()
                 page.get_by_role("button", name="Refresh status").click()
             page.get_by_text(f"Receipt number {i}", exact=True).wait_for()
             assert entry.input_value() == ""

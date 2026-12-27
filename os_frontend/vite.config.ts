@@ -8,6 +8,9 @@ export default defineConfig({
     host: '127.0.0.1',
     strictPort: true,
     proxy: {
+      '/task-history': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/settings': { target: 'http://127.0.0.1:8000', changeOrigin: true },
+      '/permissions': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/conversations': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/runs': { target: 'http://127.0.0.1:8000', changeOrigin: true },
       '/library': { target: 'http://127.0.0.1:8000', changeOrigin: true },

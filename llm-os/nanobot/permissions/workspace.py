@@ -189,6 +189,27 @@ class Workspace:
             raise ValueError("File exceeds processing limit")
         return data
 
+    def browse_entries(self, value, budget):
+        """Enumerate inert metadata only, under a pinned and rechecked directory."""
+        target = self.path(value)
+        identity = checked_stat(target)
+        visible = []
+        examined = 0
+        with os.scandir(target) as children:
+            for child in islice(children, budget + 1):
+                examined += 1
+                if examined > budget:
+                    break
+                try:
+                    check_name(child.name)
+                    member = target / child.name
+                    visible.append((member, checked_stat(member)))
+                except (OSError, ValueError):
+                    continue
+        if not os.path.samestat(identity, checked_stat(self.path(value))):
+            raise PermissionError("Directory identity changed")
+        return visible, min(examined, budget), examined > budget
+
     def entries(self, value):
         target = self.path(value)
         identity = checked_stat(target)

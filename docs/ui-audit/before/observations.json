@@ -1,0 +1,472 @@
+{
+  "sizes": [
+    {
+      "w": 1920,
+      "h": 1080,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        1659,
+        1035,
+        1705,
+        1054
+      ],
+      "launcher": [
+        895,
+        520,
+        1025,
+        561
+      ],
+      "root_scroll_width": 1920,
+      "controls_outside": 0
+    },
+    {
+      "w": 1536,
+      "h": 864,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        1275,
+        819,
+        1321,
+        838
+      ],
+      "launcher": [
+        703,
+        412,
+        833,
+        453
+      ],
+      "root_scroll_width": 1536,
+      "controls_outside": 0
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        1105,
+        723,
+        1151,
+        742
+      ],
+      "launcher": [
+        618,
+        392,
+        748,
+        433
+      ],
+      "root_scroll_width": 1366,
+      "controls_outside": 0
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        1019,
+        675,
+        1065,
+        694
+      ],
+      "launcher": [
+        575,
+        368,
+        705,
+        409
+      ],
+      "root_scroll_width": 1280,
+      "controls_outside": 0
+    },
+    {
+      "w": 1024,
+      "h": 768,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        763,
+        723,
+        809,
+        742
+      ],
+      "launcher": [
+        447,
+        383,
+        577,
+        424
+      ],
+      "root_scroll_width": 1024,
+      "controls_outside": 2
+    },
+    {
+      "w": 768,
+      "h": 1024,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        523,
+        979,
+        569,
+        998
+      ],
+      "launcher": [
+        319,
+        501,
+        449,
+        542
+      ],
+      "root_scroll_width": 768,
+      "controls_outside": 5
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "window": [
+        364,
+        91,
+        1084,
+        611
+      ],
+      "composer": [
+        617,
+        455,
+        797,
+        510
+      ],
+      "actions": [
+        518,
+        799,
+        564,
+        818
+      ],
+      "launcher": [
+        130,
+        409,
+        260,
+        450
+      ],
+      "root_scroll_width": 390,
+      "controls_outside": 13
+    }
+  ],
+  "captures": [
+    "01-startup-pairing",
+    "02-desktop",
+    "03-launcher",
+    "04-file-explorer",
+    "05-file-preview",
+    "06-empty-folder",
+    "07-quick-chat-loading",
+    "08-quick-chat",
+    "09-terminal-temporary",
+    "10-saved-empty",
+    "11-run-progress",
+    "12-cancelled",
+    "13-grounded-answer",
+    "14-source",
+    "15-restored-history",
+    "layout-1920x1080",
+    "layout-1536x864",
+    "layout-1366x768",
+    "layout-1280x720",
+    "layout-1024x768",
+    "layout-768x1024",
+    "layout-390x844",
+    "16-read-only-settings-error",
+    "17-multiple-windows",
+    "18-actions",
+    "19-approval-preview",
+    "20-approved",
+    "21-edit-before-after",
+    "22-rejected",
+    "23-model-settings",
+    "24-saved-settings",
+    "25-provider",
+    "26-tools",
+    "27-connectors"
+  ],
+  "profiles": {
+    "development": {
+      "requests": {
+        "document": 2,
+        "script": 52,
+        "fetch": 55,
+        "image": 2
+      },
+      "page_errors": 0,
+      "console_errors": 2,
+      "off_origin": 0
+    },
+    "rehearsal": {
+      "requests": {
+        "document": 1,
+        "script": 1,
+        "stylesheet": 1,
+        "fetch": 7,
+        "image": 1
+      },
+      "page_errors": 0,
+      "console_errors": 1,
+      "off_origin": 0
+    },
+    "configured": {
+      "requests": {
+        "document": 1,
+        "script": 2,
+        "stylesheet": 1,
+        "fetch": 6,
+        "image": 1
+      },
+      "page_errors": 0,
+      "console_errors": 1,
+      "off_origin": 0
+    },
+    "production": {
+      "requests": {
+        "document": 1,
+        "script": 2,
+        "stylesheet": 1,
+        "fetch": 4,
+        "image": 1
+      },
+      "page_errors": 0,
+      "console_errors": 1,
+      "off_origin": 0
+    }
+  },
+  "source_style": [
+    [
+      "PRE",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "SECTION",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "SECTION",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgb(13, 17, 23)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgba(255, 255, 255, 0.9)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgb(238, 240, 245)"
+    ],
+    [
+      "DIV",
+      "rgb(26, 26, 46)",
+      "rgb(238, 240, 245)"
+    ],
+    [
+      "BODY",
+      "rgb(26, 26, 46)",
+      "rgb(238, 240, 245)"
+    ],
+    [
+      "HTML",
+      "rgb(26, 26, 46)",
+      "rgb(238, 240, 245)"
+    ]
+  ],
+  "escape_windows_remaining": 2,
+  "styles": {
+    ".hero-title": [
+      "100px",
+      "\"Great Vibes\", cursive",
+      "rgb(255, 255, 255)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    ".hero-sub": [
+      "14px",
+      "\"DM Sans\", \"IBM Plex Sans\", \"Segoe UI\", sans-serif",
+      "rgba(255, 255, 255, 0.82)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    ".ww-task-pill": [
+      "12px",
+      "\"DM Sans\", \"IBM Plex Sans\", \"Segoe UI\", sans-serif",
+      "rgb(107, 114, 128)",
+      "rgba(255, 255, 255, 0.72)"
+    ],
+    ".ww-clock-time": [
+      "13px",
+      "\"JetBrains Mono\", monospace",
+      "rgb(30, 41, 59)",
+      "rgba(0, 0, 0, 0)"
+    ],
+    ".terminal-input": [
+      "13px",
+      "\"JetBrains Mono\", \"IBM Plex Mono\", \"Fira Code\", monospace",
+      "rgb(226, 232, 240)",
+      "rgba(255, 255, 255, 0.06)"
+    ]
+  },
+  "startup": {
+    "paints": [
+      [
+        "first-paint",
+        52
+      ],
+      [
+        "first-contentful-paint",
+        104
+      ]
+    ],
+    "domReady": 50.89999997615814,
+    "resources": 2
+  },
+  "idle": {
+    "seconds": 5.017242999980226,
+    "main_thread_task_s": 0.019912,
+    "js_heap_mib": 3.3540573120117188,
+    "dom_nodes": 165
+  },
+  "open_terminal_ms": 659.320899983868,
+  "production_resources": [
+    {
+      "file": "index-F2eOQNRg.js",
+      "bytes": 219924
+    },
+    {
+      "file": "index-BacoBeqS.css",
+      "bytes": 34331
+    },
+    {
+      "file": "session",
+      "bytes": 55
+    },
+    {
+      "file": "mountain-bg.jpg",
+      "bytes": 39
+    },
+    {
+      "file": "files",
+      "bytes": 477
+    },
+    {
+      "file": "health",
+      "bytes": 123
+    },
+    {
+      "file": "Terminal-UNbW_8Kg.js",
+      "bytes": 8649
+    }
+  ],
+  "bundle": {
+    "FileViewer-BcXhwsbq.js": [
+      3527,
+      1567
+    ],
+    "index-BacoBeqS.css": [
+      34331,
+      7217
+    ],
+    "index-F2eOQNRg.js": [
+      219924,
+      69381
+    ],
+    "Settings-CrMM4Nho.js": [
+      5647,
+      2102
+    ],
+    "Terminal-UNbW_8Kg.js": [
+      8649,
+      3514
+    ]
+  }
+}

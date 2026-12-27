@@ -1,0 +1,1139 @@
+{
+  "verified_2026_12_28": {
+    "backend": "509 passed, 1 skipped in 47.03s",
+    "clean_backend": "509 passed, 1 skipped in 90.22s",
+    "permissions": "54 passed in 6.19s",
+    "agent": "55 passed in 3.13s",
+    "contracts": "100 passed in 12.96s",
+    "persistence": "36 passed in 7.75s",
+    "workflows": "21 passed in 8.82s",
+    "recovery": "5 passed in 13.99s",
+    "grounding": "45 passed in 1.47s",
+    "independent_phase6": "12 passed in 4.57s",
+    "review_forward": "7 passed in 25.84s",
+    "review_reverse": "7 passed in 27.40s",
+    "browser_protocol": "13 passed in 68.04s",
+    "assistant": "6 passed in 32.30s",
+    "files": "4 passed in 30.00s",
+    "memory": "4 passed in 20.39s",
+    "tasks": "6 passed in 33.25s",
+    "task_checklist": "6 passed in 30.45s",
+    "approvals_reverse": "4 passed in 22.53s",
+    "settings": "4 passed in 15.47s",
+    "palette": "5 passed in 26.82s",
+    "onboarding": "10 passed in 99.02s",
+    "a11y": "6 passed in 23.87s",
+    "installed_mcp": "1 passed in 11.51s"
+  },
+  "exit_codes": {
+    "finalproductionjourneys": 0,
+    "finalproductionsession_handover": 0,
+    "finaldevelopmentjourneys": 0,
+    "finaldevelopmentsession_handover": 0,
+    "layout": 0,
+    "routing": 0,
+    "readiness": 0,
+    "7.03.1": 0,
+    "7.04": 0,
+    "windows": 0,
+    "commands": 0,
+    "finalwheel": 0,
+    "frontend24ci": 0,
+    "frontend24build": 0,
+    "bridge24ci": 0,
+    "bridge24build": 0,
+    "synclock": 0,
+    "cleanfinalinstall": 0,
+    "v1": 0,
+    "discovery": 0,
+    "confirm": 0,
+    "original": 0,
+    "groundconfirm": 0,
+    "source": 0,
+    "fresh": 0,
+    "workload": 0,
+    "workload120": 0
+  },
+  "before_corrections": {
+    "shrinking_index": "expected eight rows, observed zero",
+    "notice_replay": "expected one row, observed two",
+    "development_overlap": "second fixture could not bind",
+    "original_regressions": "3 failed in 16.48s",
+    "approval_teardown": "12 passed, 1 failed. No connections or requests, no lifespan shutdown, WinError 10054 in transport cleanup and a retained Windows file lock.",
+    "fault_injection": "Missing drain notification, prior unbounded configuration, 1 failed in 10.60s"
+  },
+  "toolchain": {
+    "python": "3.12.16",
+    "node": "24.24.0",
+    "chrome": "159.0.8154.112",
+    "ruff": "0.17.8"
+  },
+  "workload120": {
+    "states": {
+      "completed": 80,
+      "cancelled": 40
+    },
+    "ms": {
+      "submission_ms": {
+        "n": 120,
+        "p50": 11.429,
+        "p95": 22.176,
+        "max": 40.324
+      },
+      "duplicate_ms": {
+        "n": 120,
+        "p50": 5.315,
+        "p95": 8.746,
+        "max": 9.813
+      },
+      "event_observed_ms": {
+        "n": 520,
+        "p50": 28.922,
+        "p95": 184.351,
+        "max": 312.38
+      },
+      "queue_ms": {
+        "n": 100,
+        "p50": 122.859,
+        "p95": 268.341,
+        "max": 342.586
+      },
+      "execution_ms": {
+        "n": 100,
+        "p50": 32.991,
+        "p95": 81.03,
+        "max": 116.998
+      },
+      "sqlite_write_ms": {
+        "n": 40,
+        "p50": 4.552,
+        "p95": 7.37,
+        "max": 10.671
+      },
+      "cancel_ack_ms": {
+        "n": 40,
+        "p50": 17.497,
+        "p95": 23.651,
+        "max": 28.586
+      },
+      "cancel_cleanup_ms": {
+        "n": 40,
+        "p50": 26.122,
+        "p95": 43.571,
+        "max": 50.735
+      }
+    },
+    "elapsed_s": 8.254,
+    "cpu_s": 7.156,
+    "cpu_percent_one_core": 86.7,
+    "rss_mib_first_peak_last": [
+      60.8,
+      62.8,
+      62.8
+    ],
+    "max_observed_queue": 4,
+    "max_owned_jobs": 5,
+    "max_sampled_async_tasks": 10,
+    "owned_jobs_after_each_batch": 0,
+    "new_async_tasks_after_shutdown": 0,
+    "batches": 40
+  },
+  "profile": {
+    "pages": {
+      "messages": {
+        "n": 20,
+        "median": 5.66,
+        "p95": 7.74,
+        "max": 13.09
+      },
+      "files": {
+        "n": 20,
+        "median": 18.96,
+        "p95": 22.26,
+        "max": 25.4
+      },
+      "memory": {
+        "n": 20,
+        "median": 6.11,
+        "p95": 8.38,
+        "max": 9.09
+      },
+      "tasks": {
+        "n": 20,
+        "median": 6.05,
+        "p95": 7.46,
+        "max": 9.47
+      }
+    },
+    "paint": {
+      "app": {
+        "samples_ms": [
+          {
+            "attached": 122.60000002384186,
+            "load": 111.19999992847443,
+            "fcp": 668
+          },
+          {
+            "attached": 88.10000002384186,
+            "load": 77.69999992847443,
+            "fcp": 560
+          },
+          {
+            "attached": 76.19999992847443,
+            "load": 69.59999990463257,
+            "fcp": 428
+          },
+          {
+            "attached": 109.60000002384186,
+            "load": 98.5,
+            "fcp": 588
+          },
+          {
+            "attached": 81.20000004768372,
+            "load": 71.29999995231628,
+            "fcp": 432
+          },
+          {
+            "attached": 93.5,
+            "load": 82.79999995231628,
+            "fcp": 580
+          }
+        ],
+        "median_ms": {
+          "attached": 90.80000001192093,
+          "load": 80.24999994039536,
+          "fcp": 570
+        }
+      },
+      "control": {
+        "samples_ms": [
+          {
+            "attached": 23,
+            "load": 24.100000023841858,
+            "fcp": 964
+          },
+          {
+            "attached": 17.300000071525574,
+            "load": 18.700000047683716,
+            "fcp": 748
+          },
+          {
+            "attached": 17.700000047683716,
+            "load": 18.799999952316284,
+            "fcp": 912
+          },
+          {
+            "attached": 19.100000023841858,
+            "load": 20.200000047683716,
+            "fcp": 956
+          },
+          {
+            "attached": 16.5,
+            "load": 17.799999952316284,
+            "fcp": 640
+          },
+          {
+            "attached": 15.899999976158142,
+            "load": 17.200000047683716,
+            "fcp": 620
+          }
+        ],
+        "median_ms": {
+          "attached": 17.500000059604645,
+          "load": 18.75,
+          "fcp": 830
+        }
+      }
+    }
+  },
+  "stability": {
+    "cold_fcp_ms": {
+      "n": 20,
+      "median": 438,
+      "p95": 488,
+      "max": 524
+    },
+    "cold_fcp_samples": [
+      436,
+      440,
+      452,
+      416,
+      416,
+      444,
+      412,
+      436,
+      524,
+      456,
+      420,
+      424,
+      480,
+      472,
+      436,
+      420,
+      440,
+      432,
+      488,
+      460
+    ],
+    "cold_load_ms": {
+      "n": 20,
+      "median": 63.8,
+      "p95": 126,
+      "max": 138.9
+    },
+    "navigation_cycles": 50,
+    "window_cycles": 50,
+    "samples": {
+      "1": {
+        "heap_bytes": 4338548,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84799488,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "10": {
+        "heap_bytes": 4734588,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84967424,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "25": {
+        "heap_bytes": 4863412,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85131264,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "50": {
+        "heap_bytes": 4954204,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85577728,
+        "jobs": 0,
+        "transactions": 0
+      }
+    },
+    "select_to_paint_ms": {
+      "n": 50,
+      "median": 23.95,
+      "p95": 25.4,
+      "max": 35
+    },
+    "warm_app_ready_ms": {
+      "n": 50,
+      "median": 26.45,
+      "p95": 28.19,
+      "max": 37.88
+    },
+    "idle_renderer_cpu_s": 0.027,
+    "idle_runner_cpu_s": 0.094,
+    "idle_seconds": 60,
+    "idle_requests": [
+      "/library/conversations/<synthetic-id>/messages",
+      "/health",
+      "/health",
+      "/health",
+      "/health"
+    ],
+    "after_idle": {
+      "heap_bytes": 5453896,
+      "documents": 2,
+      "nodes": 790,
+      "jsEventListeners": 273,
+      "runner_rss_bytes": 88059904,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "document_memory_notice_cycles": 5,
+    "after_shutdown": {
+      "history_lease": false,
+      "pending": 0,
+      "jobs": 0
+    },
+    "entry_gzip_bytes": {
+      "/assets/index-Dr5E9kAT.js": 76756,
+      "/assets/index-jCKEtxo8.css": 8439
+    }
+  },
+  "offline_completion": {
+    "n": 60,
+    "d": 60,
+    "value": 1.0
+  },
+  "routing": {
+    "discovery": [
+      38,
+      38
+    ],
+    "confirmation": [
+      24,
+      24
+    ],
+    "schema_replay": {
+      "development": {
+        "total": 14,
+        "passed": 14,
+        "missed": []
+      },
+      "confirmation": {
+        "total": 16,
+        "passed": 16,
+        "missed": []
+      }
+    }
+  },
+  "grounding": {
+    "original": {
+      "correct": 57,
+      "n": 60,
+      "missed": [
+        "R24",
+        "R48",
+        "R60"
+      ]
+    },
+    "source": {
+      "correct": 58,
+      "n": 60,
+      "missed": [
+        "R24",
+        "R48"
+      ]
+    },
+    "groundconfirm": {
+      "correct": 43,
+      "n": 44,
+      "missed": [
+        "C34"
+      ]
+    },
+    "fresh": {
+      "correct": 27,
+      "n": 27,
+      "missed": []
+    }
+  },
+  "workload384": {
+    "states": {
+      "overload": 24,
+      "completed": 300,
+      "failed": 12,
+      "cancelled": 72
+    },
+    "provider_calls": 324,
+    "sampled_rss": [
+      70778880,
+      70922240,
+      70991872,
+      71012352,
+      71122944,
+      71147520,
+      71180288,
+      71184384,
+      71249920,
+      71290880,
+      71389184,
+      71417856,
+      71450624,
+      71471104,
+      72511488,
+      72605696,
+      72880128,
+      72933376,
+      72933376,
+      72937472,
+      72937472,
+      72941568,
+      72941568,
+      72978432
+    ],
+    "db_bytes": [
+      196608,
+      229376,
+      245760,
+      282624,
+      303104,
+      327680,
+      364544,
+      393216,
+      409600,
+      430080,
+      458752,
+      487424,
+      520192,
+      548864,
+      573440,
+      606208,
+      622592,
+      647168,
+      671744,
+      704512,
+      724992,
+      745472,
+      778240,
+      811008
+    ],
+    "census": [
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      }
+    ],
+    "cpu_s": 20.21875,
+    "elapsed_s": 29.450533299939707,
+    "measurements": {
+      "submission_ms": {
+        "n": 384,
+        "p50": 12.325,
+        "p95": 18.637,
+        "max": 352.987,
+        "p99": 25.26730007957667
+      },
+      "duplicate_ms": {
+        "n": 384,
+        "p50": 5.764,
+        "p95": 8.99,
+        "max": 10.373,
+        "p99": 9.573600022122264
+      },
+      "cancel_ack_ms": {
+        "n": 72,
+        "p50": 15.337,
+        "p95": 24.281,
+        "max": 38.039,
+        "p99": 27.544100070372224
+      },
+      "cleanup_ms": {
+        "n": 72,
+        "p50": 16.541,
+        "p95": 26.32,
+        "max": 38.764,
+        "p99": 29.712800052948296
+      },
+      "queue_ms": {
+        "n": 312,
+        "p50": 565.094,
+        "p95": 995.487,
+        "max": 1418.495,
+        "p99": 1274.4741439819336
+      },
+      "execution_ms": {
+        "n": 312,
+        "p50": 37.014,
+        "p95": 84.972,
+        "max": 139.971,
+        "p99": 123.99840354919434
+      },
+      "terminal_observation_ms": {
+        "n": 384,
+        "p50": 150.997,
+        "p95": 923.86,
+        "max": 1291.4,
+        "p99": 1208.5363864898682
+      },
+      "sqlite_ms": {
+        "n": 24,
+        "p50": 5.746,
+        "p95": 12.998,
+        "max": 32.949,
+        "p99": 12.998400023207068
+      }
+    }
+  },
+  "responsive": {
+    "viewports_by_app": {
+      "Assistant": 14,
+      "Files": 14,
+      "Memory": 14,
+      "Tasks": 14,
+      "Approvals": 14,
+      "Settings": 14,
+      "Desktop": 14
+    },
+    "axe_violations_by_view": {
+      "pairing": 0,
+      "light-Assistant": 0,
+      "light-Files": 0,
+      "light-Memory": 0,
+      "light-Tasks": 0,
+      "light-Approvals": 0,
+      "light-Settings": 0,
+      "light-Desktop": 0,
+      "dark-Assistant": 0,
+      "dark-Files": 0,
+      "dark-Memory": 0,
+      "dark-Tasks": 0,
+      "dark-Approvals": 0,
+      "dark-Settings": 0,
+      "dark-Desktop": 0,
+      "Manage conversations": 0,
+      "Application launcher": 0,
+      "Getting started": 0,
+      "notifications": 0,
+      "drawer": 0
+    },
+    "metrics": {
+      "idle_heap": 3269492,
+      "fcp_ms": 576,
+      "idle_task_ms_16s": 5.59,
+      "idle_requests_16s": 1,
+      "resize_count": 28,
+      "resize_wall_ms": 674.3,
+      "layout_count": 56,
+      "layout_ms": 28.28,
+      "window_listeners": [
+        22,
+        22
+      ]
+    }
+  },
+  "journeys": {
+    "production": {
+      "current_A_to_F": {
+        "A": {
+          "assertions_passed": true,
+          "observation": "Guide, Files, saved/reloaded synthetic model selection, explicit local profile restart, saved response and restored receipt"
+        },
+        "B": {
+          "assertions_passed": true,
+          "observation": "Indexed file, grounded reply, cited lines, original preview and stale-version refusal after a real byte change"
+        },
+        "C": {
+          "assertions_passed": true,
+          "observation": "Unlinked, linked, corrected and forgotten context captured at the provider; restarted database excluded the forgotten value"
+        },
+        "D": {
+          "assertions_passed": true,
+          "observation": "Two distinct edit previews, rejected bytes unchanged, approved bytes exact, one completed receipt, history and notification"
+        },
+        "E": {
+          "assertions_passed": true,
+          "observation": "Minimized running Assistant, Files, Tasks, refresh, re-pair, cancellation notice and one unreplayed durable run after restart"
+        },
+        "F": {
+          "assertions_passed": true,
+          "observation": "Live backend stopped during a run, disconnection shown, re-paired same origin, SQLite checks clean, one cancelled receipt"
+        }
+      },
+      "revised_G": {
+        "G01": "Tab A paired through the terminal-code form and its protected health read succeeded.",
+        "G02": "A listed its own file and could not open the separate workspace conversation.",
+        "G03": "A created the saved conversation through Assistant and read its persisted title.",
+        "G04": "A started one provider call in the UI and a second accepted job waited in the queue.",
+        "G05": "A fresh page in the same browser context showed pairing before any second pairing.",
+        "G06": "Unauthenticated B received HTTP 401 while A still had access.",
+        "G07": "B completed the one-use pairing form.",
+        "G08": "B's new session read the authorized conversation.",
+        "G09": "A's previously valid credential received HTTP 401 on that same conversation.",
+        "G10": "A's new submission received HTTP 401 and created no run.",
+        "G11": "A's decision on its formerly pending file preview received HTTP 401.",
+        "G12": "In configured mode A's PUT and reload both returned 401. B read the same revision and the synthetic configuration bytes were unchanged.",
+        "G13": "Revoked memory creation returned HTTP 401 and the retained note stayed unchanged.",
+        "G14": "Directory, file body and index reads with A's retired credential each returned HTTP 401.",
+        "G15": "A returned to pairing and removed its conversation selector, title and composer. A separate open source panel disappeared on revocation. Re-pairing restored neither the panel nor a private draft and made no new provider call.",
+        "G16": "B reopened the original conversation and retrieved the existing task by ID.",
+        "G17": "After release the active and queued jobs both failed with permission_denied. No late answer committed and the queued provider call never started.",
+        "G18": "Reopening the conversation preserved two original IDs and one provider invocation.",
+        "G19": "The current owner replayed the retained key to the same terminal receipt. A changed payload returned HTTP 409.",
+        "G20": "B could read the cancelled decision record. The old approval returned HTTP 409 and had no byte effect.",
+        "G21": "Expired credential returned 401. Reloading B with browser storage intact still required pairing.",
+        "G22": "A valid pre-restart session received 401 after restart. Fresh pairing restored the same three conversation runs.",
+        "G23": "Two concurrent matching current-owner submissions returned the same run ID and one completed turn.",
+        "G24": "A and the freshly paired owner could not read the unrelated workspace conversation. Its marker stayed separate. Authorized index and memory survived restart.",
+        "G25": "SQLite contained one assistant message, no tool-start events and no file intents. Exactly two provider invocations occurred and the file retained its original bytes."
+      }
+    },
+    "development": {
+      "current_A_to_F": {
+        "A": {
+          "assertions_passed": true,
+          "observation": "Guide, Files, saved/reloaded synthetic model selection, explicit local profile restart, saved response and restored receipt"
+        },
+        "B": {
+          "assertions_passed": true,
+          "observation": "Indexed file, grounded reply, cited lines, original preview and stale-version refusal after a real byte change"
+        },
+        "C": {
+          "assertions_passed": true,
+          "observation": "Unlinked, linked, corrected and forgotten context captured at the provider; restarted database excluded the forgotten value"
+        },
+        "D": {
+          "assertions_passed": true,
+          "observation": "Two distinct edit previews, rejected bytes unchanged, approved bytes exact, one completed receipt, history and notification"
+        },
+        "E": {
+          "assertions_passed": true,
+          "observation": "Minimized running Assistant, Files, Tasks, refresh, re-pair, cancellation notice and one unreplayed durable run after restart"
+        },
+        "F": {
+          "assertions_passed": true,
+          "observation": "Live backend stopped during a run, disconnection shown, re-paired same origin, SQLite checks clean, one cancelled receipt"
+        }
+      },
+      "revised_G": {
+        "G01": "Tab A paired through the terminal-code form and its protected health read succeeded.",
+        "G02": "A listed its own file and could not open the separate workspace conversation.",
+        "G03": "A created the saved conversation through Assistant and read its persisted title.",
+        "G04": "A started one provider call in the UI and a second accepted job waited in the queue.",
+        "G05": "A fresh page in the same browser context showed pairing before any second pairing.",
+        "G06": "Unauthenticated B received HTTP 401 while A still had access.",
+        "G07": "B completed the one-use pairing form.",
+        "G08": "B's new session read the authorized conversation.",
+        "G09": "A's previously valid credential received HTTP 401 on that same conversation.",
+        "G10": "A's new submission received HTTP 401 and created no run.",
+        "G11": "A's decision on its formerly pending file preview received HTTP 401.",
+        "G12": "In configured mode A's PUT and reload both returned 401. B read the same revision and the synthetic configuration bytes were unchanged.",
+        "G13": "Revoked memory creation returned HTTP 401 and the retained note stayed unchanged.",
+        "G14": "Directory, file body and index reads with A's retired credential each returned HTTP 401.",
+        "G15": "A returned to pairing and removed its conversation selector, title and composer. A separate open source panel disappeared on revocation. Re-pairing restored neither the panel nor a private draft and made no new provider call.",
+        "G16": "B reopened the original conversation and retrieved the existing task by ID.",
+        "G17": "After release the active and queued jobs both failed with permission_denied. No late answer committed and the queued provider call never started.",
+        "G18": "Reopening the conversation preserved two original IDs and one provider invocation.",
+        "G19": "The current owner replayed the retained key to the same terminal receipt. A changed payload returned HTTP 409.",
+        "G20": "B could read the cancelled decision record. The old approval returned HTTP 409 and had no byte effect.",
+        "G21": "Expired credential returned 401. Reloading B with browser storage intact still required pairing.",
+        "G22": "A valid pre-restart session received 401 after restart. Fresh pairing restored the same three conversation runs.",
+        "G23": "Two concurrent matching current-owner submissions returned the same run ID and one completed turn.",
+        "G24": "A and the freshly paired owner could not read the unrelated workspace conversation. Its marker stayed separate. Authorized index and memory survived restart.",
+        "G25": "SQLite contained one assistant message, no tool-start events and no file intents. Exactly two provider invocations occurred and the file retained its original bytes."
+      }
+    }
+  },
+  "extra_cold_navigation": [
+    {
+      "times": {
+        "responseStart": 90.80000007152557,
+        "responseEnd": 91.20000004768372,
+        "domInteractive": 98.89999997615814,
+        "domContentLoadedEventEnd": 124.80000007152557,
+        "loadEventEnd": 124.89999997615814
+      },
+      "paint": 408,
+      "resources": [
+        {
+          "path": "/assets/index-Dr5E9kAT.js",
+          "end": 104.80000007152557,
+          "bytes": 242698
+        },
+        {
+          "path": "/assets/index-jCKEtxo8.css",
+          "end": 104.10000002384186,
+          "bytes": 35090
+        }
+      ]
+    },
+    {
+      "times": {
+        "responseStart": 8,
+        "responseEnd": 9.5,
+        "domInteractive": 93.10000002384186,
+        "domContentLoadedEventEnd": 119,
+        "loadEventEnd": 119.89999997615814
+      },
+      "paint": 404,
+      "resources": [
+        {
+          "path": "/assets/index-Dr5E9kAT.js",
+          "end": 98.79999995231628,
+          "bytes": 242698
+        },
+        {
+          "path": "/assets/index-jCKEtxo8.css",
+          "end": 97.79999995231628,
+          "bytes": 35090
+        }
+      ]
+    },
+    {
+      "times": {
+        "responseStart": 5.799999952316284,
+        "responseEnd": 6.399999976158142,
+        "domInteractive": 22.600000023841858,
+        "domContentLoadedEventEnd": 53.299999952316284,
+        "loadEventEnd": 53.39999997615814
+      },
+      "paint": 412,
+      "resources": [
+        {
+          "path": "/assets/index-Dr5E9kAT.js",
+          "end": 28.699999928474426,
+          "bytes": 242698
+        },
+        {
+          "path": "/assets/index-jCKEtxo8.css",
+          "end": 27.600000023841858,
+          "bytes": 35090
+        }
+      ]
+    },
+    {
+      "times": {
+        "responseStart": 8.600000023841858,
+        "responseEnd": 9.200000047683716,
+        "domInteractive": 22.200000047683716,
+        "domContentLoadedEventEnd": 62.89999997615814,
+        "loadEventEnd": 63.10000002384186
+      },
+      "paint": 420,
+      "resources": [
+        {
+          "path": "/assets/index-Dr5E9kAT.js",
+          "end": 32.200000047683716,
+          "bytes": 242698
+        },
+        {
+          "path": "/assets/index-jCKEtxo8.css",
+          "end": 31.300000071525574,
+          "bytes": 35090
+        }
+      ]
+    },
+    {
+      "times": {
+        "responseStart": 5.899999976158142,
+        "responseEnd": 6.699999928474426,
+        "domInteractive": 20.59999990463257,
+        "domContentLoadedEventEnd": 62.699999928474426,
+        "loadEventEnd": 62.89999997615814
+      },
+      "paint": 432,
+      "resources": [
+        {
+          "path": "/assets/index-Dr5E9kAT.js",
+          "end": 28.799999952316284,
+          "bytes": 242698
+        },
+        {
+          "path": "/assets/index-jCKEtxo8.css",
+          "end": 32.799999952316284,
+          "bytes": 35090
+        }
+      ]
+    }
+  ],
+  "final_quiet_stability": {
+    "cold_fcp_ms": {
+      "n": 20,
+      "median": 458,
+      "p95": 604,
+      "max": 616
+    },
+    "cold_fcp_samples": [
+      404,
+      436,
+      420,
+      420,
+      428,
+      412,
+      412,
+      420,
+      420,
+      432,
+      480,
+      488,
+      544,
+      584,
+      604,
+      536,
+      492,
+      576,
+      616,
+      548
+    ],
+    "cold_load_ms": {
+      "n": 20,
+      "median": 62.85,
+      "p95": 126.7,
+      "max": 162.5
+    },
+    "navigation_cycles": 50,
+    "window_cycles": 50,
+    "samples": {
+      "1": {
+        "heap_bytes": 4336324,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84701184,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "10": {
+        "heap_bytes": 4726040,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84934656,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "25": {
+        "heap_bytes": 4855092,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85090304,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "50": {
+        "heap_bytes": 4946424,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85581824,
+        "jobs": 0,
+        "transactions": 0
+      }
+    },
+    "select_to_paint_ms": {
+      "n": 50,
+      "median": 22.8,
+      "p95": 24,
+      "max": 35.6
+    },
+    "warm_app_ready_ms": {
+      "n": 50,
+      "median": 25.4,
+      "p95": 26.6,
+      "max": 39.28
+    },
+    "idle_renderer_cpu_s": 0.028,
+    "idle_runner_cpu_s": 0.266,
+    "idle_seconds": 60,
+    "idle_requests": [
+      "/library/conversations/<synthetic-id>/messages",
+      "/health",
+      "/health",
+      "/health",
+      "/health"
+    ],
+    "after_idle": {
+      "heap_bytes": 5450880,
+      "documents": 2,
+      "nodes": 790,
+      "jsEventListeners": 273,
+      "runner_rss_bytes": 87711744,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "document_memory_notice_cycles": 5,
+    "after_shutdown": {
+      "history_lease": false,
+      "pending": 0,
+      "jobs": 0
+    },
+    "entry_gzip_bytes": {
+      "/assets/index-Dr5E9kAT.js": 76756,
+      "/assets/index-jCKEtxo8.css": 8439
+    }
+  },
+  "final_quiet_profile": {
+    "pages": {
+      "messages": {
+        "n": 20,
+        "median": 3.42,
+        "p95": 3.94,
+        "max": 11.46
+      },
+      "files": {
+        "n": 20,
+        "median": 12.89,
+        "p95": 16.7,
+        "max": 17.99
+      },
+      "memory": {
+        "n": 20,
+        "median": 3.97,
+        "p95": 5.14,
+        "max": 5.89
+      },
+      "tasks": {
+        "n": 20,
+        "median": 3.53,
+        "p95": 5.02,
+        "max": 6.75
+      }
+    },
+    "paint": {
+      "app": {
+        "samples_ms": [
+          {
+            "attached": 89.30000007152557,
+            "load": 82.30000007152557,
+            "fcp": 544
+          },
+          {
+            "attached": 66.69999992847443,
+            "load": 58.799999952316284,
+            "fcp": 504
+          },
+          {
+            "attached": 76.39999997615814,
+            "load": 68.70000004768372,
+            "fcp": 592
+          },
+          {
+            "attached": 68.39999997615814,
+            "load": 61.300000071525574,
+            "fcp": 496
+          },
+          {
+            "attached": 67.30000007152557,
+            "load": 58.89999997615814,
+            "fcp": 524
+          },
+          {
+            "attached": 61.199999928474426,
+            "load": 54,
+            "fcp": 428
+          }
+        ],
+        "median_ms": {
+          "attached": 67.85000002384186,
+          "load": 60.10000002384186,
+          "fcp": 514
+        }
+      },
+      "control": {
+        "samples_ms": [
+          {
+            "attached": 13.700000047683716,
+            "load": 14.800000071525574,
+            "fcp": 660
+          },
+          {
+            "attached": 14.299999952316284,
+            "load": 15.5,
+            "fcp": 592
+          },
+          {
+            "attached": 14,
+            "load": 15.099999904632568,
+            "fcp": 668
+          },
+          {
+            "attached": 15.300000071525574,
+            "load": 16.40000009536743,
+            "fcp": 752
+          },
+          {
+            "attached": 13.600000023841858,
+            "load": 14.800000071525574,
+            "fcp": 640
+          },
+          {
+            "attached": 13.699999928474426,
+            "load": 14.799999952316284,
+            "fcp": 584
+          }
+        ],
+        "median_ms": {
+          "attached": 13.850000023841858,
+          "load": 14.949999988079071,
+          "fcp": 650
+        }
+      }
+    }
+  }
+}

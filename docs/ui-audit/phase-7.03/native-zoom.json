@@ -1,0 +1,13 @@
+{
+  "before": {
+    "width": 1348,
+    "dpr": 1
+  },
+  "at_200_percent": {
+    "width": 674,
+    "height": 336,
+    "dpr": 2,
+    "pageWidth": 674,
+    "composerBottom": 319
+  }
+}

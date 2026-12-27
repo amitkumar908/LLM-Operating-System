@@ -1,0 +1,82 @@
+[
+  {
+    "files": 10,
+    "rows": 10,
+    "requests_per_open": [
+      1,
+      1,
+      1
+    ],
+    "median_ms": {
+      "list": 8.6,
+      "filename": 7.0,
+      "preview": 10.5,
+      "changed_index": 16.0,
+      "unchanged_index": 8.0,
+      "content": 7.0,
+      "open_and_paint": 79.3
+    },
+    "renderer_js_heap_mib": 5.2,
+    "python_process_working_set_mib": 79.4
+  },
+  {
+    "files": 100,
+    "rows": 50,
+    "requests_per_open": [
+      1,
+      1,
+      1
+    ],
+    "median_ms": {
+      "list": 18.5,
+      "filename": 11.2,
+      "preview": 6.6,
+      "changed_index": 10.7,
+      "unchanged_index": 7.7,
+      "content": 7.1,
+      "open_and_paint": 73.7
+    },
+    "renderer_js_heap_mib": 6.1,
+    "python_process_working_set_mib": 80.1
+  },
+  {
+    "files": 500,
+    "rows": 50,
+    "requests_per_open": [
+      1,
+      1,
+      1
+    ],
+    "median_ms": {
+      "list": 61.4,
+      "filename": 26.5,
+      "preview": 7.1,
+      "changed_index": 10.9,
+      "unchanged_index": 8.0,
+      "content": 6.9,
+      "open_and_paint": 120.1
+    },
+    "renderer_js_heap_mib": 8.3,
+    "python_process_working_set_mib": 82.3
+  },
+  {
+    "files": 1000,
+    "rows": 50,
+    "requests_per_open": [
+      1,
+      1,
+      1
+    ],
+    "median_ms": {
+      "list": 107.5,
+      "filename": 43.8,
+      "preview": 6.5,
+      "changed_index": 15.4,
+      "unchanged_index": 7.4,
+      "content": 6.8,
+      "open_and_paint": 161.6
+    },
+    "renderer_js_heap_mib": 9.0,
+    "python_process_working_set_mib": 84.4
+  }
+]

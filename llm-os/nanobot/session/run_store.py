@@ -211,13 +211,13 @@ def event(store, rid, kind):
             raise ConflictError("Run no longer active")
 
 
-def view(store, rid):
+def view(store, rid, conversation=None):
     with store.tx() as db:
         r = required(
             db.execute(
                 "SELECT id,conversation,status,client,created,started,finished,deadline,error,usage,provider,model "
-                "FROM run WHERE id=?",
-                (rid,),
+                "FROM run WHERE id=? AND (? IS NULL OR conversation=?)",
+                (rid, conversation, conversation),
             ).fetchone()
         )
     with store.snapshot(r["conversation"]) as db:
@@ -272,20 +272,21 @@ def events(store, rid, after, limit):
         ]
 
 
-def listing(store, cid, after, limit, key=None):
+def listing(store, cid, after, limit, key=None, *, latest=False, before=None):
     with store.snapshot(cid) as db:
         if key:
             return [
                 dict(r)
                 for r in db.execute(
-                    "SELECT seq,id,status FROM run WHERE conversation=? AND client=? AND seq>?",
+                    "SELECT seq,id,status,created FROM run WHERE conversation=? AND client=? AND seq>?",
                     (cid, key, after),
                 )
             ]
         return [
             dict(r)
             for r in db.execute(
-                "SELECT seq,id,status FROM run WHERE conversation=? AND seq>? ORDER BY seq LIMIT ?",
-                (cid, after, limit),
+                "SELECT seq,id,status,created FROM run WHERE conversation=? AND seq>? AND seq<=? "
+                + ("ORDER BY seq DESC" if latest else "ORDER BY seq") + " LIMIT ?",
+                (cid, after, before - 1 if before is not None else 2**63 - 1, limit),
             )
         ]

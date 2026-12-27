@@ -13,7 +13,7 @@ from nanobot.api.security import require_owner
 from nanobot.api.workspace import workspace_errors
 from nanobot.permissions.policy import C, decide
 from nanobot.providers.errors import InferenceError
-from nanobot.session import retrieval
+from nanobot.session import memory_manager, retrieval
 from nanobot.session.continuity import consolidate
 from nanobot.session.storage import ConflictError
 
@@ -22,6 +22,10 @@ router = APIRouter(prefix="/library")
 
 class Title(BaseModel):
     title: str = Field(min_length=1, max_length=120)
+
+
+class CreateConversation(Title):
+    client_id: UUID | None = None
 
 
 class Identifier(BaseModel):
@@ -79,7 +83,17 @@ class Answer(BaseModel):
 class Fact(BaseModel):
     body: str = Field(min_length=1, max_length=2000)
     category: Literal["fact", "project"]
-    expires: float | None = None
+    expires: float | None = Field(default=None, allow_inf_nan=False)
+    subject: str | None = Field(default=None, max_length=120)
+
+
+class CreateFact(Fact):
+    source_message: int | None = Field(default=None, ge=1)
+
+
+class MemoryLink(BaseModel):
+    destination: str = Field(min_length=1, max_length=128)
+    revision: int = Field(ge=1)
 
 
 class Revision(Fact):
@@ -97,6 +111,8 @@ class Memory(Identifier):
     expires: float | None
     revision: int
     through_seq: int
+    subject: str | None = None
+    source_message: int | None = None
 
 
 class Archive(BaseModel):
@@ -106,6 +122,17 @@ class Archive(BaseModel):
     sources: list[dict[str, Any]]
     runs: list[dict[str, Any]]
     memory: list[Memory]
+
+
+class PublicMessage(BaseModel):
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class TranscriptArchive(BaseModel):
+    title: str
+    historical: bool
+    messages: list[PublicMessage]
 
 
 class Selection(BaseModel):
@@ -123,6 +150,7 @@ class Search(BaseModel):
 class IndexResult(BaseModel):
     documents: int
     changed: int
+    indexed_paths: list[str]
     engine: str
 
 
@@ -165,9 +193,9 @@ def model(request):
 
 
 @router.post("/conversations", status_code=201)
-def create(body: Title, request: Request) -> Identifier:
+def create(body: CreateConversation, request: Request) -> Identifier:
     with storage(request) as store:
-        return Identifier(id=store.create(body.title))
+        return Identifier(id=store.create(body.title, body.client_id.hex if body.client_id else None))
 
 
 @router.get("/conversations")
@@ -197,9 +225,9 @@ def delete(cid: str, request: Request):
 
 
 @router.get("/conversations/{cid}/export")
-def export(cid: str, request: Request) -> Archive:
+def export(cid: str, request: Request, transcript_only: bool = False) -> Archive | TranscriptArchive:
     with storage(request) as store:
-        return store.export(cid)
+        return store.export(cid, transcript_only=transcript_only)
 
 
 @router.get("/conversations/{cid}/messages", response_model_exclude_none=True)
@@ -209,9 +237,11 @@ def messages(
     after: int = Query(0, ge=0),
     limit: int = Query(50, ge=1, le=100),
     latest: bool = False,
+    before: int | None = Query(None, ge=1, le=2**63 - 1),
+    run_id: str | None = Query(None, min_length=1, max_length=128),
 ) -> list[Message]:
     with storage(request) as store:
-        return store.page(cid, after, limit, latest)
+        return store.page(cid, after, limit, latest or before is not None, before=before, run_id=run_id)
 
 
 @router.post("/conversations/{cid}/turns")
@@ -235,23 +265,83 @@ def memories(cid: str, request: Request) -> list[Memory]:
 
 
 @router.post("/conversations/{cid}/memory", status_code=201)
-def remember(cid: str, body: Fact, request: Request) -> Identifier:
+def remember(cid: str, body: CreateFact, request: Request) -> Identifier:
     with storage(request) as store:
-        return Identifier(id=store.remember(cid, body.body, body.category, body.expires))
+        return Identifier(id=store.remember(cid, body.body, body.category, body.expires, subject=body.subject, source_message=body.source_message))
 
 
 @router.patch("/conversations/{cid}/memory/{mid}")
 def review(cid: str, mid: str, body: Revision, request: Request) -> Identifier:
     with storage(request) as store:
         return Identifier(
-            id=store.remember(cid, body.body, body.category, body.expires, mid, body.revision)
+            id=store.remember(cid, body.body, body.category, body.expires, mid, body.revision, subject=body.subject)
         )
 
 
 @router.delete("/conversations/{cid}/memory/{mid}", status_code=204)
-def forget(cid: str, mid: str, request: Request):
+def forget(cid: str, mid: str, request: Request, revision: int | None = Query(None, ge=1)):
     with storage(request) as store:
-        store.forget(cid, mid)
+        store.forget(cid, mid, revision)
+
+
+@router.get("/conversations/{cid}/memory-page")
+def memory_page(cid: str, request: Request, term: str = Query("", max_length=200),
+                category: Literal["fact","project","summary","legacy"] | None = None,
+                expiration: Literal["scheduled","permanent"] | None = None,
+                origin: Literal["owned","linked"] | None = None,
+                order: Literal["created","updated"] = "updated", offset: int = Query(0,ge=0,le=100000),
+                limit: int = Query(20,ge=1,le=100)):
+    with storage(request) as store:
+        return memory_manager.page(store,cid,term,category,expiration,origin,order,offset,limit)
+
+
+@router.get("/conversations/{cid}/memory-export")
+def memory_export(cid: str, request: Request):
+    from nanobot.session.storage import SECRET
+
+    with storage(request) as store, store.snapshot(cid) as db:
+        memory_manager.public_chat(db,cid)
+        rows = store.memories(db,cid)
+        return {"conversation":cid, "records":[Memory(**r) for r in rows if not any(
+            SECRET.search(str(r.get(key) or "")) for key in ("body","subject","provenance"))]}
+
+
+@router.post("/conversations/{cid}/memory/{mid}/link", status_code=204)
+def link_memory(cid: str, mid: str, body: MemoryLink, request: Request):
+    with storage(request) as store:
+        memory_manager.link(store,cid,mid,body.destination,body.revision)
+
+
+@router.delete("/conversations/{cid}/memory-links/{mid}", status_code=204)
+def unlink_memory(cid: str, mid: str, request: Request, revision: int = Query(ge=1)):
+    with storage(request) as store:
+        memory_manager.unlink(store,cid,mid,revision)
+
+
+@router.get("/conversations/{cid}/memory/{mid}/origin")
+def memory_origin(cid: str, mid: str, request: Request):
+    with storage(request) as store, store.snapshot(cid) as db:
+        memory_manager.public_chat(db,cid)
+        row = db.execute("SELECT m.conversation,r.id FROM "
+                         "(SELECT * FROM memory WHERE " + memory_manager.VISIBLE + " AND id=?2) m "
+                         "LEFT JOIN message msg ON msg.id=m.source_message "
+                         "LEFT JOIN run r ON r.id=msg.run AND r.conversation=m.conversation",(cid,mid)).fetchone()
+        if not row:
+            raise KeyError("Memory unavailable")
+        return {"conversation":row[0],"run":row[1]}
+
+
+@router.get("/documents/index")
+def index_count(request: Request, details: bool = False, path: str | None = Query(None, max_length=1024), offset: int = Query(0, ge=0, le=128),
+                limit: int = Query(8, ge=1, le=16)):
+    with (
+        storage(request) as store,
+        request.app.state.audit.operation(C.FILE_READ, decide(C.FILE_READ)),
+    ):
+        if details:
+            return retrieval.index_page(store, offset, limit, path)
+        with store.tx() as db:
+            return {"documents": db.execute("SELECT count(*) FROM document").fetchone()[0]}
 
 
 @router.post("/documents/index")

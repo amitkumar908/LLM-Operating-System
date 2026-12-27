@@ -18,7 +18,7 @@ def admit(state, key, action, ttl):
             state.history,
             "@rehearsal",
             key,
-            action.model_dump(),
+            action.model_dump(exclude={'origin'} if not action.origin else set()),
             32,
             time.time() + ttl,
             None,
@@ -31,6 +31,8 @@ def admit(state, key, action, ttl):
 
 def invalidate(state, rid, item, *, status="cancelled", error="approval_expired"):
     state.approvals.pop(rid, None)
+    if item.action.operation not in FILES and error == "approval_expired" and item.owner == state.sessions.owner:
+        state.sessions.notices.record(rid, "expired")
     if item.action.operation in FILES:
         with suppress(KeyError):
             repo.move(state.history, rid, status, error=error)
@@ -41,14 +43,14 @@ def consume(state, rid, item, choice):
     """Consume authority first. Any subsequent validation failure has zero retry authority."""
     try:
         yield
-    except BaseException:
+    except BaseException as exc:
         if item.action.operation in FILES:
             # Only a pre-dispatch failure can still be awaiting approval.
             with state.history.tx(True) as db:
                 db.execute(
-                    "UPDATE run SET status='failed',error='preview_conflict' "
+                    "UPDATE run SET status='failed',error=? "
                     "WHERE id=? AND status='awaiting_approval'",
-                    (rid,),
+                    ('approval_expired' if isinstance(exc, HTTPException) and exc.status_code == 410 else 'preview_conflict', rid),
                 )
         raise
     else:

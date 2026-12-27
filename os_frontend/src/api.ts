@@ -33,21 +33,24 @@ export async function downloadFile(path: string) {
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
 
-export async function executePrompt(prompt: string, userId: string): Promise<string> {
+export async function executePrompt(prompt: string, userId: string, clientId=crypto.randomUUID()): Promise<string> {
   let response: Response;
   try {
     response = await apiFetch('/execute', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, user_id: userId, client_id: crypto.randomUUID() }), signal: AbortSignal.timeout(900_000),
+      body: JSON.stringify({ prompt, user_id: userId, client_id: clientId }), signal: AbortSignal.timeout(900_000),
     });
   } catch {
     throw new Error('The response was interrupted. The turn may still be running.');
   }
-  const data = await response.json();
+  const data = await response.json().catch(()=>({}));
   if (!response.ok) {
     const code = response.headers.get('X-Agent-Error');
-    const detail = typeof data.detail === 'string' ? data.detail : `HTTP ${response.status}`;
-    throw new Error(code ? `${detail} (${code})` : detail);
+    const {failureText}=await import('./components/assistantApi');
+    const detail = data.detail === 'No model configured for this profile' ? data.detail :
+      code ? failureText(code) : 'The request could not be completed. Check the connection.';
+    throw new Error(code && /^[a-z_]{1,32}$/.test(code) ? `${detail} (${code})` : detail);
   }
+  if(typeof data.response !== 'string') throw new Error('The response was unavailable.');
   return data.response;
 }

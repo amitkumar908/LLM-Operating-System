@@ -1,3 +1,4 @@
+import { Icon, IconButton, LoadingIndicator } from '../ui/controls';
 import { executePrompt } from '../api';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { createPortal } from 'react-dom';
@@ -13,7 +14,7 @@ interface Message {
 function ChatPanel({
     messages, busy, minimized, pos,
     onPointerDown, onPointerMove, onPointerUp,
-    onMinimize, onClear, onClose,
+    onMinimize, onClear, onClose, onPlace,
     bottomRef,
 }: {
     messages: Message[];
@@ -23,154 +24,41 @@ function ChatPanel({
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => void;
     onPointerMove: (e: React.PointerEvent<HTMLDivElement>) => void;
     onPointerUp: () => void;
+    onPlace: (position: string) => void;
     onMinimize: () => void;
     onClear: () => void;
     onClose: () => void;
     bottomRef: React.RefObject<HTMLDivElement | null>;
 }) {
     return createPortal(
-        <div
-            style={{
-                position: 'fixed',
-                left: pos.x,
-                top: pos.y,
-                width: 440,
-                maxWidth: 'calc(100vw - 40px)',
-                zIndex: 999999,
-                borderRadius: 20,
-                overflow: 'hidden',
-                background: 'rgba(255,255,255,0.97)',
-                backdropFilter: 'blur(24px) saturate(180%)',
-                border: '1px solid rgba(255,255,255,0.98)',
-                boxShadow: '0 24px 64px rgba(0,0,0,0.22), 0 0 0 1px rgba(99,102,241,0.15)',
-                display: 'flex',
-                flexDirection: 'column',
-                maxHeight: minimized ? 52 : 480,
-                transition: 'max-height 0.25s ease, box-shadow 0.15s',
-            }}
-        >
-            {/* ── Title bar / drag handle ──────────────────────── */}
-            <div
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={onPointerUp}
-                style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '12px 14px',
-                    borderBottom: minimized ? 'none' : '1px solid rgba(0,0,0,0.07)',
-                    background: 'rgba(248,249,255,0.95)',
-                    cursor: 'grab',
-                    userSelect: 'none',
-                    flexShrink: 0,
-                    position: 'relative',
-                }}
-            >
-                {/* top accent line */}
-                <div style={{
-                    position: 'absolute', top: 0, left: 0, right: 0, height: 2,
-                    background: 'linear-gradient(90deg, #6366f1, #8b5cf6, transparent)',
-                    borderRadius: '20px 20px 0 0',
-                }} />
-
-                <span style={{
-                    fontSize: 13, fontWeight: 600, color: '#1a1a2e',
-                    fontFamily: "'DM Sans', sans-serif",
-                    display: 'flex', alignItems: 'center', gap: 6,
-                }}>
-                    {busy
-                        ? <><span style={{ display: 'inline-block', animation: 'spin 1s linear infinite' }}>◌</span> Thinking…</>
-                        : <>◈ AI Assistant</>
-                    }
-                </span>
-
-                <div style={{ display: 'flex', gap: 4 }}>
-                    {/* Minimize */}
-                    <button onClick={onMinimize}
-                        style={btnStyle('#f59e0b')}
-                        title={minimized ? 'Expand' : 'Minimize'}>
-                        {minimized ? '□' : '─'}
-                    </button>
-                    {/* Delete */}
-                    <button onClick={onClear}
-                        style={btnStyle('#ef4444')}
-                        title="Delete all messages">
-                        🗑
-                    </button>
-                    {/* Close */}
-                    <button onClick={onClose}
-                        style={btnStyle('#6b7280')}
-                        title="Close panel">
-                        ✕
-                    </button>
+        <div className="ww-chat-panel" role="region" aria-label="Quick chat responses" style={{ left: `clamp(0px, ${pos.x}px, calc(100% - var(--quick-width)))`, top: `clamp(0px, ${pos.y}px, calc(100% - var(--quick-height)))` }}>
+            <div className="chat-panel-bar" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp}>
+                {busy ? <LoadingIndicator>Thinking…</LoadingIndicator> : <span>AI Assistant</span>}
+                <div className="win-controls">
+                    <select aria-label="Move chat panel" value="" onChange={e=>onPlace(e.target.value)}>
+                        <option value="" disabled>Move panel</option>
+                        <option value="top-left">Top left</option><option value="top-right">Top right</option>
+                        <option value="bottom-left">Bottom left</option><option value="bottom-right">Bottom right</option>
+                    </select>
+                    <IconButton icon={minimized ? 'maximize' : 'minimize'} label={minimized ? 'Expand' : 'Minimize'} onClick={onMinimize} />
+                    <IconButton icon="trash" label="Delete all messages" onClick={onClear} />
+                    <IconButton icon="close" label="Close panel" onClick={onClose} />
                 </div>
             </div>
-
-            {/* ── Messages ─────────────────────────────────────── */}
-            {!minimized && (
-                <div style={{
-                    flex: 1, overflowY: 'auto', padding: '14px 16px',
-                    display: 'flex', flexDirection: 'column', gap: 12,
-                }}>
-                    {messages.map(msg => (
-                        <div key={msg.id} style={{
-                            display: 'flex', flexDirection: 'column', gap: 3,
-                            alignItems: msg.role === 'user' ? 'flex-end' : 'flex-start',
-                        }}>
-                            <span style={{
-                                fontSize: 10, fontWeight: 700, letterSpacing: '0.08em',
-                                textTransform: 'uppercase', opacity: 0.5,
-                                fontFamily: "'DM Sans', sans-serif",
-                                color: msg.role === 'user' ? '#6366f1' : msg.role === 'error' ? '#ef4444' : '#10b981',
-                            }}>
-                                {msg.role === 'user' ? 'You' : 'AI'}
-                            </span>
-                            <pre style={{
-                                fontSize: 13, lineHeight: 1.65, whiteSpace: 'pre-wrap',
-                                wordBreak: 'break-word', fontFamily: "'DM Sans', sans-serif",
-                                color: msg.role === 'error' ? '#ef4444' : '#1a1a2e',
-                                background: msg.role === 'user'
-                                    ? 'linear-gradient(135deg, #ede9fe, #ddd6fe)'
-                                    : 'rgba(0,0,0,0.04)',
-                                borderRadius: msg.role === 'user' ? '14px 14px 3px 14px' : '3px 14px 14px 14px',
-                                padding: '8px 12px',
-                                maxWidth: '92%',
-                                margin: 0,
-                            }}>
-                                {msg.content || (msg.streaming
-                                    ? <span style={{ color: '#6366f1', animation: 'blink 1s step-end infinite' }}>▋</span>
-                                    : null
-                                )}
-                            </pre>
-                            {msg.streaming && msg.content && (
-                                <span style={{ color: '#6366f1', animation: 'blink 1s step-end infinite', fontSize: 13 }}>▋</span>
-                            )}
-                        </div>
-                    ))}
-                    <div ref={bottomRef} />
-                </div>
-            )}
+            {!minimized && <div className="ww-chat-messages">
+                {messages.map(msg => <div key={msg.id} className={'ww-msg ww-msg--' + msg.role}>
+                    <small>{msg.role === 'user' ? 'You' : msg.role === 'error' ? 'Request failed' : 'Assistant'}</small>
+                    <pre>{msg.content || (msg.streaming ? 'Waiting for response…' : '')}</pre>
+                </div>)}
+                <div ref={bottomRef} />
+            </div>}
         </div>,
         document.body,
     );
 }
 
-function btnStyle(_hoverColor: string) {
-    return {
-        width: 28, height: 26, borderRadius: 7,
-        fontSize: 12, color: '#6b7280',
-        background: 'rgba(0,0,0,0.05)',
-        border: '1px solid rgba(0,0,0,0.07)',
-        cursor: 'pointer',
-        display: 'flex' as const, alignItems: 'center' as const, justifyContent: 'center' as const,
-        transition: 'background 0.12s',
-        fontFamily: 'inherit',
-    };
-}
-
 // ── Main ChatBar component ─────────────────────────────────────
-export default function ChatBar() {
+export default function ChatBar({ visible = true }: { visible?: boolean }) {
     const [input, setInput] = useState('');
     const [messages, setMessages] = useState<Message[]>([]);
     const [busy, setBusy] = useState(false);
@@ -179,6 +67,8 @@ export default function ChatBar() {
     const [panelPos, setPanelPos] = useState({ x: 0, y: 0 });
     const [positioned, setPositioned] = useState(false);
 
+    const toggleRef = useRef<HTMLButtonElement>(null);
+    const inputRef = useRef<HTMLInputElement>(null);
     const dragRef = useRef<{ mx: number; my: number; px: number; py: number } | null>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
     const userId = useRef('user-' + Math.random().toString(36).slice(2, 8));
@@ -186,7 +76,7 @@ export default function ChatBar() {
     // Scroll to bottom on new messages
     useEffect(() => {
         if (!minimized) {
-            const t = setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'smooth' }), 80);
+            const t = setTimeout(() => bottomRef.current?.scrollIntoView({ behavior: 'auto' }), 80);
             return () => clearTimeout(t);
         }
     }, [messages, minimized]);
@@ -194,7 +84,7 @@ export default function ChatBar() {
     const openPanel = useCallback(() => {
         if (!positioned) {
             setPanelPos({
-                x: Math.round(window.innerWidth / 2 - 220),
+                x: Math.max(0, Math.round(window.innerWidth / 2 - 220)),
                 y: Math.round(window.innerHeight / 2 - 240),
             });
             setPositioned(true);
@@ -240,20 +130,22 @@ export default function ChatBar() {
     }, [input, busy, updateLast, openPanel]);
 
     const handleKey = useCallback((e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229 || e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
         if (e.key === 'Enter') { e.preventDefault(); send(); }
     }, [send]);
 
     // Drag handlers
     const onPointerDown = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-        if ((e.target as HTMLElement).closest('button')) return;
+        if ((e.target as HTMLElement).closest('button,select')) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        dragRef.current = { mx: e.clientX, my: e.clientY, px: panelPos.x, py: panelPos.y };
-    }, [panelPos]);
+        const rect = e.currentTarget.parentElement!.getBoundingClientRect();
+        dragRef.current = { mx: e.clientX, my: e.clientY, px: rect.left, py: rect.top };
+    }, []);
 
     const onPointerMove = useCallback((e: React.PointerEvent<HTMLDivElement>) => {
         if (!dragRef.current) return;
         setPanelPos({
-            x: Math.max(0, Math.min(window.innerWidth - 440, dragRef.current.px + e.clientX - dragRef.current.mx)),
+            x: Math.max(0, Math.min(window.innerWidth, dragRef.current.px + e.clientX - dragRef.current.mx)),
             y: Math.max(0, Math.min(window.innerHeight - 52, dragRef.current.py + e.clientY - dragRef.current.my)),
         });
     }, []);
@@ -261,16 +153,17 @@ export default function ChatBar() {
     const onPointerUp = useCallback(() => { dragRef.current = null; }, []);
 
     const clearAll = useCallback(() => {
+        inputRef.current?.focus();
         setMessages([]); setPanelOpen(false);
         setMinimized(false); setPositioned(false);
     }, []);
 
-    const assistantCount = messages.filter(m => m.role === 'assistant').length;
+    const responseCount = messages.filter(m => m.role !== 'user').length;
 
     return (
         <>
             {/* Portal-rendered panel — escapes all overflow/clip parents */}
-            {panelOpen && messages.length > 0 && (
+            {visible && panelOpen && messages.length > 0 && (
                 <ChatPanel
                     messages={messages}
                     busy={busy}
@@ -281,7 +174,11 @@ export default function ChatBar() {
                     onPointerUp={onPointerUp}
                     onMinimize={() => setMinimized(m => !m)}
                     onClear={clearAll}
-                    onClose={() => setPanelOpen(false)}
+                    onClose={() => {setPanelOpen(false);toggleRef.current?.focus();}}
+                    onPlace={place => setPanelPos({
+                        x: place.endsWith('right') ? window.innerWidth : 0,
+                        y: place.startsWith('bottom') ? window.innerHeight : 0,
+                    })}
                     bottomRef={bottomRef}
                 />
             )}
@@ -289,29 +186,29 @@ export default function ChatBar() {
             {/* Pill input bar */}
             <div className={'ww-chat-pill' + (busy ? ' ww-chat-pill--busy' : '')}>
                 <input
-                    className="ww-chat-input"
+                    ref={inputRef} aria-label="Quick chat" className="ww-chat-input"
                     value={input}
                     onChange={e => setInput(e.target.value)}
                     onKeyDown={handleKey}
                     onFocus={() => { if (messages.length > 0) openPanel(); }}
                     placeholder={busy ? 'Thinking…' : 'Ask something'}
-                    disabled={busy}
+                    readOnly={busy} aria-disabled={busy || undefined}
                     spellCheck={false}
                     autoComplete="off"
                 />
-                {assistantCount > 0 && (
-                    <button className="ww-chat-toggle"
+                {responseCount > 0 && (
+                    <button ref={toggleRef} className="ww-chat-toggle" aria-expanded={panelOpen && !minimized} aria-label="Quick chat responses"
                         onClick={() => {
                             if (!panelOpen) openPanel();
                             else if (minimized) setMinimized(false);
                             else setMinimized(true);
                         }}>
-                        {panelOpen && !minimized ? '▼' : '▲'} {assistantCount}
+                        {panelOpen && !minimized ? '▼' : '▲'} {responseCount}
                     </button>
                 )}
-                <button className="ww-chat-send"
+                <button className="ww-chat-send" aria-label="Send (Enter)"
                     onClick={send} disabled={busy || !input.trim()} title="Send (Enter)">
-                    {busy ? <span className="ww-spin">◌</span> : '↵'}
+                    <Icon name="send" />
                 </button>
             </div>
         </>
