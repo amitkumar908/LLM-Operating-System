@@ -1,0 +1,67 @@
+{
+  "delete_share_read_guard_held": {
+    "guard_still_edited": true,
+    "name_now_editor_file": true,
+    "restore_refused": true
+  },
+  "in_place_exit": {
+    "exit": 73,
+    "original_prefix_bytes": 4200,
+    "edited_suffix_bytes": 4200
+  },
+  "park_exit": {
+    "exit": 73,
+    "public_name_missing": true,
+    "parked_bytes_exact": true
+  },
+  "primitive_ms_8400_bytes": {
+    "strict_staged_refusal": {
+      "n": 20,
+      "median_ms": 0.5051,
+      "p95_ms": 0.5841,
+      "min_ms": 0.4341,
+      "max_ms": 0.604,
+      "mad_ms": 0.0345
+    },
+    "delete_sharing_ReplaceFileW": {
+      "n": 20,
+      "median_ms": 9.8732,
+      "p95_ms": 11.7155,
+      "min_ms": 7.8695,
+      "max_ms": 12.4886,
+      "mad_ms": 0.6426
+    },
+    "guard_released_replace": {
+      "n": 20,
+      "median_ms": 0.7893,
+      "p95_ms": 0.9336,
+      "min_ms": 0.6313,
+      "max_ms": 0.9344,
+      "mad_ms": 0.0262
+    },
+    "in_place_flush": {
+      "n": 20,
+      "median_ms": 1.1214,
+      "p95_ms": 2.6683,
+      "min_ms": 0.9947,
+      "max_ms": 4.484,
+      "mad_ms": 0.0583
+    },
+    "park_and_publish": {
+      "n": 20,
+      "median_ms": 1.2808,
+      "p95_ms": 1.5055,
+      "min_ms": 1.1267,
+      "max_ms": 1.5295,
+      "mad_ms": 0.0599
+    },
+    "transactional_overwrite": {
+      "n": 20,
+      "median_ms": 10.8849,
+      "p95_ms": 13.1185,
+      "min_ms": 9.4294,
+      "max_ms": 24.6004,
+      "mad_ms": 0.8639
+    }
+  }
+}

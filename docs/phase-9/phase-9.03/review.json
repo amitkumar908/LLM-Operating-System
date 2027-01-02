@@ -1,0 +1,156 @@
+{
+  "conflicts": {
+    "ordinary_preview": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "no approval",
+      "expected_bytes": true
+    },
+    "ordinary_waiting": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "failed",
+      "expected_bytes": true
+    },
+    "ordinary_db_intent": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    },
+    "ordinary_validated": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "ordinary_written": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "ordinary_before_commit": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "ordinary_after_commit": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    },
+    "ordinary_final_record": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    },
+    "replace_preview": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "no approval",
+      "expected_bytes": true
+    },
+    "replace_waiting": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "failed",
+      "expected_bytes": true
+    },
+    "replace_db_intent": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    },
+    "replace_validated": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "replace_written": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "replace_before_commit": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore_http": 200,
+      "task": "completed",
+      "expected_bytes": true
+    },
+    "replace_after_commit": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    },
+    "replace_final_record": {
+      "editor": "ok",
+      "restore_http": 409,
+      "task": "uncertain",
+      "expected_bytes": true
+    }
+  },
+  "wrong_sibling": 409,
+  "invalid_action_fields": 422,
+  "late_preview_after_completion": {
+    "stale_receipt": 409,
+    "file_unchanged": true
+  },
+  "restore_citations": {
+    "old_stale_after_edit": 404,
+    "edited_stale_after_restore": 404,
+    "original_after_reindex": 200
+  },
+  "ownership_idempotency": {
+    "cross_workspace": 409,
+    "wrong_receipt": 409,
+    "unchanged_preview_reads": 2,
+    "terminal_replay": "completed",
+    "duplicate_decision": 409,
+    "consumed_source": 409,
+    "terminal_notices": 1
+  },
+  "sensitivity": {
+    "general_endpoints": 5,
+    "absent_from_sql_dump": true,
+    "fixture_model_requests_without_original": 2,
+    "unrelated_conversations_checked": 2
+  },
+  "passive_expiry": true,
+  "rejected_protected_edit_preserved": true,
+  "reservation_failure_http": 503,
+  "intent_failure_http": 503,
+  "publish_failure_http": 409,
+  "noop_protected": 409
+}

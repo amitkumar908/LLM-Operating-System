@@ -1,0 +1,203 @@
+--- a/llm-os/nanobot/api/actions.py
++++ b/llm-os/nanobot/api/actions.py
+@@ -5,2 +5,2 @@
+-from contextlib import contextmanager
+-from dataclasses import asdict, dataclass
++from contextlib import contextmanager, nullcontext
++from dataclasses import asdict, dataclass, replace
+@@ -15 +15 @@
+-from nanobot.api import file_runs
++from nanobot.api import file_runs, reversible
+@@ -25 +25 @@
+-OPS = {"create": C.FILE_CREATE, "edit": C.FILE_EDIT, "rename": C.FILE_RENAME,
++OPS = {"create": C.FILE_CREATE, "edit": C.FILE_EDIT, "restore": C.FILE_EDIT, "rename": C.FILE_RENAME,
+@@ -32 +32,3 @@
+-    operation: Literal["create", "edit", "rename", "enable", "send"]
++    operation: Literal["create", "edit", "rename", "enable", "send", "restore"]
++    protect: bool = False
++    undo_of: str | None = Field(default=None, pattern=r"^[a-f0-9]{32}$")
+@@ -38,0 +41,2 @@
++        if self.protect and self.operation != "edit" or (self.operation == "restore") != (self.undo_of is not None):
++            raise ValueError("Invalid recovery fields")
+@@ -95,0 +100,5 @@
++    if op == "restore":
++        rec = state.undo.require(state, action)
++        if hashlib.sha256(before).digest() != rec.edited_hash:
++            raise HTTPException(409, "The edited file has changed")
++        after = rec.original.decode("utf8")
+@@ -118 +127 @@
+-CONSEQUENCES = {"create": "Create a new rehearsal file.", "edit": "Replace the entire rehearsal file.",
++CONSEQUENCES = {"restore": "Restore the exact earlier bytes. Successful restoration uses up this snapshot.", "create": "Create a new rehearsal file.", "edit": "Replace the entire rehearsal file.",
+@@ -191,0 +201,2 @@
++    if action.protect:
++        consequence += " Reserve a snapshot before editing; eligibility expires within 30 minutes or at session end."
+@@ -200 +211 @@
+-            "change": changed_text(before, after), "consequence": consequence, "cloud": cloud}
++            "original_run": action.undo_of, "change": changed_text(before, after), "consequence": consequence, "cloud": cloud}
+@@ -308 +319,9 @@
+-            file_runs.apply(s, run, item, after, apply_file, revalidate)
++            reserved = s.undo.prepare(s, item, run, after) if item.action.protect else None
++            with reversible.guard(s, item.action) if op == "restore" else nullcontext():
++                file_runs.apply(s, run, item, after, apply_file, revalidate)
++            s.undo.forget_path(item.action.target)
++            if reserved:
++                target = s.boundary.path(item.action.target)
++                if hashlib.sha256(s.boundary.read(item.action.target, ACTION_LIMIT)).digest() != reserved.edited_hash:
++                    raise HTTPException(409, "Edited file changed before undo became available")
++                s.undo.records[run] = replace(reserved, identity=reversible.revision(target.stat()))
+--- a/llm-os/nanobot/api/file_runs.py
++++ b/llm-os/nanobot/api/file_runs.py
+@@ -12 +12 @@
+-FILES = {"create", "edit", "rename"}
++FILES = {"create", "edit", "rename", "restore"}
+@@ -21 +21 @@
+-            action.model_dump(exclude={'origin'} if not action.origin else set()),
++            action.model_dump(exclude={name for name in ('origin', 'protect', 'undo_of') if not getattr(action, name)}),
+--- a/llm-os/nanobot/api/lifecycle.py
++++ b/llm-os/nanobot/api/lifecycle.py
+@@ -15,0 +16 @@
++from nanobot.api.reversible import Snapshots
+@@ -75,0 +77 @@
++        state.undo.expire()
+@@ -79,0 +82 @@
++            state.undo.records.clear()
+@@ -97,0 +101 @@
++    state.undo = Snapshots()
+@@ -176,0 +181 @@
++                state.undo.records.clear()
+--- a/llm-os/nanobot/api/owner_history.py
++++ b/llm-os/nanobot/api/owner_history.py
+@@ -76 +76 @@
+-        return dict(capabilities=capabilities, pending=count, external=pending)
++        return dict(capabilities=capabilities, pending=count, external=pending, undo=state.undo.summary(state))
+--- /dev/null
++++ b/llm-os/nanobot/api/reversible.py
+@@ -0,0 +1,86 @@
++"""Bounded before-images scoped to one paired rehearsal session."""
++import hashlib
++import os
++from contextlib import contextmanager
++from dataclasses import dataclass
++from time import monotonic, time
++
++from fastapi import HTTPException
++from nanobot.permissions.workspace import checked_stat, open_for_observation
++
++LIMIT = 32_768
++TOTAL = 256 * 1024
++COUNT = 32
++TTL = 30 * 60
++
++
++@dataclass(frozen=True)
++class Memento:
++    owner: str
++    workspace: object
++    run: str
++    target: str
++    original: bytes
++    original_hash: bytes
++    edited_hash: bytes
++    created: float
++    expiry: float
++    identity: tuple | None = None
++
++
++def revision(info):
++    return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_mode
++
++
++class Snapshots:
++    def __init__(self):
++        self.records = {}
++
++    def expire(self):
++        now = monotonic()
++        self.records = {key: rec for key,rec in self.records.items() if rec.expiry > now}
++
++    def forget_path(self, target):
++        for key,rec in list(self.records.items()):
++            if os.path.normcase(rec.target) == os.path.normcase(target):
++                del self.records[key]
++
++    def prepare(self, state, item, run, after):
++        self.expire()
++        original = item.snapshot[0][3]
++        if original == after.encode():
++            raise HTTPException(409, "The file is already identical; no undo snapshot is needed")
++        if len(original) > LIMIT or len(self.records) >= COUNT or sum(len(r.original) for r in self.records.values()) + len(original) > TOTAL:
++            raise HTTPException(409, "Snapshot capacity unavailable; edit was not published")
++        now = monotonic()
++        return Memento(item.owner, state.boundary, run, item.action.target, original,
++                       hashlib.sha256(original).digest(), hashlib.sha256(after.encode()).digest(), now, now+TTL)
++
++    def require(self, state, action):
++        self.expire()
++        rec = self.records.get(action.undo_of)
++        if not rec or rec.workspace is not state.boundary or rec.owner != state.sessions.owner or rec.target != action.target:
++            raise HTTPException(409, "Undo unavailable or expired")
++        if revision(checked_stat(state.boundary.path(rec.target))) != rec.identity:
++            raise HTTPException(409, "File changed; the newer file will be preserved")
++        return rec
++
++    def summary(self, state):
++        self.expire()
++        return [dict(run=r.run,target=r.target,expires_at=time()+r.expiry-monotonic()) for r in self.records.values()
++                if r.owner == state.sessions.owner and r.workspace is state.boundary]
++
++
++@contextmanager
++def guard(state, action):
++    rec = state.undo.require(state, action)
++    path = state.boundary.path(rec.target)
++    stream, protected = open_for_observation(path, True)
++    with stream:
++        state.boundary.check_handle(stream, path)
++        info = os.fstat(stream.fileno())
++        if os.name != 'nt' or not protected or info.st_nlink != 1 or revision(info) != rec.identity:
++            raise HTTPException(409, "Cannot protect the current file during restoration")
++        if hashlib.sha256(stream.read(LIMIT+1)).digest() != rec.edited_hash:
++            raise HTTPException(409, "Edited contents changed")
++        yield
+--- a/llm-os/nanobot/api/security.py
++++ b/llm-os/nanobot/api/security.py
+@@ -68,0 +69 @@
++    state.undo.records.clear()
+--- a/os_frontend/src/components/Actions.tsx
++++ b/os_frontend/src/components/Actions.tsx
+@@ -8 +8 @@
+-type Preview={run:string;approval:string;target:string;destination?:string;before:string;after:string;before_bytes:number;after_bytes:number;
++type Preview={original_run?:string;run:string;approval:string;target:string;destination?:string;before:string;after:string;before_bytes:number;after_bytes:number;
+@@ -10 +10,2 @@
+-type Policy={capabilities:Record<string,string>;pending:number;external:{id:string;target:string;operation:string;expires:number}[]};
++type AvailableUndo={run:string;target:string;expires_at:number};
++type Policy={undo?:AvailableUndo[];capabilities:Record<string,string>;pending:number;external:{id:string;target:string;operation:string;expires:number}[]};
+@@ -92,0 +94,13 @@
++  const undoDraft=useRef<{run:string;key:string}|null>(null);
++  async function requestUndo(undo:AvailableUndo){
++    if(lock.current)return;
++    lock.current=true;setBusy(true);setItem(null);setMessage('');dialog.current?.showModal();
++    if(undoDraft.current?.run!==undo.run)undoDraft.current={run:undo.run,key:crypto.randomUUID()};
++    try{
++      const result=await call('/actions',post({operation:'restore',target:undo.target,undo_of:undo.run},undoDraft.current.key));
++      undoDraft.current=null;
++      if(active.current){select(result.run);if(result.approval){setItem(result);setNow(Date.now());}else setMessage(display(result.status));}
++      announce();
++    }catch(e){if(active.current)setMessage((e as Error).message);}
++    finally{lock.current=false;if(active.current)setBusy(false);}
++  }
+@@ -102 +116 @@
+-      if(['create','edit','rename'].includes(item.operation)){
++      if(['create','edit','rename','restore'].includes(item.operation)){
+@@ -137,0 +152,4 @@
++    {!!policy?.undo?.length && <section aria-label="Available undo"><h2>Available undo</h2>{policy.undo.map(u=><div key={u.run}>
++      <button disabled={busy} onClick={()=>requestUndo(u)}>Undo edit to {u.target}</button>
++      <p>Original run {u.run} &middot; expires {stamp(u.expires_at)} &middot; separate approval required</p>
++    </div>)}</section>}
+@@ -149,2 +167,2 @@
+-        {['create','edit'].includes(item.operation) && <section><h3>Complete proposed content · {item.after_bytes} bytes</h3><pre>{item.after}</pre></section>}</>}
+-        {item.operation==='edit' && <LineChanges item={item}/>}
++        {['create','edit','restore'].includes(item.operation) && <section><h3>Complete proposed content · {item.after_bytes} bytes</h3><pre>{item.after}</pre></section>}</>}
++        {['edit','restore'].includes(item.operation) && <LineChanges item={item}/>} {item.original_run && <p>Original run {item.original_run}</p>}
+@@ -172,0 +191 @@
++        {operation==='edit' && <label><input type="checkbox" name="protect" value="true"/>Keep a temporary undo snapshot</label>}

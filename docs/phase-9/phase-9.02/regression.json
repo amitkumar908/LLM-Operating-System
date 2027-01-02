@@ -1,0 +1,400 @@
+{
+  "retained_revision": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "groups": {
+    "os_frontend build": {
+      "exit": 0,
+      "seconds": 13.14,
+      "test_counts": []
+    },
+    "llm-os/bridge build": {
+      "exit": 0,
+      "seconds": 5.55,
+      "test_counts": []
+    },
+    "commands": {
+      "exit": 0,
+      "seconds": 0.95,
+      "test_counts": []
+    },
+    "windows": {
+      "exit": 0,
+      "seconds": 1.03,
+      "test_counts": []
+    },
+    "core": {
+      "exit": 0,
+      "seconds": 62.17,
+      "test_counts": [
+        "513 passed",
+        "1 skipped"
+      ]
+    },
+    "permissions": {
+      "exit": 0,
+      "seconds": 10.31,
+      "test_counts": [
+        "54 passed"
+      ]
+    },
+    "contracts": {
+      "exit": 0,
+      "seconds": 19.27,
+      "test_counts": [
+        "100 passed"
+      ]
+    },
+    "reliability": {
+      "exit": 0,
+      "seconds": 4.75,
+      "test_counts": [
+        "55 passed"
+      ]
+    },
+    "phase5": {
+      "exit": 0,
+      "seconds": 9.98,
+      "test_counts": [
+        "36 passed"
+      ]
+    },
+    "phase6": {
+      "exit": 0,
+      "seconds": 8.91,
+      "test_counts": [
+        "21 passed"
+      ]
+    },
+    "review6": {
+      "exit": 0,
+      "seconds": 6.47,
+      "test_counts": [
+        "12 passed"
+      ]
+    },
+    "grounding": {
+      "exit": 0,
+      "seconds": 2.95,
+      "test_counts": [
+        "45 passed"
+      ]
+    },
+    "recovery": {
+      "exit": 0,
+      "seconds": 16.64,
+      "test_counts": [
+        "5 passed"
+      ]
+    },
+    "assistant": {
+      "exit": 0,
+      "seconds": 34.11,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "files": {
+      "exit": 0,
+      "seconds": 28.55,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "memory": {
+      "exit": 0,
+      "seconds": 22.5,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "tasks": {
+      "exit": 0,
+      "seconds": 35.28,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "task-checklist": {
+      "exit": 0,
+      "seconds": 29.25,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "approvals": {
+      "exit": 0,
+      "seconds": 27.39,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "settings": {
+      "exit": 0,
+      "seconds": 18.06,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "palette": {
+      "exit": 0,
+      "seconds": 29.11,
+      "test_counts": [
+        "5 passed"
+      ]
+    },
+    "onboarding": {
+      "exit": 0,
+      "seconds": 90.73,
+      "test_counts": [
+        "10 passed"
+      ]
+    },
+    "browser": {
+      "exit": 0,
+      "seconds": 60.97,
+      "test_counts": [
+        "13 passed"
+      ]
+    },
+    "accessibility": {
+      "exit": 0,
+      "seconds": 28.55,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "wheel": {
+      "exit": 0,
+      "seconds": 6.12,
+      "test_counts": []
+    },
+    "mcp": {
+      "exit": 0,
+      "seconds": 13.38,
+      "test_counts": [
+        "1 passed"
+      ]
+    },
+    "layout": {
+      "exit": 0,
+      "seconds": 32.88,
+      "test_counts": []
+    },
+    "production": {
+      "exit": 0,
+      "seconds": 27.36,
+      "test_counts": []
+    },
+    "development": {
+      "exit": 0,
+      "seconds": 29.7,
+      "test_counts": []
+    },
+    "handover-production": {
+      "exit": 0,
+      "seconds": 36.38,
+      "test_counts": []
+    },
+    "handover-development": {
+      "exit": 0,
+      "seconds": 43.08,
+      "test_counts": []
+    },
+    "eval": {
+      "exit": 0,
+      "seconds": 53.91,
+      "test_counts": []
+    },
+    "canonical_envelopes": {
+      "exit": 0,
+      "seconds": 48.14,
+      "test_counts": []
+    },
+    "ranking": {
+      "exit": 0,
+      "seconds": 7.44,
+      "test_counts": []
+    },
+    "notice-order": {
+      "exit": 0,
+      "seconds": 0.78,
+      "test_counts": []
+    },
+    "approval_reentry": {
+      "exit": 0,
+      "seconds": 5.72,
+      "test_counts": []
+    },
+    "mixed": {
+      "exit": 0,
+      "seconds": 10.22,
+      "test_counts": []
+    },
+    "visibility": {
+      "exit": 0,
+      "seconds": 53.38,
+      "test_counts": []
+    },
+    "compile": {
+      "exit": 0,
+      "seconds": 0.89,
+      "test_counts": []
+    }
+  },
+  "reflow": {
+    "applications": 7,
+    "viewports": 14,
+    "layout_checks": 98,
+    "axe_states": 20,
+    "violations": 0
+  },
+  "journeys_production": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true,
+    "G": true
+  },
+  "journeys_development": {
+    "A": true,
+    "B": true,
+    "C": true,
+    "D": true,
+    "E": true,
+    "F": true,
+    "G": true
+  },
+  "handover_prod": {
+    "checks": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G22",
+      "G23",
+      "G24",
+      "G25"
+    ],
+    "passed": 25
+  },
+  "handover_dev": {
+    "checks": [
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11",
+      "G12",
+      "G13",
+      "G14",
+      "G15",
+      "G16",
+      "G17",
+      "G18",
+      "G19",
+      "G20",
+      "G21",
+      "G22",
+      "G23",
+      "G24",
+      "G25"
+    ],
+    "passed": 25
+  },
+  "frozen": {
+    "routing": {
+      "exit": 0,
+      "seconds": 5.11,
+      "total": 60,
+      "passed": 60,
+      "failed_ids": []
+    },
+    "routing_discovery": {
+      "exit": 0,
+      "seconds": 1.57,
+      "total": 38,
+      "passed": 38,
+      "failed_ids": []
+    },
+    "routing_confirmation": {
+      "exit": 0,
+      "seconds": 1.55,
+      "total": 24,
+      "passed": 24,
+      "failed_ids": []
+    },
+    "original_ground": {
+      "exit": 0,
+      "seconds": 6.41,
+      "total": 60,
+      "passed": 57,
+      "failed_ids": [
+        "R24",
+        "R48",
+        "R60"
+      ]
+    },
+    "workload": {
+      "exit": 0,
+      "seconds": 24.77
+    },
+    "ground_confirmation": {
+      "exit": 0,
+      "seconds": 4.71,
+      "total": 44,
+      "passed": 43,
+      "failed_ids": [
+        "C34"
+      ]
+    },
+    "ground_regression": {
+      "exit": 0,
+      "seconds": 5.95,
+      "total": 60,
+      "passed": 58,
+      "failed_ids": [
+        "R24",
+        "R48"
+      ]
+    },
+    "final_ground": {
+      "exit": 0,
+      "seconds": 3.62,
+      "total": 27,
+      "passed": 27,
+      "failed_ids": []
+    }
+  },
+  "model_visible": {
+    "matching": 317,
+    "attempts_each": [
+      335,
+      335
+    ]
+  },
+  "matched_frontend_outputs": 20
+}

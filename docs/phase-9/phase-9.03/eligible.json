@@ -1,0 +1,68 @@
+{
+  "short_english": {
+    "bytes": 18,
+    "sha256": "6b293bac932a919b2415bcce042fa4847eae6d9909915dfdd81b1acc95da546c",
+    "exact": true,
+    "consumed": true
+  },
+  "long": {
+    "bytes": 8400,
+    "sha256": "98a15f60ed97c99532ac70557944bd2c350247511e1567d2d8bfe1072610ffab",
+    "exact": true,
+    "consumed": true
+  },
+  "hindi": {
+    "bytes": 18,
+    "sha256": "ddb08d77c2d511947652161b35987022711aa216387b041dd459a03eb66a8304",
+    "exact": true,
+    "consumed": true
+  },
+  "hinglish": {
+    "bytes": 26,
+    "sha256": "8339364abf39364f2eca6ed6b415045881631c2301342fe61e021d6dada3fdb0",
+    "exact": true,
+    "consumed": true
+  },
+  "unicode": {
+    "bytes": 17,
+    "sha256": "1b467f4098aad373d48c6265d46fc0c488808e4e7fc57ae1873fed5738f51243",
+    "exact": true,
+    "consumed": true
+  },
+  "emoji": {
+    "bytes": 8,
+    "sha256": "dfbc4e31743b7e9aeb0811c503a9eaf3af8b7208dd93bc66b25612f50745735d",
+    "exact": true,
+    "consumed": true
+  },
+  "markdown": {
+    "bytes": 17,
+    "sha256": "f12a77f1e4888b1b513825669f51789a8fd2473085e5b56f36e6dfa1998e1354",
+    "exact": true,
+    "consumed": true
+  },
+  "crlf": {
+    "bytes": 10,
+    "sha256": "6f4792b265fe72790b344fd3ef5294701d9d087bed9fce815c0f4bbad6d2ed87",
+    "exact": true,
+    "consumed": true
+  },
+  "lf": {
+    "bytes": 8,
+    "sha256": "c3f9c8c283a2b1f2f1896f27a01cbe3cddc0c9d93f752e4639035a0f5b36f6e8",
+    "exact": true,
+    "consumed": true
+  },
+  "empty": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exact": true,
+    "consumed": true
+  },
+  "near_limit": {
+    "bytes": 32768,
+    "sha256": "427965f49a857174e308658227325dbd23ff4eccbe399d5ad4817dda3ec79f87",
+    "exact": true,
+    "consumed": true
+  }
+}

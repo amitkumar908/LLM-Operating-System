@@ -1,0 +1,192 @@
+{
+  "checkpoint": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "fixture_cases": {
+    "short_english": {
+      "bytes": 18,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "long": {
+      "bytes": 8400,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "hindi": {
+      "bytes": 18,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "hinglish": {
+      "bytes": 26,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "unicode": {
+      "bytes": 17,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "emoji": {
+      "bytes": 8,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "markdown": {
+      "bytes": 17,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "crlf": {
+      "bytes": 10,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "lf": {
+      "bytes": 8,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "empty": {
+      "bytes": 0,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    },
+    "near_limit": {
+      "bytes": 32768,
+      "exact_with_external_original": true,
+      "consumed_preview_unavailable": true
+    }
+  },
+  "measurements": {
+    "short_english": {
+      "edit_preview": {
+        "n": 20,
+        "median_ms": 25.3059,
+        "p95_ms": 26.4956,
+        "min_ms": 23.6758,
+        "max_ms": 30.9667,
+        "mad_ms": 0.677
+      },
+      "edit_approval": {
+        "n": 20,
+        "median_ms": 26.3308,
+        "p95_ms": 28.6034,
+        "min_ms": 22.8326,
+        "max_ms": 29.5111,
+        "mad_ms": 1.1053
+      },
+      "manual_preview": {
+        "n": 20,
+        "median_ms": 23.8283,
+        "p95_ms": 28.8389,
+        "min_ms": 22.3095,
+        "max_ms": 33.2752,
+        "mad_ms": 0.8357
+      },
+      "manual_approval": {
+        "n": 20,
+        "median_ms": 27.4088,
+        "p95_ms": 31.1995,
+        "min_ms": 25.2944,
+        "max_ms": 35.1722,
+        "mad_ms": 0.7165
+      },
+      "manual_recovery": {
+        "n": 20,
+        "median_ms": 51.7502,
+        "p95_ms": 56.0999,
+        "min_ms": 48.98,
+        "max_ms": 68.4474,
+        "mad_ms": 0.7863
+      }
+    },
+    "long": {
+      "edit_preview": {
+        "n": 20,
+        "median_ms": 35.0114,
+        "p95_ms": 37.0322,
+        "min_ms": 31.8349,
+        "max_ms": 51.6295,
+        "mad_ms": 1.2326
+      },
+      "edit_approval": {
+        "n": 20,
+        "median_ms": 27.0237,
+        "p95_ms": 28.5481,
+        "min_ms": 25.5351,
+        "max_ms": 28.6957,
+        "mad_ms": 0.859
+      },
+      "manual_preview": {
+        "n": 20,
+        "median_ms": 24.94,
+        "p95_ms": 27.2647,
+        "min_ms": 23.0606,
+        "max_ms": 201.4556,
+        "mad_ms": 0.8275
+      },
+      "manual_approval": {
+        "n": 20,
+        "median_ms": 37.4109,
+        "p95_ms": 39.4607,
+        "min_ms": 32.3716,
+        "max_ms": 43.5215,
+        "mad_ms": 1.449
+      },
+      "manual_recovery": {
+        "n": 20,
+        "median_ms": 63.373,
+        "p95_ms": 67.2765,
+        "min_ms": 56.1778,
+        "max_ms": 240.7752,
+        "mad_ms": 1.261
+      }
+    },
+    "near_limit": {
+      "edit_preview": {
+        "n": 20,
+        "median_ms": 35.0271,
+        "p95_ms": 36.7257,
+        "min_ms": 31.0229,
+        "max_ms": 37.06,
+        "mad_ms": 0.9472
+      },
+      "edit_approval": {
+        "n": 20,
+        "median_ms": 27.7143,
+        "p95_ms": 31.4016,
+        "min_ms": 26.6709,
+        "max_ms": 33.3361,
+        "mad_ms": 0.6075
+      },
+      "manual_preview": {
+        "n": 20,
+        "median_ms": 25.8715,
+        "p95_ms": 29.2241,
+        "min_ms": 23.8995,
+        "max_ms": 29.8827,
+        "mad_ms": 0.9922
+      },
+      "manual_approval": {
+        "n": 20,
+        "median_ms": 35.9277,
+        "p95_ms": 39.6681,
+        "min_ms": 33.0128,
+        "max_ms": 40.66,
+        "mad_ms": 0.6856
+      },
+      "manual_recovery": {
+        "n": 20,
+        "median_ms": 62.7127,
+        "p95_ms": 66.2537,
+        "min_ms": 57.88,
+        "max_ms": 67.8696,
+        "mad_ms": 2.2621
+      }
+    }
+  },
+  "unit": "local in-process authenticated HTTP ms; excludes human time",
+  "manual_recovery_approvals": 1,
+  "manual_recovery_http_operations": 2,
+  "manual_recovery_without_prior_bytes": "No supported retrieval of the consumed before-image"
+}

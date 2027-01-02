@@ -1,0 +1,32 @@
+{
+  "frontend_unit_passes": 10,
+  "head": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "tracked_documentation_changes": [
+    "API_REFERENCE.md",
+    "DATABASE_DESIGN.md",
+    "EXECUTION_ARCHITECTURE.md",
+    "PROJECT_MASTER_PLAN.md",
+    "SYSTEM_ARCHITECTURE.md",
+    "llm-os/SECURITY.md"
+  ],
+  "inherited_ruff": 27,
+  "new_ruff": 0,
+  "compilation": "passed",
+  "tracked_and_new_file_whitespace": "passed",
+  "local_document_links": "passed",
+  "phase_results": {
+    "9.01": {
+      "Pass": 20,
+      "Fail": 0,
+      "Not demonstrated": 0
+    },
+    "9.02": {
+      "Pass": 41,
+      "Fail": 10,
+      "Not demonstrated": 9
+    }
+  },
+  "regression_groups": 39,
+  "production_changes": 0,
+  "staged": 0
+}

@@ -1,0 +1,5 @@
+--- a/llm-os/nanobot/api/reversible.py
++++ b/llm-os/nanobot/api/reversible.py
+@@ -50,0 +51,2 @@
++        if original == after.encode():
++            raise HTTPException(409, "The file is already identical; no undo snapshot is needed")

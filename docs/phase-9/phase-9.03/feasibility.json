@@ -1,0 +1,290 @@
+{
+  "shares": {
+    "1": {
+      "Path.replace": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": []
+        },
+        "restored": false
+      },
+      "MoveFileExW": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": [
+            "MoveFileExW"
+          ]
+        },
+        "restored": false
+      },
+      "ReplaceFileW": {
+        "outcome": {
+          "winerror": 32,
+          "errno": 13,
+          "call": [
+            "ReplaceFileW"
+          ]
+        },
+        "restored": false
+      }
+    },
+    "3": {
+      "Path.replace": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": []
+        },
+        "restored": false
+      },
+      "MoveFileExW": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": [
+            "MoveFileExW"
+          ]
+        },
+        "restored": false
+      },
+      "ReplaceFileW": {
+        "outcome": {
+          "winerror": 32,
+          "errno": 13,
+          "call": [
+            "ReplaceFileW"
+          ]
+        },
+        "restored": false
+      }
+    },
+    "5": {
+      "Path.replace": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": []
+        },
+        "restored": false
+      },
+      "MoveFileExW": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": [
+            "MoveFileExW"
+          ]
+        },
+        "restored": false
+      },
+      "ReplaceFileW": {
+        "outcome": "ok",
+        "restored": true
+      }
+    },
+    "7": {
+      "Path.replace": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": []
+        },
+        "restored": false
+      },
+      "MoveFileExW": {
+        "outcome": {
+          "winerror": 5,
+          "errno": 13,
+          "call": [
+            "MoveFileExW"
+          ]
+        },
+        "restored": false
+      },
+      "ReplaceFileW": {
+        "outcome": "ok",
+        "restored": true
+      }
+    }
+  },
+  "tx_cases": {
+    "short_english": {
+      "outcome": "ok",
+      "original_bytes": 18,
+      "restored": true,
+      "edited_intact": false
+    },
+    "long": {
+      "outcome": "ok",
+      "original_bytes": 8400,
+      "restored": true,
+      "edited_intact": false
+    },
+    "hindi": {
+      "outcome": "ok",
+      "original_bytes": 18,
+      "restored": true,
+      "edited_intact": false
+    },
+    "hinglish": {
+      "outcome": "ok",
+      "original_bytes": 26,
+      "restored": true,
+      "edited_intact": false
+    },
+    "unicode": {
+      "outcome": "ok",
+      "original_bytes": 17,
+      "restored": true,
+      "edited_intact": false
+    },
+    "emoji": {
+      "outcome": "ok",
+      "original_bytes": 8,
+      "restored": true,
+      "edited_intact": false
+    },
+    "markdown": {
+      "outcome": "ok",
+      "original_bytes": 17,
+      "restored": true,
+      "edited_intact": false
+    },
+    "crlf": {
+      "outcome": "ok",
+      "original_bytes": 10,
+      "restored": true,
+      "edited_intact": false
+    },
+    "lf": {
+      "outcome": "ok",
+      "original_bytes": 8,
+      "restored": true,
+      "edited_intact": false
+    },
+    "empty": {
+      "outcome": "ok",
+      "original_bytes": 0,
+      "restored": true,
+      "edited_intact": false
+    },
+    "near_limit": {
+      "outcome": "ok",
+      "original_bytes": 32768,
+      "restored": true,
+      "edited_intact": false
+    }
+  },
+  "editor_controls": {
+    "ordinary": {
+      "while_read_guard": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "after_close": "newer bytes verified"
+    },
+    "replace": {
+      "while_read_guard": {
+        "winerror": 5,
+        "errno": 13,
+        "call": []
+      },
+      "after_close": "newer bytes verified"
+    }
+  },
+  "tx_conflicts": {
+    "ordinary_preview": {
+      "editor": "ok",
+      "restore": "refused",
+      "newer_won": true
+    },
+    "ordinary_waiting": {
+      "editor": "ok",
+      "restore": "refused",
+      "newer_won": true
+    },
+    "ordinary_validated": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "ordinary_written": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "ordinary_before_commit": {
+      "editor": {
+        "winerror": null,
+        "errno": 13,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "ordinary_after_commit": {
+      "editor": "ok",
+      "restore": "committed",
+      "newer_won": true
+    },
+    "replace_preview": {
+      "editor": "ok",
+      "restore": "refused",
+      "newer_won": true
+    },
+    "replace_waiting": {
+      "editor": "ok",
+      "restore": "refused",
+      "newer_won": true
+    },
+    "replace_validated": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "replace_written": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "replace_before_commit": {
+      "editor": {
+        "winerror": 6800,
+        "errno": 22,
+        "call": []
+      },
+      "restore": "committed",
+      "newer_won": false
+    },
+    "replace_after_commit": {
+      "editor": "ok",
+      "restore": "committed",
+      "newer_won": true
+    }
+  },
+  "parked_interval": {
+    "target_exists": false,
+    "parked_expected": true
+  },
+  "files_after_cleanup": 0,
+  "temporary_root_removed": true
+}

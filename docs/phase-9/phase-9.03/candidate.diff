@@ -1,0 +1,201 @@
+--- a/llm-os/nanobot/api/actions.py
++++ b/llm-os/nanobot/api/actions.py
+@@ -5 +5 @@
+-from contextlib import contextmanager, nullcontext
++from contextlib import contextmanager
+@@ -320,2 +320,23 @@
+-            with reversible.guard(s, item.action) if op == "restore" else nullcontext():
+-                file_runs.apply(s, run, item, after, apply_file, revalidate)
++            def publish(ws, action, text):
++                from nanobot.api.transaction import transact
++                path = ws.path(action.target)
++                device, inode, modified, before = item.snapshot[0]
++                expected = device, inode, len(before), modified, hashlib.sha256(before).digest()
++                rec = s.undo.require(s, action) if op == "restore" else None
++
++                def validate(stage):
++                    if stage == "after_commit":
++                        return
++                    require_owner(request)
++                    ws.path(action.target)
++                    if (item.workspace is not s.boundary or monotonic() >= item.expires or
++                            rec and (monotonic() >= rec.expiry or s.undo.records.get(rec.run) is not rec)):
++                        raise HTTPException(409, "Restoration authority expired or changed")
++
++                try:
++                    transact(path, expected, text.encode(), validate, lambda f: ws.check_handle(f, path))
++                except (OSError, ValueError) as exc:
++                    raise HTTPException(409, "File unavailable for protected publication") from exc
++
++            executor = publish if op == "restore" or reserved else apply_file
++            file_runs.apply(s, run, item, after, executor, revalidate)
+@@ -325,3 +346,6 @@
+-                if hashlib.sha256(s.boundary.read(item.action.target, ACTION_LIMIT)).digest() != reserved.edited_hash:
+-                    raise HTTPException(409, "Edited file changed before undo became available")
+-                s.undo.records[run] = replace(reserved, identity=reversible.revision(target.stat()))
++                with target.open("rb") as stream:
++                    s.boundary.check_handle(stream, target)
++                    info = os.fstat(stream.fileno())
++                    if ((info.st_dev, info.st_ino) == item.snapshot[0][:2] and info.st_nlink == 1 and
++                            hashlib.sha256(stream.read(ACTION_LIMIT+1)).digest() == reserved.edited_hash):
++                        s.undo.records[run] = replace(reserved, identity=reversible.revision(info))
+--- a/llm-os/nanobot/api/file_runs.py
++++ b/llm-os/nanobot/api/file_runs.py
+@@ -95 +95 @@
+-        outcome = repo.reconcile(state.boundary, intent)
++        outcome = "uncertain" if op == "restore" else repo.reconcile(state.boundary, intent)
+--- /dev/null
++++ b/llm-os/nanobot/api/transaction.py
+@@ -0,0 +1,140 @@
++import ctypes
++import hashlib
++import msvcrt
++import os
++from ctypes import wintypes as w
++
++kernel = ctypes.WinDLL("kernel32", use_last_error=True)
++ktm = ctypes.WinDLL("KtmW32", use_last_error=True)
++INVALID = w.HANDLE(-1).value
++READ = 0x80000000
++WRITE = 0x40000000
++
++
++def api(dll, name, restype, *argtypes):
++    call = getattr(dll, name)
++    call.argtypes = argtypes
++    call.restype = restype
++    return call
++
++
++create = api(
++    kernel,
++    "CreateFileW",
++    w.HANDLE,
++    w.LPCWSTR,
++    w.DWORD,
++    w.DWORD,
++    w.LPVOID,
++    w.DWORD,
++    w.DWORD,
++    w.HANDLE,
++)
++create_tx = api(
++    kernel,
++    "CreateFileTransactedW",
++    w.HANDLE,
++    *create.argtypes,
++    w.HANDLE,
++    w.LPVOID,
++    w.LPVOID,
++)
++new_tx = api(
++    ktm,
++    "CreateTransaction",
++    w.HANDLE,
++    w.LPVOID,
++    w.LPVOID,
++    w.DWORD,
++    w.DWORD,
++    w.DWORD,
++    w.DWORD,
++    w.LPWSTR,
++)
++commit = api(ktm, "CommitTransaction", w.BOOL, w.HANDLE)
++abort = api(ktm, "RollbackTransaction", w.BOOL, w.HANDLE)
++close = api(kernel, "CloseHandle", w.BOOL, w.HANDLE)
++replace = api(
++    kernel,
++    "ReplaceFileW",
++    w.BOOL,
++    w.LPCWSTR,
++    w.LPCWSTR,
++    w.LPCWSTR,
++    w.DWORD,
++    w.LPVOID,
++    w.LPVOID,
++)
++move = api(kernel, "MoveFileExW", w.BOOL, w.LPCWSTR, w.LPCWSTR, w.DWORD)
++
++
++def check(value, name, invalid=0):
++    if value == invalid:
++        error = ctypes.WinError(ctypes.get_last_error())
++        error.add_note(name)
++        raise error
++    return value
++
++
++def handle_file(handle, flags, mode):
++    try:
++        fd = msvcrt.open_osfhandle(handle, flags | os.O_BINARY)
++    except BaseException:
++        close(handle)
++        raise
++    return os.fdopen(fd, mode, buffering=0)
++
++
++def version(info, data):
++    return (
++        info.st_dev,
++        info.st_ino,
++        info.st_size,
++        info.st_mtime_ns,
++        hashlib.sha256(data).digest(),
++    )
++
++
++def inspect(path):
++    with path.open("rb") as f:
++        return version(os.fstat(f.fileno()), f.read(32769))
++
++
++def transact(path, expected, original, checkpoint, verify_handle):
++    """Validate and edit the very same transactional handle. No path replacement or unlock-to-write interval."""
++    tx = check(new_tx(None, None, 0, 0, 0, 0, None), "CreateTransaction", INVALID)
++    committed = False
++    try:
++        h = check(
++            create_tx(
++                str(path), READ | WRITE, 1, None, 3, 0x00200000, None, tx, None, None
++            ),
++            "CreateFileTransactedW",
++            INVALID,
++        )
++        with handle_file(h, os.O_RDWR, "r+b") as stream:
++            verify_handle(stream)
++            info = os.fstat(stream.fileno())
++            if (
++                info.st_nlink != 1
++                or info.st_file_attributes & 0x400
++                or version(info, stream.read(32769)) != expected
++            ):
++                raise ValueError("Source conflict")
++            checkpoint("validated")
++            stream.seek(0)
++            if stream.write(original) != len(original):
++                raise OSError("Incomplete transaction write")
++            stream.truncate()
++            stream.seek(0)
++            if stream.read(32769) != original:
++                raise OSError("Transaction bytes differ")
++            checkpoint("written")
++        checkpoint("before_commit")
++        check(commit(tx), "CommitTransaction")
++        committed = True
++        checkpoint("after_commit")
++    finally:
++        if not committed:
++            abort(tx)
++        check(close(tx), "CloseHandle")
+--- a/llm-os/nanobot/session/run_store.py
++++ b/llm-os/nanobot/session/run_store.py
+@@ -87,0 +88,4 @@
++        if row["operation"] == "restore":
++            identity = boundary.path(target).stat()
++            if (str(identity.st_dev), str(identity.st_ino)) != (row["device"], row["inode"]):
++                return "uncertain"
+@@ -104 +108,3 @@
+-        outcome = reconcile(boundary, row)
++        # A separate save can produce the expected bytes on the same file identity.
++        # A restarted process has no affirmative receipt for this file transaction.
++        outcome = "uncertain" if row["operation"] == "restore" else reconcile(boundary, row)

@@ -189,3 +189,12 @@ The visible saved-run watcher can notify its paired shell that a durable termina
 ## Notification ordering on catch-up
 
 The desktop orders unseen rows by durable sequence within each feed namespace before merging by timestamp. Equal-time rows in one authoritative page therefore keep the newest transition first even when their input order varies. The authenticated feed supplies the high-water mark. Each paired desktop owns its own bounded notice history. [Independent ordering regression](docs/performance/phase-8.10/notice-order.cjs)
+
+## Reversible action experiment
+
+An isolated P09 candidate reused the paired Approval Center, bounded process memory, run intents and the existing atomic writer. Its protected read handle prevented the destination replacement. The product exposes ordinary approved rehearsal actions; the proposed restore action stays in the experiment archive. [Phase 9 evidence](PHASE9_COMPLETION_REPORT.md)
+
+
+## Phase 9 Windows qualification
+
+The isolated candidate restored actual bytes through File Explorer and the approval workflow. A documented disk-backed rollback image prevented retention. The product remains the independently verified Phase 8 architecture with manual rehearsal recovery. [Independent review](PHASE9_INDEPENDENT_REVIEW.md) · [Windows experiment](docs/phase-9/phase-9.03/README.md)

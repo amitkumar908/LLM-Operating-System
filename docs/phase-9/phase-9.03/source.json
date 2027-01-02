@@ -1,0 +1,11 @@
+{
+  "base": "P09.02 archived candidate",
+  "patch": "candidate.diff",
+  "git_apply_check": "clean",
+  "parsed_sources_match_tested_candidate": [
+    "llm-os/nanobot/api/actions.py",
+    "llm-os/nanobot/api/file_runs.py",
+    "llm-os/nanobot/api/transaction.py",
+    "llm-os/nanobot/session/run_store.py"
+  ]
+}

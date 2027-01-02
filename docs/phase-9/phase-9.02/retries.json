@@ -1,0 +1,10 @@
+{
+  "same_request_same_approval": true,
+  "original_approval_refused": true,
+  "recovered_terminal_without_reexecution": "uncertain",
+  "duplicate_decision_http": 409,
+  "terminal_notices": 1,
+  "original_absent_from_sql_dump": true,
+  "general_responses_without_original": 5,
+  "passive_expiration": true
+}

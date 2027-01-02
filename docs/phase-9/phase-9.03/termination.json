@@ -1,0 +1,30 @@
+{
+  "validated": {
+    "exit": 73,
+    "fresh_reads": [
+      "edited",
+      "edited"
+    ]
+  },
+  "written": {
+    "exit": 73,
+    "fresh_reads": [
+      "edited",
+      "edited"
+    ]
+  },
+  "before_commit": {
+    "exit": 73,
+    "fresh_reads": [
+      "edited",
+      "edited"
+    ]
+  },
+  "after_commit": {
+    "exit": 73,
+    "fresh_reads": [
+      "original",
+      "original"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "width": 1280,
+    "close_preserved": true,
+    "rejection_preserved": true,
+    "keyboard_open_escape_and_focus_return": true,
+    "dialog_fits": true,
+    "actions_to_attempt": 2,
+    "automated_attempt_seconds": 0.272,
+    "late_preview_withdrawn": true,
+    "stale_run_displayed_completed": true,
+    "expired_receipt_preserved_edit": true,
+    "changed_source_preserved": true,
+    "undo_removed_on_consumption": true,
+    "exact_crlf_bytes": true,
+    "terminal": "completed",
+    "visible_completed_notices": 2,
+    "explorer_showed_current_contents": true
+  },
+  {
+    "width": 390,
+    "close_preserved": true,
+    "rejection_preserved": true,
+    "keyboard_open_escape_and_focus_return": true,
+    "dialog_fits": true,
+    "actions_to_attempt": 2,
+    "automated_attempt_seconds": 0.274,
+    "late_preview_withdrawn": true,
+    "stale_run_displayed_completed": true,
+    "expired_receipt_preserved_edit": true,
+    "changed_source_preserved": true,
+    "undo_removed_on_consumption": true,
+    "exact_crlf_bytes": true,
+    "terminal": "completed",
+    "visible_completed_notices": 2,
+    "explorer_showed_current_contents": true
+  }
+]

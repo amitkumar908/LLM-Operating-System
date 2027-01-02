@@ -1,0 +1,26 @@
+[
+  {
+    "width": 1280,
+    "close_preserved": true,
+    "rejection_preserved": true,
+    "keyboard_open_escape_and_focus_return": true,
+    "dialog_fits": true,
+    "actions_to_attempt": 2,
+    "automated_attempt_seconds": 0.244,
+    "terminal": "uncertain",
+    "visible_uncertain_notices": 1,
+    "explorer_showed_current_contents": true
+  },
+  {
+    "width": 390,
+    "close_preserved": true,
+    "rejection_preserved": true,
+    "keyboard_open_escape_and_focus_return": true,
+    "dialog_fits": true,
+    "actions_to_attempt": 2,
+    "automated_attempt_seconds": 0.301,
+    "terminal": "uncertain",
+    "visible_uncertain_notices": 1,
+    "explorer_showed_current_contents": true
+  }
+]

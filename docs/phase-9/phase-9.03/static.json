@@ -1,0 +1,29 @@
+{
+  "retained_revision": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "original_worktree_paths": 40,
+  "verified_original_prefixes": [
+    "DATABASE_DESIGN.md",
+    "EXECUTION_ARCHITECTURE.md",
+    "PHASE9_COMPLETION_REPORT.md",
+    "PHASE9_REVERSIBLE_ACTIONS_PLAN.md",
+    "PROJECT_MASTER_PLAN.md",
+    "REVERSIBLE_ACTIONS_ARCHITECTURE.md",
+    "SYSTEM_ARCHITECTURE.md"
+  ],
+  "original_paths_byte_identical": 33,
+  "backend": [
+    "513 passed",
+    "1 skipped"
+  ],
+  "frontend": {
+    "commands": 3,
+    "windows": 7
+  },
+  "canonical_matching": 317,
+  "matched_bundle_files": 20,
+  "regression_groups": 39,
+  "existing_ruff": 27,
+  "new_ruff": 0,
+  "python_compile": true,
+  "whitespace": "tracked and untracked files checked"
+}

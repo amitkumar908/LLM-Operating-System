@@ -1,0 +1,9 @@
+[
+  {
+    "actions_to_confirm": 6,
+    "closing_dialog_extra": 1,
+    "recovered_from_external_copy": true,
+    "textarea_normalized_crlf_to_lf": true,
+    "automated_seconds_including_close": 0.398
+  }
+]

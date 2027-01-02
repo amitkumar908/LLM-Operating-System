@@ -145,3 +145,7 @@ For the paired workspace view the desktop checks status, profile, agent readines
 | Observe active work | A running receipt may still show running until the next authority checkpoint. Under controlled release the original active and queued runs both ended as failed with `permission_denied`. Reopening the conversation did not resubmit either one. |
 
 The paired desktop supports a single local operator. Workspace data survives authentication changes according to its own retention rules. A run ID, conversation ID or idempotency key alone grants no authority. [Session sequence diagram](SYSTEM_ARCHITECTURE.md#pairing-scope-and-settings) · [Integration checks](docs/ui-audit/phase-7.14/JOURNEY_G_REVIEW.md)
+
+## Phase 9 API disposition
+
+The Phase 8 action contracts above remain current. Experimental protected-edit and restore fields were tested only in a disposable checkout; they are outside the retained API. Recovering original bytes through the current API requires an independently known original and a second approved edit. [Phase 9 evidence](PHASE9_COMPLETION_REPORT.md)

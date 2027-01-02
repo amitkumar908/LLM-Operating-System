@@ -106,3 +106,12 @@ An explicit selection revalidates and hashes each bounded file. Unchanged conten
 ## Integrated pagination and indexing verification
 
 A fresh traversal compared all 5,000 synthetic task identities with their SQLite sequence order. Deleting the only item on a memory page beyond offset zero produced an empty page with the exact remaining total of 20. The indexing review exercised a transaction interrupted during rebuild and a source modified immediately after the authorized read. The stored version must still match a fresh read before evidence can be used. [Pagination](docs/performance/phase-8.10/pagination.json) · [Index and restart checks](docs/performance/phase-8.10/edges.json)
+
+## P09 file intent experiment
+
+The experiment reused the existing run, approval_record, file_intent and run_event tables. Original bytes stayed in ephemeral memory. Five process-death cut points reproduced interrupted, uncertain and completed records as appropriate. The retained database requires no P09 migration. [Phase 9 evidence](PHASE9_COMPLETION_REPORT.md)
+
+
+## P09.03 storage review
+
+A snapshot marker was absent from the synthetic application database. The candidate nevertheless asked NTFS for an overwrite transaction whose rollback data is stored independently of SQLite. The application's expiration and storage limits could not govern that copy. No database schema change or migration was retained. [Independent review](PHASE9_INDEPENDENT_REVIEW.md) · [Windows experiment](docs/phase-9/phase-9.03/README.md)

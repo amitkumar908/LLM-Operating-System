@@ -1579,8 +1579,8 @@ Selected component only: file edit snapshots/recovery or optional retrieval adap
 
 #### Implementation tasks
 
-- [ ] **P09.01** Select one hypothesis with a user task, baseline, success threshold and cost ceiling.
-- [ ] **P09.02** Run the smallest scoped experiment and record the keep/defer decision with an acceptance test.
+- [x] **P09.01** Select one hypothesis with a user task, baseline, success threshold and cost ceiling.
+- [x] **P09.02** Run the smallest scoped experiment and record the keep/defer decision with an acceptance test.
 
 #### Dependencies
 
@@ -1612,7 +1612,7 @@ Ablation, value of information and reversible changes.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 2–4 days if selected. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+**PHASE 9 CLOSED — OPTIONAL EXPERIMENT COMPLETED, PRODUCTION CANDIDATE REJECTED.** The owner accepted P09.01 (20/20), P09.02 (41 passed, 10 failed, 9 partial, 0/11 restorations) and P09.03 (47 passed, 2 partial, 1 failed). P09.03 restored 11/11 documents, preserved the expected file in 16/16 independent conflicts and completed 60/60 timed restorations. The filesystem-managed rollback copy prevented enforcement of the storage and retention contract. The P09 acceptance criteria explicitly permit documented rejection. P10 planning may proceed with the retained Phase 8 runtime. P04.03, manual device verification and all original release gates remain open. [Independent review](PHASE9_INDEPENDENT_REVIEW.md)
 
 ### P10 · Release-candidate QA
 
@@ -2108,3 +2108,12 @@ Remaining uncertainties include installations beyond the Phase 1 Windows profile
 ## Phase 8 integrated checkpoint review
 
 The owner authorized 8.10 and the independent review on 2 January 2027. The original Phase 7 revision and pre-correction working tree are recorded. The disposition of the 60 integrated gates and the proposed public payload govern this checkpoint. Phase 9 requires separate authorization. P04.03 and manual accessibility qualification remain open. [Completion report](PHASE8_COMPLETION_REPORT.md) · [Independent review](PHASE8_INDEPENDENT_REVIEW.md)
+
+## P09 experiment decision
+
+Both subdivisions completed the master-plan experiment. The owner selected reversal of one approved rehearsal edit. The strict publication candidate recovered 0/11 files on Windows and was rejected. The shipping application remains at the Phase 8 file-operation contract. P04.03 and manual physical accessibility gates remain open. [Phase 9 evidence](PHASE9_COMPLETION_REPORT.md)
+
+
+## Phase 9 owner extension · P09.03 closed
+
+The bounded Windows restoration experiment was completed against the retained Phase 8 checkpoint. Eleven of eleven approved experimental restorations returned the original bytes. TxF overwrite rollback creates a filesystem-managed disk copy outside the authorized snapshot limits. Reject the optional feature and retain Phase 8. P09.01 and P09.02 retain their historical scores. Phase 10 requires separate authorization and the original P04.03 live qualification. Manual accessibility work remains outstanding. [Independent review](PHASE9_INDEPENDENT_REVIEW.md) · [Windows experiment](docs/phase-9/phase-9.03/README.md)

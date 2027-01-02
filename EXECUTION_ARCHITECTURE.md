@@ -191,3 +191,12 @@ The 8.04 capacity fixture admitted the existing serial provider workload and obs
 ## Integrated execution evidence
 
 A fresh 120-admission workload observed 80 completions and 40 cancellations, with zero owned jobs after each batch and zero new asynchronous tasks after shutdown. The separate saturation fixture admitted bounded work, recorded 24 overload responses, and preserved injected failures. Completion hints shorten notification delay only while a watcher observes the event. [Execution](docs/performance/phase-8.10/execution.json) · [Capacity](docs/performance/phase-8.10/capacity.json) · [Delivery](docs/performance/phase-8.10/comparison.json)
+
+## P09 restore disposition
+
+The archived candidate gave restore its own request key, run and single-use receipt. Its final writer refused the guarded destination, and reconciliation recorded uncertain with the edited bytes intact. Check durable state after an acknowledgement loss. The released execution service has no restore command. [Phase 9 evidence](PHASE9_COMPLETION_REPORT.md)
+
+
+## Independent rehearsal recovery finding
+
+In the P09.03 scratch implementation, a committed SQLite intent and matching file identity and digest did not prove that the application's file transaction committed. A controlled independent editor produced the same postcondition after the backend died. The experimental restart path therefore reported uncertain. The retained execution service remains the Phase 8 implementation. [Independent review](PHASE9_INDEPENDENT_REVIEW.md) · [Windows experiment](docs/phase-9/phase-9.03/README.md)

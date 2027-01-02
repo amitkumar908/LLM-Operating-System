@@ -1,0 +1,203 @@
+{
+  "base": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "base_tracked_files": 939,
+  "changed_files_including_inventory": 40,
+  "self_excluded_from_hashes": "docs/phase-9/phase-9.02/inventory.json",
+  "files": [
+    {
+      "file": "API_REFERENCE.md",
+      "bytes": 22269,
+      "sha256": "76bbe44f4abc58db8f9883f6e30150b70537eb5a7f15ed6ee68097486af18df5"
+    },
+    {
+      "file": "DATABASE_DESIGN.md",
+      "bytes": 19520,
+      "sha256": "c409da3891ea81b56bc9b4e340c74acb91432e6893d77f864cd863b7b02f2784"
+    },
+    {
+      "file": "EXECUTION_ARCHITECTURE.md",
+      "bytes": 15672,
+      "sha256": "47fae8954b78749fdb3eee8892e6d815d7bd47433c55402f482436cfd8d0bad8"
+    },
+    {
+      "file": "PHASE9_COMPLETION_REPORT.md",
+      "bytes": 13047,
+      "sha256": "b473a592b02faf2132ce76a940df79ddbdd214a6df73393715978c170fce1418"
+    },
+    {
+      "file": "PHASE9_REVERSIBLE_ACTIONS_PLAN.md",
+      "bytes": 6077,
+      "sha256": "bca6d88a2a859e3da9d840c461103bd1ed0a3d9f3238cbe54c8f7dba7670a8a3"
+    },
+    {
+      "file": "PROJECT_MASTER_PLAN.md",
+      "bytes": 210392,
+      "sha256": "7aff51627ca30744261d0b614896a7ac4a83d07cd48f956650f146b3fc862eb8"
+    },
+    {
+      "file": "REVERSIBLE_ACTIONS_ARCHITECTURE.md",
+      "bytes": 12581,
+      "sha256": "f0e0dbc790441e50fcbcd3673ec0e10e91f3fb99ffde46493e3657f26cdad792"
+    },
+    {
+      "file": "SYSTEM_ARCHITECTURE.md",
+      "bytes": 16317,
+      "sha256": "6f4fbfccf89159b7aee0a0ceb22c6bc99fc58a4ec3b00ab2c96421feffe1ad3a"
+    },
+    {
+      "file": "docs/phase-9/phase-9.01/ACCEPTANCE.md",
+      "bytes": 5958,
+      "sha256": "05c6d61c4168758896e1391193db454fc875fbc8193c44038b5c62426120fd58"
+    },
+    {
+      "file": "docs/phase-9/phase-9.01/README.md",
+      "bytes": 2921,
+      "sha256": "57b9092e83c7d8c22ceff39a56fb4af5cbf57b0b6ed5455d45da714eb717d122"
+    },
+    {
+      "file": "docs/phase-9/phase-9.01/baseline.json",
+      "bytes": 4852,
+      "sha256": "42d904b6b856e64f4842d9adad84164e80174fbbd0ac9773bc3eba04cf57728b"
+    },
+    {
+      "file": "docs/phase-9/phase-9.01/baseline.py",
+      "bytes": 5196,
+      "sha256": "8336eede7d5a6656a3f229619cf24c16a14636f6bf03a33eeacd46c1410adc0b"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/ACCEPTANCE.md",
+      "bytes": 16074,
+      "sha256": "2b890b563ed638357177dacee57c225e0b1c7df76059d48c29629e9821aa4895"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/README.md",
+      "bytes": 6847,
+      "sha256": "807a1a452cee63f2e327b0a34da510d9ff22c14a35218ae1e0cd8c0934b60214"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/boundaries.json",
+      "bytes": 1056,
+      "sha256": "0f36db16d60a43daa88dc54d60695113a9b707add4962eb2f5815584427a714f"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/boundaries.py",
+      "bytes": 8557,
+      "sha256": "f75031aa1d86ab6dd8b2d208756c6d8160738bb251120f03aff3f0c932fa92a9"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/browser-baseline.json",
+      "bytes": 214,
+      "sha256": "8ded18bed34a06d25582d6fb1cc4fc53fec65b2b8e90ea5dcbfa9e0d265561b2"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/browser-candidate.json",
+      "bytes": 718,
+      "sha256": "9f6c457bf779c01f458be63da33deb730d541cb427df0dc2a0af8d5527f32cce"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/browser.py",
+      "bytes": 6175,
+      "sha256": "7d288fbc6abd0fbcc859df52bc3fe36dfaad0583027c3b336a7396630e582577"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/candidate.diff",
+      "bytes": 10245,
+      "sha256": "05f1e8b1f1f2188e79604c033747e5dca9a4c559b92562f58609e638dd5c05fc"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/envelopes.json",
+      "bytes": 622,
+      "sha256": "2f8810ee8c4945d5fb1978b19db2a3c1ad398b4d2d12c84b77262d987d07cbc8"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/noop-after.json",
+      "bytes": 98,
+      "sha256": "b8e7e5d42d4dc8f6357b7bbb4e56b4d2021ebd4548800c5e47ccbbed3760d581"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/noop-before.json",
+      "bytes": 149,
+      "sha256": "88ed027a12492907ffba7dca0feb0bfdc3f73579ec032864b512eb05dbc7fcad"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/noop-fix.diff",
+      "bytes": 235,
+      "sha256": "6a182deedd293f23b5e3c778940287ad63bd783e2d933dca9760ee3f1ac1e46b"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/noop.py",
+      "bytes": 3001,
+      "sha256": "65bca062c3684af22d0db8bf714b804af8de6815622790e89cc5a33ef9dccf8c"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/paired.json",
+      "bytes": 36158,
+      "sha256": "14988cf13ef548787bd4c5f1aa8b211e692314acb31e787cc15a8f8e493c2c05"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/paired.py",
+      "bytes": 5469,
+      "sha256": "aec4651e389df1e8c954765b26f4fc3c4a85d2ae1520552f3f5baaa13d84ffcd"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/prepare_trial.py",
+      "bytes": 1763,
+      "sha256": "238c22c1d627b2a210268c9f42dbea36db9994a274ef5c36fad1edd56f617548"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/recovery.json",
+      "bytes": 2174,
+      "sha256": "1ab7160b9a9a3d025135afa7817f2eeaeddcacfe249fdc6ab1adb84d15214882"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/recovery.py",
+      "bytes": 5107,
+      "sha256": "4e3083f445d7e23eb15da07913471d1e5b15ef8e35e09e53838fe6a39c20bb20"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/regression.json",
+      "bytes": 7063,
+      "sha256": "1bf7b808bec23fce888b48cae056ec1f329a7012a3e14e2dd19563bc65c7ea20"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/regression.py",
+      "bytes": 6970,
+      "sha256": "0fca4ce1cc3af9556d2e4d3f2c137ca270f4ee970d1e5dabb39038a1a4883691"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/retries.json",
+      "bytes": 318,
+      "sha256": "bcaca0b9de1bcdbdc897af1527174829942bf5a5520c2d24df5814786dfbcb6d"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/retries.py",
+      "bytes": 4378,
+      "sha256": "56f3d01d2390076e37c11bf77df1f56fdb456806e97df08a650ab6f9c0d62be2"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/static.json",
+      "bytes": 743,
+      "sha256": "6fbd1d7332745ca06e76ab1e93e1e0bb4768a9abd6eb229b835e347b9e652a01"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/trial.json",
+      "bytes": 12644,
+      "sha256": "29783660a8f495bf669ddbfbc4b95a12f835eed928dfd984c0e656049c74db6d"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/trial.py",
+      "bytes": 14832,
+      "sha256": "59ca25f3dbae26af3c6c7f3920070dd3d927ac86be1cb77a597af6e90d4a0c3f"
+    },
+    {
+      "file": "docs/phase-9/phase-9.02/verify_final.py",
+      "bytes": 7571,
+      "sha256": "31986dfe32e3ec225bb5860a09894f1fd1daaf35864c590e1b40cfea9c494d6f"
+    },
+    {
+      "file": "llm-os/SECURITY.md",
+      "bytes": 27751,
+      "sha256": "474415ec25153703755f88fd65ed810fedbad27ad5535059a2562e78ccddc688"
+    }
+  ]
+}

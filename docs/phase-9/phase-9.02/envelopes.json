@@ -1,0 +1,34 @@
+{
+  "phase7": {
+    "attempts": 335,
+    "envelopes": 317,
+    "orchestration_ms": {
+      "n": 30,
+      "median": 64.837,
+      "p95": 71.924,
+      "min": 60.871,
+      "max": 85.378
+    },
+    "offline": {
+      "expected": 120,
+      "total": 120
+    }
+  },
+  "phase8": {
+    "attempts": 335,
+    "envelopes": 317,
+    "orchestration_ms": {
+      "n": 30,
+      "median": 61.835,
+      "p95": 64.688,
+      "min": 57.399,
+      "max": 65.171
+    },
+    "offline": {
+      "expected": 120,
+      "total": 120
+    }
+  },
+  "identical_model_visible_envelopes": 317,
+  "compared": 317
+}

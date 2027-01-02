@@ -1,0 +1,92 @@
+{
+  "edit_before_reservation": [
+    {
+      "status": "interrupted",
+      "original_edited_bytes": false,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 0
+    },
+    {
+      "status": "interrupted",
+      "original_edited_bytes": false,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 0
+    }
+  ],
+  "edit_after_intent": [
+    {
+      "status": "uncertain",
+      "original_edited_bytes": false,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    },
+    {
+      "status": "uncertain",
+      "original_edited_bytes": false,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    }
+  ],
+  "edit_after_publish": [
+    {
+      "status": "completed",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    },
+    {
+      "status": "completed",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    }
+  ],
+  "undo_pending": [
+    {
+      "status": "interrupted",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 0
+    },
+    {
+      "status": "interrupted",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 0
+    }
+  ],
+  "undo_after_intent": [
+    {
+      "status": "uncertain",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    },
+    {
+      "status": "uncertain",
+      "original_edited_bytes": true,
+      "expected_bytes_verified": true,
+      "snapshots": 0,
+      "integrity": "ok",
+      "reconciliations": 1
+    }
+  ]
+}

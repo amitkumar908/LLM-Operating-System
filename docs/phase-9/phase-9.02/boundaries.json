@@ -1,0 +1,49 @@
+{
+  "rejected_edit_empty": true,
+  "reservation_failure": [
+    503,
+    true,
+    true
+  ],
+  "db_intent_failure": [
+    503,
+    true,
+    true
+  ],
+  "edit_publish_failure": [
+    503,
+    true,
+    true
+  ],
+  "stale_citation_http": 404,
+  "other_workspace": 409,
+  "wrong_target": 404,
+  "restore_run_events": [
+    "queued",
+    "awaiting_approval",
+    "running",
+    "approval_accepted",
+    "uncertain"
+  ],
+  "feed_keys": [
+    "rehearsal",
+    "workspace",
+    "notices",
+    "status",
+    "profile",
+    "agent_ready",
+    "model",
+    "bus_routing",
+    "connectors"
+  ],
+  "unprotected_create_refuses_restore_fields": 422,
+  "permissions_changed": 409,
+  "post_failure_citation_valid": true,
+  "manual_recovery_original_source_valid": true,
+  "publication_alternatives": {
+    "replace_over_delete_sharing_handle": 5,
+    "rename_allowed_while_delete_sharing_handle_open": true,
+    "no_replace_create_preserved_existing_name": true,
+    "park_then_create_exposed_absent_document": true
+  }
+}

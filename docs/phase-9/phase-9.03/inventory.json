@@ -1,0 +1,253 @@
+{
+  "retained_revision": "58e170df75b9c87d566abb72ff125f028fbf6b52",
+  "prior_paths": 40,
+  "modified_by_phase": 7,
+  "added_by_phase": 34,
+  "inventory_excludes_own_digest": true,
+  "files": [
+    {
+      "file": "DATABASE_DESIGN.md",
+      "change": "append preserving original bytes",
+      "bytes": 19979,
+      "sha256": "ae16eaabb7e1e02bdb229405449951df6e1fe1620d39ce656c29eba460bd50d8"
+    },
+    {
+      "file": "EXECUTION_ARCHITECTURE.md",
+      "change": "append preserving original bytes",
+      "bytes": 16209,
+      "sha256": "16a5662d6edb29b9e516a76c9901ebc6157f16c815123fb56855b1bc0beb6a31"
+    },
+    {
+      "file": "PHASE9_COMPLETION_REPORT.md",
+      "change": "append preserving original bytes",
+      "bytes": 13546,
+      "sha256": "c287aac83a5154abbaaf79636955f78b015e1b5a21b11f87ad769f6f3632f55b"
+    },
+    {
+      "file": "PHASE9_INDEPENDENT_REVIEW.md",
+      "change": "new",
+      "bytes": 14041,
+      "sha256": "0a58816402add87e3de7a831583664eac400dd70209a56f73900c38b8030a64c"
+    },
+    {
+      "file": "PHASE9_REVERSIBLE_ACTIONS_PLAN.md",
+      "change": "append preserving original bytes",
+      "bytes": 6581,
+      "sha256": "cc0d0c4cdab756c937df4b8427ca2a1c37bfb085475635a77868c2c4c167030c"
+    },
+    {
+      "file": "PROJECT_MASTER_PLAN.md",
+      "change": "append preserving original bytes",
+      "bytes": 211060,
+      "sha256": "74a02a65f4b0024b4593e71a39da95f1372f40c42af73a7887aa912fd745a11e"
+    },
+    {
+      "file": "REVERSIBLE_ACTIONS_ARCHITECTURE.md",
+      "change": "append preserving original bytes",
+      "bytes": 13140,
+      "sha256": "4442a1856d8fd339e9a91e16b9145a643b46de80c496deea14bd1166307462b0"
+    },
+    {
+      "file": "SYSTEM_ARCHITECTURE.md",
+      "change": "append preserving original bytes",
+      "bytes": 16718,
+      "sha256": "f6720b6922cc4a5a678f62dc2d46628cbb48a21388fae85bfb7aa48d74409471"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/ACCEPTANCE.md",
+      "change": "new",
+      "bytes": 20970,
+      "sha256": "3b482d22a91d58645b055579a26c3bc5c4d8d9281b187020992abb28d50fbf37"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/README.md",
+      "change": "new",
+      "bytes": 11101,
+      "sha256": "11195f9d6f076a7eca5e063e66b47324e82f720aa757aa2937d9734c259e4802"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/alternatives.json",
+      "change": "new",
+      "bytes": 1501,
+      "sha256": "b6cabdf2d4b6c5818a5ef8e5c50a00aa4d0c19574e0c47394e9424a669fed807"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/alternatives.py",
+      "change": "new",
+      "bytes": 4403,
+      "sha256": "1abbe1cbd46ff967070f3ff88ca99819adc7688b1a876d3e9ae49bbab3ae81ce"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/application.py",
+      "change": "new",
+      "bytes": 1409,
+      "sha256": "7b775f081d1a9ea91ffe95fb6be40b870edf5fbfbd77ed4c2dca08e89053966d"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/browser-baseline.json",
+      "change": "new",
+      "bytes": 214,
+      "sha256": "bb934003cae8dc9d93b0e10a46ec108715756b594d79b1a5a00662db92e490d8"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/browser-candidate.json",
+      "change": "new",
+      "bytes": 1194,
+      "sha256": "c40b80deba36ef7ed7cee3002fda28403ef222ba4d6f7b5c92af0361b0c80ab9"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/browser.py",
+      "change": "new",
+      "bytes": 10327,
+      "sha256": "207b70552b451a6b0dcb8ff5352ba8806583bcc15100e221ef0f7ba6479b4b54"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/candidate.diff",
+      "change": "new",
+      "bytes": 7067,
+      "sha256": "7d217cd9d7c5e8c6c4e27b5dc5bfc739cd15bd9552a46e1fc5212193989ae0d4"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/correct.py",
+      "change": "new",
+      "bytes": 970,
+      "sha256": "3dcc569b0661176888cff9ae22b1735d3a6c70cec08dd7a7ffe5bcc470d33e00"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/eligible.json",
+      "change": "new",
+      "bytes": 1816,
+      "sha256": "7a00169cabbd1389af064df26c532d7ae4448dac601830547ced08f7f6183674"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/eligible.py",
+      "change": "new",
+      "bytes": 2399,
+      "sha256": "c4a8e95913586c3d3548f0224c7d2eeaba815a5d0d84cd5613f3cc39b4e529e9"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/envelopes.json",
+      "change": "new",
+      "bytes": 622,
+      "sha256": "a83f3d908c925c1c5f3e0f1f3f42b1dd14c98c2ff072cc23cb4853ee63ddbf24"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/feasibility.json",
+      "change": "new",
+      "bytes": 6080,
+      "sha256": "6dad2e6817db978201cd4edc497eaf7bde76084a5067d589b2fcd64b58870353"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/feasibility.py",
+      "change": "new",
+      "bytes": 9914,
+      "sha256": "e296ed72a3f6274183ee64a234f940e85d34ffa470425f23acea75db4c396d57"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/intake.json",
+      "change": "new",
+      "bytes": 4518,
+      "sha256": "d80b77f64c019ca25eaf3c367911a57f680925e137aeea7c45b82d1b789a764d"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/inventory.json",
+      "change": "new"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/paired.json",
+      "change": "new",
+      "bytes": 36102,
+      "sha256": "96631eb3e34acf2857dd01403f749de3399fd4cbcc7902f64881ba3c2de8e44c"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/prepare.py",
+      "change": "new",
+      "bytes": 3707,
+      "sha256": "80866625af920fdaa3b6ce769cbf84039082e735d4e7be451325028154d32452"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/recovery-initial.json",
+      "change": "new",
+      "bytes": 3902,
+      "sha256": "1c9a0a5139daed868f88b0aa4616278032b135deed1eff2310b662e6528a21e2"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/recovery.json",
+      "change": "new",
+      "bytes": 4334,
+      "sha256": "14e1161913cfde92f0c9426a01f4248356e2385c840ce79649ca9a392e7ec07a"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/recovery.py",
+      "change": "new",
+      "bytes": 7793,
+      "sha256": "8333a0881e297a184e0a8240328190d16028ce31087e5c22003611e7865ce4a0"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/regression.json",
+      "change": "new",
+      "bytes": 7057,
+      "sha256": "78a8159332ba9e8e72f5411b6922380f77c6d7f344233f6cbc89211dcfa88405"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/regression.py",
+      "change": "new",
+      "bytes": 320,
+      "sha256": "8fd7250280e09bb4155ea456d473616b3d36c079f6bd65c0f553aed8ad5d65a7"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/review.json",
+      "change": "new",
+      "bytes": 3743,
+      "sha256": "8762a1d4b0c1a19da54c26dd5c399f68ae8f6207cfcc59c2474e599eccd102b8"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/review.py",
+      "change": "new",
+      "bytes": 13480,
+      "sha256": "0399aab9a3d44582034168f4137a39a4397737f363fd47bf778e7c3bf725571c"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/source.json",
+      "change": "new",
+      "bytes": 321,
+      "sha256": "a37d0360dcd7e11e82f29d7e3c28b794bac2f913967f372dc129cb1e26731084"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/static.json",
+      "change": "new",
+      "bytes": 764,
+      "sha256": "6c4d0f6e7776a3b7d64fc1f74077aa00b8234028827a455b19a17530ff6c5da7"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/termination.json",
+      "change": "new",
+      "bytes": 426,
+      "sha256": "636969a917ae04da4e488a2f1986686f67710c4cd22cc7dbc4425bdeba4b1e9d"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/termination.py",
+      "change": "new",
+      "bytes": 1733,
+      "sha256": "3cec9360536010049ed8e08e0bec7730e2c7618d688458d0153bb46440a0e29c"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/transaction.py",
+      "change": "new",
+      "bytes": 3576,
+      "sha256": "29f812460e3642f26b22dad185f1a5c45a94142b86422c3a912598bb213143f3"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/trial.json",
+      "change": "new",
+      "bytes": 12657,
+      "sha256": "8ecb9087599590a1f9121ee28b328510324ddb9c425792331cd0eceaa87a7d07"
+    },
+    {
+      "file": "docs/phase-9/phase-9.03/verify.py",
+      "change": "new",
+      "bytes": 7379,
+      "sha256": "376abb9c9d47c6629a61c3632b16066094794f4157679dc597b65832dfda2b6f"
+    }
+  ]
+}
