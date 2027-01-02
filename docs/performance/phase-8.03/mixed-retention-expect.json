@@ -1,0 +1,160 @@
+{
+  "baseline": [
+    {
+      "cycle": 1,
+      "before_gc": {
+        "documents": 5,
+        "nodes": 7973,
+        "jsEventListeners": 2582,
+        "heap": 17654884,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 4936264,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 3,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 6259,
+        "jsEventListeners": 2370,
+        "heap": 15198380,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5376688,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 6,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 5446,
+        "jsEventListeners": 2228,
+        "heap": 11931912,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5645612,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 9,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 5446,
+        "jsEventListeners": 2228,
+        "heap": 12112088,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5869704,
+        "attached_elements": 757
+      },
+      "after_console_cleanup": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5869756,
+        "attached_elements": 757
+      },
+      "retaining_paths": {},
+      "detached_root_types": {}
+    }
+  ],
+  "candidate": [
+    {
+      "cycle": 1,
+      "before_gc": {
+        "documents": 5,
+        "nodes": 7969,
+        "jsEventListeners": 2553,
+        "heap": 15873072,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 4939172,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 3,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 6259,
+        "jsEventListeners": 2370,
+        "heap": 15260180,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5383840,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 6,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 5446,
+        "jsEventListeners": 2228,
+        "heap": 11975048,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5652560,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 9,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 5446,
+        "jsEventListeners": 2228,
+        "heap": 19937900,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5879940,
+        "attached_elements": 757
+      },
+      "after_console_cleanup": {
+        "documents": 2,
+        "nodes": 1461,
+        "jsEventListeners": 337,
+        "heap": 5879992,
+        "attached_elements": 757
+      },
+      "retaining_paths": {},
+      "detached_root_types": {}
+    }
+  ]
+}

@@ -1509,9 +1509,9 @@ agent loop/tools, bus, run service, workspace routes, benchmarks and shutdown te
 
 **Carry-forward from Phase 7.14.** Investigate the 436 ms median cold first paint (250 ms investigation threshold), rendering and initialization costs, notification polling latency, frontend bundle growth and idle resource usage. Independent review measured cold FCP medians of 438 ms and 458 ms, bounded the observed Windows shutdown stall and cleared the 13 Phase 7 Ruff findings. The 27 inherited findings remain separate cleanup. [Independent review and checkpoint inventory](PHASE7_INDEPENDENT_REVIEW.md) [Measurements and release gates](PHASE7_COMPLETION_REPORT.md)
 
-- [ ] **P08.01** Add bounded metrics and replay the fixed fixture plus approved live workload.
-- [ ] **P08.02** Page/bound expensive reads and offload proven blocking calls. Verify limits under concurrent requests.
-- [ ] **P08.03** Test graceful shutdown and restart with in-flight work. Publish before/after results and remaining bottlenecks.
+- [ ] **P08.01** Bounded metrics and fixed offline replay verified. The separately authorized live workload remains open for release qualification.
+- [x] **P08.02** Bounded directory and memory reads verified under concurrent requests. The measured candidates preserve existing worker, transaction and workspace ownership.
+- [x] **P08.03** Verified graceful shutdown and hard restart with in-flight work. [Results and remaining bottlenecks](PHASE8_INDEPENDENT_REVIEW.md)
 
 #### Dependencies
 
@@ -1543,7 +1543,13 @@ Queueing, event-loop stalls, backpressure and measurement design.
 
 #### Completion status
 
-[ ] Not started. Estimated effort is 2–4 days. Record the commit, test commands, results, exceptions and owner acceptance here on completion.
+**8.01 offline audit completed on the verified Phase 7 checkpoint.** Planning and measurement were authorized on 28 December 2026. The ten subdivisions map to the original P08.01–P08.03 obligations above. The measured offline read p95 was 58.06 ms and cancellation ACK p95 was 12.30 ms. A live workload and integrated shutdown/restart qualification remain open. Phase 10 P04.03 and the outstanding physical accessibility checks retain their original gates. [Performance plan](PHASE8_PERFORMANCE_MASTER_PLAN.md) · [Baseline](PERFORMANCE_BASELINE.md) · [8.01 acceptance ledger](docs/performance/phase-8.01/ACCEPTANCE.md)
+
+**8.02 startup experiment, 1 January 2027.** The owner accepted 8.01 and authorized the provider-import experiment. Two 20-pair series showed faster browsing when no model was selected, followed by a first reload of roughly 1.15 s and a changed startup failure classification. The original factory is the accepted implementation. Rendering and bundle work requires separate authorization. [8.02 results and rollback](docs/performance/phase-8.02/README.md) · [8.02 acceptance ledger](docs/performance/phase-8.02/ACCEPTANCE.md)
+
+**8.03 frontend experiment, 1 January 2027.** The owner accepted the restored 8.02 runtime and authorized frontend performance work. An on-demand Files panel shortened the first usable directory row by 294–297 ms across two alternating 20-pair series. The entry script grew by 136 bytes gzip. All 50 frontend acceptance items passed. The one-shot CLI interactive terminal import remains a separate opportunity. Phase 8.04 requires its own authorization. [8.03 measurements and qualification](docs/performance/phase-8.03/README.md) · [Acceptance record](docs/performance/phase-8.03/ACCEPTANCE.md)
+
+**8.10 independent review, 2 January 2027.** The integrated review covers the accepted 8.04–8.09 changes and the preserved 8.02 rejection. Its numbered ledger and manifest-linked clean-copy attestation determine the offline checkpoint disposition. The live workload and physical accessibility qualifications carry forward. [Integrated results](PHASE8_COMPLETION_REPORT.md) · [Acceptance](docs/performance/phase-8.10/ACCEPTANCE.md)
 
 ### P09 · Optional differentiator
 
@@ -2039,7 +2045,8 @@ Status values are **[ ] Not started** · **[~] In progress** · **[x] Completed 
 | P05 memory, storage and retrieval | [x] Independently verified on fixtures | 36/36 Phase 5 tests in both orders, 396 backend passes, 11 browser checks. [Results and limits](PHASE5_INDEPENDENT_REVIEW.md) |
 | P06 core workflows | Verified and checkpointed | P06.01–P06.03 passed final acceptance. Checkpoint 544295d75f39. [Final verification](PHASE6_ACCEPTANCE.md) |
 | P07 UI and user experience | P07.08 verified 45/45, P07.09 verified 40/40, P07.10 and P07.11 verified 50/50 each. P07.12 verified 50/50. P07.13 engineering and browser verification are recorded, with human qualification outstanding | [Accessibility evidence](docs/ui-audit/phase-7.13/README.md). [Onboarding and notification verification](docs/ui-audit/phase-7.12/README.md). [Palette verification](docs/ui-audit/phase-7.11/README.md). [Settings verification](docs/ui-audit/phase-7.10/README.md). [Approval Center verification](docs/ui-audit/phase-7.09/README.md). [Task monitoring verification](docs/ui-audit/phase-7.08/README.md). [Memory verification](docs/ui-audit/phase-7.07/README.md). [Files verification](docs/ui-audit/phase-7.06/README.md). [Assistant verification](docs/ui-audit/phase-7.05/README.md). [Window management verification](docs/ui-audit/phase-7.04/README.md). [Current rendered workspace](docs/ui-audit/phase-7.03.1/README.md). [Shell evidence](PHASE7_DESKTOP_SHELL.md). [Measured results](DESIGN_SYSTEM.md). [Audit and tracker](PHASE7_UI_UX_MASTER_PLAN.md) |
-| P08–P14 implementation | [ ] Not started | Await individual phase authorization. |
+| P08 performance and reliability | Planning and 8.01 offline audit complete | [Measured baseline](PERFORMANCE_BASELINE.md) and [subdivision plan](PHASE8_PERFORMANCE_MASTER_PLAN.md). Candidate optimizations and separately authorized live verification remain open. |
+| P09–P14 implementation | [ ] Not started | Await individual phase authorization. |
 
 Phases 0 through 3 have passed technical verification for their audited profiles. The release checklist and owner authorization for subsequent work remain open.
 
@@ -2093,3 +2100,11 @@ Official sources reviewed on 26 December 2026. Sources describe external behavio
 | Is an interview video sufficient distribution? | Keep the repository private and prefer a verified local demo or recording. | Explicit approval is required before any publication, deployment or visibility change. |
 
 Remaining uncertainties include installations beyond the Phase 1 Windows profile, optional native packages, live provider tool accuracy and costs, availability of external OAuth tools, Windows path and process behavior across configurations, rendered UI accessibility, long-run resource use and the exact support matrix. Keep these visible until the corresponding acceptance test passes.
+
+**8.04–8.06 optimization batch, 1 January 2027.** Measured backend directory formatting and SQLite short-page counting independently. Both candidates retained. The resource study extended navigation and mixed workflows to 1,000 cycles, verified backend connection/lease cleanup and distinguished harness counters from application ownership. Phase-specific acceptance is 30/30, 30/30 and 30/30. P04.03 and physical accessibility checks remain mandatory under their original criteria. [Combined evidence and scope](PHASE8_BACKEND_DATABASE_RESOURCE_REPORT.md)
+
+**8.07–8.09 optimization batch, 2 January 2027.** The owner accepted the previous three subdivisions and authorized notifications, retrieval and context fitting. The implementation retains early owner-scoped feed reconciliation, less string construction during changed-file chunking, and exact byte-estimate reuse across complete-turn truncation. Document scope, frozen passage rankings, model/tool budgets, citation validation and the existing live P04.03 release gate remain in effect. [Evidence, learning notes and Windows commands](PHASE8_AI_RETRIEVAL_NOTIFICATION_REPORT.md)
+
+## Phase 8 integrated checkpoint review
+
+The owner authorized 8.10 and the independent review on 2 January 2027. The original Phase 7 revision and pre-correction working tree are recorded. The disposition of the 60 integrated gates and the proposed public payload govern this checkpoint. Phase 9 requires separate authorization. P04.03 and manual accessibility qualification remain open. [Completion report](PHASE8_COMPLETION_REPORT.md) · [Independent review](PHASE8_INDEPENDENT_REVIEW.md)

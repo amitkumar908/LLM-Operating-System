@@ -1,0 +1,23 @@
+{
+  "contracts": {
+    "exit": 0,
+    "seconds": 15.58,
+    "pytest": [
+      "100 passed"
+    ]
+  },
+  "reliability": {
+    "exit": 0,
+    "seconds": 3.81,
+    "pytest": [
+      "55 passed"
+    ]
+  },
+  "grounding": {
+    "exit": 0,
+    "seconds": 2.32,
+    "pytest": [
+      "45 passed"
+    ]
+  }
+}

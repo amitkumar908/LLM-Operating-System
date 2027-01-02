@@ -1,0 +1,372 @@
+{
+  "checkpoints": [
+    {
+      "cycle": 0,
+      "natural": {
+        "heap_bytes": 8377760,
+        "documents": 5,
+        "nodes": 7168,
+        "jsEventListeners": 2171,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 517922816,
+        "private_bytes": 361455616
+      },
+      "runner": {
+        "working_set_bytes": 94765056,
+        "private_bytes": 77873152
+      },
+      "cpu_s": 2.8125,
+      "threads": 10,
+      "handles": 568,
+      "http_connections": 4,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 30
+      },
+      "elapsed_s": 0.04153679998125881,
+      "renderer_task_s": 0.740011,
+      "after_gc": {
+        "heap_bytes": 5456604,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7021521,
+        7146142
+      ],
+      "python_gc_counts": [
+        40,
+        11,
+        9
+      ]
+    },
+    {
+      "cycle": 10,
+      "natural": {
+        "heap_bytes": 7638288,
+        "documents": 2,
+        "nodes": 1355,
+        "jsEventListeners": 2109,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 509693952,
+        "private_bytes": 350248960
+      },
+      "runner": {
+        "working_set_bytes": 94896128,
+        "private_bytes": 77950976
+      },
+      "cpu_s": 3.0,
+      "threads": 10,
+      "handles": 574,
+      "http_connections": 4,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 30
+      },
+      "elapsed_s": 0.5847905999980867,
+      "renderer_task_s": 0.970605,
+      "after_gc": {
+        "heap_bytes": 5625616,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7010777,
+        7146142
+      ],
+      "python_gc_counts": [
+        173,
+        3,
+        10
+      ]
+    },
+    {
+      "cycle": 50,
+      "natural": {
+        "heap_bytes": 7257780,
+        "documents": 2,
+        "nodes": 1406,
+        "jsEventListeners": 5224,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 519012352,
+        "private_bytes": 359190528
+      },
+      "runner": {
+        "working_set_bytes": 94973952,
+        "private_bytes": 78020608
+      },
+      "cpu_s": 3.875,
+      "threads": 10,
+      "handles": 566,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 30
+      },
+      "elapsed_s": 2.5229063000297174,
+      "renderer_task_s": 1.758703,
+      "after_gc": {
+        "heap_bytes": 5785872,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        6736945,
+        7146142
+      ],
+      "python_gc_counts": [
+        626,
+        4,
+        0
+      ]
+    },
+    {
+      "cycle": 100,
+      "natural": {
+        "heap_bytes": 8748832,
+        "documents": 2,
+        "nodes": 1436,
+        "jsEventListeners": 7004,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 524374016,
+        "private_bytes": 341704704
+      },
+      "runner": {
+        "working_set_bytes": 94978048,
+        "private_bytes": 78020608
+      },
+      "cpu_s": 5.046875,
+      "threads": 10,
+      "handles": 586,
+      "http_connections": 0,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 30
+      },
+      "elapsed_s": 4.937969100079499,
+      "renderer_task_s": 2.775193,
+      "after_gc": {
+        "heap_bytes": 5907344,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        6773793,
+        7146142
+      ],
+      "python_gc_counts": [
+        312,
+        10,
+        1
+      ]
+    },
+    {
+      "cycle": 250,
+      "natural": {
+        "heap_bytes": 9012460,
+        "documents": 2,
+        "nodes": 1535,
+        "jsEventListeners": 2253,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 557375488,
+        "private_bytes": 372879360
+      },
+      "runner": {
+        "working_set_bytes": 96002048,
+        "private_bytes": 79515648
+      },
+      "cpu_s": 8.234375,
+      "threads": 6,
+      "handles": 656,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 58
+      },
+      "elapsed_s": 13.156930700060911,
+      "renderer_task_s": 6.063087,
+      "after_gc": {
+        "heap_bytes": 6470116,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7413529,
+        7495484
+      ],
+      "python_gc_counts": [
+        148,
+        8,
+        6
+      ]
+    },
+    {
+      "cycle": 500,
+      "natural": {
+        "heap_bytes": 16273220,
+        "documents": 2,
+        "nodes": 1691,
+        "jsEventListeners": 11717,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 576102400,
+        "private_bytes": 385437696
+      },
+      "runner": {
+        "working_set_bytes": 97648640,
+        "private_bytes": 80654336
+      },
+      "cpu_s": 13.328125,
+      "threads": 6,
+      "handles": 769,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 85
+      },
+      "elapsed_s": 25.58967920008581,
+      "renderer_task_s": 11.140588,
+      "after_gc": {
+        "heap_bytes": 7035652,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        8199648,
+        8333643
+      ],
+      "python_gc_counts": [
+        574,
+        2,
+        14
+      ]
+    },
+    {
+      "cycle": 1000,
+      "natural": {
+        "heap_bytes": 17124244,
+        "documents": 2,
+        "nodes": 5898,
+        "jsEventListeners": 6585,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 584740864,
+        "private_bytes": 393469952
+      },
+      "runner": {
+        "working_set_bytes": 102707200,
+        "private_bytes": 86224896
+      },
+      "cpu_s": 24.984375,
+      "threads": 6,
+      "handles": 1119,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 168
+      },
+      "elapsed_s": 51.97362090006936,
+      "renderer_task_s": 21.659569,
+      "after_gc": {
+        "heap_bytes": 7285076,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        12347504,
+        12388985
+      ],
+      "python_gc_counts": [
+        357,
+        11,
+        29
+      ],
+      "detached_roots": {}
+    }
+  ],
+  "shutdown": {
+    "loop_closed": true,
+    "lease": false,
+    "transactions": 0,
+    "connections": 0,
+    "jobs": 0,
+    "pending": 0,
+    "browser_connected": false
+  },
+  "page_errors": 0
+}

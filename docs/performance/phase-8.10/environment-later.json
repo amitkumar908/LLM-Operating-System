@@ -1,0 +1,20 @@
+{
+  "utc": "2027-01-02T14:01:09.698337+00:00",
+  "os": "Windows-11-10.0.26300-SP0",
+  "logical_cpus": 16,
+  "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "visible_ram": 16541728768,
+  "available_at_sample": 1542647808,
+  "memory_load_percent": 90,
+  "python": "3.12.16",
+  "sqlite": "3.54.1",
+  "node": "v24.24.0",
+  "packages": {
+    "playwright": "1.57.0",
+    "fastapi": "0.168.5",
+    "pytest": "9.2.0",
+    "uvicorn": "0.58.0",
+    "ruff": "0.17.8"
+  },
+  "host_cpu_idle_percent_one_second": 70.83
+}

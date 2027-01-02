@@ -1,0 +1,64 @@
+{
+  "routing": {
+    "exit": 0,
+    "seconds": 5.24,
+    "total": 60,
+    "passed": 60,
+    "failed_ids": []
+  },
+  "routing_discovery": {
+    "exit": 0,
+    "seconds": 1.62,
+    "total": 38,
+    "passed": 38,
+    "failed_ids": []
+  },
+  "routing_confirmation": {
+    "exit": 0,
+    "seconds": 1.66,
+    "total": 24,
+    "passed": 24,
+    "failed_ids": []
+  },
+  "original_ground": {
+    "exit": 0,
+    "seconds": 6.67,
+    "total": 60,
+    "passed": 57,
+    "failed_ids": [
+      "R24",
+      "R48",
+      "R60"
+    ]
+  },
+  "workload": {
+    "exit": 0,
+    "seconds": 25.05
+  },
+  "ground_confirmation": {
+    "exit": 0,
+    "seconds": 4.99,
+    "total": 44,
+    "passed": 43,
+    "failed_ids": [
+      "C34"
+    ]
+  },
+  "ground_regression": {
+    "exit": 0,
+    "seconds": 6.09,
+    "total": 60,
+    "passed": 58,
+    "failed_ids": [
+      "R24",
+      "R48"
+    ]
+  },
+  "final_ground": {
+    "exit": 0,
+    "seconds": 3.83,
+    "total": 27,
+    "passed": 27,
+    "failed_ids": []
+  }
+}

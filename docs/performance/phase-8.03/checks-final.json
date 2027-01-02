@@ -1,0 +1,123 @@
+{
+  "node": {
+    "exit": 0,
+    "version": "v24.24.0"
+  },
+  "os_frontend_build": {
+    "exit": 0,
+    "seconds": 11.85
+  },
+  "llm-os/bridge_build": {
+    "exit": 0,
+    "seconds": 4.94
+  },
+  "frontend_unit_commands": {
+    "exit": 0,
+    "seconds": 0.94,
+    "passing_tests": [
+      "3"
+    ]
+  },
+  "frontend_unit_windows": {
+    "exit": 0,
+    "seconds": 0.86,
+    "passing_tests": [
+      "7"
+    ]
+  },
+  "core": {
+    "exit": 0,
+    "seconds": 52.15,
+    "pytest": [
+      "513 passed",
+      "1 skipped"
+    ],
+    "matrix_skip_reported": true
+  },
+  "assistant": {
+    "exit": 0,
+    "seconds": 29.78,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "files": {
+    "exit": 0,
+    "seconds": 27.59,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "memory": {
+    "exit": 0,
+    "seconds": 21.85,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "tasks": {
+    "exit": 0,
+    "seconds": 29.31,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "approvals": {
+    "exit": 0,
+    "seconds": 21.27,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "settings": {
+    "exit": 0,
+    "seconds": 18.12,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "palette": {
+    "exit": 0,
+    "seconds": 29.0,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "onboarding": {
+    "exit": 0,
+    "seconds": 95.29,
+    "pytest": [
+      "10 passed"
+    ]
+  },
+  "browser": {
+    "exit": 0,
+    "seconds": 56.6,
+    "pytest": [
+      "13 passed"
+    ]
+  },
+  "accessibility": {
+    "exit": 0,
+    "seconds": 28.46,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "windows_desktop_zoom": {
+    "exit": 0,
+    "seconds": 19.74
+  },
+  "layout": {
+    "exit": 0,
+    "seconds": 32.06
+  },
+  "production": {
+    "exit": 0,
+    "seconds": 21.55
+  },
+  "development": {
+    "exit": 0,
+    "seconds": 28.12
+  }
+}

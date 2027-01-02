@@ -1,0 +1,7 @@
+{
+  "extra_chunk_parity": 25,
+  "extra_fit_parity": 30,
+  "rollback": true,
+  "change_during_read": true,
+  "rename_restart_delete": true
+}

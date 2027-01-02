@@ -1,0 +1,262 @@
+[
+  {
+    "arm": "baseline",
+    "fault": "healthy",
+    "unselected_health": "ok",
+    "max_5ms_loop_lateness_ms": 141.59629995003343,
+    "factory_errors": [
+      "ProviderNotConfiguredError",
+      "ProviderNotConfiguredError"
+    ],
+    "factory_attempts_ms": [
+      1113.154900027439,
+      0.00600004568696022,
+      120.85349997505546,
+      18.990400014445186
+    ],
+    "activation_attempts_ms": [
+      1113.9485000167042,
+      0.44980004895478487,
+      123.57190006878227,
+      21.24180004466325
+    ],
+    "config_reads_ms": [
+      13.267899979837239,
+      9.72690002527088,
+      10.868499986827374,
+      1.693099969998002,
+      1.6036001034080982,
+      1.3772998936474323,
+      1.6991000156849623
+    ],
+    "history_init_ms": [
+      33.66049996111542,
+      0.15550001990050077,
+      3.5071999300271273,
+      0.18089998047798872
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  },
+  {
+    "arm": "baseline",
+    "fault": "openai",
+    "unselected_health": "error",
+    "selected_failure": 422,
+    "max_5ms_loop_lateness_ms": 1258.4091000072658,
+    "factory_errors": [
+      "ModuleNotFoundError",
+      "ModuleNotFoundError",
+      "ModuleNotFoundError"
+    ],
+    "factory_attempts_ms": [
+      1.16610003169626,
+      1.055500004440546,
+      1.0510000865906477,
+      1247.6183999096975,
+      15.157700050622225
+    ],
+    "activation_attempts_ms": [
+      1.9033999415114522,
+      1.5863999724388123,
+      1.5520000597462058,
+      1250.028199981898,
+      17.582500004209578
+    ],
+    "config_reads_ms": [
+      14.55990003887564,
+      12.822899967432022,
+      12.759200064465404,
+      0.9316999930888414,
+      1.6453000716865063,
+      1.4795000897720456,
+      1.7256999853998423,
+      1.3776000123471022
+    ],
+    "history_init_ms": [
+      32.9749999800697,
+      0.19829999655485153,
+      3.3266000682488084,
+      0.22679998073726892
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  },
+  {
+    "arm": "baseline",
+    "fault": "openai._client",
+    "unselected_health": "error",
+    "selected_failure": 422,
+    "max_5ms_loop_lateness_ms": 630.8967999694869,
+    "factory_errors": [
+      "ModuleNotFoundError",
+      "ModuleNotFoundError",
+      "ModuleNotFoundError"
+    ],
+    "factory_attempts_ms": [
+      597.6103999419138,
+      3.240399993956089,
+      3.1660000095143914,
+      623.0769000248984,
+      11.755799991078675
+    ],
+    "activation_attempts_ms": [
+      598.419199930504,
+      4.003499983809888,
+      3.639600006863475,
+      625.3348999889567,
+      13.465599971823394
+    ],
+    "config_reads_ms": [
+      17.997800023294985,
+      13.360400102101266,
+      13.062499929219484,
+      2.0819000201299787,
+      1.0775999398902059,
+      1.0315000545233488,
+      1.2125999201089144,
+      1.3355999253690243
+    ],
+    "history_init_ms": [
+      35.8857000246644,
+      0.14839996583759785,
+      3.0004000291228294,
+      0.15049998182803392
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  },
+  {
+    "arm": "candidate",
+    "fault": "healthy",
+    "unselected_health": "ok",
+    "max_5ms_loop_lateness_ms": 1239.383699959144,
+    "factory_errors": [
+      "ProviderNotConfiguredError",
+      "ProviderNotConfiguredError"
+    ],
+    "factory_attempts_ms": [
+      0.005299923941493034,
+      0.00609993003308773,
+      1221.7040999094024,
+      12.412199983373284
+    ],
+    "activation_attempts_ms": [
+      0.8205000776797533,
+      0.8911000331863761,
+      1224.222799995914,
+      15.50500001758337
+    ],
+    "config_reads_ms": [
+      16.63269998971373,
+      14.321699971333146,
+      9.447799995541573,
+      1.4346999814733863,
+      1.996499951928854,
+      1.052300096489489,
+      2.1467000478878617
+    ],
+    "history_init_ms": [
+      32.8304999275133,
+      0.24679990019649267,
+      3.104700008407235,
+      0.20429992582648993
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  },
+  {
+    "arm": "candidate",
+    "fault": "openai",
+    "unselected_health": "ok",
+    "selected_failure": 422,
+    "max_5ms_loop_lateness_ms": 1295.4734000423923,
+    "factory_errors": [
+      "ProviderNotConfiguredError",
+      "ProviderNotConfiguredError",
+      "ModuleNotFoundError"
+    ],
+    "factory_attempts_ms": [
+      0.003400025889277458,
+      0.006600050255656242,
+      1.0813999688252807,
+      1287.6404999988154,
+      11.138099944218993
+    ],
+    "activation_attempts_ms": [
+      0.7154000923037529,
+      0.9467999916523695,
+      1.8185999942943454,
+      1290.5488000251353,
+      12.888099998235703
+    ],
+    "config_reads_ms": [
+      13.68860004004091,
+      14.002999989315867,
+      12.066000024788082,
+      1.3506999239325523,
+      1.1770999990403652,
+      1.1298999888822436,
+      0.9860999416559935,
+      1.2524999910965562
+    ],
+    "history_init_ms": [
+      30.93549993354827,
+      0.22149994038045406,
+      3.24930006172508,
+      0.2044000430032611
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  },
+  {
+    "arm": "candidate",
+    "fault": "openai._client",
+    "unselected_health": "ok",
+    "selected_failure": 422,
+    "max_5ms_loop_lateness_ms": 544.3667999980971,
+    "factory_errors": [
+      "ProviderNotConfiguredError",
+      "ProviderNotConfiguredError",
+      "ModuleNotFoundError"
+    ],
+    "factory_attempts_ms": [
+      0.003400025889277458,
+      0.003500026650726795,
+      498.55789996217936,
+      538.3301000110805,
+      11.159599991515279
+    ],
+    "activation_attempts_ms": [
+      0.440100091509521,
+      0.4566999850794673,
+      498.99730004835874,
+      540.5350000364706,
+      12.909500044770539
+    ],
+    "config_reads_ms": [
+      15.1269999332726,
+      12.307299999520183,
+      8.605699986219406,
+      1.2249000137671828,
+      1.117600011639297,
+      1.0365999769419432,
+      0.8620999287813902,
+      1.1173998937010765
+    ],
+    "history_init_ms": [
+      26.859199977479875,
+      0.1925000688061118,
+      2.7492999797686934,
+      0.15750003512948751
+    ],
+    "concurrent_requests": 4,
+    "constructed_before_restart": 1,
+    "constructed_after_restart": 2
+  }
+]

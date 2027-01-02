@@ -1,0 +1,80 @@
+{
+  "observations": [
+    {
+      "watched": true,
+      "phase_offset_s": 0,
+      "latency_ms": 28.0,
+      "feed_requests": 1
+    },
+    {
+      "watched": true,
+      "phase_offset_s": 5,
+      "latency_ms": 24.99,
+      "feed_requests": 1
+    },
+    {
+      "watched": true,
+      "phase_offset_s": 10,
+      "latency_ms": 21.98,
+      "feed_requests": 1
+    },
+    {
+      "watched": false,
+      "phase_offset_s": 5,
+      "latency_ms": 9983.99,
+      "feed_requests": 1
+    }
+  ],
+  "resources": {
+    "start": {
+      "runner": {
+        "working_set_bytes": 83443712,
+        "private_bytes": 66224128
+      },
+      "browser_working_bytes": 463974400,
+      "runner_cpu_s": 1.3125,
+      "renderer_task_s": 3.6e-05,
+      "requests": {
+        "document": 1,
+        "script": 7,
+        "stylesheet": 1,
+        "fetch": 5,
+        "health": 1
+      }
+    },
+    "idle_16s": {
+      "runner": {
+        "working_set_bytes": 83513344,
+        "private_bytes": 66224128
+      },
+      "browser_working_bytes": 464465920,
+      "runner_cpu_s": 1.34375,
+      "renderer_task_s": 0.003156,
+      "requests": {
+        "document": 1,
+        "script": 7,
+        "stylesheet": 1,
+        "fetch": 5,
+        "health": 2
+      }
+    },
+    "end": {
+      "runner": {
+        "working_set_bytes": 84152320,
+        "private_bytes": 67002368
+      },
+      "browser_working_bytes": 467333120,
+      "runner_cpu_s": 1.65625,
+      "renderer_task_s": 0.165586,
+      "requests": {
+        "document": 1,
+        "script": 7,
+        "stylesheet": 1,
+        "fetch": 20,
+        "health": 10
+      }
+    }
+  },
+  "hidden_feed_requests_16s": 0,
+  "deduplicated_after_reconnect": true
+}

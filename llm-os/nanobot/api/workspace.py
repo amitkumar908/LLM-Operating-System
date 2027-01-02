@@ -83,6 +83,14 @@ def browse(state, path, page_size, offset, term, recursive, order, descending, k
             continue
         examined += consumed
         limited |= overflow
+        if not needle and order == "name" and kind == "all":
+            # Within a single folder the shared path prefix cannot affect name order.
+            members.sort(key=lambda item: (item[0].name.casefold(), item[0].name), reverse=descending)
+            entries = [browser_entry(workspace.root, member, info, indexed)
+                       for member, info in members[offset:offset + page_size]]
+            workspace.path(path)
+            return {"type": "directory", "path": target.relative_to(workspace.root).as_posix(),
+                    "entries": entries, "total": len(members), "limited": limited}
         for member, metadata in members:
             directory = stat.S_ISDIR(metadata.st_mode)
             if recursive and needle and directory:

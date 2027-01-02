@@ -31,11 +31,15 @@ def chunks(text, lines, overlap):
     start = 0
     while start < len(source):
         end = min(start + lines, len(source))
-        while end > start and len("\n".join(source[start:end])) > 3000:
-            end -= 1
-        if end == start:
-            raise ValueError("A line exceeds the chunk limit")
         value = "\n".join(source[start:end])
+        length = len(value)
+        if length > 3000:
+            while length > 3000:
+                end -= 1
+                if end == start:
+                    raise ValueError("A line exceeds the chunk limit")
+                length -= len(source[end]) + 1
+            value = "\n".join(source[start:end])
         if value.strip():
             yield start + 1, end, value
         if end == len(source):

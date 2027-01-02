@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AssistantError, isActive, post, read, type Message, type Run } from './assistantApi';
 import type {Draft} from './conversations';
+import {useNotices} from './notices';
 
 export type Progress = {seq:number; kind:string; at:number};
 const retainedEvents=200;
 const pageSize=40;
 const visibleRows=(rows:Message[])=>rows.filter(m=>['user','assistant'].includes(m.role) && m.content && !m.tool_calls?.length);
 export default function useSavedRun(cid:string, draft:Draft, unavailable:(id:string)=>void, syncDraft:()=>void, visible:boolean, taskId:string|null|undefined) {
+  const notices=useNotices();
   const base='/conversations/'+encodeURIComponent(cid)+'/runs';
   const history='/library/conversations/'+encodeURIComponent(cid)+'/messages';
   const slot='llmos.pending-run.'+cid;
@@ -94,6 +96,8 @@ export default function useSavedRun(cid:string, draft:Draft, unavailable:(id:str
       if(signal.aborted)return;
       for(const event of page){
         if(event.seq>log.cursor){log.events.push(event);log.cursor=event.seq;}
+        if(['completed','failed','cancelled','interrupted','uncertain','rejected'].includes(event.kind))
+          notices.onTerminalObserved?.(event.seq);
       }
       if(log.events.length>retainedEvents)log.omitted+=log.events.splice(0,log.events.length-retainedEvents).length;
       if(!lastState || page.length)setEvents([...log.events]);
@@ -138,7 +142,7 @@ export default function useSavedRun(cid:string, draft:Draft, unavailable:(id:str
     }
     restore().catch(failed);
     return ()=>{controller.abort();pageRead.current?.abort();clearTimeout(timer);};
-  },[base,cid,history,slot,revision,unavailable,draft,syncDraft,visible,taskId]);
+  },[base,cid,history,slot,revision,unavailable,draft,syncDraft,visible,taskId,notices]);
 
   async function older() {
     if(!before || paging) return;

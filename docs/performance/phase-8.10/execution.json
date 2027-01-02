@@ -1,0 +1,78 @@
+{
+  "states": {
+    "completed": 80,
+    "cancelled": 40
+  },
+  "ms": {
+    "submission_ms": {
+      "n": 120,
+      "p50": 8.586,
+      "p95": 9.172,
+      "min": 7.75,
+      "max": 11.782
+    },
+    "duplicate_ms": {
+      "n": 120,
+      "p50": 3.775,
+      "p95": 4.002,
+      "min": 3.474,
+      "max": 4.271
+    },
+    "event_observed_ms": {
+      "n": 520,
+      "p50": 23.507,
+      "p95": 114.112,
+      "min": 6.265,
+      "max": 136.411
+    },
+    "queue_ms": {
+      "n": 100,
+      "p50": 73.619,
+      "p95": 141.912,
+      "min": 10.233,
+      "max": 158.468
+    },
+    "execution_ms": {
+      "n": 100,
+      "p50": 23.013,
+      "p95": 47.998,
+      "min": 16.978,
+      "max": 57.01
+    },
+    "sqlite_write_ms": {
+      "n": 40,
+      "p50": 3.939,
+      "p95": 4.235,
+      "min": 3.63,
+      "max": 4.567
+    },
+    "cancel_ack_ms": {
+      "n": 40,
+      "p50": 11.738,
+      "p95": 12.965,
+      "min": 10.302,
+      "max": 14.09
+    },
+    "cancel_cleanup_ms": {
+      "n": 40,
+      "p50": 17.416,
+      "p95": 22.352,
+      "min": 12.36,
+      "max": 23.917
+    }
+  },
+  "elapsed_s": 5.713,
+  "cpu_s": 4.812,
+  "cpu_percent_one_core": 84.24,
+  "rss_mib_first_peak_last": [
+    60.67,
+    62.11,
+    62.11
+  ],
+  "max_observed_queue": 4,
+  "max_owned_jobs": 5,
+  "max_sampled_async_tasks": 10,
+  "owned_jobs_after_each_batch": 0,
+  "new_async_tasks_after_shutdown": 0,
+  "batches": 40
+}

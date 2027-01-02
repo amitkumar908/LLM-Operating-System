@@ -1,0 +1,430 @@
+{
+  "baseline": [
+    {
+      "cycle": 1,
+      "before_gc": {
+        "documents": 5,
+        "nodes": 8036,
+        "jsEventListeners": 2599,
+        "heap": 19548328,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 2412,
+        "jsEventListeners": 427,
+        "heap": 5486136,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 3,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 8182,
+        "jsEventListeners": 2539,
+        "heap": 15817308,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 4356,
+        "jsEventListeners": 585,
+        "heap": 6022384,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 6,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 7272,
+        "jsEventListeners": 822,
+        "heap": 7097400,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 7272,
+        "jsEventListeners": 822,
+        "heap": 6484384,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 9,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 7526756,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 6913832,
+        "attached_elements": 757
+      },
+      "after_console_cleanup": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 6913884,
+        "attached_elements": 757
+      },
+      "retaining_paths": {
+        "application-body": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ]
+        ],
+        "window": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ]
+        ],
+        "fileviewer-dir": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ]
+        ],
+        "task-manager": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<button>"
+          ],
+          [
+            "element",
+            "8",
+            "<header>"
+          ],
+          [
+            "element",
+            "7",
+            "<value>"
+          ]
+        ]
+      },
+      "detached_root_types": {
+        "DIV.explorer-tools": 9,
+        "SECTION.application-body": 18,
+        "DIV.window": 9,
+        "type.": 16,
+        "title.": 7,
+        "aria-label.": 7,
+        "class.": 16,
+        "aria-current.": 9,
+        "DIV.fileviewer-dir": 8,
+        "SECTION.task-manager": 9
+      }
+    }
+  ],
+  "candidate": [
+    {
+      "cycle": 1,
+      "before_gc": {
+        "documents": 5,
+        "nodes": 7969,
+        "jsEventListeners": 2594,
+        "heap": 18687464,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 2412,
+        "jsEventListeners": 427,
+        "heap": 5428032,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 3,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 8182,
+        "jsEventListeners": 2539,
+        "heap": 15874464,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 4356,
+        "jsEventListeners": 585,
+        "heap": 6029144,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 6,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 7272,
+        "jsEventListeners": 822,
+        "heap": 7120956,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 7272,
+        "jsEventListeners": 822,
+        "heap": 6502568,
+        "attached_elements": 757
+      }
+    },
+    {
+      "cycle": 9,
+      "before_gc": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 7547968,
+        "attached_elements": 757
+      },
+      "after_gc": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 6929368,
+        "attached_elements": 757
+      },
+      "after_console_cleanup": {
+        "documents": 2,
+        "nodes": 10188,
+        "jsEventListeners": 1059,
+        "heap": 6929448,
+        "attached_elements": 757
+      },
+      "retaining_paths": {
+        "application-body": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ]
+        ],
+        "task-manager": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<button>"
+          ],
+          [
+            "element",
+            "8",
+            "<header>"
+          ],
+          [
+            "element",
+            "7",
+            "<value>"
+          ]
+        ],
+        "window": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ]
+        ],
+        "fileviewer-dir": [
+          [
+            "element",
+            "1",
+            "(GC roots)"
+          ],
+          [
+            "element",
+            "10",
+            "(Global handles)"
+          ],
+          [
+            "internal",
+            "<value>",
+            "<value>"
+          ],
+          [
+            "element",
+            "8",
+            "<value>"
+          ],
+          [
+            "element",
+            "9",
+            "<value>"
+          ]
+        ]
+      },
+      "detached_root_types": {
+        "SECTION.application-body": 18,
+        "DIV.explorer-tools": 9,
+        "SECTION.task-manager": 9,
+        "type.": 16,
+        "aria-current.": 9,
+        "class.": 16,
+        "DIV.window": 9,
+        "DIV.fileviewer-dir": 8,
+        "title.": 7,
+        "aria-label.": 7
+      }
+    }
+  ]
+}

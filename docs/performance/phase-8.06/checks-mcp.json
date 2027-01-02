@@ -1,0 +1,9 @@
+{
+  "mcp": {
+    "exit": 0,
+    "seconds": 13.17,
+    "pytest": [
+      "1 passed"
+    ]
+  }
+}

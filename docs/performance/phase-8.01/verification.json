@@ -1,0 +1,51 @@
+{
+  "utc": "2026-12-27 22:02:59 UTC",
+  "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+  "branch": "main",
+  "product_diff_paths": 0,
+  "checklist": {
+    "passed": 40,
+    "partial": 0,
+    "failed": 0,
+    "unavailable": 0
+  },
+  "backend": {
+    "passed": 509,
+    "skipped": 1,
+    "skip": "optional Matrix extra",
+    "elapsed_seconds": 44.89
+  },
+  "targeted_suites": {
+    "tasks": 6,
+    "onboarding": 10,
+    "recovery": 5
+  },
+  "frontend_unit": {
+    "commands": 3,
+    "windows": 7
+  },
+  "builds": {
+    "frontend": "pass",
+    "bridge": "pass",
+    "bundle_dist_byte_comparison": "pass"
+  },
+  "static": {
+    "python_compile": "pass",
+    "new_benchmark_lint": 0,
+    "repository_critical": 0,
+    "remaining_repository_lint": 27,
+    "remaining_finding_identity": "all match the inherited Phase 6 entries in the Phase 7 lint ledger"
+  },
+  "checks": {
+    "benchmark_groups": 12,
+    "additional_receipts_with_min_and_max": [
+      "ai",
+      "capacity",
+      "execution",
+      "pages",
+      "stability",
+      "storage"
+    ],
+    "staged_paths": 0
+  }
+}

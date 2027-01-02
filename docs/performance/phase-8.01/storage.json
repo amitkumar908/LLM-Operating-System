@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:43:30.240253+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? docs/performance/"
+    ],
+    "group": "storage",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "history": {
+      "100": {
+        "initial_messages": 100,
+        "initialization_ms": 30.532000004313886,
+        "first_page_ms": 2.8023000340908766,
+        "two_commit_insert": {
+          "n": 12,
+          "median_ms": 11.43,
+          "p95_ms": 13.223,
+          "max_ms": 13.223
+        },
+        "latest50": {
+          "n": 15,
+          "median_ms": 1.34,
+          "p95_ms": 2.666,
+          "max_ms": 2.666,
+          "selects": 4
+        },
+        "context": {
+          "n": 15,
+          "median_ms": 1.393,
+          "p95_ms": 1.564,
+          "max_ms": 1.564,
+          "selects": 7
+        },
+        "db_bytes": 208896,
+        "query_plans": {
+          "page": [
+            "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+            "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+          ],
+          "recent": [
+            "SEARCH run USING INDEX active_status (status=?)"
+          ],
+          "receipt": [
+            "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+          ],
+          "memory": [
+            "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+          ],
+          "listing": [
+            "SCAN conversation",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "source_deletion": [
+            "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+          ]
+        }
+      },
+      "1000": {
+        "initial_messages": 1000,
+        "initialization_ms": 30.532000004313886,
+        "first_page_ms": 2.5006000651046634,
+        "two_commit_insert": {
+          "n": 12,
+          "median_ms": 11.177,
+          "p95_ms": 11.786,
+          "max_ms": 11.786
+        },
+        "latest50": {
+          "n": 15,
+          "median_ms": 1.342,
+          "p95_ms": 2.271,
+          "max_ms": 2.271,
+          "selects": 4
+        },
+        "context": {
+          "n": 15,
+          "median_ms": 1.4,
+          "p95_ms": 1.503,
+          "max_ms": 1.503,
+          "selects": 7
+        },
+        "db_bytes": 520192,
+        "query_plans": {
+          "page": [
+            "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+            "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+          ],
+          "recent": [
+            "SEARCH run USING INDEX active_status (status=?)"
+          ],
+          "receipt": [
+            "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+          ],
+          "memory": [
+            "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+          ],
+          "listing": [
+            "SCAN conversation",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "source_deletion": [
+            "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+          ]
+        }
+      },
+      "10000": {
+        "initial_messages": 10000,
+        "initialization_ms": 30.532000004313886,
+        "first_page_ms": 2.4680999340489507,
+        "two_commit_insert": {
+          "n": 12,
+          "median_ms": 11.035,
+          "p95_ms": 12.15,
+          "max_ms": 12.15
+        },
+        "latest50": {
+          "n": 15,
+          "median_ms": 1.331,
+          "p95_ms": 2.26,
+          "max_ms": 2.26,
+          "selects": 4
+        },
+        "context": {
+          "n": 15,
+          "median_ms": 1.409,
+          "p95_ms": 1.576,
+          "max_ms": 1.576,
+          "selects": 7
+        },
+        "db_bytes": 3477504,
+        "query_plans": {
+          "page": [
+            "SEARCH r USING INDEX ordered_runs (conversation=? AND seq>? AND seq<?)",
+            "SEARCH m USING INDEX ordered_messages (run=? AND id>? AND id<?)"
+          ],
+          "recent": [
+            "SEARCH run USING INDEX active_status (status=?)"
+          ],
+          "receipt": [
+            "SEARCH source USING COVERING INDEX sqlite_autoindex_source_1 (run=?)"
+          ],
+          "memory": [
+            "SEARCH memory USING INDEX scoped_memory (conversation=?)"
+          ],
+          "listing": [
+            "SCAN conversation",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "source_deletion": [
+            "SEARCH source USING COVERING INDEX source_path (path_key=?)"
+          ]
+        }
+      }
+    },
+    "large": {
+      "memory_count": {
+        "plan": [
+          "MULTI-INDEX OR",
+          "INDEX 1",
+          "SEARCH memory USING INDEX scoped_memory (conversation=?)",
+          "INDEX 2",
+          "LIST SUBQUERY 1",
+          "SEARCH memory_link USING COVERING INDEX sqlite_autoindex_memory_link_1 (conversation=?)",
+          "SEARCH memory USING INDEX sqlite_autoindex_memory_1 (id=?)"
+        ],
+        "execute_fetch_ms": {
+          "n": 20,
+          "median": 3.67,
+          "p95": 3.848,
+          "min": 3.618,
+          "max": 5.67
+        }
+      },
+      "memory_page": {
+        "plan": [
+          "MULTI-INDEX OR",
+          "INDEX 1",
+          "SEARCH memory USING INDEX scoped_memory (conversation=?)",
+          "INDEX 2",
+          "LIST SUBQUERY 1",
+          "SEARCH memory_link USING COVERING INDEX sqlite_autoindex_memory_link_1 (conversation=?)",
+          "SEARCH memory USING INDEX sqlite_autoindex_memory_1 (id=?)",
+          "USE TEMP B-TREE FOR ORDER BY"
+        ],
+        "execute_fetch_ms": {
+          "n": 20,
+          "median": 3.715,
+          "p95": 3.77,
+          "min": 3.681,
+          "max": 3.8
+        }
+      },
+      "tasks": {
+        "plan": [
+          "SEARCH r USING INTEGER PRIMARY KEY (rowid>?)",
+          "SEARCH a USING INDEX sqlite_autoindex_approval_record_1 (run=?) LEFT-JOIN",
+          "SEARCH i USING INDEX sqlite_autoindex_file_intent_1 (run=?) LEFT-JOIN",
+          "SEARCH c USING INDEX sqlite_autoindex_conversation_1 (id=?) LEFT-JOIN"
+        ],
+        "execute_fetch_ms": {
+          "n": 20,
+          "median": 0.041,
+          "p95": 0.046,
+          "min": 0.04,
+          "max": 0.195
+        }
+      },
+      "schema_version": 7,
+      "index_count": 25,
+      "memory_store_ms": {
+        "n": 20,
+        "median": 11.617,
+        "p95": 11.882,
+        "min": 11.247,
+        "max": 12.024
+      },
+      "task_asgi_ms": {
+        "n": 20,
+        "median": 2.693,
+        "p95": 3.145,
+        "min": 2.43,
+        "max": 3.948
+      },
+      "json_encode_ms": {
+        "n": 50,
+        "median": 0.034,
+        "p95": 0.048,
+        "min": 0.033,
+        "max": 0.069
+      },
+      "mixed_ms": {
+        "reader": {
+          "n": 20,
+          "median": 13.081,
+          "p95": 13.422,
+          "min": 12.027,
+          "max": 13.613
+        },
+        "writer": {
+          "n": 20,
+          "median": 30.82,
+          "p95": 31.652,
+          "min": 15.547,
+          "max": 31.748
+        }
+      },
+      "file_bytes_before_delete": 2957312,
+      "delete_cascade_ms": 66.08929997310042,
+      "freelist_pages_after_delete": 679
+    },
+    "context": {
+      "phase4_fit": {
+        "median_ms": 0.6495,
+        "input_estimate": 1695,
+        "window_messages": 18
+      },
+      "phase5_select_and_fit": {
+        "median_ms": 1.71,
+        "input_estimate": 1702,
+        "window_messages": 18
+      },
+      "memory_selection": [
+        1,
+        1
+      ]
+    },
+    "documents": [
+      {
+        "documents": 10,
+        "scopes": 1,
+        "initialize": {
+          "n": 1,
+          "median_ms": 24.413,
+          "p95_ms": 24.413,
+          "max_ms": 24.413
+        },
+        "build_per_scope": {
+          "n": 1,
+          "median_ms": 69.852,
+          "p95_ms": 69.852,
+          "max_ms": 69.852
+        },
+        "total_build_ms": 69.852,
+        "index_batch": {
+          "n": 1,
+          "median_ms": 69.84,
+          "p95_ms": 69.84,
+          "max_ms": 69.84
+        },
+        "index_one_changed": {
+          "n": 5,
+          "median_ms": 11.614,
+          "p95_ms": 12.305,
+          "max_ms": 12.305
+        },
+        "first_lookup_per_scope": {
+          "n": 1,
+          "median_ms": 3.156,
+          "p95_ms": 3.156,
+          "max_ms": 3.156
+        },
+        "warm_scoped_lookup": {
+          "n": 12,
+          "median_ms": 1.995,
+          "p95_ms": 2.13,
+          "max_ms": 2.13
+        },
+        "bytes_all_scopes": 192512
+      },
+      {
+        "documents": 100,
+        "scopes": 1,
+        "initialize": {
+          "n": 1,
+          "median_ms": 23.87,
+          "p95_ms": 23.87,
+          "max_ms": 23.87
+        },
+        "build_per_scope": {
+          "n": 1,
+          "median_ms": 780.987,
+          "p95_ms": 780.987,
+          "max_ms": 780.987
+        },
+        "total_build_ms": 780.987,
+        "index_batch": {
+          "n": 4,
+          "median_ms": 198.932,
+          "p95_ms": 339.635,
+          "max_ms": 339.635
+        },
+        "index_one_changed": {
+          "n": 5,
+          "median_ms": 7.768,
+          "p95_ms": 8.181,
+          "max_ms": 8.181
+        },
+        "first_lookup_per_scope": {
+          "n": 1,
+          "median_ms": 4.168,
+          "p95_ms": 4.168,
+          "max_ms": 4.168
+        },
+        "warm_scoped_lookup": {
+          "n": 12,
+          "median_ms": 2.256,
+          "p95_ms": 2.59,
+          "max_ms": 2.59
+        },
+        "bytes_all_scopes": 258048
+      },
+      {
+        "documents": 500,
+        "scopes": 4,
+        "initialize": {
+          "n": 4,
+          "median_ms": 25.243,
+          "p95_ms": 29.605,
+          "max_ms": 29.605
+        },
+        "build_per_scope": {
+          "n": 4,
+          "median_ms": 927.057,
+          "p95_ms": 1018.413,
+          "max_ms": 1018.413
+        },
+        "total_build_ms": 3308.551,
+        "index_batch": {
+          "n": 16,
+          "median_ms": 237.203,
+          "p95_ms": 275.154,
+          "max_ms": 275.154
+        },
+        "index_one_changed": {
+          "n": 20,
+          "median_ms": 11.937,
+          "p95_ms": 12.671,
+          "max_ms": 12.84
+        },
+        "first_lookup_per_scope": {
+          "n": 4,
+          "median_ms": 3.196,
+          "p95_ms": 3.288,
+          "max_ms": 3.288
+        },
+        "warm_scoped_lookup": {
+          "n": 48,
+          "median_ms": 1.961,
+          "p95_ms": 2.281,
+          "max_ms": 2.315
+        },
+        "bytes_all_scopes": 1097728
+      }
+    ],
+    "health_during_index": {
+      "n": 25,
+      "median_ms": 14.344,
+      "p95_ms": 17.251,
+      "max_ms": 20.273
+    },
+    "conditions": "Warm OS cache; new store connection per production transaction. SQL-only samples reuse the same connection. 500 documents use four separate 125-document workspaces."
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "counts": {
+    "expected": 54,
+    "hits": 180,
+    "retrieved": 43,
+    "citations": 52,
+    "relevant_citations": 52,
+    "false_abstention": 2,
+    "unsupported": 1,
+    "correct_abstention": 15
+  },
+  "categories": {
+    "answerable": {
+      "n": 20,
+      "correct": 20
+    },
+    "missing": {
+      "n": 15,
+      "correct": 15
+    },
+    "partial": {
+      "n": 10,
+      "correct": 10
+    },
+    "conflict": {
+      "n": 5,
+      "correct": 5
+    },
+    "multi": {
+      "n": 5,
+      "correct": 5
+    },
+    "exploratory": {
+      "n": 5,
+      "correct": 2
+    }
+  }
+}

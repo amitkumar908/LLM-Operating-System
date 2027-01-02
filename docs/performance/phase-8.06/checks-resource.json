@@ -1,0 +1,37 @@
+{
+  "review6": {
+    "exit": 0,
+    "seconds": 5.56,
+    "pytest": [
+      "12 passed"
+    ]
+  },
+  "recovery": {
+    "exit": 0,
+    "seconds": 14.45,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "mcp": {
+    "exit": 1,
+    "seconds": 2.19,
+    "pytest": [
+      "1 failed"
+    ]
+  },
+  "approvals": {
+    "exit": 0,
+    "seconds": 21.32,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "onboarding": {
+    "exit": 0,
+    "seconds": 90.64,
+    "pytest": [
+      "10 passed"
+    ]
+  }
+}

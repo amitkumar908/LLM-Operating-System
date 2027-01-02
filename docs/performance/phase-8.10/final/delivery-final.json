@@ -1,0 +1,146 @@
+[
+  {
+    "watched": true,
+    "block": 0,
+    "offset_s": 0.15,
+    "latency_ms": 24.99
+  },
+  {
+    "watched": true,
+    "block": 0,
+    "offset_s": 3.15,
+    "latency_ms": 25.99
+  },
+  {
+    "watched": true,
+    "block": 0,
+    "offset_s": 6.15,
+    "latency_ms": 22.99
+  },
+  {
+    "watched": true,
+    "block": 0,
+    "offset_s": 9.15,
+    "latency_ms": 25.0
+  },
+  {
+    "watched": true,
+    "block": 1,
+    "offset_s": 0.8,
+    "latency_ms": 19.98
+  },
+  {
+    "watched": true,
+    "block": 1,
+    "offset_s": 3.8,
+    "latency_ms": 20.98
+  },
+  {
+    "watched": true,
+    "block": 1,
+    "offset_s": 6.800000000000001,
+    "latency_ms": 22.98
+  },
+  {
+    "watched": true,
+    "block": 1,
+    "offset_s": 9.8,
+    "latency_ms": 22.98
+  },
+  {
+    "watched": true,
+    "block": 2,
+    "offset_s": 1.45,
+    "latency_ms": 19.99
+  },
+  {
+    "watched": true,
+    "block": 2,
+    "offset_s": 4.45,
+    "latency_ms": 19.98
+  },
+  {
+    "watched": true,
+    "block": 2,
+    "offset_s": 7.45,
+    "latency_ms": 19.99
+  },
+  {
+    "watched": true,
+    "block": 2,
+    "offset_s": 10.450000000000001,
+    "latency_ms": 20.01
+  },
+  {
+    "watched": true,
+    "block": 3,
+    "offset_s": 0.15,
+    "latency_ms": 19.99
+  },
+  {
+    "watched": true,
+    "block": 3,
+    "offset_s": 3.15,
+    "latency_ms": 20.98
+  },
+  {
+    "watched": true,
+    "block": 3,
+    "offset_s": 6.15,
+    "latency_ms": 23.01
+  },
+  {
+    "watched": true,
+    "block": 3,
+    "offset_s": 9.15,
+    "latency_ms": 22.01
+  },
+  {
+    "watched": true,
+    "block": 4,
+    "offset_s": 0.8,
+    "latency_ms": 19.01
+  },
+  {
+    "watched": true,
+    "block": 4,
+    "offset_s": 3.8,
+    "latency_ms": 19.0
+  },
+  {
+    "watched": true,
+    "block": 4,
+    "offset_s": 6.800000000000001,
+    "latency_ms": 20.0
+  },
+  {
+    "watched": true,
+    "block": 4,
+    "offset_s": 9.8,
+    "latency_ms": 19.01
+  },
+  {
+    "watched": false,
+    "block": 5,
+    "offset_s": 1.45,
+    "latency_ms": 13521.0
+  },
+  {
+    "watched": false,
+    "block": 5,
+    "offset_s": 4.45,
+    "latency_ms": 10521.98
+  },
+  {
+    "watched": false,
+    "block": 5,
+    "offset_s": 7.45,
+    "latency_ms": 7520.99
+  },
+  {
+    "watched": false,
+    "block": 5,
+    "offset_s": 10.450000000000001,
+    "latency_ms": 4517.99
+  }
+]

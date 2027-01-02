@@ -1,0 +1,262 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:48:02.020927+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? PHASE8_PERFORMANCE_MASTER_PLAN.md",
+      "?? docs/performance/"
+    ],
+    "group": "imports",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "self_ms": {
+      "fastapi.openapi.models": {
+        "n": 3,
+        "median": 48.136,
+        "p95": 48.875,
+        "min": 48.114,
+        "max": 48.875
+      },
+      "nanobot.api.library": {
+        "n": 3,
+        "median": 24.709,
+        "p95": 25.278,
+        "min": 24.523,
+        "max": 25.278
+      },
+      "fastapi.exceptions": {
+        "n": 3,
+        "median": 18.811,
+        "p95": 19.187,
+        "min": 18.184,
+        "max": 19.187
+      },
+      "starlette.middleware.errors": {
+        "n": 3,
+        "median": 13.576,
+        "p95": 14.383,
+        "min": 12.826,
+        "max": 14.383
+      },
+      "pydantic_core.core_schema": {
+        "n": 3,
+        "median": 11.586,
+        "p95": 11.602,
+        "min": 11.475,
+        "max": 11.602
+      },
+      "fastapi.routing": {
+        "n": 3,
+        "median": 10.12,
+        "p95": 10.294,
+        "min": 9.23,
+        "max": 10.294
+      },
+      "annotated_types": {
+        "n": 3,
+        "median": 7.735,
+        "p95": 8.671,
+        "min": 7.707,
+        "max": 8.671
+      },
+      "nanobot.api.runs": {
+        "n": 3,
+        "median": 7.448,
+        "p95": 8.337,
+        "min": 7.289,
+        "max": 8.337
+      },
+      "pydantic.types": {
+        "n": 3,
+        "median": 7.097,
+        "p95": 7.454,
+        "min": 7.044,
+        "max": 7.454
+      },
+      "fastapi.concurrency": {
+        "n": 3,
+        "median": 6.373,
+        "p95": 7.388,
+        "min": 6.17,
+        "max": 7.388
+      },
+      "nanobot.agent.tool_router": {
+        "n": 3,
+        "median": 4.924,
+        "p95": 4.971,
+        "min": 4.89,
+        "max": 4.971
+      },
+      "nanobot.api.actions": {
+        "n": 3,
+        "median": 4.641,
+        "p95": 4.983,
+        "min": 4.383,
+        "max": 4.983
+      },
+      "nanobot.api.admin": {
+        "n": 3,
+        "median": 4.397,
+        "p95": 4.474,
+        "min": 4.177,
+        "max": 4.474
+      },
+      "nanobot.api.workspace": {
+        "n": 3,
+        "median": 4.346,
+        "p95": 4.614,
+        "min": 4.096,
+        "max": 4.614
+      },
+      "pydantic._internal._decorators": {
+        "n": 3,
+        "median": 4.092,
+        "p95": 4.149,
+        "min": 4.033,
+        "max": 4.149
+      }
+    },
+    "inclusive_ms": {
+      "nanobot.server": {
+        "n": 3,
+        "median": 782.484,
+        "p95": 792.327,
+        "min": 781.487,
+        "max": 792.327
+      },
+      "nanobot.api.application": {
+        "n": 3,
+        "median": 700.565,
+        "p95": 713.611,
+        "min": 700.313,
+        "max": 713.611
+      },
+      "fastapi": {
+        "n": 3,
+        "median": 329.602,
+        "p95": 335.057,
+        "min": 329.572,
+        "max": 335.057
+      },
+      "fastapi.applications": {
+        "n": 3,
+        "median": 324.542,
+        "p95": 329.654,
+        "min": 321.564,
+        "max": 329.654
+      },
+      "fastapi.routing": {
+        "n": 3,
+        "median": 289.752,
+        "p95": 295.479,
+        "min": 288.121,
+        "max": 295.479
+      },
+      "fastapi.params": {
+        "n": 3,
+        "median": 203.763,
+        "p95": 210.636,
+        "min": 202.13,
+        "max": 210.636
+      },
+      "httpx": {
+        "n": 3,
+        "median": 132.087,
+        "p95": 155.821,
+        "min": 130.411,
+        "max": 155.821
+      },
+      "fastapi.exceptions": {
+        "n": 3,
+        "median": 124.167,
+        "p95": 131.143,
+        "min": 121.54,
+        "max": 131.143
+      },
+      "nanobot.agent.tools.mcp": {
+        "n": 3,
+        "median": 120.864,
+        "p95": 123.059,
+        "min": 116.345,
+        "max": 123.059
+      },
+      "nanobot.agent.tools": {
+        "n": 3,
+        "median": 120.026,
+        "p95": 122.232,
+        "min": 115.628,
+        "max": 122.232
+      },
+      "nanobot.agent": {
+        "n": 3,
+        "median": 120.005,
+        "p95": 122.211,
+        "min": 115.601,
+        "max": 122.211
+      },
+      "nanobot.agent.context": {
+        "n": 3,
+        "median": 101.677,
+        "p95": 101.965,
+        "min": 97.51,
+        "max": 101.965
+      },
+      "asyncio": {
+        "n": 3,
+        "median": 100.057,
+        "p95": 132.465,
+        "min": 98.117,
+        "max": 132.465
+      },
+      "nanobot.agent.memory": {
+        "n": 3,
+        "median": 99.995,
+        "p95": 100.165,
+        "min": 95.988,
+        "max": 100.165
+      },
+      "httpx._main": {
+        "n": 3,
+        "median": 87.013,
+        "p95": 99.818,
+        "min": 83.026,
+        "max": 99.818
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:39:25.106584+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? docs/performance/"
+    ],
+    "group": "stability",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "cold_fcp_ms": {
+      "n": 20,
+      "median": 410.0,
+      "p95": 536,
+      "max": 668
+    },
+    "cold_fcp_samples": [
+      668,
+      400,
+      396,
+      408,
+      404,
+      400,
+      496,
+      404,
+      412,
+      416,
+      388,
+      392,
+      428,
+      424,
+      536,
+      428,
+      392,
+      416,
+      412,
+      408
+    ],
+    "cold_load_ms": {
+      "n": 20,
+      "median": 65.1,
+      "p95": 113.1,
+      "max": 217.2
+    },
+    "navigation_cycles": 100,
+    "window_cycles": 100,
+    "samples": {
+      "1": {
+        "heap_bytes": 4338888,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84742144,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "10": {
+        "heap_bytes": 4725952,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 84963328,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "25": {
+        "heap_bytes": 4855084,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85090304,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "50": {
+        "heap_bytes": 4945924,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 85585920,
+        "jobs": 0,
+        "transactions": 0
+      },
+      "100": {
+        "heap_bytes": 5182348,
+        "documents": 1,
+        "nodes": 532,
+        "jsEventListeners": 248,
+        "runner_rss_bytes": 86593536,
+        "jobs": 0,
+        "transactions": 0
+      }
+    },
+    "select_to_paint_ms": {
+      "n": 100,
+      "median": 24.5,
+      "p95": 25.6,
+      "max": 37.4
+    },
+    "warm_app_ready_ms": {
+      "n": 100,
+      "median": 26.81,
+      "p95": 28.05,
+      "max": 40.43
+    },
+    "idle_renderer_cpu_s": 0.022,
+    "idle_runner_cpu_s": 0.141,
+    "idle_seconds": 60,
+    "idle_requests": [
+      "/library/conversations/<id>/messages",
+      "/health",
+      "/health",
+      "/health",
+      "/health"
+    ],
+    "after_idle": {
+      "heap_bytes": 5511828,
+      "documents": 2,
+      "nodes": 790,
+      "jsEventListeners": 273,
+      "runner_rss_bytes": 88547328,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "document_memory_notice_cycles": 5,
+    "after_shutdown": {
+      "history_lease": false,
+      "pending": 0,
+      "jobs": 0
+    },
+    "entry_gzip_bytes": {
+      "/assets/index-Dr5E9kAT.js": 76756,
+      "/assets/index-jCKEtxo8.css": 8439
+    }
+  }
+}

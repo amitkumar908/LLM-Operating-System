@@ -1,0 +1,378 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T22:02:04.657Z",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "working_tree": {
+      "status_entries": 8
+    },
+    "node": "v24.24.0"
+  },
+  "chunks": [
+    {
+      "file": "assets/index-Dr5E9kAT.js",
+      "bytes": 242398,
+      "gzip": 77106,
+      "entry": true,
+      "dynamic_imports": [
+        "assets/assistantApi-CXB-wygu.js",
+        "assets/Actions-M51i5bt5.js",
+        "assets/Terminal-DDtfM7ud.js",
+        "assets/MemoryManager-gkxqIu89.js",
+        "assets/FileViewer-ZGyMkHb_.js",
+        "assets/Settings-Ce206ERI.js",
+        "assets/ApplicationLauncher-DxZN-rtb.js",
+        "assets/DesktopTools-i3im2Dkv.js",
+        "assets/WorkspaceGuide-CnbeGSan.js",
+        "assets/NotificationCenter-DyO3siJt.js"
+      ],
+      "rendered_chars": {
+        "application / Vite": 76078,
+        "react": 20311,
+        "react-dom": 561283,
+        "scheduler": 11468,
+        "zustand": 1608
+      },
+      "largest_modules": [
+        {
+          "name": "react-dom-client.production.js",
+          "rendered_chars": 552879
+        },
+        {
+          "name": "AppShell.tsx",
+          "rendered_chars": 29596
+        },
+        {
+          "name": "react.production.js",
+          "rendered_chars": 18321
+        },
+        {
+          "name": "scheduler.production.js",
+          "rendered_chars": 11182
+        },
+        {
+          "name": "react-dom.production.js",
+          "rendered_chars": 7216
+        }
+      ]
+    },
+    {
+      "file": "assets/Actions-M51i5bt5.js",
+      "bytes": 11706,
+      "gzip": 4252,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 20995
+      },
+      "largest_modules": [
+        {
+          "name": "Actions.tsx",
+          "rendered_chars": 20995
+        }
+      ]
+    },
+    {
+      "file": "assets/Terminal-DDtfM7ud.js",
+      "bytes": 31751,
+      "gzip": 10638,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 57360
+      },
+      "largest_modules": [
+        {
+          "name": "SavedRuns.tsx",
+          "rendered_chars": 20448
+        },
+        {
+          "name": "TaskManager.tsx",
+          "rendered_chars": 15635
+        },
+        {
+          "name": "useSavedRun.ts",
+          "rendered_chars": 11013
+        },
+        {
+          "name": "Terminal.tsx",
+          "rendered_chars": 10264
+        }
+      ]
+    },
+    {
+      "file": "assets/OwnerHistory-CNbQKP8n.js",
+      "bytes": 4659,
+      "gzip": 1776,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 8251
+      },
+      "largest_modules": [
+        {
+          "name": "OwnerHistory.tsx",
+          "rendered_chars": 8251
+        }
+      ]
+    },
+    {
+      "file": "assets/MemoryManager-gkxqIu89.js",
+      "bytes": 13483,
+      "gzip": 4735,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 23838
+      },
+      "largest_modules": [
+        {
+          "name": "MemoryManager.tsx",
+          "rendered_chars": 23838
+        }
+      ]
+    },
+    {
+      "file": "assets/Citations-BSSpuC-I.js",
+      "bytes": 4038,
+      "gzip": 1725,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 7169
+      },
+      "largest_modules": [
+        {
+          "name": "EvidencePanel.tsx",
+          "rendered_chars": 4653
+        },
+        {
+          "name": "Citations.tsx",
+          "rendered_chars": 2516
+        }
+      ]
+    },
+    {
+      "file": "assets/FileViewer-ZGyMkHb_.js",
+      "bytes": 17030,
+      "gzip": 5943,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 30971
+      },
+      "largest_modules": [
+        {
+          "name": "FileViewer.tsx",
+          "rendered_chars": 25009
+        },
+        {
+          "name": "FilePreview.tsx",
+          "rendered_chars": 5962
+        }
+      ]
+    },
+    {
+      "file": "assets/indexDocument-CO1TGWif.js",
+      "bytes": 3334,
+      "gzip": 1555,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 5799
+      },
+      "largest_modules": [
+        {
+          "name": "MessageBody.tsx",
+          "rendered_chars": 5196
+        },
+        {
+          "name": "indexDocument.ts",
+          "rendered_chars": 603
+        }
+      ]
+    },
+    {
+      "file": "assets/Settings-Ce206ERI.js",
+      "bytes": 14470,
+      "gzip": 5218,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 23925
+      },
+      "largest_modules": [
+        {
+          "name": "Settings.tsx",
+          "rendered_chars": 23925
+        }
+      ]
+    },
+    {
+      "file": "assets/ApplicationLauncher-DxZN-rtb.js",
+      "bytes": 7874,
+      "gzip": 3310,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 13350
+      },
+      "largest_modules": [
+        {
+          "name": "ApplicationLauncher.tsx",
+          "rendered_chars": 12921
+        },
+        {
+          "name": "workspaceFiles.ts",
+          "rendered_chars": 429
+        }
+      ]
+    },
+    {
+      "file": "assets/DesktopTools-i3im2Dkv.js",
+      "bytes": 13095,
+      "gzip": 4799,
+      "entry": false,
+      "dynamic_imports": [
+        "assets/Settings-Ce206ERI.js",
+        "assets/FileViewer-ZGyMkHb_.js"
+      ],
+      "rendered_chars": {
+        "application / Vite": 21399,
+        "zustand": 1838
+      },
+      "largest_modules": [
+        {
+          "name": "ChatBar.tsx",
+          "rendered_chars": 8901
+        },
+        {
+          "name": "Window.tsx",
+          "rendered_chars": 6662
+        },
+        {
+          "name": "Taskbar.tsx",
+          "rendered_chars": 2872
+        },
+        {
+          "name": "shallow.mjs",
+          "rendered_chars": 1630
+        },
+        {
+          "name": "WindowManager.tsx",
+          "rendered_chars": 1451
+        }
+      ]
+    },
+    {
+      "file": "assets/index-Crc2-o-B.js",
+      "bytes": 66,
+      "gzip": 79,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "react-dom": 40
+      },
+      "largest_modules": [
+        {
+          "name": "index.js?commonjs-es-import",
+          "rendered_chars": 40
+        }
+      ]
+    },
+    {
+      "file": "assets/WorkspaceGuide-CnbeGSan.js",
+      "bytes": 5039,
+      "gzip": 2085,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 7490
+      },
+      "largest_modules": [
+        {
+          "name": "WorkspaceGuide.tsx",
+          "rendered_chars": 7490
+        }
+      ]
+    },
+    {
+      "file": "assets/useModelInventory-BWbUrins.js",
+      "bytes": 991,
+      "gzip": 577,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 1494
+      },
+      "largest_modules": [
+        {
+          "name": "useModelInventory.ts",
+          "rendered_chars": 1494
+        }
+      ]
+    },
+    {
+      "file": "assets/NotificationCenter-DyO3siJt.js",
+      "bytes": 3396,
+      "gzip": 1444,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 5715
+      },
+      "largest_modules": [
+        {
+          "name": "NotificationCenter.tsx",
+          "rendered_chars": 5715
+        }
+      ]
+    },
+    {
+      "file": "assets/assistantApi-CXB-wygu.js",
+      "bytes": 2401,
+      "gzip": 1150,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {
+        "application / Vite": 2917
+      },
+      "largest_modules": [
+        {
+          "name": "assistantApi.ts",
+          "rendered_chars": 2917
+        }
+      ]
+    },
+    {
+      "file": "assets/index-jCKEtxo8.css",
+      "bytes": 34790,
+      "gzip": 8470,
+      "entry": false,
+      "dynamic_imports": [],
+      "rendered_chars": {},
+      "largest_modules": []
+    }
+  ],
+  "css_sources": [
+    {
+      "source": "dev/showcase.css",
+      "bytes": 2953
+    },
+    {
+      "source": "src/components/shell.css",
+      "bytes": 21958
+    },
+    {
+      "source": "src/styles/controls.css",
+      "bytes": 5407
+    },
+    {
+      "source": "src/styles/index.css",
+      "bytes": 7923
+    },
+    {
+      "source": "src/styles/tokens.css",
+      "bytes": 2214
+    }
+  ]
+}

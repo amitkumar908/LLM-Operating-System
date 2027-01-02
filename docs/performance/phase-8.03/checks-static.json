@@ -1,0 +1,30 @@
+{
+  "shipping_assets": {
+    "count": 17,
+    "exit": 0
+  },
+  "compile": {
+    "exit": 0,
+    "seconds": 0.13
+  },
+  "phase_ruff": {
+    "exit": 0,
+    "seconds": 0.04
+  },
+  "critical_ruff": {
+    "exit": 0,
+    "seconds": 0.07
+  },
+  "ruff_ledger": {
+    "count": 27,
+    "exit": 0
+  },
+  "whitespace": {
+    "exit": 0,
+    "seconds": 0.11
+  },
+  "backend_runtime_unchanged": {
+    "exit": 0,
+    "seconds": 0.05
+  }
+}

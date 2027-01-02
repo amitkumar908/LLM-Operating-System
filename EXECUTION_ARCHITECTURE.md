@@ -183,3 +183,11 @@ See the [API contracts](API_REFERENCE.md), [database and rollback](DATABASE_DESI
 ## Desktop notification delivery
 
 Execution continues to use the durable run state machine. The foreground paired health poll reads a bounded projection of the SQLite transition sequence. Approval acceptance, the file operation's outcome and answer evidence remain separate. A transient connector decision uses a bounded, pair-local sequence because it has no durable file intent. A notification has no capability to issue commands. The existing resource view performs any subsequent decision or cancellation after deliberate user input. [Projection, lifecycle and verification](docs/ui-audit/phase-7.12/README.md)
+
+## Offline execution and shutdown qualification
+
+The 8.04 capacity fixture admitted the existing serial provider workload and observed 300 completions, 12 injected failures, 72 cancellations and 24 overload rejections. The original 30-read orchestration p95 was 86.733 ms. The 40-cancellation ACK p95 was 17.346 ms. The backend/API optimization affects Files display projection. The execution queue, run identity, cancellation service and lifespan keep the ownership described above. A separate 1,000-cycle mixed backend closed all 180 SQLite connections, with zero jobs, active transactions or lease after shutdown. [Execution timings](docs/performance/phase-8.04/final-execution.json) · [Subprocess resource census](docs/performance/phase-8.06/mixed-processes.json)
+
+## Integrated execution evidence
+
+A fresh 120-admission workload observed 80 completions and 40 cancellations, with zero owned jobs after each batch and zero new asynchronous tasks after shutdown. The separate saturation fixture admitted bounded work, recorded 24 overload responses, and preserved injected failures. Completion hints shorten notification delay only while a watcher observes the event. [Execution](docs/performance/phase-8.10/execution.json) · [Capacity](docs/performance/phase-8.10/capacity.json) · [Delivery](docs/performance/phase-8.10/comparison.json)

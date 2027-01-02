@@ -1,0 +1,16 @@
+{
+  "onboarding": {
+    "exit": 0,
+    "seconds": 91.15,
+    "pytest": [
+      "10 passed"
+    ]
+  },
+  "assistant": {
+    "exit": 0,
+    "seconds": 28.49,
+    "pytest": [
+      "6 passed"
+    ]
+  }
+}

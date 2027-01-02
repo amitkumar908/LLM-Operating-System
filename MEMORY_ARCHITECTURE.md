@@ -98,3 +98,11 @@ The owner can explicitly link a reviewed fact or project note to a second saved 
 Case-folded duplicate text and duplicate owner-defined subjects are rejected within an authorized scope. Subjects let a user identify two values as competing facts. Different free-text statements without a common subject can coexist. A stale form retains the proposed edit and displays the current revision for explicit reconciliation.
 
 Expiry is logical removal on access. There is no retained expired-text catalog. Original user messages, independent documents, backups and earlier exports have separate lifetimes. The consolidation cutoff prevents old inputs from recreating a removed note. Existing legacy-import receipts prevent reprocessing an unchanged import while the receipt exists. The feature does not promise physical erasure or recognition of every unlabeled secret. [Workflow evidence and limits](docs/ui-audit/phase-7.07/README.md)
+
+## Complete-turn budget fitting
+
+When the optional model counter gives no usable count, the inference fitter computes the compact UTF-8 request size and the established per-message allowance. If older complete turns must be dropped, it subtracts their exact serialized contribution from the previous fallback estimate. Model-specific counters retain priority on every window. The selected messages, tools, evidence, output reserve and context failure boundary remain the same. [Cost and boundary measurements](docs/performance/phase-8.09/README.md)
+
+## Independent context parity
+
+The integrated review compares complete messages, tool-call identifiers, result ordering, count method and capacity disposition. Thirty additional budget/history cases include an empty conversation and an oversized multilingual user instruction. The captured synthetic provider trace separately measures UTF-8 request size and attempts. Provider billing and answer quality under live inference retain their Phase 10 gate. [Parity](docs/performance/phase-8.10/edges.json) · [Request profile](docs/performance/phase-8.10/context.json)

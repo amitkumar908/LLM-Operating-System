@@ -1,0 +1,657 @@
+[
+  {
+    "pair": 0,
+    "mode": "application",
+    "launch_ms": 247.44860001374036,
+    "html_response_end_ms": 101.79999995231628,
+    "load_ms": 154.10000002384186,
+    "dom_attach_ms": 161.60000002384186,
+    "fcp_ms": 516,
+    "js_resource_sum_ms": 14.399999976158142,
+    "css_resource_sum_ms": 13.199999928474426,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 242.56429995875806,
+    "palette": {
+      "marks": {
+        "openClick": 149.30000007152557,
+        "dialog": 467.40000009536743,
+        "enter": 568.7000000476837,
+        "window": 878.2000000476837,
+        "row": 940.9000000953674
+      },
+      "driverDone": 1426.1000000238419,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 151.10000002384186,
+          "end": 155.80000007152557
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 533.8000000715256,
+          "end": 543.9000000953674
+        },
+        {
+          "kind": "asset",
+          "begin": 571.8000000715256,
+          "end": 575.7000000476837
+        },
+        {
+          "kind": "asset",
+          "begin": 878.7000000476837,
+          "end": 883.6000000238419
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 902.6000000238419,
+          "end": 910.7000000476837
+        }
+      ]
+    }
+  },
+  {
+    "pair": 0,
+    "mode": "plain",
+    "launch_ms": 224.15170003660023,
+    "html_response_end_ms": 6.5,
+    "load_ms": 20.800000071525574,
+    "dom_attach_ms": 19.600000023841858,
+    "fcp_ms": 780,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 1,
+    "mode": "plain",
+    "launch_ms": 219.64120003394783,
+    "html_response_end_ms": 5.099999904632568,
+    "load_ms": 20.09999990463257,
+    "dom_attach_ms": 18.59999990463257,
+    "fcp_ms": 848,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 1,
+    "mode": "application",
+    "launch_ms": 211.23419993091375,
+    "html_response_end_ms": 6.700000047683716,
+    "load_ms": 59.39999997615814,
+    "dom_attach_ms": 67.5,
+    "fcp_ms": 580,
+    "js_resource_sum_ms": 16.799999952316284,
+    "css_resource_sum_ms": 14.300000071525574,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 242.7105000242591,
+    "palette": {
+      "marks": {
+        "openClick": 170.10000002384186,
+        "dialog": 481.10000002384186,
+        "enter": 579.1000000238419,
+        "window": 894.3999999761581,
+        "row": 951.8999999761581
+      },
+      "driverDone": 1424.8999999761581,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 172.20000004768372,
+          "end": 177.20000004768372
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 549.8999999761581,
+          "end": 558
+        },
+        {
+          "kind": "asset",
+          "begin": 583.7000000476837,
+          "end": 587.6000000238419
+        },
+        {
+          "kind": "asset",
+          "begin": 894.8999999761581,
+          "end": 898.8999999761581
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 911.8999999761581,
+          "end": 917.8000000715256
+        }
+      ]
+    }
+  },
+  {
+    "pair": 2,
+    "mode": "application",
+    "launch_ms": 227.49710001517087,
+    "html_response_end_ms": 7.600000023841858,
+    "load_ms": 67.19999992847443,
+    "dom_attach_ms": 76,
+    "fcp_ms": 592,
+    "js_resource_sum_ms": 19.899999976158142,
+    "css_resource_sum_ms": 16.200000047683716,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 193.81219998467714,
+    "palette": {
+      "marks": {
+        "openClick": 195.59999990463257,
+        "dialog": 510.6999999284744,
+        "enter": 611.1999999284744,
+        "window": 925.5,
+        "row": 980.5999999046326
+      },
+      "driverDone": 1460.1999999284744,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 198.59999990463257,
+          "end": 204.69999992847443
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 580.5,
+          "end": 587.6999999284744
+        },
+        {
+          "kind": "asset",
+          "begin": 614.5,
+          "end": 618.0999999046326
+        },
+        {
+          "kind": "asset",
+          "begin": 926,
+          "end": 929.3999999761581
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 943.8999999761581,
+          "end": 949.6999999284744
+        }
+      ]
+    }
+  },
+  {
+    "pair": 2,
+    "mode": "plain",
+    "launch_ms": 213.97299994714558,
+    "html_response_end_ms": 3.8000000715255737,
+    "load_ms": 15.200000047683716,
+    "dom_attach_ms": 14.100000023841858,
+    "fcp_ms": 692,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 3,
+    "mode": "plain",
+    "launch_ms": 204.71680001355708,
+    "html_response_end_ms": 4.100000023841858,
+    "load_ms": 16.200000047683716,
+    "dom_attach_ms": 15.100000023841858,
+    "fcp_ms": 728,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 3,
+    "mode": "application",
+    "launch_ms": 202.59670005179942,
+    "html_response_end_ms": 8.200000047683716,
+    "load_ms": 80.79999995231628,
+    "dom_attach_ms": 88.70000004768372,
+    "fcp_ms": 536,
+    "js_resource_sum_ms": 35.89999997615814,
+    "css_resource_sum_ms": 33.09999990463257,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 201.61049999296665,
+    "palette": {
+      "marks": {
+        "openClick": 172.39999997615814,
+        "dialog": 492.89999997615814,
+        "enter": 574.5,
+        "window": 892,
+        "row": 947
+      },
+      "driverDone": 1426.5,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 174.29999995231628,
+          "end": 179.19999992847443
+        },
+        {
+          "kind": "asset",
+          "begin": 578.2999999523163,
+          "end": 582.5
+        },
+        {
+          "kind": "asset",
+          "begin": 892.3999999761581,
+          "end": 896.1000000238419
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 912.6999999284744,
+          "end": 919.1999999284744
+        }
+      ]
+    }
+  },
+  {
+    "pair": 4,
+    "mode": "application",
+    "launch_ms": 219.70180002972484,
+    "html_response_end_ms": 7.600000023841858,
+    "load_ms": 60.89999997615814,
+    "dom_attach_ms": 68.89999997615814,
+    "fcp_ms": 568,
+    "js_resource_sum_ms": 14.5,
+    "css_resource_sum_ms": 15.299999952316284,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 205.39759995881468,
+    "palette": {
+      "marks": {
+        "openClick": 170,
+        "dialog": 494,
+        "enter": 578.7999999523163,
+        "window": 891.5999999046326,
+        "row": 945.7999999523163
+      },
+      "driverDone": 1426.6999999284744,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 172,
+          "end": 176.69999992847443
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 556.5999999046326,
+          "end": 565.8999999761581
+        },
+        {
+          "kind": "asset",
+          "begin": 582.7999999523163,
+          "end": 586.5999999046326
+        },
+        {
+          "kind": "asset",
+          "begin": 892.1999999284744,
+          "end": 895.7999999523163
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 912,
+          "end": 917.5999999046326
+        }
+      ]
+    }
+  },
+  {
+    "pair": 4,
+    "mode": "plain",
+    "launch_ms": 196.37399993371218,
+    "html_response_end_ms": 4.699999928474426,
+    "load_ms": 15.799999952316284,
+    "dom_attach_ms": 14.699999928474426,
+    "fcp_ms": 688,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 5,
+    "mode": "plain",
+    "launch_ms": 204.47160000912845,
+    "html_response_end_ms": 5.799999952316284,
+    "load_ms": 17.600000023841858,
+    "dom_attach_ms": 16.199999928474426,
+    "fcp_ms": 700,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 5,
+    "mode": "application",
+    "launch_ms": 227.5335000595078,
+    "html_response_end_ms": 7.099999904632568,
+    "load_ms": 85,
+    "dom_attach_ms": 93.5,
+    "fcp_ms": 552,
+    "js_resource_sum_ms": 43.89999997615814,
+    "css_resource_sum_ms": 37.5,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 197.2805999685079,
+    "palette": {
+      "marks": {
+        "openClick": 165,
+        "dialog": 478.7999999523163,
+        "enter": 573.7000000476837,
+        "window": 882.1000000238419,
+        "row": 939.6000000238419
+      },
+      "driverDone": 1412.1000000238419,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 167,
+          "end": 171.70000004768372
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 544.6000000238419,
+          "end": 551
+        },
+        {
+          "kind": "asset",
+          "begin": 576.7000000476837,
+          "end": 580.8999999761581
+        },
+        {
+          "kind": "asset",
+          "begin": 882.5,
+          "end": 886.5
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 902.5,
+          "end": 908.5
+        }
+      ]
+    }
+  },
+  {
+    "pair": 6,
+    "mode": "application",
+    "launch_ms": 243.3222000254318,
+    "html_response_end_ms": 7.5,
+    "load_ms": 63.700000047683716,
+    "dom_attach_ms": 71.5,
+    "fcp_ms": 608,
+    "js_resource_sum_ms": 15.399999976158142,
+    "css_resource_sum_ms": 17.700000047683716,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 190.64699998125434,
+    "palette": {
+      "marks": {
+        "openClick": 180.10000002384186,
+        "dialog": 499.60000002384186,
+        "enter": 595.2000000476837,
+        "window": 906.2000000476837,
+        "row": 973.5
+      },
+      "driverDone": 1439.9000000953674,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 182.70000004768372,
+          "end": 188.30000007152557
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 564.1000000238419,
+          "end": 572.4000000953674
+        },
+        {
+          "kind": "asset",
+          "begin": 599.5,
+          "end": 604.2000000476837
+        },
+        {
+          "kind": "asset",
+          "begin": 906.7000000476837,
+          "end": 910.5
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 926.4000000953674,
+          "end": 933.8000000715256
+        }
+      ]
+    }
+  },
+  {
+    "pair": 6,
+    "mode": "plain",
+    "launch_ms": 252.05280003137887,
+    "html_response_end_ms": 6.100000023841858,
+    "load_ms": 21.600000023841858,
+    "dom_attach_ms": 20.299999952316284,
+    "fcp_ms": 856,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 7,
+    "mode": "plain",
+    "launch_ms": 229.34259998146445,
+    "html_response_end_ms": 5.5,
+    "load_ms": 22.100000023841858,
+    "dom_attach_ms": 20.800000071525574,
+    "fcp_ms": 816,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 7,
+    "mode": "application",
+    "launch_ms": 221.96910006459802,
+    "html_response_end_ms": 8.800000071525574,
+    "load_ms": 73.30000007152557,
+    "dom_attach_ms": 82.60000002384186,
+    "fcp_ms": 636,
+    "js_resource_sum_ms": 18,
+    "css_resource_sum_ms": 16.100000023841858,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 235.01850001048297,
+    "palette": {
+      "marks": {
+        "openClick": 170.80000007152557,
+        "dialog": 487.3000000715256,
+        "enter": 594.1000000238419,
+        "window": 910.5,
+        "row": 956.3999999761581
+      },
+      "driverDone": 1452.8999999761581,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 173.89999997615814,
+          "end": 180.20000004768372
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 556.8000000715256,
+          "end": 564.8000000715256
+        },
+        {
+          "kind": "asset",
+          "begin": 598,
+          "end": 602.3000000715256
+        },
+        {
+          "kind": "asset",
+          "begin": 911,
+          "end": 914.8000000715256
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 927.2000000476837,
+          "end": 933.7000000476837
+        }
+      ]
+    }
+  },
+  {
+    "pair": 8,
+    "mode": "application",
+    "launch_ms": 219.63880001567304,
+    "html_response_end_ms": 7.899999976158142,
+    "load_ms": 66.80000007152557,
+    "dom_attach_ms": 76.80000007152557,
+    "fcp_ms": 620,
+    "js_resource_sum_ms": 17.799999952316284,
+    "css_resource_sum_ms": 15.400000095367432,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 192.2039999626577,
+    "palette": {
+      "marks": {
+        "openClick": 214,
+        "dialog": 527.8999999761581,
+        "enter": 629.7000000476837,
+        "window": 944.1000000238419,
+        "row": 1003.1000000238419
+      },
+      "driverDone": 1480,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 216.39999997615814,
+          "end": 221.89999997615814
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 599.2000000476837,
+          "end": 606.3000000715256
+        },
+        {
+          "kind": "asset",
+          "begin": 633.7000000476837,
+          "end": 638
+        },
+        {
+          "kind": "asset",
+          "begin": 944.6000000238419,
+          "end": 948.8000000715256
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 963,
+          "end": 970.5
+        }
+      ]
+    }
+  },
+  {
+    "pair": 8,
+    "mode": "plain",
+    "launch_ms": 225.40570003911853,
+    "html_response_end_ms": 5.399999976158142,
+    "load_ms": 20.200000047683716,
+    "dom_attach_ms": 18.299999952316284,
+    "fcp_ms": 788,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 9,
+    "mode": "plain",
+    "launch_ms": 251.55330006964505,
+    "html_response_end_ms": 4.600000023841858,
+    "load_ms": 19,
+    "dom_attach_ms": 17.800000071525574,
+    "fcp_ms": 732,
+    "js_resource_sum_ms": 0,
+    "css_resource_sum_ms": 0,
+    "transfer_bytes": 322,
+    "foreground": true,
+    "focused": true
+  },
+  {
+    "pair": 9,
+    "mode": "application",
+    "launch_ms": 223.27690001111478,
+    "html_response_end_ms": 7.300000071525574,
+    "load_ms": 82.5,
+    "dom_attach_ms": 91.10000002384186,
+    "fcp_ms": 600,
+    "js_resource_sum_ms": 30.700000047683716,
+    "css_resource_sum_ms": 28.300000071525574,
+    "transfer_bytes": 278429,
+    "foreground": true,
+    "focused": true,
+    "pair_to_connected_ms": 234.1457000002265,
+    "palette": {
+      "marks": {
+        "openClick": 145.89999997615814,
+        "dialog": 464.5,
+        "enter": 566.6999999284744,
+        "window": 876.6999999284744,
+        "row": 934.8999999761581
+      },
+      "driverDone": 1405.1999999284744,
+      "resources": [
+        {
+          "kind": "asset",
+          "begin": 147.69999992847443,
+          "end": 152.69999992847443
+        },
+        {
+          "kind": "/library/palette-search",
+          "begin": 532.5,
+          "end": 539.6000000238419
+        },
+        {
+          "kind": "asset",
+          "begin": 570.6000000238419,
+          "end": 574.3999999761581
+        },
+        {
+          "kind": "asset",
+          "begin": 877.1999999284744,
+          "end": 881.1000000238419
+        },
+        {
+          "kind": "/workspace/files",
+          "begin": 896.6000000238419,
+          "end": 903.1000000238419
+        }
+      ]
+    }
+  }
+]

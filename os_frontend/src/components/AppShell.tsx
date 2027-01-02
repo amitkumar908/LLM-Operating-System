@@ -12,7 +12,7 @@ import './shell.css';
 
 const Assistant = lazy(() => import('./apps/Terminal'));
 const MemoryManager = lazy(() => import('./apps/MemoryManager'));
-const Files = lazy(() => import('./apps/FileViewer'));
+import Files from './FilesOnDemand';
 const Settings = lazy(() => import('./apps/Settings'));
 const Launcher = lazy(() => import('./ApplicationLauncher'));
 const DesktopTools = lazy(() => import('./DesktopTools'));
@@ -49,10 +49,12 @@ function useReadiness(store:NoticeStore) {
   useEffect(() => {
     const controller = new AbortController();
     let pending = false, disconnected=false;
+    let observed=0;
     let previous:Health|null=null;
     async function refresh() {
       if (pending || document.hidden) return;
       pending = true;
+      const atStart=observed;
       try {
         const res = await apiFetch('/health?workspace=true&notices_after='+store.cursor, {signal: AbortSignal.any([controller.signal, AbortSignal.timeout(10000)])});
         if (!res.ok) throw new Error('Readiness unavailable');
@@ -77,14 +79,24 @@ function useReadiness(store:NoticeStore) {
           if(!disconnected)store.publish('disconnected',{section:'Diagnostics'});
           disconnected=true;setInterrupted(true);setFeedAvailable(false);
         }
-      } finally { pending = false; }
+      } finally {
+        pending = false;
+        // A terminal event may have committed after this response's snapshot.
+        if(!controller.signal.aborted && observed>atStart && observed>store.cursor)void refresh();
+      }
     }
+    store.onTerminalObserved=sequence=>{
+      if(document.hidden || sequence<=store.cursor || sequence<=observed)return;
+      observed=sequence;
+      void refresh();
+    };
     void refresh();
     const timer = window.setInterval(refresh, 15000);
     window.addEventListener('online', refresh);
     window.addEventListener('offline', refresh);
     document.addEventListener('visibilitychange', refresh);
     return () => {
+      store.onTerminalObserved=undefined;
       controller.abort(); clearInterval(timer);
       window.removeEventListener('online', refresh);
       window.removeEventListener('offline', refresh);
@@ -163,6 +175,7 @@ export default function AppShell() {
   const assistant = active === 'Assistant' || active === 'Tasks';
   const navigate = useCallback((next: Destination, minimizingTasks=false) => {
     drawer.current?.close();
+    if(next!=='Approvals' && approvalLink.review)setApprovalLink(link=>({...link,review:false}));
     setActive(next);
     if(next==='Tasks')setTasksMinimized(false);
     else if(!tasksMinimized && !minimizingTasks)setTaskLink(null);
@@ -170,7 +183,7 @@ export default function AppShell() {
     if(next==='Assistant' || next==='Tasks') setAssistantMinimized(false);
     setVisited(prev => prev.has(next) ? prev : new Set([...prev,next]));
     main.current?.focus({preventScroll:true});
-  }, [tasksMinimized]);
+  }, [tasksMinimized,approvalLink.review]);
   useEffect(() => {
     const query = window.matchMedia('(max-width: 47.99rem)');
     const changed = () => { if (!query.matches) drawer.current?.close(); };

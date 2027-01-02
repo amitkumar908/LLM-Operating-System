@@ -1,0 +1,129 @@
+{
+  "cold_fcp_ms": {
+    "n": 20,
+    "median": 550.0,
+    "p95": 596,
+    "min": 468,
+    "max": 596
+  },
+  "cold_fcp_samples": [
+    572,
+    556,
+    596,
+    512,
+    524,
+    560,
+    548,
+    560,
+    580,
+    508,
+    528,
+    556,
+    512,
+    512,
+    580,
+    528,
+    468,
+    596,
+    552,
+    512
+  ],
+  "cold_load_ms": {
+    "n": 20,
+    "median": 68.7,
+    "p95": 79.3,
+    "min": 60.5,
+    "max": 88.9
+  },
+  "navigation_cycles": 100,
+  "window_cycles": 100,
+  "samples": {
+    "1": {
+      "heap_bytes": 4336776,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 91357184,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "10": {
+      "heap_bytes": 4734132,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 91242496,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "25": {
+      "heap_bytes": 4869900,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 87314432,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "50": {
+      "heap_bytes": 4958428,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 87257088,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "100": {
+      "heap_bytes": 5183772,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 86736896,
+      "jobs": 0,
+      "transactions": 0
+    }
+  },
+  "select_to_paint_ms": {
+    "n": 100,
+    "median": 22.35,
+    "p95": 23.7,
+    "min": 15.6,
+    "max": 47.6
+  },
+  "warm_app_ready_ms": {
+    "n": 100,
+    "median": 25.05,
+    "p95": 26.3,
+    "min": 19.3,
+    "max": 51.07
+  },
+  "idle_renderer_cpu_s": 0.025,
+  "idle_runner_cpu_s": 0.188,
+  "idle_seconds": 60,
+  "idle_requests": [
+    "/health",
+    "/health",
+    "/health",
+    "/health"
+  ],
+  "after_idle": {
+    "heap_bytes": 5511912,
+    "documents": 2,
+    "nodes": 790,
+    "jsEventListeners": 273,
+    "runner_rss_bytes": 86413312,
+    "jobs": 0,
+    "transactions": 0
+  },
+  "document_memory_notice_cycles": 5,
+  "after_shutdown": {
+    "history_lease": false,
+    "pending": 0,
+    "jobs": 0
+  },
+  "entry_gzip_bytes": {
+    "/assets/index-Dr5E9kAT.js": 76756,
+    "/assets/index-jCKEtxo8.css": 8439
+  }
+}

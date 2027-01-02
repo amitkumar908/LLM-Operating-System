@@ -1,0 +1,313 @@
+{
+  "manifest_sha256": "86671c3ceca38c316212e042a8f65e7231ce389a81632dc331febfe84031b747",
+  "qualification_inputs_sha256": "48605a045391fa728944e018b3dc55dc6c1cbeaebf777e7c0692edde97eacfe4",
+  "allowlisted_verdict_documents": [
+    "PHASE8_COMPLETION_REPORT.md",
+    "PHASE8_INDEPENDENT_REVIEW.md",
+    "docs/performance/phase-8.10/ACCEPTANCE.md",
+    "docs/performance/phase-8.10/qualification.json"
+  ],
+  "copied_and_hash_checked": 934,
+  "dependencies": "installed offline toolchain; source and both bundles from manifest copy",
+  "production_bundle": {
+    "identical_output_files": 20,
+    "entry_sha256": "f57bb596086f2c909751ecf1dc795ee9c1556cd143d32aecd55500904acad38f"
+  },
+  "checks": {
+    "os_frontend build": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "llm-os/bridge build": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "commands": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "windows": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "backend": {
+      "exit": 0,
+      "test_counts": [
+        "513 passed",
+        "1 skipped"
+      ]
+    },
+    "notice-order": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "permissions": {
+      "exit": 0,
+      "test_counts": [
+        "54 passed"
+      ]
+    },
+    "contracts": {
+      "exit": 0,
+      "test_counts": [
+        "100 passed"
+      ]
+    },
+    "reliability": {
+      "exit": 0,
+      "test_counts": [
+        "55 passed"
+      ]
+    },
+    "phase5": {
+      "exit": 0,
+      "test_counts": [
+        "36 passed"
+      ]
+    },
+    "phase6": {
+      "exit": 0,
+      "test_counts": [
+        "21 passed"
+      ]
+    },
+    "review6": {
+      "exit": 0,
+      "test_counts": [
+        "12 passed"
+      ]
+    },
+    "grounding": {
+      "exit": 0,
+      "test_counts": [
+        "45 passed"
+      ]
+    },
+    "recovery": {
+      "exit": 0,
+      "test_counts": [
+        "5 passed"
+      ]
+    },
+    "assistant": {
+      "exit": 0,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "files": {
+      "exit": 0,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "memory": {
+      "exit": 0,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "tasks": {
+      "exit": 0,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "task-checklist": {
+      "exit": 0,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "approvals": {
+      "exit": 0,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "settings": {
+      "exit": 0,
+      "test_counts": [
+        "4 passed"
+      ]
+    },
+    "palette": {
+      "exit": 0,
+      "test_counts": [
+        "5 passed"
+      ]
+    },
+    "onboarding": {
+      "exit": 0,
+      "test_counts": [
+        "10 passed"
+      ]
+    },
+    "browser": {
+      "exit": 0,
+      "test_counts": [
+        "13 passed"
+      ]
+    },
+    "accessibility": {
+      "exit": 0,
+      "test_counts": [
+        "6 passed"
+      ]
+    },
+    "wheel": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "mcp": {
+      "exit": 1,
+      "test_counts": []
+    },
+    "phase-7.03.1": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "phase-7.04": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "layout": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "production": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "development": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "handover-production": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "handover-development": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "eval": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "approval_reentry": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "journey_times": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "mixed_journey": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "quality": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "visibility": {
+      "exit": 1,
+      "test_counts": []
+    }
+  },
+  "timed_browser_journeys": {
+    "a": {
+      "seconds": 3.805,
+      "assertions": "Guide, Files, saved/reloaded synthetic model selection, explicit local profile restart, saved response and restored receipt"
+    },
+    "b": {
+      "seconds": 2.338,
+      "assertions": "Indexed file, grounded reply, cited lines, original preview and stale-version refusal after a real byte change; workspace filename search located the selected source"
+    },
+    "c": {
+      "seconds": 3.211,
+      "assertions": "Unlinked, linked, corrected and forgotten context captured at the provider; restarted database excluded the forgotten value"
+    },
+    "d": {
+      "seconds": 2.437,
+      "assertions": "Two distinct edit previews, rejected bytes unchanged, approved bytes exact, one completed receipt, history and notification; both pending changes were opened from their notification"
+    },
+    "e": {
+      "seconds": 16.614,
+      "assertions": "Monitored a running task, switched to Files, received completion and opened its exact execution identity"
+    },
+    "f": {
+      "seconds": 1.129,
+      "assertions": "Live backend stopped during a run, disconnection shown, re-paired same origin, SQLite checks clean, one cancelled receipt; retried retained request identity against restarted backend and recovered the same execution"
+    },
+    "g": {
+      "seconds": 1.485,
+      "assertions": "Second pairing revoked first tab; current owner sent concurrent matching requests, one receipt; expiry removed protected views"
+    }
+  },
+  "frozen_case_results": {
+    "routing": {
+      "exit": 0,
+      "seconds": 4.48,
+      "total": 60,
+      "passed": 60,
+      "failed_ids": []
+    },
+    "routing_discovery": {
+      "exit": 0,
+      "seconds": 1.35,
+      "total": 38,
+      "passed": 38,
+      "failed_ids": []
+    },
+    "routing_confirmation": {
+      "exit": 0,
+      "seconds": 1.43,
+      "total": 24,
+      "passed": 24,
+      "failed_ids": []
+    },
+    "original_ground": {
+      "exit": 0,
+      "seconds": 5.66,
+      "total": 60,
+      "passed": 57,
+      "failed_ids": [
+        "R24",
+        "R48",
+        "R60"
+      ]
+    },
+    "workload": {
+      "exit": 0,
+      "seconds": 20.86
+    },
+    "ground_confirmation": {
+      "exit": 0,
+      "seconds": 4.21,
+      "total": 44,
+      "passed": 43,
+      "failed_ids": [
+        "C34"
+      ]
+    },
+    "ground_regression": {
+      "exit": 0,
+      "seconds": 5.4,
+      "total": 60,
+      "passed": 58,
+      "failed_ids": [
+        "R24",
+        "R48"
+      ]
+    },
+    "final_ground": {
+      "exit": 0,
+      "seconds": 3.11,
+      "total": 27,
+      "passed": 27,
+      "failed_ids": []
+    }
+  }
+}

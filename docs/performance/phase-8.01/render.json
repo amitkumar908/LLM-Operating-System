@@ -1,0 +1,167 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:45:21.243792+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? docs/performance/"
+    ],
+    "group": "render",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "Icon": {
+      "observed_renders": 710,
+      "inclusive_ms": {
+        "n": 710,
+        "median": 0.0,
+        "p95": 0.1,
+        "min": 0,
+        "max": 0.7
+      }
+    },
+    "IconButton": {
+      "observed_renders": 100,
+      "inclusive_ms": {
+        "n": 100,
+        "median": 0.1,
+        "p95": 0.2,
+        "min": 0,
+        "max": 0.3
+      }
+    },
+    "SidebarItem": {
+      "observed_renders": 48,
+      "inclusive_ms": {
+        "n": 48,
+        "median": 0.0,
+        "p95": 0.1,
+        "min": 0,
+        "max": 0.1
+      }
+    },
+    "FileViewer": {
+      "observed_renders": 21,
+      "inclusive_ms": {
+        "n": 21,
+        "median": 1.5,
+        "p95": 1.8,
+        "min": 1.2,
+        "max": 2
+      }
+    },
+    "AppShell": {
+      "observed_renders": 20,
+      "inclusive_ms": {
+        "n": 20,
+        "median": 9.8,
+        "p95": 11.5,
+        "min": 6.2,
+        "max": 11.5
+      }
+    },
+    "NotificationButton": {
+      "observed_renders": 20,
+      "inclusive_ms": {
+        "n": 20,
+        "median": 0.1,
+        "p95": 0.2,
+        "min": 0,
+        "max": 0.3
+      }
+    },
+    "Terminal": {
+      "observed_renders": 17,
+      "inclusive_ms": {
+        "n": 17,
+        "median": 0.4,
+        "p95": 0.6,
+        "min": 0.2,
+        "max": 0.6
+      }
+    },
+    "MemoryManager": {
+      "observed_renders": 17,
+      "inclusive_ms": {
+        "n": 17,
+        "median": 0.2,
+        "p95": 0.3,
+        "min": 0.1,
+        "max": 0.3
+      }
+    },
+    "Settings": {
+      "observed_renders": 6,
+      "inclusive_ms": {
+        "n": 6,
+        "median": 1.0,
+        "p95": 1.7,
+        "min": 0.8,
+        "max": 1.7
+      }
+    },
+    "Appearance": {
+      "observed_renders": 6,
+      "inclusive_ms": {
+        "n": 6,
+        "median": 0.15,
+        "p95": 0.3,
+        "min": 0.1,
+        "max": 0.3
+      }
+    },
+    "ConversationManager": {
+      "observed_renders": 4,
+      "inclusive_ms": {
+        "n": 4,
+        "median": 0.7,
+        "p95": 0.8,
+        "min": 0.6,
+        "max": 0.8
+      }
+    },
+    "LoadingIndicator": {
+      "observed_renders": 3,
+      "inclusive_ms": {
+        "n": 3,
+        "median": 0.1,
+        "p95": 0.2,
+        "min": 0.1,
+        "max": 0.2
+      }
+    }
+  }
+}

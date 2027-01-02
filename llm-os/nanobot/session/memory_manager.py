@@ -126,7 +126,6 @@ def page(store, cid, term, category, expiration, origin, order, offset, limit):
     with store.snapshot(cid) as db:
         public_chat(db, cid)
         db.create_function("folded", 1, str.casefold, deterministic=True)
-        total = db.execute("SELECT count(*) FROM memory WHERE " + where, args).fetchone()[0]
         column = "created" if order == "created" else "updated"
         rows = db.execute(
             "SELECT * FROM memory WHERE "
@@ -136,6 +135,10 @@ def page(store, cid, term, category, expiration, origin, order, offset, limit):
             + " DESC,id LIMIT ? OFFSET ?",
             (*args, limit, offset),
         ).fetchall()
+        if len(rows) < limit and (rows or offset == 0):
+            total = offset + len(rows)
+        else:
+            total = db.execute("SELECT count(*) FROM memory WHERE " + where, args).fetchone()[0]
         return {"total": total, "items": [dict(r) for r in rows]}
 
 

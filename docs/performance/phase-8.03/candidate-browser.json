@@ -1,0 +1,325 @@
+{
+  "workflow_ms": {
+    "assistant": {
+      "n": 6,
+      "median": 76.856,
+      "p95": 119.261,
+      "min": 76.135,
+      "max": 119.261
+    },
+    "short_chat": {
+      "n": 6,
+      "median": 145.227,
+      "p95": 163.239,
+      "min": 128.573,
+      "max": 163.239
+    },
+    "long_chat_latest": {
+      "n": 6,
+      "median": 130.107,
+      "p95": 147.423,
+      "min": 129.175,
+      "max": 147.423
+    },
+    "long_chat_page": {
+      "n": 6,
+      "median": 163.625,
+      "p95": 180.129,
+      "min": 163.079,
+      "max": 180.129
+    },
+    "files": {
+      "n": 6,
+      "median": 80.115,
+      "p95": 80.441,
+      "min": 79.965,
+      "max": 80.441
+    },
+    "file_preview": {
+      "n": 6,
+      "median": 342.912,
+      "p95": 344.914,
+      "min": 143.79,
+      "max": 344.914
+    },
+    "indexed_search": {
+      "n": 6,
+      "median": 441.021,
+      "p95": 441.777,
+      "min": 424.756,
+      "max": 441.777
+    },
+    "memory": {
+      "n": 6,
+      "median": 79.719,
+      "p95": 80.518,
+      "min": 64.426,
+      "max": 80.518
+    },
+    "memory_lookup": {
+      "n": 6,
+      "median": 396.307,
+      "p95": 730.167,
+      "min": 395.698,
+      "max": 730.167
+    },
+    "Tasks": {
+      "n": 6,
+      "median": 79.563,
+      "p95": 80.392,
+      "min": 65.272,
+      "max": 80.392
+    },
+    "Approvals": {
+      "n": 6,
+      "median": 79.999,
+      "p95": 96.628,
+      "min": 78.383,
+      "max": 96.628
+    },
+    "Settings": {
+      "n": 6,
+      "median": 79.636,
+      "p95": 80.105,
+      "min": 62.534,
+      "max": 80.105
+    },
+    "theme": {
+      "n": 6,
+      "median": 26.978,
+      "p95": 27.449,
+      "min": 26.563,
+      "max": 27.449
+    },
+    "palette": {
+      "n": 6,
+      "median": 79.508,
+      "p95": 429.826,
+      "min": 62.851,
+      "max": 429.826
+    },
+    "notice_center": {
+      "n": 6,
+      "median": 56.634,
+      "p95": 421.226,
+      "min": 56.328,
+      "max": 421.226
+    },
+    "move": {
+      "n": 6,
+      "median": 190.287,
+      "p95": 273.42,
+      "min": 188.929,
+      "max": 273.42
+    },
+    "resize": {
+      "n": 6,
+      "median": 179.949,
+      "p95": 180.395,
+      "min": 179.55,
+      "max": 180.395
+    }
+  },
+  "react_root_commits": {
+    "assistant": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "short_chat": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "long_chat_latest": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "long_chat_page": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "files": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "file_preview": [
+      5,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "indexed_search": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "memory": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "memory_lookup": [
+      7,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "Tasks": [
+      5,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    "Approvals": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "Settings": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "theme": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "palette": [
+      4,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "notice_center": [
+      2,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "move": [
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "resize": [
+      10,
+      8,
+      8,
+      8,
+      8,
+      8
+    ]
+  },
+  "browser_process_totals": [
+    {
+      "process_count": 7,
+      "working_set_bytes": 463024128,
+      "private_bytes": 261554176,
+      "documents": 3,
+      "nodes": 418,
+      "jsEventListeners": 282,
+      "intervals": 1
+    },
+    {
+      "process_count": 7,
+      "working_set_bytes": 555851776,
+      "private_bytes": 367173632,
+      "documents": 5,
+      "nodes": 15551,
+      "jsEventListeners": 5187,
+      "intervals": 1
+    },
+    {
+      "process_count": 7,
+      "working_set_bytes": 591126528,
+      "private_bytes": 383025152,
+      "documents": 3,
+      "nodes": 8930,
+      "jsEventListeners": 4448,
+      "intervals": 1
+    }
+  ],
+  "notification_samples": [
+    {
+      "offset_s": 0,
+      "observed_ms": 15006.588399992324
+    },
+    {
+      "offset_s": 5,
+      "observed_ms": 9989.678199985065
+    },
+    {
+      "offset_s": 11,
+      "observed_ms": 4937.581400037743
+    },
+    {
+      "offset_s": 11,
+      "observed_ms": 3915.5604999978095
+    },
+    {
+      "offset_s": 5,
+      "observed_ms": 9980.953100020997
+    },
+    {
+      "offset_s": 0,
+      "observed_ms": 15015.962100005709
+    }
+  ],
+  "notification_ms": {
+    "n": 6,
+    "median": 9985.316,
+    "p95": 15015.962,
+    "min": 3915.56,
+    "max": 15015.962
+  },
+  "controlled_hidden_health_reads_16_5s": 0,
+  "conditions": "Six passes incl first use; workflow action through two animation frames. RSS sums can double-count shared pages. Root commits include asynchronous updates."
+}

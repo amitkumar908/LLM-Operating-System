@@ -1,0 +1,23 @@
+{
+  "phase5": {
+    "exit": 0,
+    "seconds": 7.86,
+    "pytest": [
+      "36 passed"
+    ]
+  },
+  "grounding": {
+    "exit": 0,
+    "seconds": 2.29,
+    "pytest": [
+      "45 passed"
+    ]
+  },
+  "files": {
+    "exit": 0,
+    "seconds": 30.47,
+    "pytest": [
+      "4 passed"
+    ]
+  }
+}

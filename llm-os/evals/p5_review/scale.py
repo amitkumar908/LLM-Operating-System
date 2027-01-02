@@ -31,6 +31,7 @@ def stats(numbers):
         "n": len(numbers),
         "median_ms": round(statistics.median(numbers), 3),
         "p95_ms": round(sorted(numbers)[math.ceil(0.95 * len(numbers)) - 1], 3),
+        "min_ms": round(min(numbers), 3),
         "max_ms": round(max(numbers), 3),
     }
 

@@ -1,0 +1,138 @@
+{
+  "reference_documents": {
+    "PROJECT_MASTER_PLAN.md": {
+      "intake_sha256": "965236109ca8ea6c8f60f0cc7a5d5bd97c6c9af24f9c7fdf6c3892c95c686a00",
+      "sections": 288
+    },
+    "PHASE8_PERFORMANCE_MASTER_PLAN.md": {
+      "intake_sha256": "171a426491ed944bb6169d32cdf6cd061e608d64f30dc03dfb2755b76e383a3e",
+      "sections": 19
+    },
+    "PERFORMANCE_BASELINE.md": {
+      "intake_sha256": "d9ae0a295eaac3000c76b371bc827c3929818124d11285666f3a9ef1276a3ba2",
+      "sections": 17
+    },
+    "PHASE8_BACKEND_DATABASE_RESOURCE_REPORT.md": {
+      "intake_sha256": "77bfe7db48e24af13a483df125eb8574bae632e1dd6a117654613e6585817e1c",
+      "sections": 11
+    },
+    "PHASE8_AI_RETRIEVAL_NOTIFICATION_REPORT.md": {
+      "intake_sha256": "d41c68a92b660cb961f5029168a1788b2033c09568ddeda8c0027f550d701315",
+      "sections": 6
+    },
+    "SYSTEM_ARCHITECTURE.md": {
+      "intake_sha256": "859c54929c493d84342adc3450ba96344ee046bfb34610f419a7633cb8d4bf1b",
+      "sections": 10
+    },
+    "DATABASE_DESIGN.md": {
+      "intake_sha256": "1f90bef1635ee9c351be1709a587a582d30a3fde97fe2ed5c7d59bbd1bdbe381",
+      "sections": 10
+    },
+    "EXECUTION_ARCHITECTURE.md": {
+      "intake_sha256": "b251928c61979a7b371f218491f37ae7412bf65166f88aa95612865b271c6b97",
+      "sections": 12
+    },
+    "MEMORY_ARCHITECTURE.md": {
+      "intake_sha256": "8608ad518299eec490fab5f5aea698c5aa7574fa4b637b1a6d3bebdce1634b4d",
+      "sections": 11
+    },
+    "AI_EVALUATION.md": {
+      "intake_sha256": "5fea8ad6543e187e16005e1214f6807e5657e01f096b38f963760de4b45d9f15",
+      "sections": 18
+    },
+    "LIVE_MODEL_EVALUATION.md": {
+      "intake_sha256": "baac66d2d23fea9ea110ebf9577ea90600b4598a4eb92740cfd922337ffdcfb1",
+      "sections": 25
+    },
+    "RETRIEVAL_EVALUATION.md": {
+      "intake_sha256": "5fb6a670b9a1999b1fc56909ece67b6c9c6b2c8dfe8509b54f2e0c3bfb6f3f0f",
+      "sections": 9
+    },
+    "RELIABILITY_EVALUATION.md": {
+      "intake_sha256": "76569740d258e50d69ad25e4baefd4361b93b3e4553d2944e043377264440eb1",
+      "sections": 8
+    },
+    "API_REFERENCE.md": {
+      "intake_sha256": "c23aa653e6dbcde781f2b407373b182ff56092ed258e25a1e8497bbe024f13db",
+      "sections": 12
+    },
+    "PHASE7_INDEPENDENT_REVIEW.md": {
+      "intake_sha256": "98a669d0574eba921a75df6b0d4b6530b880789fd9a57992be859aea2e1546d6",
+      "sections": 11
+    },
+    "PHASE7_COMPLETION_REPORT.md": {
+      "intake_sha256": "04f8648bd1557f2036d519006582dd945e96663df8a6b14adb8267a09688161f",
+      "sections": 11
+    },
+    "ACCESSIBILITY.md": {
+      "intake_sha256": "0db6d13e57a7321fbbf54d158a746d95a17ced4af739c64848e79d356f17c415",
+      "sections": 6
+    },
+    "llm-os/SECURITY.md": {
+      "intake_sha256": "0e456bde4e335a2c6a41f2b2cc3ae818ed2bb2ee6bdbba570e564f8810448a3a",
+      "sections": 34
+    }
+  },
+  "historical_phases": {
+    "phase-8.01": {
+      "json_receipts": 23,
+      "python_benchmarks": 12,
+      "markdown_documents": 2,
+      "original_files": 39
+    },
+    "phase-8.02": {
+      "json_receipts": 15,
+      "python_benchmarks": 9,
+      "markdown_documents": 2,
+      "original_files": 27
+    },
+    "phase-8.03": {
+      "json_receipts": 32,
+      "python_benchmarks": 9,
+      "markdown_documents": 2,
+      "original_files": 44
+    },
+    "phase-8.04": {
+      "json_receipts": 13,
+      "python_benchmarks": 4,
+      "markdown_documents": 2,
+      "original_files": 19
+    },
+    "phase-8.05": {
+      "json_receipts": 7,
+      "python_benchmarks": 3,
+      "markdown_documents": 2,
+      "original_files": 12
+    },
+    "phase-8.06": {
+      "json_receipts": 29,
+      "python_benchmarks": 3,
+      "markdown_documents": 2,
+      "original_files": 34
+    },
+    "phase-8.07": {
+      "json_receipts": 6,
+      "python_benchmarks": 4,
+      "markdown_documents": 2,
+      "original_files": 12
+    },
+    "phase-8.08": {
+      "json_receipts": 15,
+      "python_benchmarks": 3,
+      "markdown_documents": 2,
+      "original_files": 20
+    },
+    "phase-8.09": {
+      "json_receipts": 24,
+      "python_benchmarks": 3,
+      "markdown_documents": 2,
+      "original_files": 29
+    }
+  },
+  "changed_historical_files": [
+    "docs/performance/phase-8.04/checks.py",
+    "docs/performance/phase-8.06/lifecycle.py"
+  ],
+  "invalid_report_links": [],
+  "dependency_file_changes": []
+}

@@ -1,0 +1,51 @@
+{
+  "onboarding": {
+    "exit": 0,
+    "seconds": 102.12,
+    "pytest": [
+      "10 passed"
+    ]
+  },
+  "browser": {
+    "exit": 0,
+    "seconds": 69.59,
+    "pytest": [
+      "13 passed"
+    ]
+  },
+  "accessibility": {
+    "exit": 0,
+    "seconds": 32.38,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "phase-7.03.1": {
+    "exit": 0,
+    "seconds": 13.37
+  },
+  "phase-7.04": {
+    "exit": 0,
+    "seconds": 24.45
+  },
+  "layout": {
+    "exit": 0,
+    "seconds": 34.26
+  },
+  "production": {
+    "exit": 0,
+    "seconds": 22.98
+  },
+  "development": {
+    "exit": 0,
+    "seconds": 29.63
+  },
+  "handover-production": {
+    "exit": 0,
+    "seconds": 36.42
+  },
+  "handover-development": {
+    "exit": 0,
+    "seconds": 38.02
+  }
+}

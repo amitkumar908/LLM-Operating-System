@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:58:32.605296+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": {
+      "status_entries": 8,
+      "tracked_product_changes": 0
+    },
+    "group": "pages",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "messages": {
+      "n": 20,
+      "median": 3.92,
+      "p95": 4.73,
+      "min": 3.38,
+      "max": 27.9
+    },
+    "files": {
+      "n": 20,
+      "median": 14.48,
+      "p95": 19.29,
+      "min": 13.15,
+      "max": 19.73
+    },
+    "memory": {
+      "n": 20,
+      "median": 4.55,
+      "p95": 5.75,
+      "min": 4.1,
+      "max": 6.38
+    },
+    "tasks": {
+      "n": 20,
+      "median": 4.42,
+      "p95": 5.71,
+      "min": 3.76,
+      "max": 9.35
+    }
+  }
+}

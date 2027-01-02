@@ -1,0 +1,222 @@
+{
+  "exact_ordered_pages": 144,
+  "aggregate_pass_checks": {
+    "counted": 108,
+    "derived": 36
+  },
+  "indexes_by_table": {
+    "approval_record": [
+      {
+        "name": "approval_origin",
+        "origin": "c",
+        "columns": [
+          "origin"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_approval_record_1",
+        "origin": "pk",
+        "columns": [
+          "run"
+        ]
+      }
+    ],
+    "chunk": [
+      {
+        "name": "sqlite_autoindex_chunk_1",
+        "origin": "u",
+        "columns": [
+          "document",
+          "start_line"
+        ]
+      }
+    ],
+    "conversation": [
+      {
+        "name": "sqlite_autoindex_conversation_1",
+        "origin": "pk",
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "document": [
+      {
+        "name": "sqlite_autoindex_document_2",
+        "origin": "u",
+        "columns": [
+          "path_key"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_document_1",
+        "origin": "pk",
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "file_intent": [
+      {
+        "name": "sqlite_autoindex_file_intent_1",
+        "origin": "pk",
+        "columns": [
+          "run"
+        ]
+      }
+    ],
+    "import_source": [
+      {
+        "name": "sqlite_autoindex_import_source_2",
+        "origin": "u",
+        "columns": [
+          "legacy_key"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_import_source_1",
+        "origin": "pk",
+        "columns": [
+          "name"
+        ]
+      }
+    ],
+    "memory": [
+      {
+        "name": "one_summary",
+        "origin": "c",
+        "columns": [
+          "conversation"
+        ]
+      },
+      {
+        "name": "scoped_memory",
+        "origin": "c",
+        "columns": [
+          "conversation",
+          "updated"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_memory_1",
+        "origin": "pk",
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "memory_link": [
+      {
+        "name": "linked_memory",
+        "origin": "c",
+        "columns": [
+          "memory",
+          "conversation"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_memory_link_1",
+        "origin": "pk",
+        "columns": [
+          "conversation",
+          "memory"
+        ]
+      }
+    ],
+    "message": [
+      {
+        "name": "ordered_messages",
+        "origin": "c",
+        "columns": [
+          "run",
+          "id"
+        ]
+      }
+    ],
+    "run": [
+      {
+        "name": "temporary_age",
+        "origin": "c",
+        "columns": [
+          "created"
+        ]
+      },
+      {
+        "name": "active_status",
+        "origin": "c",
+        "columns": [
+          "status"
+        ]
+      },
+      {
+        "name": "ordered_runs",
+        "origin": "c",
+        "columns": [
+          "conversation",
+          "seq"
+        ]
+      },
+      {
+        "name": "active_run",
+        "origin": "c",
+        "columns": [
+          "conversation"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_run_2",
+        "origin": "u",
+        "columns": [
+          "conversation",
+          "client"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_run_1",
+        "origin": "u",
+        "columns": [
+          "id"
+        ]
+      }
+    ],
+    "run_event": [
+      {
+        "name": "run_event_cursor",
+        "origin": "c",
+        "columns": [
+          "run",
+          "seq"
+        ]
+      }
+    ],
+    "source": [
+      {
+        "name": "source_path",
+        "origin": "c",
+        "columns": [
+          "path_key",
+          "run"
+        ]
+      },
+      {
+        "name": "sqlite_autoindex_source_1",
+        "origin": "pk",
+        "columns": [
+          "run",
+          "path"
+        ]
+      }
+    ],
+    "source_passage": [
+      {
+        "name": "sqlite_autoindex_source_passage_1",
+        "origin": "pk",
+        "columns": [
+          "run",
+          "path",
+          "citation"
+        ]
+      }
+    ]
+  }
+}

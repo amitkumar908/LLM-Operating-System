@@ -1,0 +1,15 @@
+{
+  "expected": [
+    "event-3",
+    "event-2",
+    "event-1"
+  ],
+  "observed": [
+    "event-3",
+    "event-2",
+    "event-1"
+  ],
+  "latest": "event-3",
+  "cursor": 3,
+  "dismissedStaysDismissed": true
+}

@@ -65,14 +65,24 @@ def fit(messages, schemas, provider, model, capacity, usage):
     if not starts:
         raise InferenceError(Failure.INVALID)
     counter = token_counter(provider)
+    byte_start = None
+    byte_estimate = 0
     for start in starts:
         window = [messages[0], *messages[start:]]
         tokens = counter(window, schemas, model) if callable(counter) else None
         if type(tokens) is int and tokens >= 0:
             usage.count_method = "model_tokenizer_estimate"
         else:
-            wire = json.dumps([window, schemas], separators=(",", ":"), ensure_ascii=False)
-            tokens = len(wire.encode("utf8")) + 8 * len(window) + 16
+            if byte_start is None:
+                wire = json.dumps([window, schemas], separators=(",", ":"), ensure_ascii=False)
+                byte_estimate = len(wire.encode("utf8")) + 8 * len(window) + 16
+            else:
+                dropped = messages[byte_start:start]
+                wire = json.dumps(dropped, separators=(",", ":"), ensure_ascii=False)
+                # Replace the dropped array's two brackets with its one separating comma.
+                byte_estimate -= len(wire.encode("utf8")) - 1 + 8 * len(dropped)
+            byte_start = start
+            tokens = byte_estimate
             usage.count_method = "utf8_byte_estimate"
         if tokens <= capacity:
             return window, tokens

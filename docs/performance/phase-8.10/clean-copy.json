@@ -1,0 +1,61 @@
+{
+  "manifest_sha256": "ca66670b7a84f8f8bfb1b05bcad29f4a2ce719698cb76d92be090da176143a2e",
+  "copied_and_hash_checked": 937,
+  "full_regression_receipt_sha256": "a287dee76cb11d03fd2a8867363ade0d68ac1b8a066db6551a85443230d62311",
+  "qualification_inputs_sha256": "db4e623b628b8fe464a3809fbfad7738db0586899aa5ce7b768a7e0bf616a707",
+  "production_bundle": {
+    "identical_output_files": 20,
+    "unreferenced_local_chunks_excluded": [
+      "Actions-DVVBoNZb.js",
+      "ApplicationLauncher-BwOLnTRj.js",
+      "Citations-BfbHU0BS.js",
+      "DesktopTools-CcYS1bha.js",
+      "FileViewer-CWORgTM7.js",
+      "MemoryManager-PcKe9nYb.js",
+      "MessageBody-BA5EnkLj.js",
+      "NotificationCenter-BFAUiAlJ.js",
+      "OwnerHistory-CEFCobMz.js",
+      "Settings-DHu6O1Vb.js",
+      "Terminal-CgGggo7Q.js",
+      "WorkspaceGuide-WtjavYZ2.js",
+      "assistantApi-215JsKI2.js",
+      "index-6iZuwkpP.js",
+      "index-DxxoMD28.js",
+      "useModelInventory-qs2CJ7Y3.js"
+    ],
+    "entry_sha256": "f57bb596086f2c909751ecf1dc795ee9c1556cd143d32aecd55500904acad38f"
+  },
+  "final_copy_checks": {
+    "os_frontend build": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "llm-os/bridge build": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "commands": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "windows": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "backend": {
+      "exit": 0,
+      "test_counts": [
+        "513 passed",
+        "1 skipped"
+      ]
+    },
+    "notice-order": {
+      "exit": 0,
+      "test_counts": []
+    },
+    "approval_reentry": {
+      "exit": 0,
+      "test_counts": []
+    }
+  }
+}

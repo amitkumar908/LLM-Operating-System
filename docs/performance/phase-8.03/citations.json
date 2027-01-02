@@ -1,0 +1,387 @@
+{
+  "conditions": "Each arm gets a fresh browser context and real grounded run. Driver click through highlighted source and two animation frames, milliseconds.",
+  "rows": [
+    {
+      "arm": "baseline",
+      "pair": 0,
+      "palette_first": 517.13,
+      "palette_repeat": 86.14,
+      "first": 454.19,
+      "repeat": 169.32
+    },
+    {
+      "arm": "candidate",
+      "pair": 0,
+      "palette_first": 427.8,
+      "palette_repeat": 60.08,
+      "first": 165.09,
+      "repeat": 157.81
+    },
+    {
+      "arm": "candidate",
+      "pair": 1,
+      "palette_first": 413.05,
+      "palette_repeat": 59.43,
+      "first": 181.13,
+      "repeat": 171.21
+    },
+    {
+      "arm": "baseline",
+      "pair": 1,
+      "palette_first": 410.04,
+      "palette_repeat": 59.08,
+      "first": 435.12,
+      "repeat": 160.31
+    },
+    {
+      "arm": "baseline",
+      "pair": 2,
+      "palette_first": 421.51,
+      "palette_repeat": 58.22,
+      "first": 433.04,
+      "repeat": 179.41
+    },
+    {
+      "arm": "candidate",
+      "pair": 2,
+      "palette_first": 434.65,
+      "palette_repeat": 60.09,
+      "first": 157.21,
+      "repeat": 165.77
+    },
+    {
+      "arm": "candidate",
+      "pair": 3,
+      "palette_first": 408.78,
+      "palette_repeat": 76.35,
+      "first": 187.56,
+      "repeat": 181.65
+    },
+    {
+      "arm": "baseline",
+      "pair": 3,
+      "palette_first": 413.27,
+      "palette_repeat": 76.55,
+      "first": 451.42,
+      "repeat": 164.61
+    },
+    {
+      "arm": "baseline",
+      "pair": 4,
+      "palette_first": 412.97,
+      "palette_repeat": 59.95,
+      "first": 433.59,
+      "repeat": 176.63
+    },
+    {
+      "arm": "candidate",
+      "pair": 4,
+      "palette_first": 414.56,
+      "palette_repeat": 59.55,
+      "first": 164.32,
+      "repeat": 186.48
+    },
+    {
+      "arm": "candidate",
+      "pair": 5,
+      "palette_first": 415.79,
+      "palette_repeat": 59.69,
+      "first": 167.99,
+      "repeat": 161.95
+    },
+    {
+      "arm": "baseline",
+      "pair": 5,
+      "palette_first": 417.03,
+      "palette_repeat": 59.82,
+      "first": 417.01,
+      "repeat": 176.84
+    },
+    {
+      "arm": "baseline",
+      "pair": 6,
+      "palette_first": 420.61,
+      "palette_repeat": 89.26,
+      "first": 412.05,
+      "repeat": 187.01
+    },
+    {
+      "arm": "candidate",
+      "pair": 6,
+      "palette_first": 443.23,
+      "palette_repeat": 74.58,
+      "first": 157.19,
+      "repeat": 178.47
+    },
+    {
+      "arm": "candidate",
+      "pair": 7,
+      "palette_first": 415.94,
+      "palette_repeat": 60.01,
+      "first": 180.43,
+      "repeat": 171.07
+    },
+    {
+      "arm": "baseline",
+      "pair": 7,
+      "palette_first": 427.33,
+      "palette_repeat": 59.09,
+      "first": 442.8,
+      "repeat": 165.36
+    },
+    {
+      "arm": "baseline",
+      "pair": 8,
+      "palette_first": 421.37,
+      "palette_repeat": 60.49,
+      "first": 452.11,
+      "repeat": 163.73
+    },
+    {
+      "arm": "candidate",
+      "pair": 8,
+      "palette_first": 423.28,
+      "palette_repeat": 73.74,
+      "first": 169.92,
+      "repeat": 155.97
+    },
+    {
+      "arm": "candidate",
+      "pair": 9,
+      "palette_first": 430.62,
+      "palette_repeat": 58.71,
+      "first": 164.12,
+      "repeat": 188.55
+    },
+    {
+      "arm": "baseline",
+      "pair": 9,
+      "palette_first": 413.25,
+      "palette_repeat": 59.85,
+      "first": 449.37,
+      "repeat": 176.27
+    },
+    {
+      "arm": "baseline",
+      "pair": 10,
+      "palette_first": 419.44,
+      "palette_repeat": 58.21,
+      "first": 448.54,
+      "repeat": 164.25
+    },
+    {
+      "arm": "candidate",
+      "pair": 10,
+      "palette_first": 422.09,
+      "palette_repeat": 59.78,
+      "first": 187.33,
+      "repeat": 161.34
+    },
+    {
+      "arm": "candidate",
+      "pair": 11,
+      "palette_first": 437.36,
+      "palette_repeat": 58.8,
+      "first": 170.95,
+      "repeat": 162.93
+    },
+    {
+      "arm": "baseline",
+      "pair": 11,
+      "palette_first": 434.86,
+      "palette_repeat": 60.81,
+      "first": 458.47,
+      "repeat": 171.2
+    },
+    {
+      "arm": "baseline",
+      "pair": 12,
+      "palette_first": 419.97,
+      "palette_repeat": 61.11,
+      "first": 454.12,
+      "repeat": 166.6
+    },
+    {
+      "arm": "candidate",
+      "pair": 12,
+      "palette_first": 422.7,
+      "palette_repeat": 76.54,
+      "first": 168.32,
+      "repeat": 178.54
+    },
+    {
+      "arm": "candidate",
+      "pair": 13,
+      "palette_first": 421.12,
+      "palette_repeat": 59.39,
+      "first": 156.4,
+      "repeat": 179.88
+    },
+    {
+      "arm": "baseline",
+      "pair": 13,
+      "palette_first": 417.8,
+      "palette_repeat": 59.84,
+      "first": 441.95,
+      "repeat": 165.95
+    },
+    {
+      "arm": "baseline",
+      "pair": 14,
+      "palette_first": 459.12,
+      "palette_repeat": 92.37,
+      "first": 448.71,
+      "repeat": 176.29
+    },
+    {
+      "arm": "candidate",
+      "pair": 14,
+      "palette_first": 436.07,
+      "palette_repeat": 57.99,
+      "first": 170.09,
+      "repeat": 164.0
+    },
+    {
+      "arm": "candidate",
+      "pair": 15,
+      "palette_first": 422.31,
+      "palette_repeat": 58.99,
+      "first": 167.38,
+      "repeat": 175.9
+    },
+    {
+      "arm": "baseline",
+      "pair": 15,
+      "palette_first": 415.71,
+      "palette_repeat": 59.51,
+      "first": 455.24,
+      "repeat": 165.05
+    },
+    {
+      "arm": "baseline",
+      "pair": 16,
+      "palette_first": 423.19,
+      "palette_repeat": 60.17,
+      "first": 439.25,
+      "repeat": 167.27
+    },
+    {
+      "arm": "candidate",
+      "pair": 16,
+      "palette_first": 426.57,
+      "palette_repeat": 57.47,
+      "first": 155.72,
+      "repeat": 165.63
+    },
+    {
+      "arm": "candidate",
+      "pair": 17,
+      "palette_first": 424.76,
+      "palette_repeat": 59.1,
+      "first": 171.16,
+      "repeat": 163.63
+    },
+    {
+      "arm": "baseline",
+      "pair": 17,
+      "palette_first": 420.97,
+      "palette_repeat": 56.9,
+      "first": 431.5,
+      "repeat": 194.65
+    },
+    {
+      "arm": "baseline",
+      "pair": 18,
+      "palette_first": 416.42,
+      "palette_repeat": 59.55,
+      "first": 432.55,
+      "repeat": 171.51
+    },
+    {
+      "arm": "candidate",
+      "pair": 18,
+      "palette_first": 430.32,
+      "palette_repeat": 58.71,
+      "first": 182.11,
+      "repeat": 162.68
+    },
+    {
+      "arm": "candidate",
+      "pair": 19,
+      "palette_first": 437.78,
+      "palette_repeat": 59.11,
+      "first": 157.39,
+      "repeat": 163.56
+    },
+    {
+      "arm": "baseline",
+      "pair": 19,
+      "palette_first": 421.82,
+      "palette_repeat": 75.88,
+      "first": 443.71,
+      "repeat": 169.09
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "first": {
+        "n": 20,
+        "median": 443.255,
+        "p95": 455.24,
+        "min": 412.05,
+        "max": 458.47
+      },
+      "repeat": {
+        "n": 20,
+        "median": 169.205,
+        "p95": 187.01,
+        "min": 160.31,
+        "max": 194.65
+      },
+      "palette_first": {
+        "n": 20,
+        "median": 420.29,
+        "p95": 459.12,
+        "min": 410.04,
+        "max": 517.13
+      },
+      "palette_repeat": {
+        "n": 20,
+        "median": 59.9,
+        "p95": 89.26,
+        "min": 56.9,
+        "max": 92.37
+      }
+    },
+    "candidate": {
+      "first": {
+        "n": 20,
+        "median": 168.155,
+        "p95": 187.33,
+        "min": 155.72,
+        "max": 187.56
+      },
+      "repeat": {
+        "n": 20,
+        "median": 165.7,
+        "p95": 186.48,
+        "min": 155.97,
+        "max": 188.55
+      },
+      "palette_first": {
+        "n": 20,
+        "median": 424.02,
+        "p95": 437.78,
+        "min": 408.78,
+        "max": 443.23
+      },
+      "palette_repeat": {
+        "n": 20,
+        "median": 59.49,
+        "p95": 76.35,
+        "min": 57.47,
+        "max": 76.54
+      }
+    }
+  }
+}

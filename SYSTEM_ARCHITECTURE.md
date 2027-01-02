@@ -35,6 +35,8 @@ flowchart LR
 
 ## Pairing, scope and settings
 
+File Explorer opens on demand from both the navigation rail and desktop windows. The paired shell mounts a small panel that imports the viewer, then the viewer issues its authorized and abortable directory or source request. The browser retains the component code for subsequent opens. File contents and source versions continue to come from the workspace API. A failed Files chunk download exposes a retry in that panel and preserves the surrounding shell. [First-use measurements](docs/performance/phase-8.03/README.md)
+
 ```mermaid
 sequenceDiagram
   actor U as Local operator
@@ -175,3 +177,15 @@ Shutdown stops admission, cancels and joins running work, tears down runtime/con
 ## Engineering limits and future work
 
 One worker, one current paired owner and serialized inference fit the existing local operating model. Local SQLite data relies on OS account protection. A larger deployment or simultaneous independent operators would require an explicit identity, revocation and authorization design. Future semantic search would need versioned embeddings, permission checks, retention and new independent relevance evaluation. Those are proposals. The implemented index is lexical. Long-running hardware qualification, physical interaction and final live model quality retain separate release gates.
+
+## Bounded file pages
+
+The owner-authenticated Files endpoint enumerates a pinned directory under the existing traversal budget, checks each member and rechecks the directory identity. For a name-ordered page without a search or kind filter, it sorts those validated names and formats the requested slice. Offset, total, indexing flags, descending order and the limited marker keep their API meanings. This reduces MIME, timestamp and relative-path work for off-screen rows. [Measurements](docs/performance/phase-8.04/README.md)
+
+## Foreground completion delivery
+
+The visible saved-run watcher can notify its paired shell that a durable terminal sequence was observed. An ahead-of-cursor hint requests the existing authenticated readiness feed. The shell coalesces hints, reconciles a commit that raced an in-flight snapshot, and discards the callback when the owner shell unmounts. The server still filters and orders the feed; hidden tabs and unrelated background completions follow the existing visibility and heartbeat behavior. [Delivery measurements and trade-offs](docs/performance/phase-8.07/README.md)
+
+## Notification ordering on catch-up
+
+The desktop orders unseen rows by durable sequence within each feed namespace before merging by timestamp. Equal-time rows in one authoritative page therefore keep the newest transition first even when their input order varies. The authenticated feed supplies the high-water mark. Each paired desktop owns its own bounded notice history. [Independent ordering regression](docs/performance/phase-8.10/notice-order.cjs)

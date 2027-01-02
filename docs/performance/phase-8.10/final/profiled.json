@@ -1,0 +1,646 @@
+{
+  "checkpoints": [
+    {
+      "cycle": 0,
+      "natural": {
+        "heap_bytes": 8337580,
+        "documents": 5,
+        "nodes": 7150,
+        "jsEventListeners": 2186,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 531046400,
+        "private_bytes": 350289920
+      },
+      "runner": {
+        "working_set_bytes": 94490624,
+        "private_bytes": 77328384
+      },
+      "cpu_s": 2.84375,
+      "threads": 9,
+      "handles": 565,
+      "http_connections": 5,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 0.04235759994480759,
+      "renderer_task_s": 0.657302,
+      "after_gc": {
+        "heap_bytes": 5461080,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7151920,
+        7195409
+      ],
+      "python_gc_counts": [
+        448,
+        10,
+        9
+      ]
+    },
+    {
+      "cycle": 10,
+      "natural": {
+        "heap_bytes": 7632196,
+        "documents": 2,
+        "nodes": 1355,
+        "jsEventListeners": 2109,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 523190272,
+        "private_bytes": 339329024
+      },
+      "runner": {
+        "working_set_bytes": 94588928,
+        "private_bytes": 77402112
+      },
+      "cpu_s": 3.0625,
+      "threads": 9,
+      "handles": 569,
+      "http_connections": 5,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 0.5610364000312984,
+      "renderer_task_s": 0.879566,
+      "after_gc": {
+        "heap_bytes": 5629216,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7032278,
+        7195409
+      ],
+      "python_gc_counts": [
+        3,
+        3,
+        10
+      ]
+    },
+    {
+      "cycle": 50,
+      "natural": {
+        "heap_bytes": 8259544,
+        "documents": 2,
+        "nodes": 1403,
+        "jsEventListeners": 5046,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 531914752,
+        "private_bytes": 347586560
+      },
+      "runner": {
+        "working_set_bytes": 94629888,
+        "private_bytes": 77402112
+      },
+      "cpu_s": 3.78125,
+      "threads": 9,
+      "handles": 574,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 2.27541989996098,
+      "renderer_task_s": 1.601278,
+      "after_gc": {
+        "heap_bytes": 5790284,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        6764415,
+        7222050
+      ],
+      "python_gc_counts": [
+        357,
+        4,
+        0
+      ]
+    },
+    {
+      "cycle": 100,
+      "natural": {
+        "heap_bytes": 8524192,
+        "documents": 2,
+        "nodes": 1436,
+        "jsEventListeners": 6915,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 538095616,
+        "private_bytes": 349581312
+      },
+      "runner": {
+        "working_set_bytes": 94629888,
+        "private_bytes": 77402112
+      },
+      "cpu_s": 4.78125,
+      "threads": 9,
+      "handles": 584,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 4.376348300022073,
+      "renderer_task_s": 2.507161,
+      "after_gc": {
+        "heap_bytes": 5915324,
+        "documents": 2,
+        "nodes": 1325,
+        "jsEventListeners": 329,
+        "attached": 711,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        6820779,
+        7222050
+      ],
+      "python_gc_counts": [
+        144,
+        10,
+        1
+      ]
+    },
+    {
+      "cycle": 250,
+      "natural": {
+        "heap_bytes": 8259428,
+        "documents": 2,
+        "nodes": 1532,
+        "jsEventListeners": 2071,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 564666368,
+        "private_bytes": 374022144
+      },
+      "runner": {
+        "working_set_bytes": 96055296,
+        "private_bytes": 79290368
+      },
+      "cpu_s": 8.296875,
+      "threads": 6,
+      "handles": 670,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 59
+      },
+      "elapsed_s": 12.093981000012718,
+      "renderer_task_s": 5.689352,
+      "after_gc": {
+        "heap_bytes": 6470880,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        7520864,
+        7597349
+      ],
+      "python_gc_counts": [
+        405,
+        7,
+        6
+      ]
+    },
+    {
+      "cycle": 500,
+      "natural": {
+        "heap_bytes": 20551916,
+        "documents": 2,
+        "nodes": 1389,
+        "jsEventListeners": 3244,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 590626816,
+        "private_bytes": 383586304
+      },
+      "runner": {
+        "working_set_bytes": 97763328,
+        "private_bytes": 80465920
+      },
+      "cpu_s": 13.46875,
+      "threads": 6,
+      "handles": 769,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 86
+      },
+      "elapsed_s": 23.45707180001773,
+      "renderer_task_s": 10.465575,
+      "after_gc": {
+        "heap_bytes": 6989756,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        8265037,
+        8406541
+      ],
+      "python_gc_counts": [
+        574,
+        1,
+        14
+      ]
+    },
+    {
+      "cycle": 1000,
+      "natural": {
+        "heap_bytes": 16351756,
+        "documents": 2,
+        "nodes": 5846,
+        "jsEventListeners": 3131,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 596709376,
+        "private_bytes": 393490432
+      },
+      "runner": {
+        "working_set_bytes": 102748160,
+        "private_bytes": 85995520
+      },
+      "cpu_s": 23.125,
+      "threads": 6,
+      "handles": 1127,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 170
+      },
+      "elapsed_s": 46.389513300033286,
+      "renderer_task_s": 19.784753,
+      "after_gc": {
+        "heap_bytes": 7285984,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        12526574,
+        12573757
+      ],
+      "python_gc_counts": [
+        323,
+        10,
+        29
+      ],
+      "retained_types": {
+        "array": {
+          "count": 2105,
+          "self_bytes": 253724
+        },
+        "closure": {
+          "count": 6920,
+          "self_bytes": 199468
+        },
+        "code": {
+          "count": 33245,
+          "self_bytes": 4397168
+        },
+        "concatenated string": {
+          "count": 5573,
+          "self_bytes": 111460
+        },
+        "native": {
+          "count": 40612,
+          "self_bytes": 3613911
+        },
+        "native AbortController": {
+          "count": 4,
+          "self_bytes": 192
+        },
+        "native EventListener": {
+          "count": 332,
+          "self_bytes": 10624
+        },
+        "native MutationObserver": {
+          "count": 46,
+          "self_bytes": 6256
+        },
+        "native PerformanceResourceTiming": {
+          "count": 186,
+          "self_bytes": 26784
+        },
+        "number": {
+          "count": 6092,
+          "self_bytes": 480
+        },
+        "object": {
+          "count": 4190,
+          "self_bytes": 262620
+        },
+        "object Array": {
+          "count": 1316,
+          "self_bytes": 21056
+        },
+        "object Map": {
+          "count": 38,
+          "self_bytes": 644
+        },
+        "object Object": {
+          "count": 6147,
+          "self_bytes": 170584
+        },
+        "object Promise": {
+          "count": 12,
+          "self_bytes": 264
+        },
+        "object Set": {
+          "count": 76,
+          "self_bytes": 1252
+        },
+        "object shape": {
+          "count": 6407,
+          "self_bytes": 356244
+        },
+        "regexp": {
+          "count": 12,
+          "self_bytes": 288
+        },
+        "string": {
+          "count": 17486,
+          "self_bytes": 847780
+        },
+        "symbol": {
+          "count": 77,
+          "self_bytes": 400
+        },
+        "synthetic": {
+          "count": 31,
+          "self_bytes": 0
+        }
+      }
+    },
+    {
+      "cycle": 1500,
+      "natural": {
+        "heap_bytes": 12551068,
+        "documents": 2,
+        "nodes": 1673,
+        "jsEventListeners": 10534,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 599482368,
+        "private_bytes": 394579968
+      },
+      "runner": {
+        "working_set_bytes": 111718400,
+        "private_bytes": 97538048
+      },
+      "cpu_s": 36.8125,
+      "threads": 6,
+      "handles": 1357,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 226
+      },
+      "elapsed_s": 72.04457290004939,
+      "renderer_task_s": 29.279377,
+      "after_gc": {
+        "heap_bytes": 7305116,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        13701291,
+        104340230
+      ],
+      "python_gc_counts": [
+        3,
+        0,
+        45
+      ]
+    },
+    {
+      "cycle": 2000,
+      "natural": {
+        "heap_bytes": 16919320,
+        "documents": 2,
+        "nodes": 5847,
+        "jsEventListeners": 3397,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 615178240,
+        "private_bytes": 396369920
+      },
+      "runner": {
+        "working_set_bytes": 114655232,
+        "private_bytes": 99450880
+      },
+      "cpu_s": 46.796875,
+      "threads": 6,
+      "handles": 1688,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 307
+      },
+      "elapsed_s": 95.11163069994655,
+      "renderer_task_s": 38.872965,
+      "after_gc": {
+        "heap_bytes": 7407072,
+        "documents": 2,
+        "nodes": 1341,
+        "jsEventListeners": 332,
+        "attached": 720,
+        "intervals": 1
+      },
+      "python_traced_bytes": [
+        16158444,
+        104340230
+      ],
+      "python_gc_counts": [
+        40,
+        7,
+        60
+      ],
+      "retained_types": {
+        "array": {
+          "count": 2109,
+          "self_bytes": 253804
+        },
+        "closure": {
+          "count": 6920,
+          "self_bytes": 199468
+        },
+        "code": {
+          "count": 33992,
+          "self_bytes": 4506612
+        },
+        "concatenated string": {
+          "count": 5573,
+          "self_bytes": 111460
+        },
+        "native": {
+          "count": 40945,
+          "self_bytes": 3692735
+        },
+        "native AbortController": {
+          "count": 4,
+          "self_bytes": 192
+        },
+        "native EventListener": {
+          "count": 332,
+          "self_bytes": 10624
+        },
+        "native MutationObserver": {
+          "count": 46,
+          "self_bytes": 6256
+        },
+        "native PerformanceResourceTiming": {
+          "count": 250,
+          "self_bytes": 36000
+        },
+        "number": {
+          "count": 6095,
+          "self_bytes": 504
+        },
+        "object": {
+          "count": 4190,
+          "self_bytes": 262620
+        },
+        "object Array": {
+          "count": 1322,
+          "self_bytes": 21152
+        },
+        "object Map": {
+          "count": 38,
+          "self_bytes": 644
+        },
+        "object Object": {
+          "count": 6179,
+          "self_bytes": 171248
+        },
+        "object Promise": {
+          "count": 12,
+          "self_bytes": 264
+        },
+        "object Set": {
+          "count": 76,
+          "self_bytes": 1252
+        },
+        "object shape": {
+          "count": 6460,
+          "self_bytes": 358544
+        },
+        "regexp": {
+          "count": 12,
+          "self_bytes": 288
+        },
+        "string": {
+          "count": 17489,
+          "self_bytes": 847780
+        },
+        "symbol": {
+          "count": 77,
+          "self_bytes": 400
+        },
+        "synthetic": {
+          "count": 31,
+          "self_bytes": 0
+        }
+      },
+      "detached_roots": {}
+    }
+  ],
+  "shutdown": {
+    "loop_closed": true,
+    "lease": false,
+    "transactions": 0,
+    "connections": 0,
+    "jobs": 0,
+    "pending": 0,
+    "browser_connected": false
+  },
+  "page_errors": 0
+}

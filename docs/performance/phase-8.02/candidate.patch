@@ -1,0 +1,20 @@
+diff --git a/llm-os/nanobot/runtime.py b/llm-os/nanobot/runtime.py
+index 99bbc33..75d4e09 100644
+--- a/llm-os/nanobot/runtime.py
++++ b/llm-os/nanobot/runtime.py
+@@ -43,13 +43,13 @@ def provider_selection(config: Config, factory=None) -> tuple:
+ 
+ 
+ def make_provider(config: Config) -> LLMProvider:
+-    from nanobot.providers.custom_provider import CustomProvider
+-
+     if config.agents.defaults.provider != "custom":
+         raise ProviderNotConfiguredError("Configure the local custom provider or use approved document transfer")
+     base = config.providers.custom.api_base or "http://127.0.0.1:11434/v1"
+     if base != "http://127.0.0.1:11434/v1":
+         raise ProviderNotConfiguredError("Only the fixed loopback model endpoint is enabled")
++    from nanobot.providers.custom_provider import CustomProvider
++
+     return CustomProvider(default_model=config.agents.defaults.model, api_base=base)
+ 
+ 

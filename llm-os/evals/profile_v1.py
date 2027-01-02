@@ -29,7 +29,7 @@ def summary(values):
         return values[math.ceil(q * len(values)) - 1]
 
     stats = dict(n=len(values), mean=statistics.mean(values), median=statistics.median(values),
-                 p90=quantile(.9), p95=quantile(.95), max=values[-1])
+                 p90=quantile(.9), p95=quantile(.95), min=values[0], max=values[-1])
     if len(values) >= 100:
         stats["p99"] = quantile(.99)
     return {k: round(v, 5) if isinstance(v, float) else v for k, v in stats.items()}

@@ -22,6 +22,7 @@ def summary(values):
         "n": len(values),
         "p50": round(statistics.median(values), 3),
         "p95": round(values[math.ceil(0.95 * len(values)) - 1], 3),
+        "min": round(min(values), 3),
         "max": round(max(values), 3),
     }
 

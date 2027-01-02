@@ -1,0 +1,30 @@
+{
+  "a": {
+    "seconds": 3.53,
+    "assertions": "Guide, Files, saved/reloaded synthetic model selection, explicit local profile restart, saved response and restored receipt"
+  },
+  "b": {
+    "seconds": 2.204,
+    "assertions": "Indexed file, grounded reply, cited lines, original preview and stale-version refusal after a real byte change; workspace filename search located the selected source"
+  },
+  "c": {
+    "seconds": 3.444,
+    "assertions": "Unlinked, linked, corrected and forgotten context captured at the provider; restarted database excluded the forgotten value"
+  },
+  "d": {
+    "seconds": 2.823,
+    "assertions": "Two distinct edit previews, rejected bytes unchanged, approved bytes exact, one completed receipt, history and notification; both pending changes were opened from their notification"
+  },
+  "e": {
+    "seconds": 15.975,
+    "assertions": "Monitored a running task, switched to Files, received completion and opened its exact execution identity"
+  },
+  "f": {
+    "seconds": 1.268,
+    "assertions": "Live backend stopped during a run, disconnection shown, re-paired same origin, SQLite checks clean, one cancelled receipt; retried retained request identity against restarted backend and recovered the same execution"
+  },
+  "g": {
+    "seconds": 1.724,
+    "assertions": "Second pairing revoked first tab; current owner sent concurrent matching requests, one receipt; expiry removed protected views"
+  }
+}

@@ -3,7 +3,7 @@ import { IconButton, LoadingIndicator } from '../ui/controls';
 import { boundsFor, compactDesktop, useWindowStore, type WindowState } from '../stores/windowStore';
 
 const Settings = lazy(() => import('./apps/Settings'));
-const FileViewer = lazy(() => import('./apps/FileViewer'));
+import FileViewer from './FilesOnDemand';
 const Content = memo(function Content({win, configured}: {win: Pick<WindowState,'component'|'props'>; configured:boolean}) {
   return <Suspense fallback={<LoadingIndicator>Loading…</LoadingIndicator>}>
     {win.component==='FileViewer' ? <FileViewer path={win.props.path ?? ''}/> :

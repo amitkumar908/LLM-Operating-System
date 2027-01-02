@@ -1,0 +1,21 @@
+{
+  "core": {
+    "exit": 0,
+    "seconds": 51.12,
+    "pytest": [
+      "513 passed",
+      "1 skipped"
+    ]
+  },
+  "wheel": {
+    "exit": 0,
+    "seconds": 5.28
+  },
+  "mcp": {
+    "exit": 0,
+    "seconds": 14.35,
+    "pytest": [
+      "1 passed"
+    ]
+  }
+}

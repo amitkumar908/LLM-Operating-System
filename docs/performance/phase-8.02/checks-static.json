@@ -1,0 +1,27 @@
+{
+  "runtime": {
+    "exit": 0,
+    "blob": "99bbc334d5318930487d1d948a7055b48fd55b57"
+  },
+  "compile": {
+    "exit": 0,
+    "seconds": 0.3
+  },
+  "scoped_ruff": {
+    "exit": 0,
+    "seconds": 0.08
+  },
+  "critical_ruff": {
+    "exit": 0,
+    "seconds": 0.06
+  },
+  "inherited_ruff": {
+    "count": 27,
+    "matches_ledger": true,
+    "exit": 0
+  },
+  "whitespace": {
+    "exit": 0,
+    "seconds": 0.08
+  }
+}

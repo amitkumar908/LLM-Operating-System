@@ -94,3 +94,15 @@ Repeat the same command and inspect the skipped flag. A changed receipt requires
 For database recovery, close the workspace server. Preserve the original database and companions together. Use Python's `sqlite3.Connection.backup` to create a consistent copy in a **new** private directory, keeping the hashed filename. Open the copy against the same pinned document workspace, run `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, and compare conversations, messages and receipts. The automated restore test checks export equality after exactly this procedure. Use a verified copy before replacing an active store. JSON export is a readable transcript interchange format. Full database recovery uses the SQLite snapshot.
 
 Clearing history deletes logical conversation, memory, index and receipt records. Application database and lease files can remain. Deleted bytes may survive in SQLite free pages, journals, filesystem snapshots, backups and user-downloaded exports. The tests verify logical deletion. Physical erasure and backup retention belong to the OS owner.
+
+## Exact totals for memory pages
+
+The memory page query runs inside the existing conversation snapshot. It reads the filtered, ordered page first. A short nonempty page proves the total equals offset plus returned rows. An empty first page proves the total is zero. A full page or an empty page beyond the first requires the exact filtered count in the same transaction. The visibility predicate covers canonical memories and explicit links. The existing expiry purge, Unicode folding, revision checks, schema and indexes apply. [Dataset, boundary cases and writer controls](docs/performance/phase-8.05/README.md)
+
+## Incremental index measurement
+
+An explicit selection revalidates and hashes each bounded file. Unchanged content and chunk settings skip chunk replacement. On a changed source, the splitter counts the Unicode characters and newline separators of removed trailing lines before producing the final span. The 3,000-character constraint, overlap, FTS triggers, transaction boundaries, versioned passage IDs and explicit rebuild/deletion semantics are preserved. [Index and ranking evidence](docs/performance/phase-8.08/README.md)
+
+## Integrated pagination and indexing verification
+
+A fresh traversal compared all 5,000 synthetic task identities with their SQLite sequence order. Deleting the only item on a memory page beyond offset zero produced an empty page with the exact remaining total of 20. The indexing review exercised a transaction interrupted during rebuild and a source modified immediately after the authorized read. The stored version must still match a fresh read before evidence can be used. [Pagination](docs/performance/phase-8.10/pagination.json) · [Index and restart checks](docs/performance/phase-8.10/edges.json)

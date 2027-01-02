@@ -1,0 +1,130 @@
+{
+  "cold_fcp_ms": {
+    "n": 20,
+    "median": 532.0,
+    "p95": 560,
+    "min": 472,
+    "max": 560
+  },
+  "cold_fcp_samples": [
+    532,
+    496,
+    532,
+    560,
+    500,
+    552,
+    560,
+    508,
+    520,
+    540,
+    536,
+    472,
+    556,
+    472,
+    532,
+    548,
+    524,
+    492,
+    540,
+    508
+  ],
+  "cold_load_ms": {
+    "n": 20,
+    "median": 64.05,
+    "p95": 72.1,
+    "min": 56.2,
+    "max": 226.8
+  },
+  "navigation_cycles": 100,
+  "window_cycles": 100,
+  "samples": {
+    "1": {
+      "heap_bytes": 4315208,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 84697088,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "10": {
+      "heap_bytes": 4741792,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 84889600,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "25": {
+      "heap_bytes": 4866976,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85028864,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "50": {
+      "heap_bytes": 4962700,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 85549056,
+      "jobs": 0,
+      "transactions": 0
+    },
+    "100": {
+      "heap_bytes": 5192116,
+      "documents": 1,
+      "nodes": 532,
+      "jsEventListeners": 248,
+      "runner_rss_bytes": 86564864,
+      "jobs": 0,
+      "transactions": 0
+    }
+  },
+  "select_to_paint_ms": {
+    "n": 100,
+    "median": 22.8,
+    "p95": 23.8,
+    "min": 19.4,
+    "max": 39.6
+  },
+  "warm_app_ready_ms": {
+    "n": 100,
+    "median": 25.42,
+    "p95": 26.39,
+    "min": 22.94,
+    "max": 43.12
+  },
+  "idle_renderer_cpu_s": 0.026,
+  "idle_runner_cpu_s": 0.156,
+  "idle_seconds": 60,
+  "idle_requests": [
+    "/library/conversations/<id>/messages",
+    "/health",
+    "/health",
+    "/health",
+    "/health"
+  ],
+  "after_idle": {
+    "heap_bytes": 5519132,
+    "documents": 2,
+    "nodes": 790,
+    "jsEventListeners": 273,
+    "runner_rss_bytes": 88997888,
+    "jobs": 0,
+    "transactions": 0
+  },
+  "document_memory_notice_cycles": 5,
+  "after_shutdown": {
+    "history_lease": false,
+    "pending": 0,
+    "jobs": 0
+  },
+  "entry_gzip_bytes": {
+    "/assets/index-CrNMYO3N.js": 76892,
+    "/assets/index-jCKEtxo8.css": 8439
+  }
+}

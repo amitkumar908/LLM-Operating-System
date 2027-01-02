@@ -1,0 +1,9 @@
+{
+  "deferred_before_intent": true,
+  "failed_fetch_contained": true,
+  "keyboard_retry": true,
+  "draft_preserved": true,
+  "expired_during_module_load_no_file_request": true,
+  "provider_calls": 0,
+  "page_errors": 0
+}

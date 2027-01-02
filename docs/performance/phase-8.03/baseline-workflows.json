@@ -1,0 +1,1751 @@
+{
+  "browser": "159.0.8154.113",
+  "samples": {
+    "history-50-open": {
+      "driver_ms": 168.41,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 11.600000023841858,
+          "ttfb": 10.700000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 7.899999976158142,
+          "ttfb": 6.700000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 5.900000095367432,
+          "ttfb": 5.100000023841858
+        },
+        {
+          "group": "messages",
+          "duration": 8.899999976158142,
+          "ttfb": 8
+        }
+      ],
+      "elements": 637,
+      "cdp_ms": {
+        "ScriptDuration": 14.463,
+        "LayoutDuration": 16.939,
+        "RecalcStyleDuration": 4.682,
+        "TaskDuration": 59.169
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "history-50-scroll": {
+      "driver_ms": 56.96,
+      "resources": [],
+      "elements": 638,
+      "cdp_ms": {
+        "ScriptDuration": 1.097,
+        "LayoutDuration": 0.651,
+        "RecalcStyleDuration": 0.438,
+        "TaskDuration": 21.758
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "history-50-older": {
+      "driver_ms": 157.28,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 5.399999976158142,
+          "ttfb": 4.600000023841858
+        }
+      ],
+      "elements": 727,
+      "cdp_ms": {
+        "ScriptDuration": 3.593,
+        "LayoutDuration": 1.823,
+        "RecalcStyleDuration": 0.928,
+        "TaskDuration": 23.52
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "scroll": {
+        "top": 1977,
+        "height": 10100,
+        "viewport": 564
+      }
+    },
+    "history-50-typing": {
+      "driver_ms": 79.72,
+      "resources": [],
+      "elements": 727,
+      "cdp_ms": {
+        "ScriptDuration": 7.722,
+        "LayoutDuration": 2.448,
+        "RecalcStyleDuration": 1.482,
+        "TaskDuration": 34.564
+      },
+      "layout_count": 14,
+      "long_tasks_ms": []
+    },
+    "history-100-open": {
+      "driver_ms": 140.34,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6,
+          "ttfb": 5.200000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 4.700000047683716,
+          "ttfb": 3.8000000715255737
+        },
+        {
+          "group": "other local",
+          "duration": 3.600000023841858,
+          "ttfb": 2.9000000953674316
+        },
+        {
+          "group": "messages",
+          "duration": 4.400000095367432,
+          "ttfb": 3.6999999284744263
+        }
+      ],
+      "elements": 637,
+      "cdp_ms": {
+        "ScriptDuration": 7.164,
+        "LayoutDuration": 4.653,
+        "RecalcStyleDuration": 2.262,
+        "TaskDuration": 29.105
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "history-100-scroll": {
+      "driver_ms": 41.33,
+      "resources": [],
+      "elements": 638,
+      "cdp_ms": {
+        "ScriptDuration": 0.62,
+        "LayoutDuration": 0.431,
+        "RecalcStyleDuration": 0.231,
+        "TaskDuration": 11.223
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "history-100-older": {
+      "driver_ms": 175.54,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 5.300000071525574,
+          "ttfb": 4.399999976158142
+        }
+      ],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 5.309,
+        "LayoutDuration": 2.507,
+        "RecalcStyleDuration": 1.349,
+        "TaskDuration": 25.398
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-100-typing": {
+      "driver_ms": 69.2,
+      "resources": [],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 4.731,
+        "LayoutDuration": 1.928,
+        "RecalcStyleDuration": 0.798,
+        "TaskDuration": 24.415
+      },
+      "layout_count": 14,
+      "long_tasks_ms": []
+    },
+    "history-500-open": {
+      "driver_ms": 141.51,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 5.5,
+          "ttfb": 4.5
+        },
+        {
+          "group": "other local",
+          "duration": 4.300000071525574,
+          "ttfb": 3.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 3.600000023841858,
+          "ttfb": 2.8000000715255737
+        },
+        {
+          "group": "messages",
+          "duration": 4.200000047683716,
+          "ttfb": 3.399999976158142
+        }
+      ],
+      "elements": 637,
+      "cdp_ms": {
+        "ScriptDuration": 6.665,
+        "LayoutDuration": 3.077,
+        "RecalcStyleDuration": 1.701,
+        "TaskDuration": 26.11
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "history-500-scroll": {
+      "driver_ms": 41.95,
+      "resources": [],
+      "elements": 638,
+      "cdp_ms": {
+        "ScriptDuration": 0.498,
+        "LayoutDuration": 0.299,
+        "RecalcStyleDuration": 0.187,
+        "TaskDuration": 10.297
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "history-500-older": {
+      "driver_ms": 157.99,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 5.100000023841858,
+          "ttfb": 4.299999952316284
+        }
+      ],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 5.144,
+        "LayoutDuration": 5.134,
+        "RecalcStyleDuration": 2.517,
+        "TaskDuration": 29.03
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-500-typing": {
+      "driver_ms": 67.65,
+      "resources": [],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 4.879,
+        "LayoutDuration": 1.965,
+        "RecalcStyleDuration": 0.85,
+        "TaskDuration": 27.581
+      },
+      "layout_count": 14,
+      "long_tasks_ms": []
+    },
+    "history-1000-open": {
+      "driver_ms": 141.49,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 5.700000047683716,
+          "ttfb": 4.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 5.199999928474426,
+          "ttfb": 4.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 3.5,
+          "ttfb": 2.799999952316284
+        },
+        {
+          "group": "messages",
+          "duration": 4.799999952316284,
+          "ttfb": 4.100000023841858
+        }
+      ],
+      "elements": 637,
+      "cdp_ms": {
+        "ScriptDuration": 6.016,
+        "LayoutDuration": 3.099,
+        "RecalcStyleDuration": 1.635,
+        "TaskDuration": 25.596
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "history-1000-scroll": {
+      "driver_ms": 39.34,
+      "resources": [],
+      "elements": 638,
+      "cdp_ms": {
+        "ScriptDuration": 0.655,
+        "LayoutDuration": 0.411,
+        "RecalcStyleDuration": 0.208,
+        "TaskDuration": 11.873
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "history-1000-older": {
+      "driver_ms": 158.39,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 6,
+          "ttfb": 5.100000023841858
+        }
+      ],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 4.795,
+        "LayoutDuration": 2.605,
+        "RecalcStyleDuration": 1.432,
+        "TaskDuration": 26.463
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-1000-typing": {
+      "driver_ms": 65.46,
+      "resources": [],
+      "elements": 998,
+      "cdp_ms": {
+        "ScriptDuration": 4.848,
+        "LayoutDuration": 2.096,
+        "RecalcStyleDuration": 0.948,
+        "TaskDuration": 31.708
+      },
+      "layout_count": 14,
+      "long_tasks_ms": []
+    },
+    "return-previous-conversation": {
+      "driver_ms": 138.16,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6,
+          "ttfb": 5.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.399999976158142,
+          "ttfb": 4.5
+        },
+        {
+          "group": "other local",
+          "duration": 3.899999976158142,
+          "ttfb": 3
+        },
+        {
+          "group": "messages",
+          "duration": 4.899999976158142,
+          "ttfb": 4
+        }
+      ],
+      "elements": 637,
+      "cdp_ms": {
+        "ScriptDuration": 7.299,
+        "LayoutDuration": 4.633,
+        "RecalcStyleDuration": 2.567,
+        "TaskDuration": 30.795
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "new-message": {
+      "driver_ms": 172.31,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 20.899999976158142,
+          "ttfb": 13.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 17.600000023841858,
+          "ttfb": 16.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 7.5,
+          "ttfb": 6.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 3.5,
+          "ttfb": 2.899999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 4.200000047683716,
+          "ttfb": 3.5
+        }
+      ],
+      "elements": 671,
+      "cdp_ms": {
+        "ScriptDuration": 8.071,
+        "LayoutDuration": 14.655,
+        "RecalcStyleDuration": 2.256,
+        "TaskDuration": 53.488
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "create-1": {
+      "driver_ms": 271.78,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 12.100000023841858,
+          "ttfb": 11
+        },
+        {
+          "group": "other local",
+          "duration": 9.600000023841858,
+          "ttfb": 8.299999952316284
+        },
+        {
+          "group": "messages",
+          "duration": 7.5,
+          "ttfb": 6
+        }
+      ],
+      "elements": 283,
+      "cdp_ms": {
+        "ScriptDuration": 12.235,
+        "LayoutDuration": 6.543,
+        "RecalcStyleDuration": 11.733,
+        "TaskDuration": 79.785
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "palette-files-1": {
+      "driver_ms": 1257.95,
+      "resources": [
+        {
+          "group": "asset",
+          "duration": 4.899999976158142,
+          "ttfb": 3.700000047683716
+        },
+        {
+          "group": "asset",
+          "duration": 3.399999976158142,
+          "ttfb": 2.5
+        },
+        {
+          "group": "asset",
+          "duration": 4.100000023841858,
+          "ttfb": 3
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 9.899999976158142,
+          "ttfb": 9.100000023841858
+        }
+      ],
+      "elements": 365,
+      "cdp_ms": {
+        "ScriptDuration": 34.412,
+        "LayoutDuration": 24.4,
+        "RecalcStyleDuration": 7.549,
+        "TaskDuration": 102.28
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "move-1": {
+      "driver_ms": 173.02,
+      "resources": [],
+      "elements": 365,
+      "cdp_ms": {
+        "ScriptDuration": 6.861,
+        "LayoutDuration": 0.892,
+        "RecalcStyleDuration": 0.314,
+        "TaskDuration": 32.717
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "resize-1": {
+      "driver_ms": 175.51,
+      "resources": [],
+      "elements": 365,
+      "cdp_ms": {
+        "ScriptDuration": 5.452,
+        "LayoutDuration": 3.058,
+        "RecalcStyleDuration": 0.422,
+        "TaskDuration": 31.162
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "Snap left-1": {
+      "driver_ms": 55.68,
+      "resources": [],
+      "elements": 364,
+      "cdp_ms": {
+        "ScriptDuration": 1.276,
+        "LayoutDuration": 0.296,
+        "RecalcStyleDuration": 0.371,
+        "TaskDuration": 13.65
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "Maximize-1": {
+      "driver_ms": 54.98,
+      "resources": [],
+      "elements": 364,
+      "cdp_ms": {
+        "ScriptDuration": 1.225,
+        "LayoutDuration": 0.433,
+        "RecalcStyleDuration": 0.201,
+        "TaskDuration": 10.343
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "minimize-1": {
+      "driver_ms": 58.41,
+      "resources": [],
+      "elements": 364,
+      "cdp_ms": {
+        "ScriptDuration": 1.675,
+        "LayoutDuration": 0.083,
+        "RecalcStyleDuration": 0.441,
+        "TaskDuration": 9.735
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "restore-1": {
+      "driver_ms": 55.87,
+      "resources": [],
+      "elements": 364,
+      "cdp_ms": {
+        "ScriptDuration": 1.338,
+        "LayoutDuration": 0.854,
+        "RecalcStyleDuration": 1.096,
+        "TaskDuration": 11.812
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "palette-1": {
+      "driver_ms": 87.09,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 4.100000023841858,
+          "ttfb": 3.299999952316284
+        }
+      ],
+      "elements": 384,
+      "cdp_ms": {
+        "ScriptDuration": 3.089,
+        "LayoutDuration": 1.005,
+        "RecalcStyleDuration": 1.567,
+        "TaskDuration": 21.611
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "notification-center-1": {
+      "driver_ms": 415.92,
+      "resources": [
+        {
+          "group": "asset",
+          "duration": 4.800000071525574,
+          "ttfb": 3.8000000715255737
+        }
+      ],
+      "elements": 319,
+      "cdp_ms": {
+        "ScriptDuration": 3.329,
+        "LayoutDuration": 0.621,
+        "RecalcStyleDuration": 2.255,
+        "TaskDuration": 17.979
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "create-2": {
+      "driver_ms": 152.43,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 9.299999952316284,
+          "ttfb": 8
+        },
+        {
+          "group": "other local",
+          "duration": 5.5,
+          "ttfb": 4.600000023841858
+        },
+        {
+          "group": "messages",
+          "duration": 4.600000023841858,
+          "ttfb": 4
+        }
+      ],
+      "elements": 324,
+      "cdp_ms": {
+        "ScriptDuration": 6.191,
+        "LayoutDuration": 1.759,
+        "RecalcStyleDuration": 4.125,
+        "TaskDuration": 40.695
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "palette-files-2": {
+      "driver_ms": 108.77,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 7.299999952316284,
+          "ttfb": 6.5
+        }
+      ],
+      "elements": 373,
+      "cdp_ms": {
+        "ScriptDuration": 9.269,
+        "LayoutDuration": 2.79,
+        "RecalcStyleDuration": 4.752,
+        "TaskDuration": 40.241
+      },
+      "layout_count": 7,
+      "long_tasks_ms": []
+    },
+    "move-2": {
+      "driver_ms": 198.14,
+      "resources": [],
+      "elements": 373,
+      "cdp_ms": {
+        "ScriptDuration": 6.782,
+        "LayoutDuration": 1.16,
+        "RecalcStyleDuration": 0.62,
+        "TaskDuration": 41.568
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "resize-2": {
+      "driver_ms": 193.02,
+      "resources": [],
+      "elements": 373,
+      "cdp_ms": {
+        "ScriptDuration": 4.961,
+        "LayoutDuration": 2.987,
+        "RecalcStyleDuration": 0.447,
+        "TaskDuration": 33.563
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "Snap left-2": {
+      "driver_ms": 64.71,
+      "resources": [],
+      "elements": 372,
+      "cdp_ms": {
+        "ScriptDuration": 1.279,
+        "LayoutDuration": 0.447,
+        "RecalcStyleDuration": 0.307,
+        "TaskDuration": 17.556
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "Maximize-2": {
+      "driver_ms": 77.84,
+      "resources": [],
+      "elements": 372,
+      "cdp_ms": {
+        "ScriptDuration": 1.177,
+        "LayoutDuration": 0.355,
+        "RecalcStyleDuration": 0.277,
+        "TaskDuration": 14.762
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "minimize-2": {
+      "driver_ms": 56.69,
+      "resources": [],
+      "elements": 372,
+      "cdp_ms": {
+        "ScriptDuration": 1.445,
+        "LayoutDuration": 0.064,
+        "RecalcStyleDuration": 0.494,
+        "TaskDuration": 10.758
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "restore-2": {
+      "driver_ms": 57.84,
+      "resources": [],
+      "elements": 372,
+      "cdp_ms": {
+        "ScriptDuration": 1.125,
+        "LayoutDuration": 0.714,
+        "RecalcStyleDuration": 0.783,
+        "TaskDuration": 10.691
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "palette-2": {
+      "driver_ms": 58.13,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 3.799999952316284,
+          "ttfb": 3
+        }
+      ],
+      "elements": 394,
+      "cdp_ms": {
+        "ScriptDuration": 2.663,
+        "LayoutDuration": 0.521,
+        "RecalcStyleDuration": 1.535,
+        "TaskDuration": 15.011
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "notification-center-2": {
+      "driver_ms": 71.5,
+      "resources": [],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 1.507,
+        "LayoutDuration": 0.119,
+        "RecalcStyleDuration": 1.241,
+        "TaskDuration": 10.367
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "folder-50-open": {
+      "driver_ms": 909.49,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 5.600000023841858,
+          "ttfb": 4.699999928474426
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.799999952316284,
+          "ttfb": 11
+        }
+      ],
+      "elements": 768,
+      "cdp_ms": {
+        "ScriptDuration": 8.714,
+        "LayoutDuration": 4.664,
+        "RecalcStyleDuration": 2.963,
+        "TaskDuration": 41.848
+      },
+      "layout_count": 5,
+      "long_tasks_ms": []
+    },
+    "folder-50-search": {
+      "driver_ms": 390.07,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 7.300000071525574,
+          "ttfb": 6.399999976158142
+        }
+      ],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 3.088,
+        "LayoutDuration": 1.394,
+        "RecalcStyleDuration": 0.72,
+        "TaskDuration": 22.158
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "folder-50-select": {
+      "driver_ms": 82.36,
+      "resources": [],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 0.412,
+        "LayoutDuration": 0.126,
+        "RecalcStyleDuration": 0.139,
+        "TaskDuration": 5.021
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "folder-50-preview": {
+      "driver_ms": 133.03,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 4.800000071525574,
+          "ttfb": 4.100000023841858
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 8.100000023841858,
+          "ttfb": 7.200000047683716
+        }
+      ],
+      "elements": 308,
+      "cdp_ms": {
+        "ScriptDuration": 3.567,
+        "LayoutDuration": 3.041,
+        "RecalcStyleDuration": 0.905,
+        "TaskDuration": 16.773
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "folder-50-breadcrumb": {
+      "driver_ms": 91.22,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 6,
+          "ttfb": 5.400000095367432
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 7.399999976158142,
+          "ttfb": 6.5
+        }
+      ],
+      "elements": 353,
+      "cdp_ms": {
+        "ScriptDuration": 2.857,
+        "LayoutDuration": 0.832,
+        "RecalcStyleDuration": 0.862,
+        "TaskDuration": 13.735
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "folder-50-reopen": {
+      "driver_ms": 91.89,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 11.399999976158142,
+          "ttfb": 10.899999976158142
+        }
+      ],
+      "elements": 768,
+      "cdp_ms": {
+        "ScriptDuration": 4.613,
+        "LayoutDuration": 2.168,
+        "RecalcStyleDuration": 1.368,
+        "TaskDuration": 19.101
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "folder-500-open": {
+      "driver_ms": 175.14,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 60.89999997615814,
+          "ttfb": 60.300000071525574
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 6.929,
+        "LayoutDuration": 2.755,
+        "RecalcStyleDuration": 1.695,
+        "TaskDuration": 32.33
+      },
+      "layout_count": 5,
+      "long_tasks_ms": []
+    },
+    "folder-500-page": {
+      "driver_ms": 142.52,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 59,
+          "ttfb": 58.39999997615814
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 6.448,
+        "LayoutDuration": 2.168,
+        "RecalcStyleDuration": 1.503,
+        "TaskDuration": 30.091
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "folder-500-search": {
+      "driver_ms": 390.74,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 23.600000023841858,
+          "ttfb": 23
+        }
+      ],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 2.808,
+        "LayoutDuration": 0.936,
+        "RecalcStyleDuration": 0.409,
+        "TaskDuration": 18.821
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "folder-500-select": {
+      "driver_ms": 41.66,
+      "resources": [],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 0.399,
+        "LayoutDuration": 0.139,
+        "RecalcStyleDuration": 0.13,
+        "TaskDuration": 4.903
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "folder-500-preview": {
+      "driver_ms": 125.29,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 5,
+          "ttfb": 4.5
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 4.099999904632568,
+          "ttfb": 3.5
+        }
+      ],
+      "elements": 308,
+      "cdp_ms": {
+        "ScriptDuration": 2.482,
+        "LayoutDuration": 0.756,
+        "RecalcStyleDuration": 0.488,
+        "TaskDuration": 11.496
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "folder-500-breadcrumb": {
+      "driver_ms": 91.78,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 5.199999928474426,
+          "ttfb": 4.600000023841858
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 6.700000047683716,
+          "ttfb": 5.899999976158142
+        }
+      ],
+      "elements": 353,
+      "cdp_ms": {
+        "ScriptDuration": 2.906,
+        "LayoutDuration": 0.858,
+        "RecalcStyleDuration": 0.831,
+        "TaskDuration": 14.07
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "folder-500-reopen": {
+      "driver_ms": 140.94,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 61.5,
+          "ttfb": 60.699999928474426
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 6.164,
+        "LayoutDuration": 2.108,
+        "RecalcStyleDuration": 1.577,
+        "TaskDuration": 24.228
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "folder-1000-open": {
+      "driver_ms": 292.9,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 147.80000007152557,
+          "ttfb": 146.80000007152557
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 7.936,
+        "LayoutDuration": 2.53,
+        "RecalcStyleDuration": 1.497,
+        "TaskDuration": 57.737
+      },
+      "layout_count": 5,
+      "long_tasks_ms": []
+    },
+    "folder-1000-page": {
+      "driver_ms": 287.29,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 158,
+          "ttfb": 157.20000004768372
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 10.677,
+        "LayoutDuration": 3.56,
+        "RecalcStyleDuration": 1.787,
+        "TaskDuration": 57.771
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "folder-1000-search": {
+      "driver_ms": 389.64,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 52.40000009536743,
+          "ttfb": 51.39999997615814
+        }
+      ],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 3.717,
+        "LayoutDuration": 1.168,
+        "RecalcStyleDuration": 0.504,
+        "TaskDuration": 26.44
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "folder-1000-select": {
+      "driver_ms": 41.13,
+      "resources": [],
+      "elements": 329,
+      "cdp_ms": {
+        "ScriptDuration": 0.623,
+        "LayoutDuration": 0.165,
+        "RecalcStyleDuration": 0.137,
+        "TaskDuration": 6.333
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "folder-1000-preview": {
+      "driver_ms": 139.51,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 5.799999952316284,
+          "ttfb": 4.899999976158142
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 6,
+          "ttfb": 5.099999904632568
+        }
+      ],
+      "elements": 308,
+      "cdp_ms": {
+        "ScriptDuration": 3.124,
+        "LayoutDuration": 1.034,
+        "RecalcStyleDuration": 0.539,
+        "TaskDuration": 15.445
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "folder-1000-breadcrumb": {
+      "driver_ms": 87.21,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 6.899999976158142,
+          "ttfb": 6
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 8.5,
+          "ttfb": 7.5
+        }
+      ],
+      "elements": 353,
+      "cdp_ms": {
+        "ScriptDuration": 4.319,
+        "LayoutDuration": 0.935,
+        "RecalcStyleDuration": 0.871,
+        "TaskDuration": 18.282
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "folder-1000-reopen": {
+      "driver_ms": 255.12,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 127,
+          "ttfb": 126
+        }
+      ],
+      "elements": 772,
+      "cdp_ms": {
+        "ScriptDuration": 11.489,
+        "LayoutDuration": 2.969,
+        "RecalcStyleDuration": 1.804,
+        "TaskDuration": 35.646
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "index-search": {
+      "driver_ms": 412.87,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 7.899999976158142,
+          "ttfb": 7.199999928474426
+        }
+      ],
+      "elements": 316,
+      "cdp_ms": {
+        "ScriptDuration": 3.995,
+        "LayoutDuration": 2.504,
+        "RecalcStyleDuration": 0.664,
+        "TaskDuration": 26.476
+      },
+      "layout_count": 8,
+      "long_tasks_ms": []
+    },
+    "evidence-1": {
+      "driver_ms": 156.14,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 6.5,
+          "ttfb": 5.899999976158142
+        }
+      ],
+      "elements": 464,
+      "cdp_ms": {
+        "ScriptDuration": 4.741,
+        "LayoutDuration": 3.375,
+        "RecalcStyleDuration": 3.581,
+        "TaskDuration": 23.417
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "citation-files-1": {
+      "driver_ms": 189.78,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 4.800000071525574,
+          "ttfb": 4.100000023841858
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 4.800000071525574,
+          "ttfb": 4
+        }
+      ],
+      "elements": 352,
+      "cdp_ms": {
+        "ScriptDuration": 6.378,
+        "LayoutDuration": 2.534,
+        "RecalcStyleDuration": 1.615,
+        "TaskDuration": 26.729
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "return-assistant-1": {
+      "driver_ms": 74.64,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6.800000071525574,
+          "ttfb": 6
+        },
+        {
+          "group": "other local",
+          "duration": 10,
+          "ttfb": 9.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 6,
+          "ttfb": 4.799999952316284
+        },
+        {
+          "group": "messages",
+          "duration": 7.200000047683716,
+          "ttfb": 6.200000047683716
+        }
+      ],
+      "elements": 394,
+      "cdp_ms": {
+        "ScriptDuration": 5.314,
+        "LayoutDuration": 1.083,
+        "RecalcStyleDuration": 1.317,
+        "TaskDuration": 21.939
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "evidence-2": {
+      "driver_ms": 152.79,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 6.800000071525574,
+          "ttfb": 6.100000023841858
+        }
+      ],
+      "elements": 421,
+      "cdp_ms": {
+        "ScriptDuration": 2.413,
+        "LayoutDuration": 0.631,
+        "RecalcStyleDuration": 0.524,
+        "TaskDuration": 13.597
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "citation-files-2": {
+      "driver_ms": 170.14,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 5.5,
+          "ttfb": 4.5
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 5.199999928474426,
+          "ttfb": 4.399999976158142
+        }
+      ],
+      "elements": 352,
+      "cdp_ms": {
+        "ScriptDuration": 7.2,
+        "LayoutDuration": 1.371,
+        "RecalcStyleDuration": 1.559,
+        "TaskDuration": 25.975
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "return-assistant-2": {
+      "driver_ms": 74.18,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 5.600000023841858,
+          "ttfb": 4.700000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 7.699999928474426,
+          "ttfb": 7
+        },
+        {
+          "group": "other local",
+          "duration": 3.399999976158142,
+          "ttfb": 2.799999952316284
+        },
+        {
+          "group": "messages",
+          "duration": 5.200000047683716,
+          "ttfb": 4.399999976158142
+        }
+      ],
+      "elements": 394,
+      "cdp_ms": {
+        "ScriptDuration": 4.181,
+        "LayoutDuration": 0.873,
+        "RecalcStyleDuration": 0.959,
+        "TaskDuration": 18.81
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "submit-active": {
+      "driver_ms": 158.96,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 20.899999976158142,
+          "ttfb": 14.200000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 8.799999952316284,
+          "ttfb": 8.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.300000071525574,
+          "ttfb": 4.5
+        },
+        {
+          "group": "other local",
+          "duration": 4.100000023841858,
+          "ttfb": 3.200000047683716
+        },
+        {
+          "group": "messages",
+          "duration": 4.5,
+          "ttfb": 3.5
+        }
+      ],
+      "elements": 371,
+      "cdp_ms": {
+        "ScriptDuration": 4.366,
+        "LayoutDuration": 1.311,
+        "RecalcStyleDuration": 0.89,
+        "TaskDuration": 22.123
+      },
+      "layout_count": 6,
+      "long_tasks_ms": []
+    },
+    "monitor-active": {
+      "driver_ms": 185.61,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 7.600000023841858,
+          "ttfb": 6.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 9.100000023841858,
+          "ttfb": 8.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 4.599999904632568,
+          "ttfb": 3.700000047683716
+        }
+      ],
+      "elements": 342,
+      "cdp_ms": {
+        "ScriptDuration": 6.945,
+        "LayoutDuration": 5.036,
+        "RecalcStyleDuration": 2.162,
+        "TaskDuration": 30.71
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "cancel-active": {
+      "driver_ms": 144.02,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 25.299999952316284,
+          "ttfb": 19.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 6.5,
+          "ttfb": 5.699999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 3.5,
+          "ttfb": 2.9000000953674316
+        }
+      ],
+      "elements": 347,
+      "cdp_ms": {
+        "ScriptDuration": 4.163,
+        "LayoutDuration": 0.191,
+        "RecalcStyleDuration": 0.559,
+        "TaskDuration": 17.819
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "Memory-1": {
+      "driver_ms": 369.72,
+      "resources": [
+        {
+          "group": "asset",
+          "duration": 3.899999976158142,
+          "ttfb": 2.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 7,
+          "ttfb": 6.100000023841858
+        }
+      ],
+      "elements": 361,
+      "cdp_ms": {
+        "ScriptDuration": 9.561,
+        "LayoutDuration": 2.755,
+        "RecalcStyleDuration": 2.587,
+        "TaskDuration": 42.861
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "Approvals-1": {
+      "driver_ms": 374.26,
+      "resources": [
+        {
+          "group": "asset",
+          "duration": 4.5,
+          "ttfb": 2.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 4.100000023841858,
+          "ttfb": 3.399999976158142
+        }
+      ],
+      "elements": 470,
+      "cdp_ms": {
+        "ScriptDuration": 9.394,
+        "LayoutDuration": 1.845,
+        "RecalcStyleDuration": 3.357,
+        "TaskDuration": 34.947
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "Settings-1": {
+      "driver_ms": 139.3,
+      "resources": [
+        {
+          "group": "asset",
+          "duration": 6.299999952316284,
+          "ttfb": 3.600000023841858
+        },
+        {
+          "group": "asset",
+          "duration": 6,
+          "ttfb": 4.199999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 7.5,
+          "ttfb": 6.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 3.6999999284744263,
+          "ttfb": 3
+        }
+      ],
+      "elements": 384,
+      "cdp_ms": {
+        "ScriptDuration": 8.377,
+        "LayoutDuration": 1.806,
+        "RecalcStyleDuration": 1.398,
+        "TaskDuration": 30.827
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "theme-1": {
+      "driver_ms": 44.47,
+      "resources": [],
+      "elements": 384,
+      "cdp_ms": {
+        "ScriptDuration": 0.447,
+        "LayoutDuration": 0.297,
+        "RecalcStyleDuration": 2.234,
+        "TaskDuration": 6.902
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "Assistant-1": {
+      "driver_ms": 89.63,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 4.699999928474426,
+          "ttfb": 3.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 4.799999952316284,
+          "ttfb": 4.200000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 3.100000023841858,
+          "ttfb": 2.4000000953674316
+        },
+        {
+          "group": "messages",
+          "duration": 3.5,
+          "ttfb": 2.899999976158142
+        }
+      ],
+      "elements": 421,
+      "cdp_ms": {
+        "ScriptDuration": 4.659,
+        "LayoutDuration": 0.887,
+        "RecalcStyleDuration": 2.007,
+        "TaskDuration": 18.85
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "Tasks-1": {
+      "driver_ms": 58.69,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 7.199999928474426,
+          "ttfb": 6.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 9.100000023841858,
+          "ttfb": 8.299999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 3.5999999046325684,
+          "ttfb": 2.899999976158142
+        }
+      ],
+      "elements": 395,
+      "cdp_ms": {
+        "ScriptDuration": 5.347,
+        "LayoutDuration": 1.249,
+        "RecalcStyleDuration": 1.724,
+        "TaskDuration": 20.827
+      },
+      "layout_count": 4,
+      "long_tasks_ms": []
+    },
+    "Memory-2": {
+      "driver_ms": 73.4,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 4,
+          "ttfb": 3.1999999284744263
+        }
+      ],
+      "elements": 363,
+      "cdp_ms": {
+        "ScriptDuration": 4.149,
+        "LayoutDuration": 0.991,
+        "RecalcStyleDuration": 1.263,
+        "TaskDuration": 15.063
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "Approvals-2": {
+      "driver_ms": 56.62,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 3,
+          "ttfb": 2.299999952316284
+        }
+      ],
+      "elements": 471,
+      "cdp_ms": {
+        "ScriptDuration": 6.789,
+        "LayoutDuration": 1.188,
+        "RecalcStyleDuration": 1.967,
+        "TaskDuration": 20.2
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "Settings-2": {
+      "driver_ms": 89.03,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 2.5,
+          "ttfb": 1.7000000476837158
+        }
+      ],
+      "elements": 383,
+      "cdp_ms": {
+        "ScriptDuration": 2.629,
+        "LayoutDuration": 0.747,
+        "RecalcStyleDuration": 0.594,
+        "TaskDuration": 15.002
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "theme-2": {
+      "driver_ms": 43.2,
+      "resources": [],
+      "elements": 383,
+      "cdp_ms": {
+        "ScriptDuration": 0.287,
+        "LayoutDuration": 0.332,
+        "RecalcStyleDuration": 2.528,
+        "TaskDuration": 7.348
+      },
+      "layout_count": 1,
+      "long_tasks_ms": []
+    },
+    "Assistant-2": {
+      "driver_ms": 71.91,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6.199999928474426,
+          "ttfb": 5.199999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 7,
+          "ttfb": 6.099999904632568
+        },
+        {
+          "group": "other local",
+          "duration": 3.100000023841858,
+          "ttfb": 2.3000000715255737
+        },
+        {
+          "group": "messages",
+          "duration": 4.100000023841858,
+          "ttfb": 3.5
+        }
+      ],
+      "elements": 421,
+      "cdp_ms": {
+        "ScriptDuration": 5.168,
+        "LayoutDuration": 1.025,
+        "RecalcStyleDuration": 2.12,
+        "TaskDuration": 20.459
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    },
+    "Tasks-2": {
+      "driver_ms": 71.4,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6.600000023841858,
+          "ttfb": 5.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 8.299999952316284,
+          "ttfb": 7.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.5,
+          "ttfb": 4.599999904632568
+        }
+      ],
+      "elements": 395,
+      "cdp_ms": {
+        "ScriptDuration": 4.38,
+        "LayoutDuration": 1.407,
+        "RecalcStyleDuration": 1.762,
+        "TaskDuration": 21.912
+      },
+      "layout_count": 5,
+      "long_tasks_ms": []
+    },
+    "viewport": {
+      "driver_ms": 56.21,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 6.600000023841858,
+          "ttfb": 5.699999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 4.5,
+          "ttfb": 3.899999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 5.899999976158142,
+          "ttfb": 5.200000047683716
+        }
+      ],
+      "elements": 421,
+      "cdp_ms": {
+        "ScriptDuration": 2.128,
+        "LayoutDuration": 3.132,
+        "RecalcStyleDuration": 2.793,
+        "TaskDuration": 19.566
+      },
+      "layout_count": 3,
+      "long_tasks_ms": []
+    },
+    "drawer": {
+      "driver_ms": 67.16,
+      "resources": [],
+      "elements": 421,
+      "cdp_ms": {
+        "ScriptDuration": 0.904,
+        "LayoutDuration": 0.501,
+        "RecalcStyleDuration": 2.715,
+        "TaskDuration": 13.452
+      },
+      "layout_count": 2,
+      "long_tasks_ms": []
+    }
+  }
+}

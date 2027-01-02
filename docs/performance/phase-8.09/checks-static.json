@@ -1,0 +1,26 @@
+{
+  "python_compile": {
+    "exit": 0
+  },
+  "study_lint": {
+    "exit": 0
+  },
+  "lint": {
+    "exit": 0,
+    "inherited": 27,
+    "new": []
+  },
+  "frozen_evaluations": {
+    "exit": 0
+  },
+  "sdk_initialization": {
+    "exit": 0
+  },
+  "whitespace": {
+    "exit": 0
+  },
+  "local_report_links": {
+    "exit": 0,
+    "missing": []
+  }
+}

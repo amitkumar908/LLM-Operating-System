@@ -1,0 +1,359 @@
+[
+  {
+    "cycle": 0,
+    "natural": {
+      "heap_bytes": 8340224,
+      "documents": 5,
+      "nodes": 7163,
+      "jsEventListeners": 2176,
+      "attached": 711,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 520364032,
+      "private_bytes": 349908992
+    },
+    "runner": {
+      "working_set_bytes": 94339072,
+      "private_bytes": 77463552
+    },
+    "cpu_s": 2.625,
+    "threads": 9,
+    "handles": 559,
+    "http_connections": 3,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 31
+    },
+    "elapsed_s": 0.037879500072449446,
+    "renderer_task_s": 0.684241,
+    "after_gc": {
+      "heap_bytes": 5463420,
+      "documents": 2,
+      "nodes": 1325,
+      "jsEventListeners": 329,
+      "attached": 711,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      7115360,
+      7159341
+    ],
+    "python_gc_counts": [
+      448,
+      11,
+      9
+    ]
+  },
+  {
+    "cycle": 10,
+    "natural": {
+      "heap_bytes": 7670364,
+      "documents": 2,
+      "nodes": 1355,
+      "jsEventListeners": 2109,
+      "attached": 711,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 512548864,
+      "private_bytes": 338841600
+    },
+    "runner": {
+      "working_set_bytes": 94437376,
+      "private_bytes": 77541376
+    },
+    "cpu_s": 2.859375,
+    "threads": 9,
+    "handles": 565,
+    "http_connections": 3,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 31
+    },
+    "elapsed_s": 0.5453047000337392,
+    "renderer_task_s": 0.909522,
+    "after_gc": {
+      "heap_bytes": 5630296,
+      "documents": 2,
+      "nodes": 1325,
+      "jsEventListeners": 329,
+      "attached": 711,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      7010700,
+      7159341
+    ],
+    "python_gc_counts": [
+      3,
+      4,
+      10
+    ]
+  },
+  {
+    "cycle": 50,
+    "natural": {
+      "heap_bytes": 7104828,
+      "documents": 2,
+      "nodes": 1406,
+      "jsEventListeners": 5224,
+      "attached": 711,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 521007104,
+      "private_bytes": 347037696
+    },
+    "runner": {
+      "working_set_bytes": 94478336,
+      "private_bytes": 77541376
+    },
+    "cpu_s": 3.671875,
+    "threads": 9,
+    "handles": 572,
+    "http_connections": 2,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 31
+    },
+    "elapsed_s": 2.2132393000647426,
+    "renderer_task_s": 1.616091,
+    "after_gc": {
+      "heap_bytes": 5795196,
+      "documents": 2,
+      "nodes": 1325,
+      "jsEventListeners": 329,
+      "attached": 711,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      6740763,
+      7192731
+    ],
+    "python_gc_counts": [
+      357,
+      5,
+      0
+    ]
+  },
+  {
+    "cycle": 100,
+    "natural": {
+      "heap_bytes": 8488828,
+      "documents": 2,
+      "nodes": 1436,
+      "jsEventListeners": 6915,
+      "attached": 711,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 526753792,
+      "private_bytes": 353095680
+    },
+    "runner": {
+      "working_set_bytes": 94482432,
+      "private_bytes": 77541376
+    },
+    "cpu_s": 4.5625,
+    "threads": 9,
+    "handles": 582,
+    "http_connections": 2,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 31
+    },
+    "elapsed_s": 4.17655430000741,
+    "renderer_task_s": 2.481281,
+    "after_gc": {
+      "heap_bytes": 5915848,
+      "documents": 2,
+      "nodes": 1325,
+      "jsEventListeners": 329,
+      "attached": 711,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      6796089,
+      7192731
+    ],
+    "python_gc_counts": [
+      144,
+      11,
+      1
+    ]
+  },
+  {
+    "cycle": 250,
+    "natural": {
+      "heap_bytes": 8244924,
+      "documents": 2,
+      "nodes": 1532,
+      "jsEventListeners": 2071,
+      "attached": 720,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 559058944,
+      "private_bytes": 372699136
+    },
+    "runner": {
+      "working_set_bytes": 96018432,
+      "private_bytes": 79581184
+    },
+    "cpu_s": 7.78125,
+    "threads": 6,
+    "handles": 670,
+    "http_connections": 2,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 58
+    },
+    "elapsed_s": 11.21508440002799,
+    "renderer_task_s": 5.4165,
+    "after_gc": {
+      "heap_bytes": 6473416,
+      "documents": 2,
+      "nodes": 1341,
+      "jsEventListeners": 332,
+      "attached": 720,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      7461324,
+      7547328
+    ],
+    "python_gc_counts": [
+      173,
+      8,
+      6
+    ]
+  },
+  {
+    "cycle": 500,
+    "natural": {
+      "heap_bytes": 13864112,
+      "documents": 2,
+      "nodes": 1682,
+      "jsEventListeners": 11080,
+      "attached": 720,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 577032192,
+      "private_bytes": 387883008
+    },
+    "runner": {
+      "working_set_bytes": 97292288,
+      "private_bytes": 80392192
+    },
+    "cpu_s": 12.640625,
+    "threads": 6,
+    "handles": 776,
+    "http_connections": 2,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 86
+    },
+    "elapsed_s": 23.1185836000368,
+    "renderer_task_s": 10.466896,
+    "after_gc": {
+      "heap_bytes": 6991888,
+      "documents": 2,
+      "nodes": 1341,
+      "jsEventListeners": 332,
+      "attached": 720,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      8080144,
+      8292177
+    ],
+    "python_gc_counts": [
+      40,
+      3,
+      14
+    ]
+  },
+  {
+    "cycle": 1000,
+    "natural": {
+      "heap_bytes": 20909752,
+      "documents": 2,
+      "nodes": 5876,
+      "jsEventListeners": 4864,
+      "attached": 720,
+      "intervals": 1
+    },
+    "browser": {
+      "working_set_bytes": 588783616,
+      "private_bytes": 393539584
+    },
+    "runner": {
+      "working_set_bytes": 102174720,
+      "private_bytes": 85766144
+    },
+    "cpu_s": 23.875,
+    "threads": 6,
+    "handles": 1131,
+    "http_connections": 2,
+    "active_tasks": 6,
+    "active_transactions": 0,
+    "jobs": 0,
+    "requests": {
+      "document": 1,
+      "script": 15,
+      "stylesheet": 1,
+      "fetch": 169
+    },
+    "elapsed_s": 49.43476360000204,
+    "renderer_task_s": 21.389089,
+    "after_gc": {
+      "heap_bytes": 7297868,
+      "documents": 2,
+      "nodes": 1341,
+      "jsEventListeners": 332,
+      "attached": 720,
+      "intervals": 1
+    },
+    "python_traced_bytes": [
+      12093535,
+      12382593
+    ],
+    "python_gc_counts": [
+      357,
+      0,
+      30
+    ]
+  }
+]

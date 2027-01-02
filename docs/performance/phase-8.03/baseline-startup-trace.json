@@ -1,0 +1,328 @@
+{
+  "production": [
+    {
+      "name": "ParseHTML",
+      "ts_us": 0,
+      "dur_us": 1306
+    },
+    {
+      "name": "EvaluateScript",
+      "ts_us": 273,
+      "dur_us": 783
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 1593,
+      "dur_us": 4
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 1800,
+      "dur_us": 3
+    },
+    {
+      "name": "ParseAuthorStyleSheet",
+      "ts_us": 8809,
+      "dur_us": 591
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 9626,
+      "dur_us": 1067
+    },
+    {
+      "name": "Layout",
+      "ts_us": 10706,
+      "dur_us": 103
+    },
+    {
+      "name": "Paint",
+      "ts_us": 10963,
+      "dur_us": 39
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 37565,
+      "dur_us": 915
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 39149,
+      "dur_us": 7154
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 46338,
+      "dur_us": 19
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 46495,
+      "dur_us": 6975
+    },
+    {
+      "name": "Layout",
+      "ts_us": 53482,
+      "dur_us": 18177
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 71760,
+      "dur_us": 607
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 411744,
+      "dur_us": 91
+    },
+    {
+      "name": "Paint",
+      "ts_us": 412127,
+      "dur_us": 346
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 428183,
+      "dur_us": 72
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 460457,
+      "dur_us": 76
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 461327,
+      "dur_us": 35
+    },
+    {
+      "name": "firstContentfulPaint",
+      "ts_us": 477880,
+      "dur_us": 0
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 478466,
+      "dur_us": 108
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 495308,
+      "dur_us": 80
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 512026,
+      "dur_us": 108
+    }
+  ],
+  "development": [
+    {
+      "name": "ParseHTML",
+      "ts_us": 0,
+      "dur_us": 1518
+    },
+    {
+      "name": "EvaluateScript",
+      "ts_us": 628,
+      "dur_us": 708
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 1859,
+      "dur_us": 173
+    },
+    {
+      "name": "Layout",
+      "ts_us": 2041,
+      "dur_us": 81
+    },
+    {
+      "name": "Paint",
+      "ts_us": 2227,
+      "dur_us": 25
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 2743,
+      "dur_us": 7
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 2947,
+      "dur_us": 3
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 50029,
+      "dur_us": 79
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 50757,
+      "dur_us": 446
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 129393,
+      "dur_us": 571
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 130126,
+      "dur_us": 855
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 131252,
+      "dur_us": 34
+    },
+    {
+      "name": "Layout",
+      "ts_us": 131485,
+      "dur_us": 55
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 132132,
+      "dur_us": 12594
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 144755,
+      "dur_us": 16
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 145028,
+      "dur_us": 4966
+    },
+    {
+      "name": "Layout",
+      "ts_us": 150002,
+      "dur_us": 17077
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 176431,
+      "dur_us": 2094
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 411220,
+      "dur_us": 75
+    },
+    {
+      "name": "Paint",
+      "ts_us": 411539,
+      "dur_us": 361
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 413250,
+      "dur_us": 54
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 457235,
+      "dur_us": 81
+    },
+    {
+      "name": "firstContentfulPaint",
+      "ts_us": 462196,
+      "dur_us": 0
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 462596,
+      "dur_us": 105
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 479194,
+      "dur_us": 79
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 495830,
+      "dur_us": 83
+    }
+  ],
+  "control": [
+    {
+      "name": "ParseHTML",
+      "ts_us": 0,
+      "dur_us": 78
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 272,
+      "dur_us": 4
+    },
+    {
+      "name": "ParseHTML",
+      "ts_us": 482,
+      "dur_us": 3
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "ts_us": 657,
+      "dur_us": 137
+    },
+    {
+      "name": "Layout",
+      "ts_us": 998,
+      "dur_us": 5382
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 411467,
+      "dur_us": 96
+    },
+    {
+      "name": "Paint",
+      "ts_us": 411711,
+      "dur_us": 126
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 423155,
+      "dur_us": 72
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 454785,
+      "dur_us": 71
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 456425,
+      "dur_us": 59
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 651313,
+      "dur_us": 90
+    },
+    {
+      "name": "firstContentfulPaint",
+      "ts_us": 656237,
+      "dur_us": 0
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 656440,
+      "dur_us": 64
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 673233,
+      "dur_us": 65
+    },
+    {
+      "name": "FunctionCall",
+      "ts_us": 690000,
+      "dur_us": 136
+    }
+  ]
+}

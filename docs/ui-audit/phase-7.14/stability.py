@@ -24,11 +24,12 @@ def distribution(values):
         "n": len(values),
         "median": round(statistics.median(values), 2),
         "p95": round(sorted(values)[math.ceil(0.95 * len(values)) - 1], 2),
+        "min": round(min(values), 2),
         "max": round(max(values), 2),
     }
 
 
-def run(root):
+def run(root, cycles=50):
     from phase2 import StaticFiles, local_browser, new_chat, serve
     from phase6 import working_set
     from phase705 import button, fixture
@@ -36,6 +37,8 @@ def run(root):
     from phase712 import center, repair
     from playwright.sync_api import expect, sync_playwright
 
+    if cycles < 25:
+        raise ValueError("Use at least 25 cycles to compare listener retention")
     docs, app, _ = fixture(root)
     (docs / "plan.md").write_text("The Atlas audit deadline is Friday.", encoding="utf8")
     app.mount("/", StaticFiles(directory=FRONT / "dist", html=True))
@@ -114,7 +117,7 @@ def run(root):
             select_ms = []
             app_ready = []
             samples = {}
-            for n in range(1, 51):
+            for n in range(1, cycles + 1):
                 elapsed = p.evaluate("""async()=>{const b=document.querySelector('nav[aria-label="Applications"] button[aria-label="Files"]');
                     const at=performance.now();b.click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
                     return performance.now()-at}""")
@@ -124,12 +127,12 @@ def run(root):
                 app_ready.append(elapsed + 1000 * (time.perf_counter() - start))
                 button(p, "Desktop").click()
                 window_cycle()
-                if n in (1, 10, 25, 50):
+                if n in (1, 10, 25, 50, cycles):
                     samples[n] = census()
-            assert samples[50]["jsEventListeners"] <= samples[25]["jsEventListeners"] + 5
+            assert samples[cycles]["jsEventListeners"] <= samples[25]["jsEventListeners"] + 5
             result.update(
-                navigation_cycles=50,
-                window_cycles=50,
+                navigation_cycles=cycles,
+                window_cycles=cycles,
                 samples=samples,
                 select_to_paint_ms=distribution(select_ms),
                 warm_app_ready_ms=distribution(app_ready),

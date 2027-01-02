@@ -1,0 +1,24 @@
+{
+  "os_frontend_build": {
+    "exit": 0,
+    "seconds": 7.2
+  },
+  "llm-os/bridge_build": {
+    "exit": 0,
+    "seconds": 2.43
+  },
+  "frontend_unit_commands": {
+    "exit": 0,
+    "seconds": 0.82,
+    "passing_tests": [
+      "3"
+    ]
+  },
+  "frontend_unit_windows": {
+    "exit": 0,
+    "seconds": 0.81,
+    "passing_tests": [
+      "7"
+    ]
+  }
+}

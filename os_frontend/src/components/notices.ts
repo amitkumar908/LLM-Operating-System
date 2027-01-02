@@ -45,6 +45,7 @@ export class NoticeStore {
   private serial=0;
   private identities=new Set<string>();
   cursor=0;
+  onTerminalObserved?: (sequence:number)=>void;
   latest:Notice|null=null;
   private externalCursor=0;
   private inventoryReachable:boolean|null=null;
@@ -83,7 +84,7 @@ export class NoticeStore {
         if(row.seq<=cursor || seen.has(row.seq))return false;
         seen.add(row.seq);
         return true;
-      });
+      }).sort((a,b)=>a.seq-b.seq);
     };
     const fresh=[...unseen(feed.items,this.cursor),...unseen(feed.external,this.externalCursor)];
     this.cursor=Math.max(this.cursor,feed.cursor);

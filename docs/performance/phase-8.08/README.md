@@ -1,0 +1,18 @@
+# Document indexing and retrieval
+
+Each explicitly selected file is read through the workspace boundary, checked for sensitivity, hashed and compared with its stored version and chunk parameters. Unchanged files already skip chunk and FTS writes. Explicit rebuild has different semantics: it can remove unselected documents and intentionally regenerate the selected index. The desktop normally selects paths for incremental refresh. Keep both behaviors.
+
+The baseline full builds took 67, 612, 2,865 and 5,657 ms at 10, 100, 500 and 1,000 short documents. A single mixed instrumented build spent 136.7 ms in bounded file reads, 5.0 ms yielding chunks and 171.7 ms overall. The file boundary is mandatory. On an allowed 40-line setting and a 192-line dense document, the chunk routine took 4.588 ms median per changed file. It repeatedly joined a shrinking list of lines to discover the 3,000-character limit, then joined the selected lines again. Hypothesis: construct the requested span once, subtract the exact character cost of discarded lines and join the final accepted span only when necessary. Compare the same Unicode-aware line boundaries, overlap, citation spans and index results against the original. Time full changed-file transactions separately from the CPU loop.
+
+**Decision: retain.** At 40 lines, median chunk CPU time fell from 4.333 to 1.098 ms (74.7%). At eight lines it fell from 0.684 to 0.525 ms (23.2%). For the first trial the 40-line full transaction median went from 52.408 to 51.447 ms, but p95 increased from 60.725 to 68.083 ms. A second alternating trial reset the same document to the same initial version before each timed change. Across 30 pairs, transaction median was 52.540 → 48.792 ms (7.1%), p95 60.937 → 53.348 ms. The CPU change removes repeated string construction. Traversal, sensitivity scanning, source hashing, transaction ownership and FTS writes keep their existing paths.
+
+| Short documents | Isolated scopes | Build total before / after, ms | One changed file median, ms | Warm scoped lookup median, ms |
+|---:|---:|---:|---:|---:|
+| 10 | 1 | 67 / 44 | 12.32 / 8.05 | 2.66 / 2.92 |
+| 100 | 1 | 612 / 385 | 8.06 / 8.09 | 2.63 / 2.78 |
+| 500 | 4 | 2,865 / 1,612 | 12.56 / 8.42 | 2.34 / 2.91 |
+| 1,000 | 8 | 5,657 / 3,336 | 13.06 / 8.63 | 2.68 / 2.07 |
+
+These whole-fixture runs are sequential observations with host and filesystem variation. The short-document build difference cannot be attributed entirely to the chunk change. Each scope holds at most 125 documents and each transaction selects at most 32. A repeated selection with duplicate names changed zero documents. An explicit rebuild changed all 16 selected documents. The 5 ms loop probe under indexing observed 11.357 → 11.539 ms p95 lateness. The baseline mixed profile spent 3.96 ms inserting chunks including FTS triggers and 6.26 ms committing and closing. Timing scopes overlap.
+
+All 460 boundary checks matched the original, including Unicode, empty lines, overlap, maximum-length lines and overlong-line rejection. The original native/fallback fixture and both 48-query frozen rankings reproduced their complete paths, line spans and scores. At k=3, valid citations were 99/99 on development and 97/97 on confirmation. Frozen grounding retained the previously recorded miss IDs. Current byte checks invalidated a stale citation before reindexing and search stopped returning the removed document. Public citation identities and ranking have no dependency on the temporary strings removed by this change. [Scale and profile](final.json) · [Reset-pair experiment](parity.json) · [Ranking](quality-final.json) · [Grounding](checks-eval.json)

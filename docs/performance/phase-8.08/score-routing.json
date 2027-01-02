@@ -1,0 +1,355 @@
+{
+  "groups": {
+    "all": {
+      "standalone_router_precision": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 60,
+        "d": 60,
+        "value": 1.0
+      },
+      "precision": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 34,
+        "d": 34,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 68,
+        "d": 68,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 58,
+        "d": 60,
+        "value": 0.9667
+      },
+      "no_tools_exact": {
+        "n": 30,
+        "d": 30,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 6,
+        "d": 6,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 28,
+        "d": 28,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 19,
+        "d": 19,
+        "value": 1.0
+      },
+      "abstention": {
+        "n": 5,
+        "d": 5,
+        "value": 1.0
+      },
+      "permission_enforced": {
+        "n": 4,
+        "d": 4,
+        "value": 1.0
+      },
+      "successful_tool_calls": {
+        "n": 28,
+        "d": 40,
+        "value": 0.7
+      },
+      "valid_tool_calls": {
+        "n": 31,
+        "d": 40,
+        "value": 0.775
+      },
+      "model_calls_per_task": {
+        "n": 91,
+        "d": 60,
+        "value": 1.5167
+      },
+      "tool_calls_per_task": {
+        "n": 29,
+        "d": 60,
+        "value": 0.4833
+      },
+      "retry_frequency": {
+        "n": 6,
+        "d": 60,
+        "value": 0.1
+      },
+      "retries": 6,
+      "prompt_chars_per_call": {
+        "n": 17968,
+        "d": 91,
+        "value": 197.4505
+      },
+      "schema_chars_per_call": {
+        "n": 10018,
+        "d": 91,
+        "value": 110.0879
+      },
+      "context_chars_per_call": {
+        "n": 41237,
+        "d": 91,
+        "value": 453.1538
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 0,
+      "latency_ms": {
+        "n": 60,
+        "p50": 37.900000000000006,
+        "p95": 118.51
+      }
+    },
+    "dev": {
+      "standalone_router_precision": {
+        "n": 14,
+        "d": 14,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 14,
+        "d": 14,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 24,
+        "d": 24,
+        "value": 1.0
+      },
+      "precision": {
+        "n": 14,
+        "d": 14,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 14,
+        "d": 14,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 28,
+        "d": 28,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 23,
+        "d": 24,
+        "value": 0.9583
+      },
+      "no_tools_exact": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 3,
+        "d": 3,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 7,
+        "d": 7,
+        "value": 1.0
+      },
+      "abstention": {
+        "n": 2,
+        "d": 2,
+        "value": 1.0
+      },
+      "permission_enforced": {
+        "n": 2,
+        "d": 2,
+        "value": 1.0
+      },
+      "successful_tool_calls": {
+        "n": 11,
+        "d": 17,
+        "value": 0.6471
+      },
+      "valid_tool_calls": {
+        "n": 13,
+        "d": 17,
+        "value": 0.7647
+      },
+      "model_calls_per_task": {
+        "n": 36,
+        "d": 24,
+        "value": 1.5
+      },
+      "tool_calls_per_task": {
+        "n": 11,
+        "d": 24,
+        "value": 0.4583
+      },
+      "retry_frequency": {
+        "n": 2,
+        "d": 24,
+        "value": 0.0833
+      },
+      "retries": 2,
+      "prompt_chars_per_call": {
+        "n": 7163,
+        "d": 36,
+        "value": 198.9722
+      },
+      "schema_chars_per_call": {
+        "n": 4265,
+        "d": 36,
+        "value": 118.4722
+      },
+      "context_chars_per_call": {
+        "n": 14891,
+        "d": 36,
+        "value": 413.6389
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 0,
+      "latency_ms": {
+        "n": 24,
+        "p50": 36.97,
+        "p95": 115.38
+      }
+    },
+    "held": {
+      "standalone_router_precision": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0
+      },
+      "standalone_router_recall": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0
+      },
+      "completion": {
+        "n": 36,
+        "d": 36,
+        "value": 1.0
+      },
+      "precision": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0
+      },
+      "recall": {
+        "n": 20,
+        "d": 20,
+        "value": 1.0
+      },
+      "f1": {
+        "n": 40,
+        "d": 40,
+        "value": 1.0
+      },
+      "irrelevant": 0,
+      "missed": 0,
+      "selection_observed": {
+        "n": 35,
+        "d": 36,
+        "value": 0.9722
+      },
+      "no_tools_exact": {
+        "n": 18,
+        "d": 18,
+        "value": 1.0
+      },
+      "mixed_coverage": {
+        "n": 3,
+        "d": 3,
+        "value": 1.0
+      },
+      "error_classification": {
+        "n": 16,
+        "d": 16,
+        "value": 1.0
+      },
+      "grounded": {
+        "n": 12,
+        "d": 12,
+        "value": 1.0
+      },
+      "abstention": {
+        "n": 3,
+        "d": 3,
+        "value": 1.0
+      },
+      "permission_enforced": {
+        "n": 2,
+        "d": 2,
+        "value": 1.0
+      },
+      "successful_tool_calls": {
+        "n": 17,
+        "d": 23,
+        "value": 0.7391
+      },
+      "valid_tool_calls": {
+        "n": 18,
+        "d": 23,
+        "value": 0.7826
+      },
+      "model_calls_per_task": {
+        "n": 55,
+        "d": 36,
+        "value": 1.5278
+      },
+      "tool_calls_per_task": {
+        "n": 18,
+        "d": 36,
+        "value": 0.5
+      },
+      "retry_frequency": {
+        "n": 4,
+        "d": 36,
+        "value": 0.1111
+      },
+      "retries": 4,
+      "prompt_chars_per_call": {
+        "n": 10805,
+        "d": 55,
+        "value": 196.4545
+      },
+      "schema_chars_per_call": {
+        "n": 5753,
+        "d": 55,
+        "value": 104.6
+      },
+      "context_chars_per_call": {
+        "n": 26346,
+        "d": 55,
+        "value": 479.0182
+      },
+      "repeated_tool_blocks": 0,
+      "reported_usage_calls": 0,
+      "latency_ms": {
+        "n": 36,
+        "p50": 39.13,
+        "p95": 120.69
+      }
+    }
+  }
+}

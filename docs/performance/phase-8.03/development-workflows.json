@@ -1,0 +1,6784 @@
+{
+  "browser": "159.0.8154.113",
+  "samples": {
+    "history-50-open": {
+      "driver_ms": 211.76,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 4,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 19,
+          "ttfb": 18.199999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 10.300000071525574,
+          "ttfb": 9.400000095367432
+        },
+        {
+          "group": "other local",
+          "duration": 9.5,
+          "ttfb": 8.399999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 12.5,
+          "ttfb": 10.399999976158142
+        }
+      ],
+      "elements": 634,
+      "cdp_ms": {
+        "ScriptDuration": 71.239,
+        "LayoutDuration": 18.526,
+        "RecalcStyleDuration": 3.269,
+        "TaskDuration": 116.261
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [
+        50
+      ],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 13.6,
+          "p95": 13.6,
+          "min": 13.6,
+          "max": 13.6
+        },
+        "Icon": {
+          "n": 117,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 3.3,
+          "p95": 3.3,
+          "min": 3.3,
+          "max": 3.3
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 3,
+          "p95": 34.4,
+          "min": 1.8,
+          "max": 34.4
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.75,
+          "p95": 1.2,
+          "min": 0.3,
+          "max": 2.3
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 1
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.25,
+          "p95": 0.4,
+          "min": 0.1,
+          "max": 0.5
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "history-50-scroll": {
+      "driver_ms": 58.25,
+      "resources": [],
+      "elements": 635,
+      "cdp_ms": {
+        "ScriptDuration": 5.75,
+        "LayoutDuration": 0.596,
+        "RecalcStyleDuration": 0.307,
+        "TaskDuration": 26.248
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 1,
+          "median": 3.8,
+          "p95": 3.8,
+          "min": 3.8,
+          "max": 3.8
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "IconButton": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      }
+    },
+    "history-50-older": {
+      "driver_ms": 83.72,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 7.200000047683716,
+          "ttfb": 5.700000047683716
+        }
+      ],
+      "elements": 724,
+      "cdp_ms": {
+        "ScriptDuration": 27.528,
+        "LayoutDuration": 2.045,
+        "RecalcStyleDuration": 1.556,
+        "TaskDuration": 49.44
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 8.7,
+          "p95": 13.0,
+          "min": 4.4,
+          "max": 13.0
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 23,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 9,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "TranscriptMessage2": {
+          "n": 10,
+          "median": 0.7,
+          "p95": 1.2,
+          "min": 0.4,
+          "max": 1.2
+        },
+        "MessageBody": {
+          "n": 5,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 5,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.2,
+          "max": 0.3
+        }
+      },
+      "scroll": {
+        "top": 1977,
+        "height": 10100,
+        "viewport": 564
+      }
+    },
+    "history-50-typing": {
+      "driver_ms": 174.14,
+      "resources": [],
+      "elements": 724,
+      "cdp_ms": {
+        "ScriptDuration": 78.071,
+        "LayoutDuration": 3.844,
+        "RecalcStyleDuration": 2.192,
+        "TaskDuration": 126.979
+      },
+      "layout_count": 14,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 12,
+          "median": 5.2,
+          "p95": 5.7,
+          "min": 3.6,
+          "max": 5.7
+        },
+        "Evidence": {
+          "n": 12,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 48,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        }
+      }
+    },
+    "history-100-open": {
+      "driver_ms": 182.0,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 3.600000023841858,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 14.199999928474426,
+          "ttfb": 12.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 8,
+          "ttfb": 6.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 8.299999952316284,
+          "ttfb": 6.5
+        },
+        {
+          "group": "messages",
+          "duration": 10.799999952316284,
+          "ttfb": 8.599999904632568
+        }
+      ],
+      "elements": 634,
+      "cdp_ms": {
+        "ScriptDuration": 60.655,
+        "LayoutDuration": 6.699,
+        "RecalcStyleDuration": 2.552,
+        "TaskDuration": 90.057
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 14.3,
+          "p95": 14.3,
+          "min": 14.3,
+          "max": 14.3
+        },
+        "Icon": {
+          "n": 117,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 1.1
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.4,
+          "p95": 2.4,
+          "min": 2.4,
+          "max": 2.4
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 2.3,
+          "p95": 25.9,
+          "min": 1.7,
+          "max": 25.9
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.45,
+          "p95": 0.9,
+          "min": 0.2,
+          "max": 1.9
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "history-100-scroll": {
+      "driver_ms": 45.58,
+      "resources": [],
+      "elements": 635,
+      "cdp_ms": {
+        "ScriptDuration": 4.672,
+        "LayoutDuration": 0.351,
+        "RecalcStyleDuration": 0.182,
+        "TaskDuration": 15.355
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 1,
+          "median": 3.2,
+          "p95": 3.2,
+          "min": 3.2,
+          "max": 3.2
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "IconButton": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        }
+      }
+    },
+    "history-100-older": {
+      "driver_ms": 152.42,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 7.200000047683716,
+          "ttfb": 5.5
+        }
+      ],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 39.418,
+        "LayoutDuration": 3.201,
+        "RecalcStyleDuration": 2.226,
+        "TaskDuration": 63.87
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 11.7,
+          "p95": 19.8,
+          "min": 3.6,
+          "max": 19.8
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "Icon": {
+          "n": 68,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.4,
+          "p95": 0.6,
+          "min": 0.1,
+          "max": 0.7
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      },
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-100-typing": {
+      "driver_ms": 143.54,
+      "resources": [],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 70.801,
+        "LayoutDuration": 2.661,
+        "RecalcStyleDuration": 1.263,
+        "TaskDuration": 104.316
+      },
+      "layout_count": 14,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 12,
+          "median": 4.45,
+          "p95": 6.3,
+          "min": 3.9,
+          "max": 6.3
+        },
+        "Evidence": {
+          "n": 12,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 48,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "history-500-open": {
+      "driver_ms": 169.6,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 3.100000023841858,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 13.5,
+          "ttfb": 12.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 7.299999952316284,
+          "ttfb": 6
+        },
+        {
+          "group": "other local",
+          "duration": 6.199999928474426,
+          "ttfb": 4.699999928474426
+        },
+        {
+          "group": "messages",
+          "duration": 7,
+          "ttfb": 5.899999976158142
+        }
+      ],
+      "elements": 634,
+      "cdp_ms": {
+        "ScriptDuration": 40.231,
+        "LayoutDuration": 3.021,
+        "RecalcStyleDuration": 1.916,
+        "TaskDuration": 63.044
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 13,
+          "p95": 13,
+          "min": 13,
+          "max": 13
+        },
+        "Icon": {
+          "n": 117,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.4,
+          "p95": 2.4,
+          "min": 2.4,
+          "max": 2.4
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 2.2,
+          "p95": 12.7,
+          "min": 1.6,
+          "max": 12.7
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.2,
+          "p95": 0.5,
+          "min": 0,
+          "max": 0.6
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "history-500-scroll": {
+      "driver_ms": 49.7,
+      "resources": [],
+      "elements": 635,
+      "cdp_ms": {
+        "ScriptDuration": 1.967,
+        "LayoutDuration": 0.392,
+        "RecalcStyleDuration": 0.191,
+        "TaskDuration": 12.895
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "IconButton": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        }
+      }
+    },
+    "history-500-older": {
+      "driver_ms": 170.19,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 6.800000071525574,
+          "ttfb": 5.399999976158142
+        }
+      ],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 38.915,
+        "LayoutDuration": 2.738,
+        "RecalcStyleDuration": 1.52,
+        "TaskDuration": 61.737
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 13.35,
+          "p95": 23.6,
+          "min": 3.1,
+          "max": 23.6
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 68,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 1.3
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.4,
+          "p95": 0.8,
+          "min": 0.1,
+          "max": 1.3
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        }
+      },
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-500-typing": {
+      "driver_ms": 160.03,
+      "resources": [],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 74.536,
+        "LayoutDuration": 3.077,
+        "RecalcStyleDuration": 1.377,
+        "TaskDuration": 113.875
+      },
+      "layout_count": 14,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 12,
+          "median": 5.3,
+          "p95": 5.9,
+          "min": 4,
+          "max": 5.9
+        },
+        "Evidence": {
+          "n": 12,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 48,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "history-1000-open": {
+      "driver_ms": 166.08,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 3.5,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 12.899999976158142,
+          "ttfb": 11.5
+        },
+        {
+          "group": "other local",
+          "duration": 6.899999976158142,
+          "ttfb": 5.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.100000023841858,
+          "ttfb": 4.100000023841858
+        },
+        {
+          "group": "messages",
+          "duration": 8,
+          "ttfb": 6.600000023841858
+        }
+      ],
+      "elements": 634,
+      "cdp_ms": {
+        "ScriptDuration": 57.136,
+        "LayoutDuration": 5.269,
+        "RecalcStyleDuration": 2.746,
+        "TaskDuration": 82.793
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 16.1,
+          "p95": 16.1,
+          "min": 16.1,
+          "max": 16.1
+        },
+        "Icon": {
+          "n": 117,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.5,
+          "p95": 2.5,
+          "min": 2.5,
+          "max": 2.5
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 2.3,
+          "p95": 22.6,
+          "min": 1.4,
+          "max": 22.6
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.45,
+          "p95": 0.8,
+          "min": 0.2,
+          "max": 0.8
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "history-1000-scroll": {
+      "driver_ms": 51.12,
+      "resources": [],
+      "elements": 635,
+      "cdp_ms": {
+        "ScriptDuration": 4.393,
+        "LayoutDuration": 0.345,
+        "RecalcStyleDuration": 0.195,
+        "TaskDuration": 14.744
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 1,
+          "median": 2.9,
+          "p95": 2.9,
+          "min": 2.9,
+          "max": 2.9
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "IconButton": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        }
+      }
+    },
+    "history-1000-older": {
+      "driver_ms": 174.28,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 8.600000023841858,
+          "ttfb": 7.300000071525574
+        }
+      ],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 35.259,
+        "LayoutDuration": 2.868,
+        "RecalcStyleDuration": 2.118,
+        "TaskDuration": 58.287
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 11.7,
+          "p95": 20.7,
+          "min": 2.7,
+          "max": 20.7
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 68,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.8
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        }
+      },
+      "scroll": {
+        "top": 8577,
+        "height": 17228,
+        "viewport": 564
+      }
+    },
+    "history-1000-typing": {
+      "driver_ms": 126.28,
+      "resources": [],
+      "elements": 995,
+      "cdp_ms": {
+        "ScriptDuration": 51.992,
+        "LayoutDuration": 2.54,
+        "RecalcStyleDuration": 1.198,
+        "TaskDuration": 89.234
+      },
+      "layout_count": 14,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 12,
+          "median": 4.65,
+          "p95": 5.6,
+          "min": 0.4,
+          "max": 5.6
+        },
+        "Evidence": {
+          "n": 12,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 48,
+          "median": 0.0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "return-previous-conversation": {
+      "driver_ms": 151.06,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 2.899999976158142,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 12.5,
+          "ttfb": 10.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 6.700000047683716,
+          "ttfb": 5.5
+        },
+        {
+          "group": "other local",
+          "duration": 6,
+          "ttfb": 4.899999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 7.5,
+          "ttfb": 6.300000071525574
+        }
+      ],
+      "elements": 634,
+      "cdp_ms": {
+        "ScriptDuration": 24.831,
+        "LayoutDuration": 5.822,
+        "RecalcStyleDuration": 3.107,
+        "TaskDuration": 51.323
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "Icon": {
+          "n": 117,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 0.6,
+          "p95": 8.2,
+          "min": 0.2,
+          "max": 8.2
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "MessageBody": {
+          "n": 20,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "new-message": {
+      "driver_ms": 184.69,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 25.300000071525574,
+          "ttfb": 23.800000071525574
+        },
+        {
+          "group": "other local",
+          "duration": 8.799999952316284,
+          "ttfb": 7.299999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 7.700000047683716,
+          "ttfb": 6.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 5.600000023841858,
+          "ttfb": 4.399999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 7.900000095367432,
+          "ttfb": 6.599999904632568
+        }
+      ],
+      "elements": 668,
+      "cdp_ms": {
+        "ScriptDuration": 52.753,
+        "LayoutDuration": 18.106,
+        "RecalcStyleDuration": 1.624,
+        "TaskDuration": 101.356
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 6,
+          "median": 3.75,
+          "p95": 15.4,
+          "min": 3.6,
+          "max": 15.4
+        },
+        "Evidence": {
+          "n": 6,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 88,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 33,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "TranscriptMessage2": {
+          "n": 42,
+          "median": 0.25,
+          "p95": 0.4,
+          "min": 0.1,
+          "max": 2.5
+        },
+        "CopyText": {
+          "n": 22,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "MessageBody": {
+          "n": 1,
+          "median": 2.2,
+          "p95": 2.2,
+          "min": 2.2,
+          "max": 2.2
+        }
+      }
+    },
+    "create-1": {
+      "driver_ms": 286.49,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 12.300000071525574,
+          "ttfb": 10.800000071525574
+        },
+        {
+          "group": "other local",
+          "duration": 1.7999999523162842,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 11.799999952316284,
+          "ttfb": 10.200000047683716
+        },
+        {
+          "group": "messages",
+          "duration": 5.800000071525574,
+          "ttfb": 4.5
+        }
+      ],
+      "elements": 280,
+      "cdp_ms": {
+        "ScriptDuration": 55.828,
+        "LayoutDuration": 7.745,
+        "RecalcStyleDuration": 10.854,
+        "TaskDuration": 118.018
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 2,
+          "median": 19.9,
+          "p95": 24.6,
+          "min": 15.2,
+          "max": 24.6
+        },
+        "Icon": {
+          "n": 164,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 2,
+          "median": 0.95,
+          "p95": 1.1,
+          "min": 0.8,
+          "max": 1.1
+        },
+        "IconButton": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 2,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 2,
+          "median": 7.4,
+          "p95": 12.6,
+          "min": 2.2,
+          "max": 12.6
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 2,
+          "p95": 12.4,
+          "min": 1.5,
+          "max": 12.4
+        },
+        "TranscriptMessage2": {
+          "n": 40,
+          "median": 0.2,
+          "p95": 0.4,
+          "min": 0.1,
+          "max": 0.4
+        },
+        "CopyText": {
+          "n": 20,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "palette-files-1": {
+      "driver_ms": 1301.16,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 35.39999997615814,
+          "ttfb": 33.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 1.2000000476837158,
+          "ttfb": 0.5
+        },
+        {
+          "group": "other local",
+          "duration": 12,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 10.400000095367432,
+          "ttfb": 8.700000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 11.399999976158142,
+          "ttfb": 10.399999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 15.099999904632568,
+          "ttfb": 13.199999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 17.5,
+          "ttfb": 15.700000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 20.800000071525574,
+          "ttfb": 20
+        },
+        {
+          "group": "other local",
+          "duration": 51.10000002384186,
+          "ttfb": 49.89999997615814
+        },
+        {
+          "group": "other local",
+          "duration": 53,
+          "ttfb": 52.299999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 56.89999997615814,
+          "ttfb": 55.60000002384186
+        },
+        {
+          "group": "other local",
+          "duration": 14.299999952316284,
+          "ttfb": 13.200000047683716
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 1.5,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 17.299999952316284,
+          "ttfb": 16.600000023841858
+        }
+      ],
+      "elements": 359,
+      "cdp_ms": {
+        "ScriptDuration": 94.751,
+        "LayoutDuration": 31.188,
+        "RecalcStyleDuration": 8.051,
+        "TaskDuration": 180.546
+      },
+      "layout_count": 10,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 2,
+          "median": 11.65,
+          "p95": 13.4,
+          "min": 9.9,
+          "max": 13.4
+        },
+        "Icon": {
+          "n": 133,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "IconButton": {
+          "n": 31,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 2,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 1.4,
+          "p95": 1.7,
+          "min": 1.3,
+          "max": 1.7
+        },
+        "ApplicationLauncher": {
+          "n": 3,
+          "median": 3.1,
+          "p95": 6.7,
+          "min": 0.2,
+          "max": 6.7
+        },
+        "LoadingIndicator": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 5.7,
+          "p95": 5.7,
+          "min": 5.7,
+          "max": 5.7
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 3.3,
+          "p95": 3.3,
+          "min": 3.3,
+          "max": 3.3
+        },
+        "Window": {
+          "n": 2,
+          "median": 2.15,
+          "p95": 2.9,
+          "min": 1.4,
+          "max": 2.9
+        },
+        "Content2": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "FilesOnDemand": {
+          "n": 2,
+          "median": 1.45,
+          "p95": 2.6,
+          "min": 0.3,
+          "max": 2.6
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 2.5,
+          "p95": 16.3,
+          "min": 1.3,
+          "max": 16.3
+        }
+      }
+    },
+    "move-1": {
+      "driver_ms": 198.82,
+      "resources": [],
+      "elements": 359,
+      "cdp_ms": {
+        "ScriptDuration": 22.828,
+        "LayoutDuration": 0.814,
+        "RecalcStyleDuration": 0.357,
+        "TaskDuration": 45.844
+      },
+      "layout_count": 8,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 8,
+          "median": 1.2,
+          "p95": 1.4,
+          "min": 0.9,
+          "max": 1.4
+        },
+        "IconButton": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 8,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        }
+      }
+    },
+    "resize-1": {
+      "driver_ms": 186.33,
+      "resources": [],
+      "elements": 359,
+      "cdp_ms": {
+        "ScriptDuration": 20.701,
+        "LayoutDuration": 2.464,
+        "RecalcStyleDuration": 0.388,
+        "TaskDuration": 47.574
+      },
+      "layout_count": 8,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 8,
+          "median": 1.15,
+          "p95": 1.3,
+          "min": 0.8,
+          "max": 1.3
+        },
+        "IconButton": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 40,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 8,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        }
+      }
+    },
+    "Snap left-1": {
+      "driver_ms": 53.27,
+      "resources": [],
+      "elements": 358,
+      "cdp_ms": {
+        "ScriptDuration": 3.627,
+        "LayoutDuration": 0.388,
+        "RecalcStyleDuration": 0.41,
+        "TaskDuration": 12.128
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Maximize-1": {
+      "driver_ms": 52.77,
+      "resources": [],
+      "elements": 358,
+      "cdp_ms": {
+        "ScriptDuration": 2.512,
+        "LayoutDuration": 0.298,
+        "RecalcStyleDuration": 0.249,
+        "TaskDuration": 11.545
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "minimize-1": {
+      "driver_ms": 51.47,
+      "resources": [],
+      "elements": 358,
+      "cdp_ms": {
+        "ScriptDuration": 3.121,
+        "LayoutDuration": 0.059,
+        "RecalcStyleDuration": 0.404,
+        "TaskDuration": 10.728
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "WindowManager": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "Window": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "restore-1": {
+      "driver_ms": 50.85,
+      "resources": [],
+      "elements": 358,
+      "cdp_ms": {
+        "ScriptDuration": 2.755,
+        "LayoutDuration": 0.566,
+        "RecalcStyleDuration": 0.904,
+        "TaskDuration": 12.283
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "WindowManager": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Window": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "palette-1": {
+      "driver_ms": 63.5,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 6.400000095367432,
+          "ttfb": 4.900000095367432
+        }
+      ],
+      "elements": 378,
+      "cdp_ms": {
+        "ScriptDuration": 24.322,
+        "LayoutDuration": 1.607,
+        "RecalcStyleDuration": 2.532,
+        "TaskDuration": 39.512
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Icon": {
+          "n": 69,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 14,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "AppShell": {
+          "n": 1,
+          "median": 17.7,
+          "p95": 17.7,
+          "min": 17.7,
+          "max": 17.7
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 4.5,
+          "p95": 4.5,
+          "min": 4.5,
+          "max": 4.5
+        }
+      }
+    },
+    "notification-center-1": {
+      "driver_ms": 442.3,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 19.399999976158142,
+          "ttfb": 17.899999976158142
+        }
+      ],
+      "elements": 313,
+      "cdp_ms": {
+        "ScriptDuration": 21.86,
+        "LayoutDuration": 0.509,
+        "RecalcStyleDuration": 1.629,
+        "TaskDuration": 37.663
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 15.1,
+          "p95": 15.1,
+          "min": 15.1,
+          "max": 15.1
+        },
+        "Icon": {
+          "n": 54,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "IconButton": {
+          "n": 11,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1.6,
+          "p95": 1.6,
+          "min": 1.6,
+          "max": 1.6
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "NotificationCenter": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Dialog": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        }
+      }
+    },
+    "create-2": {
+      "driver_ms": 254.86,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 14.799999952316284,
+          "ttfb": 13.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 1.7999999523162842,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 12.600000023841858,
+          "ttfb": 10.899999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 5.799999952316284,
+          "ttfb": 4.600000023841858
+        }
+      ],
+      "elements": 318,
+      "cdp_ms": {
+        "ScriptDuration": 46.76,
+        "LayoutDuration": 2.387,
+        "RecalcStyleDuration": 4.848,
+        "TaskDuration": 82.106
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 2,
+          "median": 17.55,
+          "p95": 18.4,
+          "min": 16.7,
+          "max": 18.4
+        },
+        "Icon": {
+          "n": 114,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 2,
+          "median": 1.05,
+          "p95": 1.2,
+          "min": 0.9,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 24,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 2,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 2,
+          "median": 2.0,
+          "p95": 2.3,
+          "min": 1.7,
+          "max": 2.3
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 1.5,
+          "p95": 2.2,
+          "min": 1.1,
+          "max": 2.2
+        },
+        "DesktopTools": {
+          "n": 2,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "Desktop": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 2,
+          "median": 0.75,
+          "p95": 0.8,
+          "min": 0.7,
+          "max": 0.8
+        },
+        "ChatBar": {
+          "n": 2,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "ApplicationLauncher": {
+          "n": 2,
+          "median": 0.25,
+          "p95": 0.3,
+          "min": 0.2,
+          "max": 0.3
+        }
+      }
+    },
+    "palette-files-2": {
+      "driver_ms": 168.46,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 8.399999976158142,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 17.700000047683716,
+          "ttfb": 16.5
+        }
+      ],
+      "elements": 367,
+      "cdp_ms": {
+        "ScriptDuration": 51.342,
+        "LayoutDuration": 2.477,
+        "RecalcStyleDuration": 4.129,
+        "TaskDuration": 83.91
+      },
+      "layout_count": 7,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 2,
+          "median": 14.55,
+          "p95": 15.6,
+          "min": 13.5,
+          "max": 15.6
+        },
+        "Icon": {
+          "n": 135,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "IconButton": {
+          "n": 28,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 2,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 1.1,
+          "p95": 1.3,
+          "min": 1,
+          "max": 1.3
+        },
+        "DesktopTools": {
+          "n": 2,
+          "median": 2.1,
+          "p95": 3.4,
+          "min": 0.8,
+          "max": 3.4
+        },
+        "Desktop": {
+          "n": 2,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 2,
+          "median": 1.2,
+          "p95": 2.4,
+          "min": 0,
+          "max": 2.4
+        },
+        "Taskbar": {
+          "n": 2,
+          "median": 0.6,
+          "p95": 0.7,
+          "min": 0.5,
+          "max": 0.7
+        },
+        "ChatBar": {
+          "n": 2,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 3,
+          "median": 2.6,
+          "p95": 3.6,
+          "min": 0.2,
+          "max": 3.6
+        },
+        "Window": {
+          "n": 1,
+          "median": 2.4,
+          "p95": 2.4,
+          "min": 2.4,
+          "max": 2.4
+        },
+        "Content2": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.8,
+          "p95": 3.4,
+          "min": 1.3,
+          "max": 3.4
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "move-2": {
+      "driver_ms": 200.67,
+      "resources": [],
+      "elements": 367,
+      "cdp_ms": {
+        "ScriptDuration": 18.068,
+        "LayoutDuration": 0.75,
+        "RecalcStyleDuration": 0.309,
+        "TaskDuration": 39.201
+      },
+      "layout_count": 8,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 8,
+          "median": 0.9,
+          "p95": 1.2,
+          "min": 0.7,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 40,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 8,
+          "median": 0.15,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      }
+    },
+    "resize-2": {
+      "driver_ms": 197.78,
+      "resources": [],
+      "elements": 367,
+      "cdp_ms": {
+        "ScriptDuration": 18.462,
+        "LayoutDuration": 2.226,
+        "RecalcStyleDuration": 0.361,
+        "TaskDuration": 42.559
+      },
+      "layout_count": 8,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 8,
+          "median": 0.9,
+          "p95": 1.2,
+          "min": 0.8,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 40,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 40,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 8,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        }
+      }
+    },
+    "Snap left-2": {
+      "driver_ms": 51.02,
+      "resources": [],
+      "elements": 366,
+      "cdp_ms": {
+        "ScriptDuration": 3.064,
+        "LayoutDuration": 0.236,
+        "RecalcStyleDuration": 0.225,
+        "TaskDuration": 10.76
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "Maximize-2": {
+      "driver_ms": 53.08,
+      "resources": [],
+      "elements": 366,
+      "cdp_ms": {
+        "ScriptDuration": 3.396,
+        "LayoutDuration": 0.431,
+        "RecalcStyleDuration": 0.239,
+        "TaskDuration": 11.615
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Window": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "minimize-2": {
+      "driver_ms": 53.01,
+      "resources": [],
+      "elements": 366,
+      "cdp_ms": {
+        "ScriptDuration": 3.185,
+        "LayoutDuration": 0.058,
+        "RecalcStyleDuration": 0.37,
+        "TaskDuration": 11.62
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "WindowManager": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Window": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "restore-2": {
+      "driver_ms": 69.91,
+      "resources": [],
+      "elements": 366,
+      "cdp_ms": {
+        "ScriptDuration": 3.154,
+        "LayoutDuration": 0.969,
+        "RecalcStyleDuration": 0.758,
+        "TaskDuration": 13.849
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "WindowManager": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Window": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Task2": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "palette-2": {
+      "driver_ms": 80.81,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 5.899999976158142,
+          "ttfb": 4.600000023841858
+        }
+      ],
+      "elements": 388,
+      "cdp_ms": {
+        "ScriptDuration": 21.15,
+        "LayoutDuration": 0.448,
+        "RecalcStyleDuration": 1.54,
+        "TaskDuration": 35.222
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 1.15,
+          "p95": 1.3,
+          "min": 1,
+          "max": 1.3
+        },
+        "Icon": {
+          "n": 71,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 14,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "AppShell": {
+          "n": 1,
+          "median": 15.7,
+          "p95": 15.7,
+          "min": 15.7,
+          "max": 15.7
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 3.6,
+          "p95": 3.6,
+          "min": 3.6,
+          "max": 3.6
+        }
+      }
+    },
+    "notification-center-2": {
+      "driver_ms": 63.74,
+      "resources": [],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 16.008,
+        "LayoutDuration": 0.101,
+        "RecalcStyleDuration": 1.29,
+        "TaskDuration": 22.771
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 12.5,
+          "p95": 12.5,
+          "min": 12.5,
+          "max": 12.5
+        },
+        "Icon": {
+          "n": 56,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "IconButton": {
+          "n": 11,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "NotificationCenter": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Dialog": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "folder-50-open": {
+      "driver_ms": 120.68,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 21.5,
+          "ttfb": 20
+        }
+      ],
+      "elements": 762,
+      "cdp_ms": {
+        "ScriptDuration": 40.529,
+        "LayoutDuration": 2.855,
+        "RecalcStyleDuration": 1.579,
+        "TaskDuration": 63.146
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 5,
+          "median": 3.3,
+          "p95": 25,
+          "min": 1.9,
+          "max": 25
+        },
+        "Icon": {
+          "n": 62,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-50-search": {
+      "driver_ms": 421.06,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 10.5,
+          "ttfb": 9.199999928474426
+        }
+      ],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 15.741,
+        "LayoutDuration": 1.259,
+        "RecalcStyleDuration": 0.606,
+        "TaskDuration": 35.939
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 5,
+          "median": 2,
+          "p95": 2.2,
+          "min": 1.4,
+          "max": 2.2
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "folder-50-select": {
+      "driver_ms": 38.08,
+      "resources": [],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 3.863,
+        "LayoutDuration": 0.17,
+        "RecalcStyleDuration": 0.153,
+        "TaskDuration": 8.755
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 1,
+          "median": 2.8,
+          "p95": 2.8,
+          "min": 2.8,
+          "max": 2.8
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "folder-50-preview": {
+      "driver_ms": 155.0,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 10.100000023841858,
+          "ttfb": 8.700000047683716
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 1,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.899999976158142,
+          "ttfb": 10.299999952316284
+        }
+      ],
+      "elements": 302,
+      "cdp_ms": {
+        "ScriptDuration": 13.249,
+        "LayoutDuration": 3.83,
+        "RecalcStyleDuration": 1.114,
+        "TaskDuration": 29.96
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 2,
+          "p95": 2.2,
+          "min": 2,
+          "max": 2.2
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilePreview": {
+          "n": 2,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        }
+      }
+    },
+    "folder-50-breadcrumb": {
+      "driver_ms": 84.85,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 15.199999928474426,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 17,
+          "ttfb": 15.600000023841858
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 13.700000047683716,
+          "ttfb": 11.5
+        }
+      ],
+      "elements": 347,
+      "cdp_ms": {
+        "ScriptDuration": 11.158,
+        "LayoutDuration": 0.843,
+        "RecalcStyleDuration": 1.089,
+        "TaskDuration": 23.829
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 2.4,
+          "p95": 3.5,
+          "min": 0.9,
+          "max": 3.5
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        }
+      }
+    },
+    "folder-50-reopen": {
+      "driver_ms": 137.02,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 23.699999928474426,
+          "ttfb": 22.299999952316284
+        }
+      ],
+      "elements": 762,
+      "cdp_ms": {
+        "ScriptDuration": 53.333,
+        "LayoutDuration": 3.937,
+        "RecalcStyleDuration": 2.194,
+        "TaskDuration": 77.117
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 4,
+          "median": 3.1,
+          "p95": 37.4,
+          "min": 1.8,
+          "max": 37.4
+        },
+        "Icon": {
+          "n": 58,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-500-open": {
+      "driver_ms": 203.37,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 70,
+          "ttfb": 68.39999997615814
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 54.888,
+        "LayoutDuration": 4.345,
+        "RecalcStyleDuration": 2.286,
+        "TaskDuration": 83.543
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 5,
+          "median": 4.1,
+          "p95": 36.3,
+          "min": 2.2,
+          "max": 36.3
+        },
+        "Icon": {
+          "n": 62,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        }
+      }
+    },
+    "folder-500-page": {
+      "driver_ms": 217.39,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 87.20000004768372,
+          "ttfb": 85.70000004768372
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 73.579,
+        "LayoutDuration": 3.992,
+        "RecalcStyleDuration": 2.304,
+        "TaskDuration": 106.958
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 28.8,
+          "p95": 32.7,
+          "min": 2.1,
+          "max": 32.7
+        },
+        "Icon": {
+          "n": 100,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-500-search": {
+      "driver_ms": 402.97,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 26.700000047683716,
+          "ttfb": 25.100000023841858
+        }
+      ],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 15.329,
+        "LayoutDuration": 1.213,
+        "RecalcStyleDuration": 0.509,
+        "TaskDuration": 33.141
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 5,
+          "median": 2,
+          "p95": 2.2,
+          "min": 1.6,
+          "max": 2.2
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "folder-500-select": {
+      "driver_ms": 39.91,
+      "resources": [],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 3.022,
+        "LayoutDuration": 0.139,
+        "RecalcStyleDuration": 0.2,
+        "TaskDuration": 7.271
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 1,
+          "median": 2.1,
+          "p95": 2.1,
+          "min": 2.1,
+          "max": 2.1
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "folder-500-preview": {
+      "driver_ms": 141.06,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 8.900000095367432,
+          "ttfb": 7.299999952316284
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 0.7999999523162842,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 7.799999952316284,
+          "ttfb": 6.300000071525574
+        }
+      ],
+      "elements": 302,
+      "cdp_ms": {
+        "ScriptDuration": 10.495,
+        "LayoutDuration": 0.768,
+        "RecalcStyleDuration": 0.435,
+        "TaskDuration": 21.179
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 1.7,
+          "p95": 2.1,
+          "min": 1,
+          "max": 2.1
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "FilePreview": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.7
+        }
+      }
+    },
+    "folder-500-breadcrumb": {
+      "driver_ms": 83.3,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 15,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 14.199999928474426,
+          "ttfb": 12.899999976158142
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.899999976158142,
+          "ttfb": 10.5
+        }
+      ],
+      "elements": 347,
+      "cdp_ms": {
+        "ScriptDuration": 13.431,
+        "LayoutDuration": 1.087,
+        "RecalcStyleDuration": 0.828,
+        "TaskDuration": 26.704
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 2.8,
+          "p95": 4.6,
+          "min": 1,
+          "max": 4.6
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-500-reopen": {
+      "driver_ms": 171.55,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 67.90000009536743,
+          "ttfb": 66.5
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 41.616,
+        "LayoutDuration": 3.44,
+        "RecalcStyleDuration": 1.967,
+        "TaskDuration": 64.699
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 4,
+          "median": 2.95,
+          "p95": 27.2,
+          "min": 1.7,
+          "max": 27.2
+        },
+        "Icon": {
+          "n": 58,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-1000-open": {
+      "driver_ms": 312.34,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 185,
+          "ttfb": 183.29999995231628
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 59.742,
+        "LayoutDuration": 2.264,
+        "RecalcStyleDuration": 1.928,
+        "TaskDuration": 82.938
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 4,
+          "median": 4.2,
+          "p95": 41,
+          "min": 2.2,
+          "max": 41
+        },
+        "Icon": {
+          "n": 58,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.4
+        }
+      }
+    },
+    "folder-1000-page": {
+      "driver_ms": 285.07,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 159.10000002384186,
+          "ttfb": 157.5
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 73.947,
+        "LayoutDuration": 4.504,
+        "RecalcStyleDuration": 2.213,
+        "TaskDuration": 111.915
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 22.2,
+          "p95": 39.8,
+          "min": 2.1,
+          "max": 39.8
+        },
+        "Icon": {
+          "n": 100,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.3
+        }
+      }
+    },
+    "folder-1000-search": {
+      "driver_ms": 417.17,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 74.30000007152557,
+          "ttfb": 72.5
+        }
+      ],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 18.345,
+        "LayoutDuration": 1.284,
+        "RecalcStyleDuration": 0.486,
+        "TaskDuration": 38.702
+      },
+      "layout_count": 6,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 5,
+          "median": 2.2,
+          "p95": 2.3,
+          "min": 1.9,
+          "max": 2.3
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "folder-1000-select": {
+      "driver_ms": 40.09,
+      "resources": [],
+      "elements": 323,
+      "cdp_ms": {
+        "ScriptDuration": 3.019,
+        "LayoutDuration": 0.134,
+        "RecalcStyleDuration": 0.165,
+        "TaskDuration": 7.7
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 1,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "folder-1000-preview": {
+      "driver_ms": 155.55,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 9.100000023841858,
+          "ttfb": 7.800000071525574
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 0.7999999523162842,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 8.299999952316284,
+          "ttfb": 6.800000071525574
+        }
+      ],
+      "elements": 302,
+      "cdp_ms": {
+        "ScriptDuration": 11.287,
+        "LayoutDuration": 1.064,
+        "RecalcStyleDuration": 0.513,
+        "TaskDuration": 23.102
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 2,
+          "p95": 2.1,
+          "min": 1.4,
+          "max": 2.1
+        },
+        "Icon": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilePreview": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.7
+        }
+      }
+    },
+    "folder-1000-breadcrumb": {
+      "driver_ms": 89.03,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 16.09999990463257,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 14.799999952316284,
+          "ttfb": 13.399999976158142
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 12.600000023841858,
+          "ttfb": 11
+        }
+      ],
+      "elements": 347,
+      "cdp_ms": {
+        "ScriptDuration": 11.79,
+        "LayoutDuration": 0.996,
+        "RecalcStyleDuration": 0.718,
+        "TaskDuration": 23.455
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 3,
+          "median": 2.7,
+          "p95": 3.9,
+          "min": 0.9,
+          "max": 3.9
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 4,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      }
+    },
+    "folder-1000-reopen": {
+      "driver_ms": 272.38,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 120.19999992847443,
+          "ttfb": 118.69999992847443
+        }
+      ],
+      "elements": 766,
+      "cdp_ms": {
+        "ScriptDuration": 42.754,
+        "LayoutDuration": 2.219,
+        "RecalcStyleDuration": 1.762,
+        "TaskDuration": 82.076
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 4,
+          "median": 2.95,
+          "p95": 27.8,
+          "min": 1.9,
+          "max": 27.8
+        },
+        "Icon": {
+          "n": 58,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        }
+      }
+    },
+    "index-search": {
+      "driver_ms": 409.77,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 9.800000071525574,
+          "ttfb": 8.100000023841858
+        }
+      ],
+      "elements": 310,
+      "cdp_ms": {
+        "ScriptDuration": 17.07,
+        "LayoutDuration": 2.929,
+        "RecalcStyleDuration": 0.696,
+        "TaskDuration": 36.792
+      },
+      "layout_count": 8,
+      "long_tasks_ms": [],
+      "components": {
+        "FileViewer": {
+          "n": 7,
+          "median": 1.2,
+          "p95": 3,
+          "min": 0.9,
+          "max": 3
+        },
+        "Icon": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0.1,
+          "max": 0.2
+        }
+      }
+    },
+    "evidence-1": {
+      "driver_ms": 152.23,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 8.5,
+          "ttfb": 7.100000023841858
+        }
+      ],
+      "elements": 458,
+      "cdp_ms": {
+        "ScriptDuration": 5.62,
+        "LayoutDuration": 2.372,
+        "RecalcStyleDuration": 2.661,
+        "TaskDuration": 19.104
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Citations": {
+          "n": 1,
+          "median": 2.3,
+          "p95": 2.3,
+          "min": 2.3,
+          "max": 2.3
+        },
+        "CitationLink": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Icon": {
+          "n": 7,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "EvidencePanel": {
+          "n": 1,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "IconButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "citation-files-1": {
+      "driver_ms": 203.31,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 10.399999976158142,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 12.199999928474426,
+          "ttfb": 10.699999928474426
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 2.100000023841858,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.899999976158142,
+          "ttfb": 10.100000023841858
+        }
+      ],
+      "elements": 346,
+      "cdp_ms": {
+        "ScriptDuration": 31.566,
+        "LayoutDuration": 2.989,
+        "RecalcStyleDuration": 1.853,
+        "TaskDuration": 52.408
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 15.5,
+          "p95": 15.5,
+          "min": 15.5,
+          "max": 15.5
+        },
+        "Icon": {
+          "n": 65,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 11,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 3.2,
+          "p95": 3.2,
+          "min": 3.2,
+          "max": 3.2
+        },
+        "SavedRuns": {
+          "n": 2,
+          "median": 3.05,
+          "p95": 3.1,
+          "min": 3,
+          "max": 3.1
+        },
+        "TranscriptMessage2": {
+          "n": 2,
+          "median": 0.35,
+          "p95": 0.5,
+          "min": 0.2,
+          "max": 0.5
+        },
+        "CopyText": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.45,
+          "p95": 0.5,
+          "min": 0.4,
+          "max": 0.5
+        },
+        "Citations": {
+          "n": 2,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "CitationLink": {
+          "n": 2,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 2.6,
+          "p95": 2.6,
+          "min": 2.6,
+          "max": 2.6
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.8,
+          "p95": 2.5,
+          "min": 1.3,
+          "max": 2.5
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilePreview": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.7
+        }
+      }
+    },
+    "return-assistant-1": {
+      "driver_ms": 67.12,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 11.300000071525574,
+          "ttfb": 9.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 9.800000071525574,
+          "ttfb": 8.5
+        }
+      ],
+      "elements": 388,
+      "cdp_ms": {
+        "ScriptDuration": 22.387,
+        "LayoutDuration": 0.58,
+        "RecalcStyleDuration": 0.915,
+        "TaskDuration": 33.27
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 18.5,
+          "p95": 18.5,
+          "min": 18.5,
+          "max": 18.5
+        },
+        "Icon": {
+          "n": 69,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "IconButton": {
+          "n": 14,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 3.7,
+          "p95": 3.7,
+          "min": 3.7,
+          "max": 3.7
+        },
+        "SavedRuns": {
+          "n": 2,
+          "median": 3.4,
+          "p95": 3.6,
+          "min": 3.2,
+          "max": 3.6
+        },
+        "TranscriptMessage2": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.5,
+          "min": 0.3,
+          "max": 0.5
+        },
+        "CopyText": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.45,
+          "p95": 0.6,
+          "min": 0.3,
+          "max": 0.6
+        },
+        "Citations": {
+          "n": 2,
+          "median": 0.3,
+          "p95": 0.4,
+          "min": 0.2,
+          "max": 0.4
+        },
+        "CitationLink": {
+          "n": 2,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "evidence-2": {
+      "driver_ms": 153.72,
+      "resources": [
+        {
+          "group": "documents",
+          "duration": 8.100000023841858,
+          "ttfb": 6.800000071525574
+        }
+      ],
+      "elements": 415,
+      "cdp_ms": {
+        "ScriptDuration": 4.324,
+        "LayoutDuration": 0.324,
+        "RecalcStyleDuration": 0.458,
+        "TaskDuration": 24.2
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Citations": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "CitationLink": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 7,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "EvidencePanel": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "IconButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "citation-files-2": {
+      "driver_ms": 203.21,
+      "resources": [
+        {
+          "group": "/workspace/files",
+          "duration": 10.899999976158142,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 12.599999904632568,
+          "ttfb": 11.199999928474426
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 2.299999952316284,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 9.700000047683716,
+          "ttfb": 7.800000071525574
+        }
+      ],
+      "elements": 346,
+      "cdp_ms": {
+        "ScriptDuration": 39.555,
+        "LayoutDuration": 1.639,
+        "RecalcStyleDuration": 1.797,
+        "TaskDuration": 61.016
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 23.8,
+          "p95": 23.8,
+          "min": 23.8,
+          "max": 23.8
+        },
+        "Icon": {
+          "n": 65,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "IconButton": {
+          "n": 11,
+          "median": 0.2,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 4.5,
+          "p95": 4.5,
+          "min": 4.5,
+          "max": 4.5
+        },
+        "SavedRuns": {
+          "n": 2,
+          "median": 3.45,
+          "p95": 4.4,
+          "min": 2.5,
+          "max": 4.4
+        },
+        "TranscriptMessage2": {
+          "n": 2,
+          "median": 0.45,
+          "p95": 0.6,
+          "min": 0.3,
+          "max": 0.6
+        },
+        "CopyText": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.5,
+          "min": 0.3,
+          "max": 0.5
+        },
+        "Citations": {
+          "n": 2,
+          "median": 0.25,
+          "p95": 0.3,
+          "min": 0.2,
+          "max": 0.3
+        },
+        "CitationLink": {
+          "n": 2,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 4.1,
+          "p95": 4.1,
+          "min": 4.1,
+          "max": 4.1
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.7,
+          "p95": 4,
+          "min": 1.2,
+          "max": 4
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "FilePreview": {
+          "n": 2,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.7
+        }
+      }
+    },
+    "return-assistant-2": {
+      "driver_ms": 83.54,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 10.200000047683716,
+          "ttfb": 8.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 11.199999928474426,
+          "ttfb": 9.600000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.300000071525574,
+          "ttfb": 4.299999952316284
+        },
+        {
+          "group": "messages",
+          "duration": 7.899999976158142,
+          "ttfb": 6.899999976158142
+        }
+      ],
+      "elements": 388,
+      "cdp_ms": {
+        "ScriptDuration": 29.312,
+        "LayoutDuration": 1.039,
+        "RecalcStyleDuration": 1.228,
+        "TaskDuration": 42.964
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 21,
+          "p95": 21,
+          "min": 21,
+          "max": 21
+        },
+        "Icon": {
+          "n": 79,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.6,
+          "p95": 1.6,
+          "min": 1.6,
+          "max": 1.6
+        },
+        "IconButton": {
+          "n": 17,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.8,
+          "p95": 2.8,
+          "min": 2.8,
+          "max": 2.8
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 2.6,
+          "p95": 3.4,
+          "min": 2.5,
+          "max": 3.4
+        },
+        "TranscriptMessage2": {
+          "n": 4,
+          "median": 0.25,
+          "p95": 0.4,
+          "min": 0.1,
+          "max": 0.4
+        },
+        "CopyText": {
+          "n": 2,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Evidence": {
+          "n": 3,
+          "median": 0.3,
+          "p95": 0.4,
+          "min": 0.2,
+          "max": 0.4
+        },
+        "Citations": {
+          "n": 3,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "CitationLink": {
+          "n": 3,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "submit-active": {
+      "driver_ms": 175.14,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 6.299999952316284,
+          "ttfb": 5
+        },
+        {
+          "group": "other local",
+          "duration": 21.899999976158142,
+          "ttfb": 20.5
+        },
+        {
+          "group": "other local",
+          "duration": 8.199999928474426,
+          "ttfb": 6.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 9.099999904632568,
+          "ttfb": 7.699999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 5,
+          "ttfb": 3.899999976158142
+        },
+        {
+          "group": "messages",
+          "duration": 7.599999904632568,
+          "ttfb": 6.5
+        }
+      ],
+      "elements": 365,
+      "cdp_ms": {
+        "ScriptDuration": 23.61,
+        "LayoutDuration": 1.553,
+        "RecalcStyleDuration": 1.09,
+        "TaskDuration": 45.865
+      },
+      "layout_count": 7,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 7,
+          "median": 1.7,
+          "p95": 2.3,
+          "min": 1.3,
+          "max": 2.3
+        },
+        "Icon": {
+          "n": 29,
+          "median": 0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 15,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Evidence": {
+          "n": 4,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        }
+      }
+    },
+    "monitor-active": {
+      "driver_ms": 205.32,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 10.100000023841858,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 9.5,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 17.5,
+          "ttfb": 16.200000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 19.600000023841858,
+          "ttfb": 18.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 5.600000023841858,
+          "ttfb": 4.300000071525574
+        },
+        {
+          "group": "other local",
+          "duration": 5.900000095367432,
+          "ttfb": 4.400000095367432
+        }
+      ],
+      "elements": 336,
+      "cdp_ms": {
+        "ScriptDuration": 38.424,
+        "LayoutDuration": 7.236,
+        "RecalcStyleDuration": 2.3,
+        "TaskDuration": 67.574
+      },
+      "layout_count": 5,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 4,
+          "median": 1.75,
+          "p95": 2.6,
+          "min": 0.7,
+          "max": 2.6
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "Icon": {
+          "n": 54,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 9,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "AppShell": {
+          "n": 1,
+          "median": 20,
+          "p95": 20,
+          "min": 20,
+          "max": 20
+        },
+        "NotificationButton": {
+          "n": 2,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 4.1,
+          "p95": 4.1,
+          "min": 4.1,
+          "max": 4.1
+        },
+        "TaskManager": {
+          "n": 4,
+          "median": 1.4,
+          "p95": 2.5,
+          "min": 0.6,
+          "max": 2.5
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.6,
+          "p95": 1.6,
+          "min": 1.6,
+          "max": 1.6
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "cancel-active": {
+      "driver_ms": 153.26,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 25,
+          "ttfb": 23.699999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 8.799999952316284,
+          "ttfb": 7.299999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 4.5,
+          "ttfb": 3.5
+        }
+      ],
+      "elements": 341,
+      "cdp_ms": {
+        "ScriptDuration": 18.785,
+        "LayoutDuration": 0.23,
+        "RecalcStyleDuration": 0.546,
+        "TaskDuration": 32.093
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 4,
+          "median": 2.1,
+          "p95": 2.3,
+          "min": 1.9,
+          "max": 2.3
+        },
+        "TaskManager": {
+          "n": 5,
+          "median": 2,
+          "p95": 2.2,
+          "min": 1.7,
+          "max": 2.2
+        }
+      }
+    },
+    "Memory-1": {
+      "driver_ms": 404.37,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 98.69999992847443,
+          "ttfb": 96.90000009536743
+        },
+        {
+          "group": "other local",
+          "duration": 6.600000023841858,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 20.699999928474426,
+          "ttfb": 19.09999990463257
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.300000071525574,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 18.200000047683716,
+          "ttfb": 17
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 0.8999999761581421,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 10.600000023841858,
+          "ttfb": 9.300000071525574
+        }
+      ],
+      "elements": 354,
+      "cdp_ms": {
+        "ScriptDuration": 53.156,
+        "LayoutDuration": 2.55,
+        "RecalcStyleDuration": 2.23,
+        "TaskDuration": 79.363
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 12.1,
+          "p95": 12.1,
+          "min": 12.1,
+          "max": 12.1
+        },
+        "Icon": {
+          "n": 53,
+          "median": 0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.3
+        },
+        "IconButton": {
+          "n": 9,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "LoadingIndicator": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.6,
+          "p95": 2.6,
+          "min": 2.6,
+          "max": 2.6
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 2.4,
+          "p95": 2.4,
+          "min": 2.4,
+          "max": 2.4
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 5.7,
+          "p95": 5.7,
+          "min": 5.7,
+          "max": 5.7
+        },
+        "Records": {
+          "n": 2,
+          "median": 2.7,
+          "p95": 4.3,
+          "min": 1.1,
+          "max": 4.3
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.4,
+          "p95": 3.0,
+          "min": 1.2,
+          "max": 3.0
+        },
+        "FilePreview": {
+          "n": 3,
+          "median": 0.4,
+          "p95": 0.9,
+          "min": 0.1,
+          "max": 0.9
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Approvals-1": {
+      "driver_ms": 404.61,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 77.80000007152557,
+          "ttfb": 76.10000002384186
+        },
+        {
+          "group": "other local",
+          "duration": 9.399999976158142,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 18,
+          "ttfb": 16.800000071525574
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 15,
+          "ttfb": 13.5
+        },
+        {
+          "group": "other local",
+          "duration": 10.5,
+          "ttfb": 8.900000095367432
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 1.2000000476837158,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.699999928474426,
+          "ttfb": 10.399999976158142
+        }
+      ],
+      "elements": 462,
+      "cdp_ms": {
+        "ScriptDuration": 60.087,
+        "LayoutDuration": 2.872,
+        "RecalcStyleDuration": 4.713,
+        "TaskDuration": 94.254
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 12.6,
+          "p95": 12.6,
+          "min": 12.6,
+          "max": 12.6
+        },
+        "Icon": {
+          "n": 52,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 8,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "LoadingIndicator": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "Records": {
+          "n": 2,
+          "median": 1.15,
+          "p95": 1.3,
+          "min": 1,
+          "max": 1.3
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.7,
+          "p95": 2.8,
+          "min": 1.2,
+          "max": 2.8
+        },
+        "FilePreview": {
+          "n": 3,
+          "median": 0.4,
+          "p95": 0.7,
+          "min": 0.1,
+          "max": 0.7
+        },
+        "Actions": {
+          "n": 2,
+          "median": 5.95,
+          "p95": 8.7,
+          "min": 3.2,
+          "max": 8.7
+        },
+        "OwnerHistory": {
+          "n": 3,
+          "median": 1.7,
+          "p95": 5,
+          "min": 1.1,
+          "max": 5
+        },
+        "Dialog": {
+          "n": 2,
+          "median": 0.35,
+          "p95": 0.4,
+          "min": 0.3,
+          "max": 0.4
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        }
+      }
+    },
+    "Settings-1": {
+      "driver_ms": 385.0,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 63,
+          "ttfb": 61
+        },
+        {
+          "group": "other local",
+          "duration": 50.200000047683716,
+          "ttfb": 49.10000002384186
+        },
+        {
+          "group": "other local",
+          "duration": 1.399999976158142,
+          "ttfb": 0.6000000238418579
+        },
+        {
+          "group": "other local",
+          "duration": 5.299999952316284,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 9.699999928474426,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 15.199999928474426,
+          "ttfb": 13.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 10.399999976158142,
+          "ttfb": 8.900000095367432
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 3.200000047683716,
+          "ttfb": 0
+        },
+        {
+          "group": "/workspace/files",
+          "duration": 11.399999976158142,
+          "ttfb": 9.700000047683716
+        }
+      ],
+      "elements": 374,
+      "cdp_ms": {
+        "ScriptDuration": 63.152,
+        "LayoutDuration": 2.83,
+        "RecalcStyleDuration": 2.55,
+        "TaskDuration": 97.54
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 14.2,
+          "p95": 14.2,
+          "min": 14.2,
+          "max": 14.2
+        },
+        "Icon": {
+          "n": 52,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "IconButton": {
+          "n": 8,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "LoadingIndicator": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.9,
+          "p95": 1.9,
+          "min": 1.9,
+          "max": 1.9
+        },
+        "Records": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.7,
+          "p95": 1.7,
+          "min": 1.7,
+          "max": 1.7
+        },
+        "FileViewer": {
+          "n": 3,
+          "median": 1.7,
+          "p95": 2.7,
+          "min": 0.9,
+          "max": 2.7
+        },
+        "FilePreview": {
+          "n": 3,
+          "median": 0.4,
+          "p95": 0.9,
+          "min": 0.1,
+          "max": 0.9
+        },
+        "Settings": {
+          "n": 2,
+          "median": 2.4,
+          "p95": 3.7,
+          "min": 1.1,
+          "max": 3.7
+        },
+        "SidebarItem": {
+          "n": 16,
+          "median": 0.05,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Appearance": {
+          "n": 2,
+          "median": 0.35,
+          "p95": 0.5,
+          "min": 0.2,
+          "max": 0.5
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        }
+      }
+    },
+    "theme-1": {
+      "driver_ms": 39.57,
+      "resources": [],
+      "elements": 374,
+      "cdp_ms": {
+        "ScriptDuration": 1.087,
+        "LayoutDuration": 0.205,
+        "RecalcStyleDuration": 1.766,
+        "TaskDuration": 8.461
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Appearance": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Assistant-1": {
+      "driver_ms": 67.44,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 11.399999976158142,
+          "ttfb": 9.699999928474426
+        },
+        {
+          "group": "other local",
+          "duration": 12.399999976158142,
+          "ttfb": 11
+        }
+      ],
+      "elements": 394,
+      "cdp_ms": {
+        "ScriptDuration": 28.258,
+        "LayoutDuration": 0.52,
+        "RecalcStyleDuration": 1.37,
+        "TaskDuration": 39.924
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 20.3,
+          "p95": 20.3,
+          "min": 20.3,
+          "max": 20.3
+        },
+        "Icon": {
+          "n": 56,
+          "median": 0.05,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "IconButton": {
+          "n": 11,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "Records": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Tasks-1": {
+      "driver_ms": 125.94,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 8.700000047683716,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 19,
+          "ttfb": 17.5
+        },
+        {
+          "group": "other local",
+          "duration": 15.199999928474426,
+          "ttfb": 14.100000023841858
+        },
+        {
+          "group": "other local",
+          "duration": 7.700000047683716,
+          "ttfb": 6
+        }
+      ],
+      "elements": 385,
+      "cdp_ms": {
+        "ScriptDuration": 39.636,
+        "LayoutDuration": 1.741,
+        "RecalcStyleDuration": 2.763,
+        "TaskDuration": 62.187
+      },
+      "layout_count": 5,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 4,
+          "median": 2.05,
+          "p95": 2.9,
+          "min": 0.8,
+          "max": 2.9
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "IconButton": {
+          "n": 10,
+          "median": 0.15,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "Icon": {
+          "n": 54,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.3
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "AppShell": {
+          "n": 1,
+          "median": 21.6,
+          "p95": 21.6,
+          "min": 21.6,
+          "max": 21.6
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 3,
+          "p95": 3,
+          "min": 3,
+          "max": 3
+        },
+        "TaskManager": {
+          "n": 4,
+          "median": 1.2,
+          "p95": 2.8,
+          "min": 0.6,
+          "max": 2.8
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 2.3,
+          "p95": 2.3,
+          "min": 2.3,
+          "max": 2.3
+        },
+        "Records": {
+          "n": 1,
+          "median": 1.9,
+          "p95": 1.9,
+          "min": 1.9,
+          "max": 1.9
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Memory-2": {
+      "driver_ms": 80.37,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 11.800000071525574,
+          "ttfb": 10.399999976158142
+        }
+      ],
+      "elements": 353,
+      "cdp_ms": {
+        "ScriptDuration": 25.47,
+        "LayoutDuration": 0.918,
+        "RecalcStyleDuration": 1.365,
+        "TaskDuration": 38.888
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 17.3,
+          "p95": 17.3,
+          "min": 17.3,
+          "max": 17.3
+        },
+        "Icon": {
+          "n": 56,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 12,
+          "median": 0.1,
+          "p95": 0.4,
+          "min": 0,
+          "max": 0.4
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2.2,
+          "p95": 2.2,
+          "min": 2.2,
+          "max": 2.2
+        },
+        "SavedRuns": {
+          "n": 2,
+          "median": 1.85,
+          "p95": 2.2,
+          "min": 1.5,
+          "max": 2.2
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.6,
+          "p95": 1.6,
+          "min": 1.6,
+          "max": 1.6
+        },
+        "Records": {
+          "n": 2,
+          "median": 1.3,
+          "p95": 1.4,
+          "min": 1.2,
+          "max": 1.4
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Approvals-2": {
+      "driver_ms": 103.69,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 11.5,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 8.200000047683716,
+          "ttfb": 7.200000047683716
+        }
+      ],
+      "elements": 461,
+      "cdp_ms": {
+        "ScriptDuration": 36.081,
+        "LayoutDuration": 1.415,
+        "RecalcStyleDuration": 2.104,
+        "TaskDuration": 51.506
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 20.3,
+          "p95": 20.3,
+          "min": 20.3,
+          "max": 20.3
+        },
+        "Icon": {
+          "n": 52,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 9,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "Records": {
+          "n": 2,
+          "median": 1.45,
+          "p95": 1.8,
+          "min": 1.1,
+          "max": 1.8
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.4,
+          "p95": 1.4,
+          "min": 1.4,
+          "max": 1.4
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.3,
+          "p95": 1.3,
+          "min": 1.3,
+          "max": 1.3
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "Actions": {
+          "n": 2,
+          "median": 5.1,
+          "p95": 6,
+          "min": 4.2,
+          "max": 6
+        },
+        "OwnerHistory": {
+          "n": 3,
+          "median": 1.9,
+          "p95": 4.5,
+          "min": 1.8,
+          "max": 4.5
+        },
+        "Dialog": {
+          "n": 2,
+          "median": 0.35,
+          "p95": 0.4,
+          "min": 0.3,
+          "max": 0.4
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "Settings-2": {
+      "driver_ms": 69.22,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 3.6999999284744263,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 9.599999904632568,
+          "ttfb": 8.399999976158142
+        }
+      ],
+      "elements": 373,
+      "cdp_ms": {
+        "ScriptDuration": 19.627,
+        "LayoutDuration": 0.516,
+        "RecalcStyleDuration": 0.616,
+        "TaskDuration": 30.237
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 13.9,
+          "p95": 13.9,
+          "min": 13.9,
+          "max": 13.9
+        },
+        "Icon": {
+          "n": 52,
+          "median": 0.0,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "IconButton": {
+          "n": 9,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "SavedRuns": {
+          "n": 1,
+          "median": 1,
+          "p95": 1,
+          "min": 1,
+          "max": 1
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "Records": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Settings": {
+          "n": 2,
+          "median": 1.15,
+          "p95": 1.3,
+          "min": 1,
+          "max": 1.3
+        },
+        "SidebarItem": {
+          "n": 16,
+          "median": 0.0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Appearance": {
+          "n": 2,
+          "median": 0.25,
+          "p95": 0.3,
+          "min": 0.2,
+          "max": 0.3
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.7,
+          "p95": 0.7,
+          "min": 0.7,
+          "max": 0.7
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "theme-2": {
+      "driver_ms": 38.88,
+      "resources": [],
+      "elements": 373,
+      "cdp_ms": {
+        "ScriptDuration": 0.856,
+        "LayoutDuration": 0.265,
+        "RecalcStyleDuration": 1.77,
+        "TaskDuration": 7.992
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "Appearance": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        }
+      }
+    },
+    "Assistant-2": {
+      "driver_ms": 73.68,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 10.199999928474426,
+          "ttfb": 8.799999952316284
+        },
+        {
+          "group": "other local",
+          "duration": 7.5,
+          "ttfb": 6.200000047683716
+        },
+        {
+          "group": "other local",
+          "duration": 4.899999976158142,
+          "ttfb": 3.899999976158142
+        }
+      ],
+      "elements": 411,
+      "cdp_ms": {
+        "ScriptDuration": 21.637,
+        "LayoutDuration": 0.43,
+        "RecalcStyleDuration": 1.227,
+        "TaskDuration": 33.253
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 15.8,
+          "p95": 15.8,
+          "min": 15.8,
+          "max": 15.8
+        },
+        "Icon": {
+          "n": 64,
+          "median": 0.0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "ConversationManager": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "IconButton": {
+          "n": 17,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 1.4,
+          "p95": 3,
+          "min": 1.2,
+          "max": 3
+        },
+        "TranscriptMessage2": {
+          "n": 2,
+          "median": 0.25,
+          "p95": 0.3,
+          "min": 0.2,
+          "max": 0.3
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.6,
+          "p95": 1.6,
+          "min": 1.6,
+          "max": 1.6
+        },
+        "Records": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.2,
+          "p95": 1.2,
+          "min": 1.2,
+          "max": 1.2
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.1,
+          "p95": 1.1,
+          "min": 1.1,
+          "max": 1.1
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.8,
+          "p95": 0.8,
+          "min": 0.8,
+          "max": 0.8
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        }
+      }
+    },
+    "Tasks-2": {
+      "driver_ms": 108.23,
+      "resources": [
+        {
+          "group": "other local",
+          "duration": 7.200000047683716,
+          "ttfb": 0
+        },
+        {
+          "group": "other local",
+          "duration": 17.799999952316284,
+          "ttfb": 16.5
+        },
+        {
+          "group": "other local",
+          "duration": 15.200000047683716,
+          "ttfb": 13.899999976158142
+        },
+        {
+          "group": "other local",
+          "duration": 7.200000047683716,
+          "ttfb": 5.899999976158142
+        }
+      ],
+      "elements": 385,
+      "cdp_ms": {
+        "ScriptDuration": 32.357,
+        "LayoutDuration": 1.52,
+        "RecalcStyleDuration": 2.34,
+        "TaskDuration": 52.166
+      },
+      "layout_count": 4,
+      "long_tasks_ms": [],
+      "components": {
+        "AppShell": {
+          "n": 1,
+          "median": 18.8,
+          "p95": 18.8,
+          "min": 18.8,
+          "max": 18.8
+        },
+        "Icon": {
+          "n": 49,
+          "median": 0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "IconButton": {
+          "n": 7,
+          "median": 0.1,
+          "p95": 0.3,
+          "min": 0.1,
+          "max": 0.3
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Terminal": {
+          "n": 1,
+          "median": 2,
+          "p95": 2,
+          "min": 2,
+          "max": 2
+        },
+        "SavedRuns": {
+          "n": 3,
+          "median": 0.9,
+          "p95": 3.2,
+          "min": 0.8,
+          "max": 3.2
+        },
+        "TaskManager": {
+          "n": 4,
+          "median": 0.95,
+          "p95": 3.1,
+          "min": 0.7,
+          "max": 3.1
+        },
+        "MemoryManager": {
+          "n": 1,
+          "median": 1.9,
+          "p95": 1.9,
+          "min": 1.9,
+          "max": 1.9
+        },
+        "Records": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FilesOnDemand": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FileViewer": {
+          "n": 1,
+          "median": 1.5,
+          "p95": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "FilePreview": {
+          "n": 1,
+          "median": 0.5,
+          "p95": 0.5,
+          "min": 0.5,
+          "max": 0.5
+        },
+        "DesktopTools": {
+          "n": 1,
+          "median": 0.9,
+          "p95": 0.9,
+          "min": 0.9,
+          "max": 0.9
+        },
+        "Desktop": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "WindowManager": {
+          "n": 1,
+          "median": 0.1,
+          "p95": 0.1,
+          "min": 0.1,
+          "max": 0.1
+        },
+        "Taskbar": {
+          "n": 1,
+          "median": 0.6,
+          "p95": 0.6,
+          "min": 0.6,
+          "max": 0.6
+        },
+        "ChatBar": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "ApplicationLauncher": {
+          "n": 1,
+          "median": 0.2,
+          "p95": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        }
+      }
+    },
+    "notification-delivery": {
+      "driver_ms": 13003.97,
+      "resources": [
+        {
+          "group": "messages",
+          "duration": 7.899999976158142,
+          "ttfb": 6.5
+        },
+        {
+          "group": "other local",
+          "duration": 5.900000095367432,
+          "ttfb": 4.399999976158142
+        }
+      ],
+      "elements": 411,
+      "cdp_ms": {
+        "ScriptDuration": 8.302,
+        "LayoutDuration": 0.769,
+        "RecalcStyleDuration": 0.399,
+        "TaskDuration": 66.149
+      },
+      "layout_count": 2,
+      "long_tasks_ms": [],
+      "components": {
+        "SavedRuns": {
+          "n": 2,
+          "median": 2.05,
+          "p95": 2.8,
+          "min": 1.3,
+          "max": 2.8
+        },
+        "IconButton": {
+          "n": 5,
+          "median": 0.1,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "Icon": {
+          "n": 9,
+          "median": 0,
+          "p95": 0.2,
+          "min": 0,
+          "max": 0.2
+        },
+        "TranscriptMessage2": {
+          "n": 1,
+          "median": 0.3,
+          "p95": 0.3,
+          "min": 0.3,
+          "max": 0.3
+        },
+        "Evidence": {
+          "n": 1,
+          "median": 0,
+          "p95": 0,
+          "min": 0,
+          "max": 0
+        },
+        "NotificationButton": {
+          "n": 1,
+          "median": 0.4,
+          "p95": 0.4,
+          "min": 0.4,
+          "max": 0.4
+        }
+      }
+    },
+    "viewport": {
+      "driver_ms": 50.43,
+      "resources": [],
+      "elements": 411,
+      "cdp_ms": {
+        "ScriptDuration": 0.39,
+        "LayoutDuration": 2.445,
+        "RecalcStyleDuration": 2.36,
+        "TaskDuration": 13.503
+      },
+      "layout_count": 3,
+      "long_tasks_ms": [],
+      "components": {}
+    },
+    "drawer": {
+      "driver_ms": 65.67,
+      "resources": [],
+      "elements": 411,
+      "cdp_ms": {
+        "ScriptDuration": 1.097,
+        "LayoutDuration": 0.398,
+        "RecalcStyleDuration": 2.863,
+        "TaskDuration": 14.128
+      },
+      "layout_count": 1,
+      "long_tasks_ms": [],
+      "components": {}
+    }
+  }
+}

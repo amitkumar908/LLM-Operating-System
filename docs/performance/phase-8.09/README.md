@@ -1,0 +1,22 @@
+# Context and execution efficiency
+
+The run loop routes the current request to permitted tools, assembles bounded history and evidence, reserves an output budget, and fits complete user turns into the remaining input budget. A provider can supply a local tokenizer estimate. Otherwise the existing conservative estimator counts compact UTF-8 JSON bytes plus a per-message allowance. Model usage is separately reported if available.
+
+Baseline fitting took 0.023 ms median for a short turn and 0.087 ms for a 46-message window that fit immediately. Reducing that window to ten messages cost 0.753 ms. Reducing a synthetic 130-message stress input to twelve cost 5.432 ms. The fitter repeatedly serialized all remaining messages and schemas after dropping each old turn. Hypothesis: subtract the exact serialized cost of discarded complete turns after the first fallback estimate. Keep every tokenizer call, outcome, capacity check and model envelope. Compare timings with alternating identical inputs, test one unit either side of each boundary, and compare synthetic provider attempts, offered schemas and frozen outcomes. No live token saving is implied.
+
+**Decision: retain exact byte-estimate reuse.** A compact JSON array is two brackets plus its serialized entries separated by commas. Removing a nonempty prefix removes the serialized prefix array length minus one byte, plus the existing eight-unit allowance for each removed message. The system entry, schemas and remaining complete turns stay in place. The first fallback still serializes the full envelope. Each optional model counter still receives each attempted window and can override the fallback, including after a previous fallback estimate.
+
+| Input / retained messages | Median fit original / candidate, ms | p95, ms | Retained wire bytes / estimator units |
+|---|---:|---:|---:|
+| 6 / 6 | 0.011 / 0.011 | 0.015 / 0.013 | 902 / 966 |
+| 46 / 46 | 0.045 / 0.045 | 0.055 / 0.057 | 6,273 / 6,657 |
+| 46 / 10 | 0.398 / 0.123 | 0.529 / 0.212 | 1,386 / 1,482 |
+| 130 / 12 | 5.332 / 0.686 | 5.509 / 0.744 | 1,626 / 1,738 |
+
+Each row uses 60 alternating pairs and checks the entire window, count and method. Windows fit on the first pass for the short controls. The 46-message constrained case saved 0.275 ms (69.1%); the stress case saved 4.646 ms (87.1%). Traced peak allocations in the 46- and 130-message cases remained 31,888 and 88,334 bytes because the initial full window is still measured. Separate checks compared 168 budgets and counter combinations, including Unicode, JSON quoting, tool calls/results, exact capacity boundaries and failure outcomes. The database context fixture still selected one memory, omitted one and returned 18 messages with 1,702 estimated units.
+
+Both offline profiles observed 317 request envelopes: 133 with tools, 184 without. There were 335 provider attempts including retries, zero duplicate schema names per envelope and zero repeated identical messages within an envelope. Median envelope size stayed 520 UTF-8 bytes; schema bytes were 511 at p95. The frozen 60-case warm-up counted 114 median pieces using its offline surrogate vocabulary. Provider-reported live input/output usage was unavailable. The observed flow supplies no evidence for dropping a model call, weakening retry handling, or stripping more schemas. The reliability tests verify that two identical read requests can share a file observation while retaining per-call receipts; changed bytes or permissions invalidate reuse. A synthesis turn that requires no further tools already sends an empty list. [Request profile and raw pairs](final.json) · [Contracts and reliability](targeted.json) · [Frozen outcomes](checks-eval.json)
+
+On the original 30-read gate, the baseline p95 was 66.647 ms and final p95 was 62.701 ms. Ordinary frozen per-fit p95 was 0.0704 → 0.0741 ms. The demonstrated improvement is on constrained histories. The traces do not establish a general end-to-end speedup, reduced token consumption or faster live generation.
+
+Combined regression passed all 34 commands, including the 513-test backend baseline, installed wheel, local MCP and integrated journeys. The shipping Files recheck retained its first-row improvement at 66.75 ms median versus 368.50 ms. [Shipping evidence](prior-improvements.json) · [Complete verification](checks-final.json) · [Windows reproduction and interview notes](../../../PHASE8_AI_RETRIEVAL_NOTIFICATION_REPORT.md)

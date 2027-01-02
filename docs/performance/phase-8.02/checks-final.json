@@ -1,0 +1,101 @@
+{
+  "runtime": {
+    "exit": 0,
+    "blob": "99bbc334d5318930487d1d948a7055b48fd55b57"
+  },
+  "node": {
+    "exit": 0,
+    "version": "v24.24.0"
+  },
+  "core": {
+    "exit": 0,
+    "seconds": 47.33,
+    "pytest": [
+      "513 passed",
+      "1 skipped"
+    ],
+    "matrix_skip_reported": true
+  },
+  "frontend_build": {
+    "exit": 0,
+    "seconds": 13.42
+  },
+  "bridge_build": {
+    "exit": 0,
+    "seconds": 5.35
+  },
+  "frontend_unit_commands": {
+    "exit": 0,
+    "seconds": 0.81,
+    "passing_tests": [
+      "3"
+    ]
+  },
+  "frontend_unit_windows": {
+    "exit": 0,
+    "seconds": 0.95,
+    "passing_tests": [
+      "7"
+    ]
+  },
+  "permissions": {
+    "exit": 0,
+    "seconds": 7.72,
+    "pytest": [
+      "54 passed"
+    ]
+  },
+  "reliability": {
+    "exit": 0,
+    "seconds": 3.57,
+    "pytest": [
+      "55 passed"
+    ]
+  },
+  "recovery": {
+    "exit": 0,
+    "seconds": 12.52,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "browser": {
+    "exit": 0,
+    "seconds": 59.15,
+    "pytest": [
+      "13 passed"
+    ]
+  },
+  "tasks": {
+    "exit": 0,
+    "seconds": 28.88,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "onboarding": {
+    "exit": 0,
+    "seconds": 95.81,
+    "pytest": [
+      "10 passed"
+    ]
+  },
+  "settings": {
+    "exit": 0,
+    "seconds": 17.44,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "wheel": {
+    "exit": 0,
+    "seconds": 4.22
+  },
+  "mcp": {
+    "exit": 0,
+    "seconds": 11.49,
+    "pytest": [
+      "1 passed"
+    ]
+  }
+}

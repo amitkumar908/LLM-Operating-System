@@ -1,0 +1,27 @@
+{
+  "compile": {
+    "exit": 0,
+    "seconds": 0.25
+  },
+  "study_lint": {
+    "exit": 0,
+    "seconds": 0.05
+  },
+  "ruff_ledger": {
+    "exit": 0,
+    "inherited": 27,
+    "new": []
+  },
+  "frozen_eval_inputs": {
+    "exit": 0,
+    "seconds": 0.04
+  },
+  "sdk_initialization": {
+    "exit": 0,
+    "seconds": 0.04
+  },
+  "whitespace": {
+    "exit": 0,
+    "seconds": 0.08
+  }
+}

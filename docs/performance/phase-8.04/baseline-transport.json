@@ -1,0 +1,27 @@
+{
+  "client_including_parse_ms": {
+    "n": 30,
+    "median": 1.808,
+    "p95": 2.553,
+    "min": 1.358,
+    "max": 2.598
+  },
+  "server_through_headers_ms": {
+    "n": 30,
+    "median": 0.395,
+    "p95": 0.531,
+    "min": 0.289,
+    "max": 0.605
+  },
+  "residual_ms": {
+    "n": 30,
+    "median": 1.383,
+    "p95": 2.035,
+    "min": 1.068,
+    "max": 2.056
+  },
+  "keep_alive_connections": 1,
+  "connections_after_shutdown": 0,
+  "event_loop_tasks_during_request": 6,
+  "conditions": "One warm-up then 30 serial real TCP requests. Residual includes transfer, scheduling, middleware tail and client decode; it is not pure network latency."
+}

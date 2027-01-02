@@ -1,0 +1,23 @@
+{
+  "phase5": {
+    "exit": 0,
+    "seconds": 7.75,
+    "pytest": [
+      "36 passed"
+    ]
+  },
+  "recovery": {
+    "exit": 0,
+    "seconds": 12.61,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "memory": {
+    "exit": 0,
+    "seconds": 23.25,
+    "pytest": [
+      "4 passed"
+    ]
+  }
+}

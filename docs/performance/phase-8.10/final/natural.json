@@ -1,0 +1,320 @@
+{
+  "checkpoints": [
+    {
+      "cycle": 0,
+      "natural": {
+        "heap_bytes": 10621104,
+        "documents": 5,
+        "nodes": 7150,
+        "jsEventListeners": 2199,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 595828736,
+        "private_bytes": 361656320
+      },
+      "runner": {
+        "working_set_bytes": 86339584,
+        "private_bytes": 68919296
+      },
+      "cpu_s": 2.171875,
+      "threads": 9,
+      "handles": 570,
+      "http_connections": 6,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 0.03114159998949617,
+      "renderer_task_s": 0.763135
+    },
+    {
+      "cycle": 10,
+      "natural": {
+        "heap_bytes": 9862784,
+        "documents": 5,
+        "nodes": 7180,
+        "jsEventListeners": 3979,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 602935296,
+        "private_bytes": 368009216
+      },
+      "runner": {
+        "working_set_bytes": 86376448,
+        "private_bytes": 68919296
+      },
+      "cpu_s": 2.21875,
+      "threads": 9,
+      "handles": 568,
+      "http_connections": 6,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 0.4112074999138713,
+      "renderer_task_s": 0.969296
+    },
+    {
+      "cycle": 50,
+      "natural": {
+        "heap_bytes": 12657032,
+        "documents": 5,
+        "nodes": 7300,
+        "jsEventListeners": 11099,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 628277248,
+        "private_bytes": 393236480
+      },
+      "runner": {
+        "working_set_bytes": 86405120,
+        "private_bytes": 68919296
+      },
+      "cpu_s": 2.5,
+      "threads": 9,
+      "handles": 568,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 1.8283742999192327,
+      "renderer_task_s": 1.740046
+    },
+    {
+      "cycle": 100,
+      "natural": {
+        "heap_bytes": 7881220,
+        "documents": 2,
+        "nodes": 1618,
+        "jsEventListeners": 8082,
+        "attached": 711,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 639954944,
+        "private_bytes": 403128320
+      },
+      "runner": {
+        "working_set_bytes": 86417408,
+        "private_bytes": 68919296
+      },
+      "cpu_s": 2.859375,
+      "threads": 9,
+      "handles": 586,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 31
+      },
+      "elapsed_s": 3.5292379999300465,
+      "renderer_task_s": 2.695403
+    },
+    {
+      "cycle": 250,
+      "natural": {
+        "heap_bytes": 17914692,
+        "documents": 2,
+        "nodes": 1649,
+        "jsEventListeners": 9078,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 660557824,
+        "private_bytes": 409993216
+      },
+      "runner": {
+        "working_set_bytes": 87023616,
+        "private_bytes": 70012928
+      },
+      "cpu_s": 4.21875,
+      "threads": 6,
+      "handles": 668,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 59
+      },
+      "elapsed_s": 9.731258100015111,
+      "renderer_task_s": 5.896106
+    },
+    {
+      "cycle": 500,
+      "natural": {
+        "heap_bytes": 19272168,
+        "documents": 2,
+        "nodes": 1380,
+        "jsEventListeners": 2698,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 645193728,
+        "private_bytes": 416788480
+      },
+      "runner": {
+        "working_set_bytes": 87810048,
+        "private_bytes": 70193152
+      },
+      "cpu_s": 6.140625,
+      "threads": 6,
+      "handles": 784,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 87
+      },
+      "elapsed_s": 19.47945759992581,
+      "renderer_task_s": 11.133817
+    },
+    {
+      "cycle": 1000,
+      "natural": {
+        "heap_bytes": 18468556,
+        "documents": 2,
+        "nodes": 5900,
+        "jsEventListeners": 6495,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 692047872,
+        "private_bytes": 454750208
+      },
+      "runner": {
+        "working_set_bytes": 91815936,
+        "private_bytes": 74637312
+      },
+      "cpu_s": 10.765625,
+      "threads": 6,
+      "handles": 1143,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 172
+      },
+      "elapsed_s": 40.011626299936324,
+      "renderer_task_s": 21.645278
+    },
+    {
+      "cycle": 1500,
+      "natural": {
+        "heap_bytes": 19092764,
+        "documents": 2,
+        "nodes": 1634,
+        "jsEventListeners": 8168,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 647340032,
+        "private_bytes": 444903424
+      },
+      "runner": {
+        "working_set_bytes": 92942336,
+        "private_bytes": 75571200
+      },
+      "cpu_s": 14.8125,
+      "threads": 6,
+      "handles": 1371,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 230
+      },
+      "elapsed_s": 58.06178919994272,
+      "renderer_task_s": 31.067726
+    },
+    {
+      "cycle": 2000,
+      "natural": {
+        "heap_bytes": 28762484,
+        "documents": 2,
+        "nodes": 5831,
+        "jsEventListeners": 2309,
+        "attached": 720,
+        "intervals": 1
+      },
+      "browser": {
+        "working_set_bytes": 687751168,
+        "private_bytes": 456192000
+      },
+      "runner": {
+        "working_set_bytes": 95207424,
+        "private_bytes": 78303232
+      },
+      "cpu_s": 19.640625,
+      "threads": 6,
+      "handles": 1727,
+      "http_connections": 2,
+      "active_tasks": 6,
+      "active_transactions": 0,
+      "jobs": 0,
+      "requests": {
+        "document": 1,
+        "script": 15,
+        "stylesheet": 1,
+        "fetch": 315
+      },
+      "elapsed_s": 78.64682679995894,
+      "renderer_task_s": 41.721219
+    }
+  ],
+  "shutdown": {
+    "loop_closed": true,
+    "lease": false,
+    "transactions": 0,
+    "connections": 0,
+    "jobs": 0,
+    "pending": 0,
+    "browser_connected": false
+  },
+  "page_errors": 0
+}

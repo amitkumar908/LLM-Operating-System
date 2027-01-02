@@ -1,0 +1,9 @@
+{
+  "background_tab_reported_state": "hidden",
+  "restored_tab_reported_state": "visible",
+  "lifecycle_frozen_via_cdp": true,
+  "visible_idle_reads_16s": 1,
+  "native_hidden_reads_16s": 0,
+  "hidden_frozen_reads_16s": 0,
+  "distinct_terminal_notices_after_restore": 3
+}

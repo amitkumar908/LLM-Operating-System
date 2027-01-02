@@ -1,0 +1,200 @@
+{
+  "samples": [
+    {
+      "cycle": 0,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 84533248,
+          "private_bytes": 67338240
+        },
+        "handles": 309,
+        "threads": 9,
+        "cpu_s": 2.109375,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 38,
+          "closed": 38
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2987473,
+          3132174
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 10,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 84541440,
+          "private_bytes": 67338240
+        },
+        "handles": 309,
+        "threads": 9,
+        "cpu_s": 2.109375,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 38,
+          "closed": 38
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2991284,
+          3132174
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 50,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 84541440,
+          "private_bytes": 67338240
+        },
+        "handles": 309,
+        "threads": 9,
+        "cpu_s": 2.109375,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 38,
+          "closed": 38
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2994921,
+          3132174
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 100,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 84541440,
+          "private_bytes": 67338240
+        },
+        "handles": 305,
+        "threads": 9,
+        "cpu_s": 2.109375,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 38,
+          "closed": 38
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2991426,
+          3132174
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 250,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 85131264,
+          "private_bytes": 67739648
+        },
+        "handles": 283,
+        "threads": 6,
+        "cpu_s": 2.421875,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 67,
+          "closed": 67
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2727297,
+          3287135
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 500,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 85155840,
+          "private_bytes": 67743744
+        },
+        "handles": 283,
+        "threads": 6,
+        "cpu_s": 2.6875,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 95,
+          "closed": 95
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          2804951,
+          3287135
+        ]
+      },
+      "driver_handles": 258
+    },
+    {
+      "cycle": 1000,
+      "backend": {
+        "memory": {
+          "working_set_bytes": 85872640,
+          "private_bytes": 68386816
+        },
+        "handles": 282,
+        "threads": 6,
+        "cpu_s": 3.453125,
+        "jobs": 0,
+        "active_transactions": 0,
+        "sqlite_connections": {
+          "opened": 181,
+          "closed": 181
+        },
+        "lease": true,
+        "tasks": 6,
+        "python_traced_bytes": [
+          3583919,
+          3688203
+        ]
+      },
+      "driver_handles": 261
+    }
+  ],
+  "shutdown": {
+    "memory": {
+      "working_set_bytes": 85684224,
+      "private_bytes": 68050944
+    },
+    "handles": 245,
+    "threads": 1,
+    "cpu_s": 3.46875,
+    "jobs": 0,
+    "active_transactions": 0,
+    "sqlite_connections": {
+      "opened": 181,
+      "closed": 181
+    },
+    "lease": false,
+    "tasks": 0,
+    "python_traced_bytes": [
+      3468902,
+      3688203
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "applications": 7,
+  "viewports": 14,
+  "layout_checks": 98,
+  "axe_states": 20,
+  "violations": 0,
+  "metrics": {
+    "idle_heap": 3273676,
+    "fcp_ms": 652,
+    "idle_task_ms_16s": 5.1,
+    "idle_requests_16s": 1,
+    "resize_count": 28,
+    "resize_wall_ms": 513.0,
+    "layout_count": 57,
+    "layout_ms": 18.82,
+    "window_listeners": [
+      22,
+      22
+    ]
+  }
+}

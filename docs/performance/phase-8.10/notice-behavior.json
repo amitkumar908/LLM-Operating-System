@@ -1,0 +1,8 @@
+{
+  "independentStreams": true,
+  "ownerStartsEmpty": true,
+  "retained": 64,
+  "updatesAfterUnsubscribe": 0,
+  "newest": 100,
+  "oldestRetained": 37
+}

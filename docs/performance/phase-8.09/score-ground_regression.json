@@ -1,0 +1,31 @@
+{
+  "metrics": {
+    "total": 60,
+    "correct": 58,
+    "positive": 44,
+    "false_abstain": 2,
+    "unsupported": 0,
+    "relevant": 52,
+    "valid": 52,
+    "refs": 52,
+    "gold_docs": 54,
+    "retrieved_docs": 53,
+    "hits": 180,
+    "relevant_hits": 53
+  },
+  "categories": {},
+  "timing": {
+    "retrieval_ms": {
+      "p50": 7.803,
+      "p95": 11.787,
+      "max": 24.243,
+      "n": 60
+    },
+    "context_ms": {
+      "p50": 5.394,
+      "p95": 6.774,
+      "max": 11.071,
+      "n": 60
+    }
+  }
+}

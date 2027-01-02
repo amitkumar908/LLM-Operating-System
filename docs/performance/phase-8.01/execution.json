@@ -1,0 +1,115 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:41:19.470791+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? docs/performance/"
+    ],
+    "group": "execution",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "states": {
+      "completed": 80,
+      "cancelled": 40
+    },
+    "ms": {
+      "submission_ms": {
+        "n": 120,
+        "p50": 8.178,
+        "p95": 10.067,
+        "max": 12.294
+      },
+      "duplicate_ms": {
+        "n": 120,
+        "p50": 3.575,
+        "p95": 4.343,
+        "max": 5.613
+      },
+      "event_observed_ms": {
+        "n": 520,
+        "p50": 22.408,
+        "p95": 110.546,
+        "max": 149.998
+      },
+      "queue_ms": {
+        "n": 100,
+        "p50": 70.397,
+        "p95": 142.145,
+        "max": 158.682
+      },
+      "execution_ms": {
+        "n": 100,
+        "p50": 22.973,
+        "p95": 49.969,
+        "max": 56.005
+      },
+      "sqlite_write_ms": {
+        "n": 40,
+        "p50": 3.87,
+        "p95": 4.301,
+        "max": 4.638
+      },
+      "cancel_ack_ms": {
+        "n": 40,
+        "p50": 11.191,
+        "p95": 12.298,
+        "max": 13.614
+      },
+      "cancel_cleanup_ms": {
+        "n": 40,
+        "p50": 17.008,
+        "p95": 22.887,
+        "max": 24.744
+      }
+    },
+    "elapsed_s": 5.532,
+    "cpu_s": 4.703,
+    "cpu_percent_one_core": 85.01,
+    "rss_mib_first_peak_last": [
+      60.85,
+      62.68,
+      62.68
+    ],
+    "max_observed_queue": 4,
+    "max_owned_jobs": 5,
+    "max_sampled_async_tasks": 10,
+    "owned_jobs_after_each_batch": 0,
+    "new_async_tasks_after_shutdown": 0,
+    "batches": 40
+  }
+}

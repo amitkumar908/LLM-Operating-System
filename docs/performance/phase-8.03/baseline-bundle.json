@@ -1,0 +1,605 @@
+{
+  "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+  "node": "v24.24.0",
+  "utc": "2027-01-01T15:27:24.946Z",
+  "chunks": [
+    {
+      "file": "assets/index-Dr5E9kAT.js",
+      "entry": true,
+      "bytes": 242398,
+      "gzip9": 76963,
+      "sha256": "6528a5f2f73b0d2f95eaecfc740d447c728bdc3145214675e3795aba21343e15",
+      "imports": [],
+      "dynamic": [
+        "assets/assistantApi-CXB-wygu.js",
+        "assets/Actions-M51i5bt5.js",
+        "assets/Terminal-DDtfM7ud.js",
+        "assets/MemoryManager-gkxqIu89.js",
+        "assets/FileViewer-ZGyMkHb_.js",
+        "assets/Settings-Ce206ERI.js",
+        "assets/ApplicationLauncher-DxZN-rtb.js",
+        "assets/DesktopTools-i3im2Dkv.js",
+        "assets/WorkspaceGuide-CnbeGSan.js",
+        "assets/NotificationCenter-DyO3siJt.js"
+      ],
+      "groups": {
+        "application/Vite": 76078,
+        "react": 20311,
+        "react-dom": 561283,
+        "scheduler": 11468,
+        "zustand": 1608
+      },
+      "modules": [
+        {
+          "name": "modulepreload-polyfill.js",
+          "rendered": 1280
+        },
+        {
+          "name": "\u0000commonjsHelpers.js",
+          "rendered": 140
+        },
+        {
+          "name": "jsx-runtime.js?commonjs-module",
+          "rendered": 31
+        },
+        {
+          "name": "react-jsx-runtime.production.js?commonjs-exports",
+          "rendered": 36
+        },
+        {
+          "name": "react-jsx-runtime.production.js",
+          "rendered": 1294
+        },
+        {
+          "name": "jsx-runtime.js",
+          "rendered": 239
+        },
+        {
+          "name": "jsx-runtime.js?commonjs-es-import",
+          "rendered": 44
+        },
+        {
+          "name": "index.js?commonjs-module",
+          "rendered": 26
+        },
+        {
+          "name": "react.production.js?commonjs-exports",
+          "rendered": 26
+        },
+        {
+          "name": "react.production.js",
+          "rendered": 18321
+        },
+        {
+          "name": "index.js",
+          "rendered": 194
+        },
+        {
+          "name": "index.js?commonjs-es-import",
+          "rendered": 100
+        },
+        {
+          "name": "client.js?commonjs-module",
+          "rendered": 27
+        },
+        {
+          "name": "react-dom-client.production.js?commonjs-exports",
+          "rendered": 35
+        },
+        {
+          "name": "index.js?commonjs-module",
+          "rendered": 30
+        },
+        {
+          "name": "scheduler.production.js?commonjs-exports",
+          "rendered": 30
+        },
+        {
+          "name": "scheduler.production.js",
+          "rendered": 11182
+        },
+        {
+          "name": "index.js",
+          "rendered": 226
+        },
+        {
+          "name": "index.js?commonjs-module",
+          "rendered": 29
+        },
+        {
+          "name": "react-dom.production.js?commonjs-exports",
+          "rendered": 29
+        },
+        {
+          "name": "react-dom.production.js",
+          "rendered": 7216
+        },
+        {
+          "name": "index.js",
+          "rendered": 520
+        },
+        {
+          "name": "react-dom-client.production.js",
+          "rendered": 552879
+        },
+        {
+          "name": "client.js",
+          "rendered": 512
+        },
+        {
+          "name": "client.js?commonjs-es-import",
+          "rendered": 36
+        },
+        {
+          "name": "index.css",
+          "rendered": 0
+        },
+        {
+          "name": "vanilla.mjs",
+          "rendered": 975
+        },
+        {
+          "name": "react.mjs",
+          "rendered": 633
+        },
+        {
+          "name": "windowStore.ts",
+          "rendered": 4961
+        },
+        {
+          "name": "preload-helper.js",
+          "rendered": 2206
+        },
+        {
+          "name": "api.ts",
+          "rendered": 2570
+        },
+        {
+          "name": "configStore.ts",
+          "rendered": 3983
+        },
+        {
+          "name": "controls.tsx",
+          "rendered": 3287
+        },
+        {
+          "name": "Appearance.tsx",
+          "rendered": 1446
+        },
+        {
+          "name": "Pairing.tsx",
+          "rendered": 2493
+        },
+        {
+          "name": "paletteContext.ts",
+          "rendered": 703
+        },
+        {
+          "name": "commands.ts",
+          "rendered": 4651
+        },
+        {
+          "name": "conversations.ts",
+          "rendered": 4770
+        },
+        {
+          "name": "ConversationManager.tsx",
+          "rendered": 6441
+        },
+        {
+          "name": "shell.css",
+          "rendered": 0
+        },
+        {
+          "name": "notices.ts",
+          "rendered": 6551
+        },
+        {
+          "name": "AppShell.tsx",
+          "rendered": 29596
+        },
+        {
+          "name": "App.tsx",
+          "rendered": 805
+        },
+        {
+          "name": "main.tsx",
+          "rendered": 195
+        },
+        {
+          "name": "index.html",
+          "rendered": 0
+        }
+      ]
+    },
+    {
+      "file": "assets/Actions-M51i5bt5.js",
+      "entry": false,
+      "bytes": 11706,
+      "gzip9": 4250,
+      "sha256": "0e4e364257af6d84560b49123db0728520e4b0c07fddc3a77282d69dbc4b0f15",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/assistantApi-CXB-wygu.js",
+        "assets/OwnerHistory-CNbQKP8n.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 20995
+      },
+      "modules": [
+        {
+          "name": "Actions.tsx",
+          "rendered": 20995
+        }
+      ]
+    },
+    {
+      "file": "assets/Terminal-DDtfM7ud.js",
+      "entry": false,
+      "bytes": 31751,
+      "gzip9": 10621,
+      "sha256": "f760b362f183e4927e3ca7ffc2f918db0193fbbfec2f2d26b06ec6cdcdaad49a",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/OwnerHistory-CNbQKP8n.js",
+        "assets/assistantApi-CXB-wygu.js",
+        "assets/indexDocument-CO1TGWif.js",
+        "assets/Citations-BSSpuC-I.js",
+        "assets/index-Crc2-o-B.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 57360
+      },
+      "modules": [
+        {
+          "name": "TaskManager.tsx",
+          "rendered": 15635
+        },
+        {
+          "name": "useSavedRun.ts",
+          "rendered": 11013
+        },
+        {
+          "name": "SavedRuns.tsx",
+          "rendered": 20448
+        },
+        {
+          "name": "Terminal.tsx",
+          "rendered": 10264
+        }
+      ]
+    },
+    {
+      "file": "assets/OwnerHistory-CNbQKP8n.js",
+      "entry": false,
+      "bytes": 4659,
+      "gzip9": 1776,
+      "sha256": "3011af17df2aab3189c7810493d3fe66a62904bf7d83ba3b5c63c105b5b2cbb7",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/assistantApi-CXB-wygu.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 8251
+      },
+      "modules": [
+        {
+          "name": "OwnerHistory.tsx",
+          "rendered": 8251
+        }
+      ]
+    },
+    {
+      "file": "assets/MemoryManager-gkxqIu89.js",
+      "entry": false,
+      "bytes": 13483,
+      "gzip9": 4734,
+      "sha256": "8f45c4eb5f6f109e9d6b4ab33777a377badfa72d6b6fd48137e36eb00a11dceb",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/assistantApi-CXB-wygu.js",
+        "assets/Citations-BSSpuC-I.js",
+        "assets/index-Crc2-o-B.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 23838
+      },
+      "modules": [
+        {
+          "name": "MemoryManager.tsx",
+          "rendered": 23838
+        }
+      ]
+    },
+    {
+      "file": "assets/Citations-BSSpuC-I.js",
+      "entry": false,
+      "bytes": 4038,
+      "gzip9": 1726,
+      "sha256": "3633ba4af31a69653f4411f4043b1d87d58a690225b98e9a84134502c58c8137",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/index-Crc2-o-B.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 7169
+      },
+      "modules": [
+        {
+          "name": "EvidencePanel.tsx",
+          "rendered": 4653
+        },
+        {
+          "name": "Citations.tsx",
+          "rendered": 2516
+        }
+      ]
+    },
+    {
+      "file": "assets/FileViewer-ZGyMkHb_.js",
+      "entry": false,
+      "bytes": 17030,
+      "gzip9": 5942,
+      "sha256": "abb0cb9460d72224ea1031f335be21c24251e0301af829de9b92477b78751da6",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/indexDocument-CO1TGWif.js",
+        "assets/assistantApi-CXB-wygu.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 30971
+      },
+      "modules": [
+        {
+          "name": "FilePreview.tsx",
+          "rendered": 5962
+        },
+        {
+          "name": "FileViewer.tsx",
+          "rendered": 25009
+        }
+      ]
+    },
+    {
+      "file": "assets/indexDocument-CO1TGWif.js",
+      "entry": false,
+      "bytes": 3334,
+      "gzip9": 1554,
+      "sha256": "2f2cb40cb309bf7d4862e05c4af50cffc8ea41ef6840bf5ac746f897a6344284",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/assistantApi-CXB-wygu.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 5799
+      },
+      "modules": [
+        {
+          "name": "MessageBody.tsx",
+          "rendered": 5196
+        },
+        {
+          "name": "indexDocument.ts",
+          "rendered": 603
+        }
+      ]
+    },
+    {
+      "file": "assets/Settings-Ce206ERI.js",
+      "entry": false,
+      "bytes": 14470,
+      "gzip9": 5214,
+      "sha256": "3e76df33e903248b266c5a2b3190b348dd24f538fdb4869ab93ba567cf55c4c9",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/useModelInventory-BWbUrins.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 23925
+      },
+      "modules": [
+        {
+          "name": "Settings.tsx",
+          "rendered": 23925
+        }
+      ]
+    },
+    {
+      "file": "assets/ApplicationLauncher-DxZN-rtb.js",
+      "entry": false,
+      "bytes": 7874,
+      "gzip9": 3308,
+      "sha256": "f9fe3550ed42116ca307d59bf7dbad0ef8dd8cc9396cabb600ae0da28b141940",
+      "imports": [
+        "assets/index-Dr5E9kAT.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 13350
+      },
+      "modules": [
+        {
+          "name": "workspaceFiles.ts",
+          "rendered": 429
+        },
+        {
+          "name": "ApplicationLauncher.tsx",
+          "rendered": 12921
+        }
+      ]
+    },
+    {
+      "file": "assets/DesktopTools-i3im2Dkv.js",
+      "entry": false,
+      "bytes": 13095,
+      "gzip9": 4798,
+      "sha256": "71ae55b7b796d7adb43a3d0bb28252e7236b2f2aef70ffe488482c7974b338b3",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/index-Crc2-o-B.js"
+      ],
+      "dynamic": [
+        "assets/Settings-Ce206ERI.js",
+        "assets/FileViewer-ZGyMkHb_.js"
+      ],
+      "groups": {
+        "application/Vite": 21399,
+        "zustand": 1838
+      },
+      "modules": [
+        {
+          "name": "Desktop.tsx",
+          "rendered": 701
+        },
+        {
+          "name": "shallow.mjs",
+          "rendered": 1630
+        },
+        {
+          "name": "shallow.mjs",
+          "rendered": 208
+        },
+        {
+          "name": "Window.tsx",
+          "rendered": 6662
+        },
+        {
+          "name": "WindowManager.tsx",
+          "rendered": 1451
+        },
+        {
+          "name": "ChatBar.tsx",
+          "rendered": 8901
+        },
+        {
+          "name": "Taskbar.tsx",
+          "rendered": 2872
+        },
+        {
+          "name": "DesktopTools.tsx",
+          "rendered": 812
+        }
+      ]
+    },
+    {
+      "file": "assets/index-Crc2-o-B.js",
+      "entry": false,
+      "bytes": 66,
+      "gzip9": 79,
+      "sha256": "ab512b899d9af12027e01fc1adfe50cc1ba958f5e3bddb42053a74b443c9a188",
+      "imports": [
+        "assets/index-Dr5E9kAT.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "react-dom": 40
+      },
+      "modules": [
+        {
+          "name": "index.js?commonjs-es-import",
+          "rendered": 40
+        }
+      ]
+    },
+    {
+      "file": "assets/WorkspaceGuide-CnbeGSan.js",
+      "entry": false,
+      "bytes": 5039,
+      "gzip9": 2084,
+      "sha256": "4b27d9dcc1a037a0f0934a42caea4d7b7382f0acf0f51171506fd38d9a9142bb",
+      "imports": [
+        "assets/index-Dr5E9kAT.js",
+        "assets/useModelInventory-BWbUrins.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 7490
+      },
+      "modules": [
+        {
+          "name": "WorkspaceGuide.tsx",
+          "rendered": 7490
+        }
+      ]
+    },
+    {
+      "file": "assets/useModelInventory-BWbUrins.js",
+      "entry": false,
+      "bytes": 991,
+      "gzip9": 577,
+      "sha256": "eb5109a7535d29beb75c0b8aae7aba6affefb616d3fa5453a2f9f3bb1d1e233a",
+      "imports": [
+        "assets/index-Dr5E9kAT.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 1494
+      },
+      "modules": [
+        {
+          "name": "useModelInventory.ts",
+          "rendered": 1494
+        }
+      ]
+    },
+    {
+      "file": "assets/NotificationCenter-DyO3siJt.js",
+      "entry": false,
+      "bytes": 3396,
+      "gzip9": 1442,
+      "sha256": "e451eef371af8d42798bd9f767dcc90de98ccec720aa3cdef9c2abd043cea419",
+      "imports": [
+        "assets/index-Dr5E9kAT.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 5715
+      },
+      "modules": [
+        {
+          "name": "NotificationCenter.tsx",
+          "rendered": 5715
+        }
+      ]
+    },
+    {
+      "file": "assets/assistantApi-CXB-wygu.js",
+      "entry": false,
+      "bytes": 2401,
+      "gzip9": 1149,
+      "sha256": "be5d926c64c785a52b3fbf5d88e3d4b0e118327092f3b14629153947c03b6a78",
+      "imports": [
+        "assets/index-Dr5E9kAT.js"
+      ],
+      "dynamic": [],
+      "groups": {
+        "application/Vite": 2917
+      },
+      "modules": [
+        {
+          "name": "assistantApi.ts",
+          "rendered": 2917
+        }
+      ]
+    },
+    {
+      "file": "assets/index-jCKEtxo8.css",
+      "entry": false,
+      "bytes": 34790,
+      "gzip9": 8446,
+      "sha256": "3bf7e6de515f8e022cf1c81602075894dbd4871b11f054e998b6fe7ba07307c4",
+      "imports": [],
+      "dynamic": [],
+      "groups": {},
+      "modules": []
+    }
+  ]
+}

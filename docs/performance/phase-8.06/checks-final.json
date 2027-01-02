@@ -1,0 +1,216 @@
+{
+  "os_frontend_build": {
+    "exit": 0,
+    "seconds": 11.35
+  },
+  "llm-os/bridge_build": {
+    "exit": 0,
+    "seconds": 4.91
+  },
+  "frontend_unit_commands": {
+    "exit": 0,
+    "seconds": 0.82,
+    "passing_tests": [
+      "3"
+    ]
+  },
+  "frontend_unit_windows": {
+    "exit": 0,
+    "seconds": 0.85,
+    "passing_tests": [
+      "7"
+    ]
+  },
+  "core": {
+    "exit": 0,
+    "seconds": 48.95,
+    "pytest": [
+      "513 passed",
+      "1 skipped"
+    ],
+    "matrix_skip_reported": true
+  },
+  "permissions": {
+    "exit": 0,
+    "seconds": 7.97,
+    "pytest": [
+      "54 passed"
+    ]
+  },
+  "contracts": {
+    "exit": 0,
+    "seconds": 15.37,
+    "pytest": [
+      "100 passed"
+    ]
+  },
+  "reliability": {
+    "exit": 0,
+    "seconds": 4.08,
+    "pytest": [
+      "55 passed"
+    ]
+  },
+  "phase5": {
+    "exit": 0,
+    "seconds": 8.06,
+    "pytest": [
+      "36 passed"
+    ]
+  },
+  "phase6": {
+    "exit": 0,
+    "seconds": 7.17,
+    "pytest": [
+      "21 passed"
+    ]
+  },
+  "review6": {
+    "exit": 0,
+    "seconds": 4.98,
+    "pytest": [
+      "12 passed"
+    ]
+  },
+  "grounding": {
+    "exit": 0,
+    "seconds": 2.28,
+    "pytest": [
+      "45 passed"
+    ]
+  },
+  "recovery": {
+    "exit": 0,
+    "seconds": 13.44,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "mcp": {
+    "exit": 0,
+    "seconds": 12.34,
+    "pytest": [
+      "1 passed"
+    ]
+  },
+  "assistant": {
+    "exit": 0,
+    "seconds": 28.28,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "files": {
+    "exit": 0,
+    "seconds": 29.97,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "memory": {
+    "exit": 0,
+    "seconds": 21.63,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "tasks": {
+    "exit": 0,
+    "seconds": 28.88,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "task-checklist": {
+    "exit": 0,
+    "seconds": 26.18,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "approvals": {
+    "exit": 0,
+    "seconds": 25.46,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "settings": {
+    "exit": 0,
+    "seconds": 17.82,
+    "pytest": [
+      "4 passed"
+    ]
+  },
+  "palette": {
+    "exit": 0,
+    "seconds": 28.31,
+    "pytest": [
+      "5 passed"
+    ]
+  },
+  "onboarding": {
+    "exit": 0,
+    "seconds": 91.4,
+    "pytest": [
+      "10 passed"
+    ]
+  },
+  "browser": {
+    "exit": 0,
+    "seconds": 59.17,
+    "pytest": [
+      "13 passed"
+    ]
+  },
+  "accessibility": {
+    "exit": 0,
+    "seconds": 28.08,
+    "pytest": [
+      "6 passed"
+    ]
+  },
+  "wheel": {
+    "exit": 0,
+    "seconds": 4.57
+  },
+  "installed_mcp": {
+    "exit": 0,
+    "seconds": 11.1,
+    "pytest": [
+      "1 passed"
+    ]
+  },
+  "phase-7.03.1": {
+    "exit": 0,
+    "seconds": 11.57
+  },
+  "phase-7.04": {
+    "exit": 0,
+    "seconds": 20.3
+  },
+  "layout": {
+    "exit": 0,
+    "seconds": 32.31
+  },
+  "production": {
+    "exit": 0,
+    "seconds": 22.73
+  },
+  "development": {
+    "exit": 0,
+    "seconds": 28.34
+  },
+  "handover-production": {
+    "exit": 0,
+    "seconds": 37.52
+  },
+  "handover-development": {
+    "exit": 0,
+    "seconds": 38.36
+  },
+  "files-compare": {
+    "exit": 0,
+    "seconds": 143.73
+  }
+}

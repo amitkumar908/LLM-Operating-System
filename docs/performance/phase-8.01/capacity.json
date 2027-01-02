@@ -1,0 +1,265 @@
+{
+  "metadata": {
+    "utc": "2026-12-27T21:48:20.257643+00:00",
+    "revision": "352747780fe7b05505c665f729536e5b795ddc22",
+    "branch": "main",
+    "working_tree": [
+      "M docs/ui-audit/phase-7.14/stability.py",
+      "?? PHASE8_PERFORMANCE_MASTER_PLAN.md",
+      "?? docs/performance/"
+    ],
+    "group": "capacity",
+    "environment": {
+      "utc": "2026-12-27T21:39:02.6957566Z",
+      "os": "Microsoft Windows 11 Home Single Language",
+      "build": "26300",
+      "cpu": "AMD Ryzen 7 5800HS with Radeon Graphics        ",
+      "cores": 8,
+      "logical": 16,
+      "installed_bytes": 17179869184,
+      "usable_bytes": 16541728768,
+      "available_bytes": 2695815168,
+      "disk_free_bytes": 158750842880,
+      "graphics": [
+        "AMD Radeon(TM) Graphics"
+      ],
+      "node": "v24.24.0",
+      "chrome": "159.0.8154.112",
+      "python_packages": {
+        "python": "3.12.16",
+        "sqlite": "3.54.1",
+        "fastapi": "0.168.5",
+        "uvicorn": "0.58.0",
+        "pydantic": "2.14.4",
+        "playwright": "1.57.0",
+        "pytest": "9.2.0",
+        "ruff": "0.17.8"
+      },
+      "frontend": {
+        "react": "19.2.4",
+        "vite": "6.4.6",
+        "zustand": "5.0.12"
+      },
+      "ollama_installed": true
+    }
+  },
+  "measurements": {
+    "states": {
+      "overload": 24,
+      "completed": 300,
+      "failed": 12,
+      "cancelled": 72
+    },
+    "provider_calls": 324,
+    "sampled_rss": [
+      70230016,
+      70356992,
+      70430720,
+      70447104,
+      70500352,
+      70512640,
+      70815744,
+      70823936,
+      71041024,
+      71118848,
+      71131136,
+      71151616,
+      71249920,
+      71286784,
+      72265728,
+      72265728,
+      72486912,
+      72499200,
+      72511488,
+      72511488,
+      72511488,
+      72515584,
+      72515584,
+      72515584
+    ],
+    "db_bytes": [
+      196608,
+      229376,
+      245760,
+      282624,
+      303104,
+      327680,
+      364544,
+      393216,
+      409600,
+      434176,
+      462848,
+      491520,
+      524288,
+      552960,
+      569344,
+      606208,
+      626688,
+      655360,
+      671744,
+      700416,
+      720896,
+      745472,
+      770048,
+      802816
+    ],
+    "census": [
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      },
+      {
+        "jobs": 16,
+        "tasks": 20
+      }
+    ],
+    "cpu_s": 12.375,
+    "elapsed_s": 18.890753900050186,
+    "measurements": {
+      "submission_ms": {
+        "n": 384,
+        "p50": 8.183,
+        "p95": 10.369,
+        "max": 57.781,
+        "p99": 22.51760009676218
+      },
+      "duplicate_ms": {
+        "n": 384,
+        "p50": 3.602,
+        "p95": 4.331,
+        "max": 6.564,
+        "p99": 5.499500082805753
+      },
+      "cancel_ack_ms": {
+        "n": 72,
+        "p50": 9.752,
+        "p95": 12.726,
+        "max": 16.615,
+        "p99": 14.68849997036159
+      },
+      "cleanup_ms": {
+        "n": 72,
+        "p50": 10.687,
+        "p95": 14.138,
+        "max": 18.909,
+        "p99": 14.994899975135922
+      },
+      "queue_ms": {
+        "n": 312,
+        "p50": 364.238,
+        "p95": 567.713,
+        "max": 639.22,
+        "p99": 605.621337890625
+      },
+      "execution_ms": {
+        "n": 312,
+        "p50": 24.985,
+        "p95": 43.009,
+        "max": 127.982,
+        "p99": 112.00904846191406
+      },
+      "terminal_observation_ms": {
+        "n": 384,
+        "p50": 105.849,
+        "p95": 608.471,
+        "max": 654.81,
+        "p99": 639.2776966094971
+      },
+      "sqlite_ms": {
+        "n": 24,
+        "p50": 3.997,
+        "p95": 5.311,
+        "max": 8.28,
+        "p99": 5.310999928042293
+      }
+    }
+  }
+}

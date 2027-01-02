@@ -1,0 +1,93 @@
+{
+  "server_import_ms": {
+    "n": 20,
+    "median": 777.317,
+    "p95": 814.31,
+    "min": 754.812,
+    "max": 1070.336
+  },
+  "app_factory_ms": {
+    "n": 20,
+    "median": 0.368,
+    "p95": 0.434,
+    "min": 0.325,
+    "max": 0.456
+  },
+  "config_read_validate_ms": {
+    "n": 20,
+    "median": 12.003,
+    "p95": 14.331,
+    "min": 11.0,
+    "max": 14.357
+  },
+  "runtime_activate_ms": {
+    "n": 20,
+    "median": 2.507,
+    "p95": 3.005,
+    "min": 2.264,
+    "max": 3.141
+  },
+  "first_history_init_ms": {
+    "n": 20,
+    "median": 27.176,
+    "p95": 29.599,
+    "min": 24.399,
+    "max": 33.543
+  },
+  "lifespan_ready_ms": {
+    "n": 20,
+    "median": 46.182,
+    "p95": 49.213,
+    "min": 42.065,
+    "max": 51.202
+  },
+  "paired_health_asgi_ms": {
+    "n": 20,
+    "median": 2.166,
+    "p95": 3.307,
+    "min": 1.907,
+    "max": 11.53
+  },
+  "working_set_bytes": {
+    "n": 20,
+    "median": 64147456.0,
+    "p95": 64364544,
+    "min": 63873024,
+    "max": 64413696
+  },
+  "private_bytes": {
+    "n": 20,
+    "median": 50395136.0,
+    "p95": 50688000,
+    "min": 50106368,
+    "max": 50802688
+  },
+  "lifespan_shutdown_ms": {
+    "n": 20,
+    "median": 1.767,
+    "p95": 1.964,
+    "min": 1.633,
+    "max": 2.49
+  },
+  "process_to_paired_health_ms": {
+    "n": 20,
+    "median": 999.416,
+    "p95": 1039.88,
+    "min": 975.512,
+    "max": 1393.923
+  },
+  "python_to_first_statement_ms": {
+    "n": 20,
+    "median": 38.669,
+    "p95": 45.984,
+    "min": 35.69,
+    "max": 57.047
+  },
+  "process_through_exit_ms": {
+    "n": 20,
+    "median": 1087.79,
+    "p95": 1154.485,
+    "min": 1055.744,
+    "max": 1490.003
+  }
+}
